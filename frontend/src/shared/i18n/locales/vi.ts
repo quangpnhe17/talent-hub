@@ -137,7 +137,7 @@ export const viMessages: Record<string, string> = {
   'NAV.MENTORING': 'Hướng dẫn (Mentoring)',
   'NAV.GOALS': 'Mục tiêu phát triển',
   'NAV.CYCLES': 'Kỳ đánh giá',
-  'NAV.TASKS': 'Nhiệm vụ của tôi',
+  'NAV.TASKS': 'Nhiệm vụ đánh giá',
   'NAV.MY_RESULTS': 'Kết quả cá nhân',
   'NAV.PLANS': 'Kế hoạch phát triển',
   'NAV.MY_HISTORY': 'Lịch sử đánh giá',

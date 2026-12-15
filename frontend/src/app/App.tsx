@@ -9,7 +9,7 @@ import EmployeeDetailPage from '@/features/employees/EmployeeDetailPage';
 import AccountsPage from '@/features/accounts/AccountsPage';
 import ProjectsPage from '@/features/projects/ProjectsPage';
 import ProjectDetailPage from '@/features/projects/ProjectDetailPage';
-import MentoringPage from '@/features/mentoring/MentoringPage';
+import MentoringHome from '@/features/mentoring/MentoringHome';
 import MentoringDetailPage from '@/features/mentoring/MentoringDetailPage';
 import GoalsPage from '@/features/goals/GoalsPage';
 import GoalDetailPage from '@/features/goals/GoalDetailPage';
@@ -45,7 +45,7 @@ export default function App() {
           <Route
             path="employees"
             element={
-              <ProtectedRoute access="people">
+              <ProtectedRoute access="employees">
                 <EmployeesPage />
               </ProtectedRoute>
             }
@@ -69,7 +69,7 @@ export default function App() {
           />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:id" element={<ProjectDetailPage />} />
-          <Route path="mentoring" element={<MentoringPage />} />
+          <Route path="mentoring" element={<MentoringHome />} />
           <Route path="mentoring/:id" element={<MentoringDetailPage />} />
           <Route path="goals" element={<GoalsPage />} />
           <Route path="goals/:id" element={<GoalDetailPage />} />

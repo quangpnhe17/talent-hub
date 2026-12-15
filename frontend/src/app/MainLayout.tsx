@@ -115,14 +115,14 @@ export default function MainLayout() {
           { key: '/my/results', icon: <TrophyOutlined />, label: t('NAV.MY_RESULTS') },
         ],
       });
-      if (caps.isCurrentPmOrTl || caps.isCurrentMentor) {
+      if (caps.isCurrentPmOrTl || caps.isCurrentMentor || caps.isCurrentMentee) {
         groups.push({
           key: 'grp-collab',
           label: 'PHỐI HỢP',
           icon: <ProjectOutlined />,
           children: [
             ...(caps.isCurrentPmOrTl ? [{ key: '/projects', icon: <ProjectOutlined />, label: t('NAV.PROJECTS') }] : []),
-            ...(caps.isCurrentMentor ? [{ key: '/mentoring', icon: <SolutionOutlined />, label: t('NAV.MENTORING') }] : []),
+            ...(caps.isCurrentMentor || caps.isCurrentMentee ? [{ key: '/mentoring', icon: <SolutionOutlined />, label: t('NAV.MENTORING') }] : []),
           ],
         });
       }
@@ -141,6 +141,7 @@ export default function MainLayout() {
         label: 'QUẢN TRỊ HỆ THỐNG',
         icon: <AuditOutlined />,
         children: [
+          { key: '/employees', icon: <TeamOutlined />, label: t('NAV.EMPLOYEES') },
           { key: '/accounts', icon: <UserSwitchOutlined />, label: t('NAV.ACCOUNTS') },
           { key: '/audit-logs', icon: <AuditOutlined />, label: t('NAV.AUDIT_LOGS') },
         ],
@@ -173,7 +174,7 @@ export default function MainLayout() {
       groupKeys: groups.map((g) => g.key),
       activeGroupKey: foundGroup,
     };
-  }, [audit, caps.isCurrentMentor, caps.isCurrentPmOrTl, caps.isHead, caps.isHrbp, caps.pendingTasksCount, collapsed, matrix, mobile, people, review, section, t, view]);
+  }, [audit, caps.isCurrentMentor, caps.isCurrentMentee, caps.isCurrentPmOrTl, caps.isHead, caps.isHrbp, caps.pendingTasksCount, collapsed, matrix, mobile, people, review, section, t, view]);
 
   const [openKeys, setOpenKeys] = useState<string[]>(groupKeys);
 

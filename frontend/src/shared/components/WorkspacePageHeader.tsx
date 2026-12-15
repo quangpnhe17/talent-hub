@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import { ArrowLeftOutlined, HomeOutlined } from '@ant-design/icons';
 import { Breadcrumb } from 'antd';
 import { Link, useNavigate } from 'react-router-dom';
 import { resolveListBackPath } from '@/shared/hooks/useListQueryState';
@@ -47,9 +47,9 @@ export default function WorkspacePageHeader({
           {breadcrumbs && breadcrumbs.length > 0 && (
             <Breadcrumb
               className="th-breadcrumb"
-              items={breadcrumbs.map((item) => ({
+              items={[{ title: <Link to="/" aria-label="Trang chủ"><HomeOutlined className="th-breadcrumb-home" /></Link> }, ...breadcrumbs.map((item) => ({
                 title: item.to ? <Link to={resolveListBackPath(item.to)}>{item.label}</Link> : <span>{item.label}</span>,
-              }))}
+              }))]}
             />
           )}
         </nav>

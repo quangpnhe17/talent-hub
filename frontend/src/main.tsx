@@ -12,6 +12,7 @@ import { workspaceTheme } from './app/workspaceTheme';
 import { I18nProvider, useI18n } from './shared/i18n/I18nContext';
 import './index.css';
 import './app/workspace.css';
+import './shared/list/list.css';
 
 dayjs.locale('vi');
 

@@ -21,7 +21,7 @@ export const workspaceTheme: ThemeConfig = {
     controlHeightLG: 46,
   },
   components: {
-    Table: { cellPaddingBlockSM: 10, cellPaddingInlineSM: 12, headerBg: '#eff2f8' },
+    Table: { cellPaddingBlockSM: 8, cellPaddingInlineSM: 12, headerBg: '#edf2f8', borderColor: '#dfe6f1', headerSplitColor: '#dfe6f1', rowHoverBg: '#f4f8fe', headerColor: '#1f2d46' },
     Card: { paddingLG: 20, headerFontSize: 16, borderRadiusLG: 13 },
     Button: { fontWeight: 600 },
     Modal: { titleFontSize: 19, borderRadiusLG: 14 },

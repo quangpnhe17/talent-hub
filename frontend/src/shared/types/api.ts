@@ -22,6 +22,7 @@ export interface UserCapabilities {
   isHead: boolean;
   isSysAdmin: boolean;
   isCurrentMentor: boolean;
+  isCurrentMentee?: boolean;
   isCurrentPmOrTl: boolean;
   pendingTasksCount: number;
   totalTasksCount?: number;
@@ -313,6 +314,54 @@ export interface MentorAssignmentDetailDto {
   feedbacks: MentoringFeedbackBriefDto[];
   canViewFeedbacks: boolean;
   canWriteFeedback: boolean;
+  overview?: MenteeOverviewDto | null;
+  plans?: MentoringPlanBriefDto[] | null;
+  results?: MentoringResultBriefDto[] | null;
+}
+
+export interface MenteeOverviewDto {
+  title: string;
+  grade: string;
+  skills: string[];
+  languages: string[];
+  otherSkills: string[];
+  certificates: string[];
+}
+
+export interface MentoringPlanBriefDto {
+  id: string;
+  title: string;
+  status: string;
+  careerDirection?: string | null;
+  startOn?: string | null;
+  dueOn: string;
+}
+
+export interface MentoringResultBriefDto {
+  resultId: string;
+  cycleName: string;
+  observationStart: string;
+  finalPerformance?: number | null;
+  finalPotential?: number | null;
+  finalBox?: number | null;
+  boxName?: string | null;
+  summary?: string | null;
+}
+
+export type MyMenteeStatus = 'NoGoal' | 'InProgress' | 'Completed' | 'Overdue';
+
+export interface MyMenteeRowDto {
+  assignmentId: string;
+  employeeId: string;
+  fullName: string;
+  title: string;
+  grade: string;
+  careerDirection?: string | null;
+  goalCount: number;
+  completedGoalCount: number;
+  overdueGoalCount: number;
+  status: MyMenteeStatus;
+  goals: MentoringGoalBriefDto[];
 }
 
 export type GoalStatus = 'Draft' | 'Pending' | 'InProgress' | 'InReview' | 'Completed' | 'Cancelled';

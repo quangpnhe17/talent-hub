@@ -211,14 +211,6 @@ html, body, #root {
   font-weight: 600;
 }
 
-.th-person-cell-plain {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--th-text);
-  font-weight: 600;
-}
-
 .th-avatar-circle {
   display: grid;
   place-items: center;
@@ -237,27 +229,6 @@ html, body, #root {
 .th-avatar-circle[data-tone="2"] { color: #153875; background: #dce7fd; }
 .th-avatar-circle[data-tone="3"] { color: #612588; background: #ecdafa; }
 .th-avatar-circle[data-tone="4"] { color: #2f2673; background: #e1dffb; }
-
-.th-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.th-filter-bar .ant-input-affix-wrapper,
-.th-filter-bar .ant-select {
-  height: 44px;
-  font-size: 15px;
-}
-
-.th-filter-bar .ant-input-affix-wrapper,
-.th-filter-bar .ant-select-selector {
-  border-color: #d4ddeb !important;
-  border-radius: 8px !important;
-  box-shadow: 0 1px 2px rgba(20, 43, 84, 0.06);
-}
 
 .th-action-list {
   list-style: none;
@@ -375,38 +346,6 @@ html, body, #root {
   gap: 10px;
   align-items: center;
   margin-bottom: 14px;
-}
-
-.ant-table-wrapper .ant-table-thead > tr > th {
-  background: #eef2f7 !important;
-  font-weight: 800 !important;
-  color: var(--th-text) !important;
-  font-size: 14px;
-  border-bottom: 1px solid #e2e8f0 !important;
-  padding-block: 13px !important;
-}
-
-.ant-table-wrapper .ant-table-tbody > tr > td {
-  border-bottom: 1px solid #e9eef6 !important;
-  padding-block: 12px !important;
-  font-size: 14.5px;
-}
-
-.ant-table-wrapper .ant-table-tbody > tr:hover > td {
-  background: #f7faff !important;
-}
-
-.th-workspace-table .ant-pagination-item {
-  border: none !important;
-  border-radius: 7px !important;
-}
-
-.th-workspace-table .ant-pagination-item-active {
-  background: #0754f7 !important;
-}
-
-.th-workspace-table .ant-pagination-item-active a {
-  color: #ffffff !important;
 }
 
 .th-workspace-content .ant-tabs-top > .ant-tabs-nav {
@@ -907,119 +846,14 @@ html, body, #root {
   .th-list-page > .th-page-header-wrap,
   .th-list-page > .th-page-header,
   .th-list-page > .th-page-nav,
-  .th-list-page > .th-filter-bar,
+  .th-list-page > .th-fb,
+  .th-list-page > .th-page-tabs,
   .th-list-page > .ant-alert,
   .th-list-page > .ant-tabs > .ant-tabs-nav {
     flex: none;
   }
-
-  .th-table-surface {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 0 !important;
-    overflow: hidden;
-  }
-
-  .th-table-surface .ant-table-wrapper,
-  .th-table-surface .ant-spin-nested-loading,
-  .th-table-surface .ant-spin-container,
-  .th-table-surface .ant-table {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .th-table-surface .ant-table-container {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  .th-table-surface .ant-table-content {
-    flex: 1;
-    min-height: 0;
-    overflow: auto !important;
-  }
-
-  .th-table-surface .ant-table-thead > tr > th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-  }
-
-  .th-table-surface .ant-table-pagination.ant-pagination {
-    flex: none;
-    margin: 0 !important;
-    padding: 12px 16px !important;
-    border-top: 1px solid #e9eef6;
-    background: #ffffff;
-  }
-
-  /* Head Employee Directory viewport fit */
-  .head-directory.th-list-page .head-directory-header {
-    margin-bottom: 16px;
-    flex: none;
-  }
-  .head-directory.th-list-page .head-directory-filters {
-    margin-bottom: 14px;
-    flex: none;
-  }
-  .head-directory.th-list-page .head-directory-table {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    padding-bottom: 0;
-  }
-  .head-directory.th-list-page .head-directory-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-  }
-  .head-directory.th-list-page .head-directory-pagination {
-    flex: none;
-    margin-top: 12px;
-  }
-
-  /* Head Projects viewport fit */
-  .head-projects.th-list-page .head-projects-header,
-  .head-projects.th-list-page > .ant-tabs .ant-tabs-nav,
-  .head-projects.th-list-page .head-projects-filters,
-  .head-projects.th-list-page .head-projects-footer {
-    flex: none;
-  }
-  .head-projects.th-list-page > .ant-tabs .ant-tabs-nav {
-    margin: 8px 0 14px;
-  }
-  .head-projects.th-list-page .head-projects-filters {
-    margin-bottom: 14px;
-  }
-  .head-projects.th-list-page .head-projects-card {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .head-projects.th-list-page .head-projects-scroll {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-  }
-  .head-projects.th-list-page .head-projects-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-  }
-  .head-projects.th-list-page .head-projects-footer {
-    padding: 12px 0 4px;
-    border-bottom: none;
-  }
 }
+
 
 /* =========================================================================
    Unified Global Header (Shared Across All Roles — Desktop & Mobile)
@@ -1171,3 +1005,9 @@ html, body, #root {
   background: rgba(6, 72, 208, 0.08);
   color: #0648d0;
 }
+
+/* Bộ chọn kỳ (Năm + Q1–Q4) và banner kỳ đánh giá */
+.th-period-switcher { display: flex; align-items: center; gap: var(--th-space-4); flex-wrap: wrap; }
+.th-period-switcher label { display: flex; align-items: center; gap: var(--th-space-2); }
+.th-period-switcher label > span { font-size: var(--th-font-label); font-weight: var(--th-weight-label); color: var(--th-text-secondary); }
+.th-period-switcher .ant-segmented-item-label { min-width: 56px; text-align: center; font-weight: var(--th-weight-label); }
