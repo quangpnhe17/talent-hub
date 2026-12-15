@@ -210,4 +210,8 @@ Mới ghi nhận:
 ## 11. Chưa xác minh [E]
 
 1. Trải nghiệm **điền/lưu nháp/nộp** phiếu PM→Member/PM→TL/TL→Member (không có kỳ `Open`, cấm ghi); chặn `OUTSIDE_SUBMISSION_WINDOW`, `TASK_IMMUTABLE`, validate điểm 1/5.
-2. Ảnh có dữ liệu của PRJ-02 cho PM/TL (�
+2. Ảnh có dữ liệu của PRJ-02 cho PM/TL (ảnh hiện có là skeleton) và nội dung ảnh `quynhtrang|quangminh/tasks-participant-ID__own.png`, `projects-ID__own*.png` (chưa mở xem).
+3. Cờ `isCurrentPmOrTl` khi HRBP đổi phân công **giữa phiên** (FE cập nhật khi nào).
+4. Hành vi tổ hợp PM/TL + HRBP/Head (không có tài khoản demo).
+5. `GET /projects/{id}` đối với dự án đã `Closed` mà PM đã hết vai (logic code cho phép vì còn bản ghi assignment; dữ liệu demo: COM, LRN đóng nhưng chưa thử với tài khoản liên quan).
+6. Vị trí "PM/TL sau Open bị thay": phiếu Pending của PM cũ trong kỳ thật (không có dữ liệu; luồng `replace` chỉ HRBP).

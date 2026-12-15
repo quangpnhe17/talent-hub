@@ -84,6 +84,7 @@ Không có khác biệt giao diện; nội dung theo phiếu được giao. Head
 - TSK-OBS-7: Nhãn vai trò khác nhau giữa bảng ("Team Leader", `SOURCE_SHORT_LABEL`) và form/tab ("Trưởng nhóm kỹ thuật (TL)") và màn tiến độ kỳ ("Team Leader" ở `taskProgress.ts:2`, "Project Manager" thay vì "PM").
 - TSK-OBS-18 (mới): Phiếu mở trong popup nhưng URL không đổi → không chia sẻ/tải lại đúng phiếu được, nút Back của trình duyệt rời cả màn `/tasks`; popup 960px chứa nhiều tab phiếu + form dài (cuộn trong popup).
 - TSK-OBS-19 (mới) [B]: `shared/components/PeriodSwitcher.tsx` (Năm + `Segmented` Q1–Q4) không còn được import ở đâu (kể cả `/tasks`); chỉ còn mã chết. Bộ chọn kỳ hiện là 2 `Select` trong `FilterBar` (khác nhau giữa các màn: IDP dùng `SelectFilter` Năm/Kỳ).
+- TSK-OBS-20 (mới): Tab "Tự đánh giá" (TSK-01.T2) có cột "Kỳ đánh giá" nhưng mọi dòng cùng hiển thị đúng kỳ đang chọn ở bộ lọc Năm/Kỳ (`MyTasksPage.tsx:219`, `render: () => periodLabel(year, quarter)`; bộ lọc `:253-262`) – thông tin kỳ lặp ở bộ lọc, phụ đề header và từng dòng; bảng chỉ có tối đa 1 phiếu Self cho kỳ đã chọn.
 
 ### 10. Chưa xác minh
 - Không có phiếu `Pending/Draft` trong dữ liệu (kỳ Open không tồn tại) → trạng thái "Còn k phiếu", "Chưa đánh giá", dòng "Còn N ngày đến hạn nộp" chỉ suy từ code [E].

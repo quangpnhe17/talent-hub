@@ -1,5 +1,5 @@
 # INDEX ảnh chụp màn hình
-Tổng số ảnh: 976. Đường dẫn tương đối từ thư mục `as-is/`.
+Tổng số ảnh (file .png thực tế): 1109 (INDEX liệt kê ảnh route/tab/modal; ảnh `_account-menu` và `_modal-change-password` mỗi role 1 ảnh không liệt kê từng dòng). Đường dẫn tương đối từ thư mục `as-is/`.
 
 | Role | Màn | Ảnh | Mô tả |
 |---|---|---|---|
@@ -128,61 +128,146 @@ Tổng số ảnh: 976. Đường dẫn tương đối từ thư mục `as-is/`.
 | hrbp1 | results-ID-review__pool | screenshots/hrbp1/results-ID-review__pool.png | /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review —  |
 | hrbp1 | unknown-route-catchall | screenshots/hrbp1/unknown-route-catchall.png | /khong-ton-tai — redirect |
 | hrbp2 | dashboard | screenshots/hrbp2/dashboard.png | / — Tổng quan |
-| hrbp2 | employees | screenshots/hrbp2/employees.png | /employees — Quản lý nhân sự |
-| hrbp2 | employees__modal-Thêm nhân sự | screenshots/hrbp2/employees__modal-them-nhan-su.png | Modal/Drawer "Thêm nhân sự" của /employees |
+| hrbp2 | employees | screenshots/hrbp2/employees.png | /employees — Danh sách nhân sự |
 | hrbp2 | accounts | screenshots/hrbp2/accounts.png | /accounts — Quản lý Tài khoản & Phân quyền |
-| hrbp2 | accounts__modal-Cấp tài khoản | screenshots/hrbp2/accounts__modal-cap-tai-khoan.png | Modal/Drawer "Cấp tài khoản" của /accounts |
 | hrbp2 | audit-logs | screenshots/hrbp2/audit-logs.png | /audit-logs — 403 ForbiddenPage |
 | hrbp2 | projects | screenshots/hrbp2/projects.png | /projects — Dự án |
 | hrbp2 | projects__tab-Danh sách dự án | screenshots/hrbp2/projects__tab-danh-sach-du-an.png | Tab "Danh sách dự án" của /projects |
 | hrbp2 | projects__tab-Danh sách dự án__modal-Tạo dự án | screenshots/hrbp2/projects__tab-danh-sach-du-an__modal-tao-du-an.png | Modal "Tạo dự án" (tab Danh sách dự án) /projects |
 | hrbp2 | projects__tab-Phân bổ nhân sự | screenshots/hrbp2/projects__tab-phan-bo-nhan-su.png | Tab "Phân bổ nhân sự" của /projects |
+| hrbp2 | projects__tab-Phân bổ nhân sự__modal-Thêm phân bổ | screenshots/hrbp2/projects__tab-phan-bo-nhan-su__modal-them-phan-bo.png | Modal "Thêm phân bổ" (tab Phân bổ nhân sự) /projects |
 | hrbp2 | projects__modal-Tạo dự án | screenshots/hrbp2/projects__modal-tao-du-an.png | Modal/Drawer "Tạo dự án" của /projects |
 | hrbp2 | mentoring | screenshots/hrbp2/mentoring.png | /mentoring — Mentoring |
 | hrbp2 | mentoring__tab-Mentor (15) | screenshots/hrbp2/mentoring__tab-mentor-15.png | Tab "Mentor (15)" của /mentoring |
 | hrbp2 | mentoring__tab-Mentor (15)__modal-Phân công Mentee | screenshots/hrbp2/mentoring__tab-mentor-15__modal-phan-cong-mentee.png | Modal "Phân công Mentee" (tab Mentor (15)) /mentoring |
-| hrbp2 | mentoring__tab-Mentor (15)__modal-Xem chi tiết | screenshots/hrbp2/mentoring__tab-mentor-15__modal-xem-chi-tiet.png | Modal "Xem chi tiết" (tab Mentor (15)) /mentoring |
 | hrbp2 | mentoring__tab-Nhân sự chưa có Mentor (10) | screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10.png | Tab "Nhân sự chưa có Mentor (10)" của /mentoring |
 | hrbp2 | mentoring__tab-Nhân sự chưa có Mentor (10)__modal-Phân công Mentee | screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10__modal-phan-cong-mentee.png | Modal "Phân công Mentee" (tab Nhân sự chưa có Mentor (10)) /mentoring |
-| hrbp2 | mentoring__tab-Nhân sự chưa có Mentor (10)__modal-Phân công Mentor | screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10__modal-phan-cong-mentor.png | Modal "Phân công Mentor" (tab Nhân sự chưa có Mentor (10)) /mentoring |
 | hrbp2 | mentoring__modal-Phân công Mentee | screenshots/hrbp2/mentoring__modal-phan-cong-mentee.png | Modal/Drawer "Phân công Mentee" của /mentoring |
-| hrbp2 | mentoring__modal-Xem chi tiết | screenshots/hrbp2/mentoring__modal-xem-chi-tiet.png | Modal/Drawer "Xem chi tiết" của /mentoring |
 | hrbp2 | goals | screenshots/hrbp2/goals.png | /goals — Mục tiêu phát triển |
 | hrbp2 | goals__tab-Mục tiêu của tôi (0) | screenshots/hrbp2/goals__tab-muc-tieu-cua-toi-0.png | Tab "Mục tiêu của tôi (0)" của /goals |
 | hrbp2 | goals__tab-Mục tiêu của tôi (0)__modal-Tạo mục tiêu | screenshots/hrbp2/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png | Modal "Tạo mục tiêu" (tab Mục tiêu của tôi (0)) /goals |
-| hrbp2 | goals__tab-Mục tiêu được giao (0) | screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-0.png | Tab "Mục tiêu được giao (0)" của /goals |
-| hrbp2 | goals__tab-Mục tiêu được giao (0)__modal-Tạo mục tiêu | screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png | Modal "Tạo mục tiêu" (tab Mục tiêu được giao (0)) /goals |
+| hrbp2 | goals__tab-Mục tiêu được giao (20) | screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-20.png | Tab "Mục tiêu được giao (20)" của /goals |
+| hrbp2 | goals__tab-Mục tiêu được giao (20)__modal-Tạo mục tiêu | screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-20__modal-tao-muc-tieu.png | Modal "Tạo mục tiêu" (tab Mục tiêu được giao (20)) /goals |
 | hrbp2 | goals__modal-Tạo mục tiêu | screenshots/hrbp2/goals__modal-tao-muc-tieu.png | Modal/Drawer "Tạo mục tiêu" của /goals |
+| hrbp2 | cycles | screenshots/hrbp2/cycles.png | /cycles — Kỳ đánh giá nhân sự |
+| hrbp2 | cycles__modal-Tạo kỳ đánh giá | screenshots/hrbp2/cycles__modal-tao-ky-danh-gia.png | Modal/Drawer "Tạo kỳ đánh giá" của /cycles |
 | hrbp2 | tasks | screenshots/hrbp2/tasks.png | /tasks — Nhiệm vụ đánh giá |
 | hrbp2 | tasks__tab-Nhân sự cần đánh giá (0) | screenshots/hrbp2/tasks__tab-nhan-su-can-danh-gia-0.png | Tab "Nhân sự cần đánh giá (0)" của /tasks |
 | hrbp2 | tasks__tab-Tự đánh giá (0) | screenshots/hrbp2/tasks__tab-tu-danh-gia-0.png | Tab "Tự đánh giá (0)" của /tasks |
-| hrbp2 | my-results | screenshots/hrbp2/my-results.png | /my/results —  |
+| hrbp2 | my-results | screenshots/hrbp2/my-results.png | /my/results — TN Hồ Thảo Nguyên (DEV8-004) |
+| hrbp2 | my-results__tab-Thông tin nhân viên | screenshots/hrbp2/my-results__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /my/results |
+| hrbp2 | my-results__tab-Kết quả đánh giá | screenshots/hrbp2/my-results__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /my/results |
+| hrbp2 | my-results__tab-Lịch sử năng lực (0) | screenshots/hrbp2/my-results__tab-lich-su-nang-luc-0.png | Tab "Lịch sử năng lực (0)" của /my/results |
+| hrbp2 | my-results__tab-Phát triển cá nhân (0) | screenshots/hrbp2/my-results__tab-phat-trien-ca-nhan-0.png | Tab "Phát triển cá nhân (0)" của /my/results |
+| hrbp2 | my-results__tab-Dự án & Mentoring (0) | screenshots/hrbp2/my-results__tab-du-an-mentoring-0.png | Tab "Dự án & Mentoring (0)" của /my/results |
 | hrbp2 | plans | screenshots/hrbp2/plans.png | /plans — Kế hoạch phát triển cá nhân (IDP) |
-| hrbp2 | plans__tab-Kế hoạch của nhân sự (0) | screenshots/hrbp2/plans__tab-ke-hoach-cua-nhan-su-0.png | Tab "Kế hoạch của nhân sự (0)" của /plans |
 | hrbp2 | plans__tab-Kế hoạch của tôi (0) | screenshots/hrbp2/plans__tab-ke-hoach-cua-toi-0.png | Tab "Kế hoạch của tôi (0)" của /plans |
-| hrbp2 | my-history | screenshots/hrbp2/my-history.png | /my/history —  |
+| hrbp2 | my-history | screenshots/hrbp2/my-history.png | /my/history — TN Hồ Thảo Nguyên (DEV8-004) |
+| hrbp2 | my-history__tab-Thông tin nhân viên | screenshots/hrbp2/my-history__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /my/history |
+| hrbp2 | my-history__tab-Kết quả đánh giá | screenshots/hrbp2/my-history__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /my/history |
+| hrbp2 | my-history__tab-Lịch sử năng lực (0) | screenshots/hrbp2/my-history__tab-lich-su-nang-luc-0.png | Tab "Lịch sử năng lực (0)" của /my/history |
+| hrbp2 | my-history__tab-Phát triển cá nhân (0) | screenshots/hrbp2/my-history__tab-phat-trien-ca-nhan-0.png | Tab "Phát triển cá nhân (0)" của /my/history |
+| hrbp2 | my-history__tab-Dự án & Mentoring (0) | screenshots/hrbp2/my-history__tab-du-an-mentoring-0.png | Tab "Dự án & Mentoring (0)" của /my/history |
 | hrbp2 | reports | screenshots/hrbp2/reports.png | /reports — Báo cáo Nhân tài & Độ phủ Đánh giá |
-| hrbp2 | employees-ID__self | screenshots/hrbp2/employees-ID__self.png | /employees/a88f4bd2-b972-4d07-b504-2431efc2427e —  |
-| hrbp2 | employees-ID__other | screenshots/hrbp2/employees-ID__other.png | /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 —  |
-| hrbp2 | cycles-q4-setup | screenshots/hrbp2/cycles-q4-setup.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup —  |
-| hrbp2 | cycles-q4-progress | screenshots/hrbp2/cycles-q4-progress.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress —  |
-| hrbp2 | cycles-q4-results | screenshots/hrbp2/cycles-q4-results.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results —  |
-| hrbp2 | cycles-q4-nine-box | screenshots/hrbp2/cycles-q4-nine-box.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box —  |
-| hrbp2 | cycles-q3-setup | screenshots/hrbp2/cycles-q3-setup.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup —  |
-| hrbp2 | cycles-q3-progress | screenshots/hrbp2/cycles-q3-progress.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress —  |
-| hrbp2 | cycles-q3-results | screenshots/hrbp2/cycles-q3-results.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results —  |
+| hrbp2 | employees-ID__self | screenshots/hrbp2/employees-ID__self.png | /employees/a88f4bd2-b972-4d07-b504-2431efc2427e — TN Hồ Thảo Nguyên (DEV8-004) |
+| hrbp2 | employees-ID__self__tab-Thông tin nhân viên | screenshots/hrbp2/employees-ID__self__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /employees/a88f4bd2-b972-4d07-b504-2431efc2427e |
+| hrbp2 | employees-ID__self__tab-Kết quả đánh giá | screenshots/hrbp2/employees-ID__self__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /employees/a88f4bd2-b972-4d07-b504-2431efc2427e |
+| hrbp2 | employees-ID__self__tab-Lịch sử năng lực (0) | screenshots/hrbp2/employees-ID__self__tab-lich-su-nang-luc-0.png | Tab "Lịch sử năng lực (0)" của /employees/a88f4bd2-b972-4d07-b504-2431efc2427e |
+| hrbp2 | employees-ID__self__tab-Phát triển cá nhân (0) | screenshots/hrbp2/employees-ID__self__tab-phat-trien-ca-nhan-0.png | Tab "Phát triển cá nhân (0)" của /employees/a88f4bd2-b972-4d07-b504-2431efc2427e |
+| hrbp2 | employees-ID__self__tab-Dự án & Mentoring (0) | screenshots/hrbp2/employees-ID__self__tab-du-an-mentoring-0.png | Tab "Dự án & Mentoring (0)" của /employees/a88f4bd2-b972-4d07-b504-2431efc2427e |
+| hrbp2 | employees-ID__other | screenshots/hrbp2/employees-ID__other.png | /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 — TB Võ Thanh Bình (DEV8-000) |
+| hrbp2 | employees-ID__other__tab-Thông tin nhân viên | screenshots/hrbp2/employees-ID__other__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 |
+| hrbp2 | employees-ID__other__tab-Kết quả đánh giá | screenshots/hrbp2/employees-ID__other__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 |
+| hrbp2 | employees-ID__other__tab-Lịch sử năng lực (0) | screenshots/hrbp2/employees-ID__other__tab-lich-su-nang-luc-0.png | Tab "Lịch sử năng lực (0)" của /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 |
+| hrbp2 | employees-ID__other__tab-Phát triển cá nhân (0) | screenshots/hrbp2/employees-ID__other__tab-phat-trien-ca-nhan-0.png | Tab "Phát triển cá nhân (0)" của /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 |
+| hrbp2 | employees-ID__other__tab-Dự án & Mentoring (0) | screenshots/hrbp2/employees-ID__other__tab-du-an-mentoring-0.png | Tab "Dự án & Mentoring (0)" của /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 |
+| hrbp2 | cycles-q4-setup | screenshots/hrbp2/cycles-q4-setup.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup — DEV8 · Q4/2026 Bản nháp |
+| hrbp2 | cycles-q4-setup__tab-Tổng quan | screenshots/hrbp2/cycles-q4-setup__tab-tong-quan.png | Tab "Tổng quan" của /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup |
+| hrbp2 | cycles-q4-setup__tab-Thiết lập | screenshots/hrbp2/cycles-q4-setup__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup |
+| hrbp2 | cycles-q4-progress | screenshots/hrbp2/cycles-q4-progress.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress — DEV8 · Q4/2026 Bản nháp |
+| hrbp2 | cycles-q4-progress__tab-Tổng quan | screenshots/hrbp2/cycles-q4-progress__tab-tong-quan.png | Tab "Tổng quan" của /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress |
+| hrbp2 | cycles-q4-progress__tab-Thiết lập | screenshots/hrbp2/cycles-q4-progress__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress |
+| hrbp2 | cycles-q4-results | screenshots/hrbp2/cycles-q4-results.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results — DEV8 · Q4/2026 Bản nháp |
+| hrbp2 | cycles-q4-results__tab-Tổng quan | screenshots/hrbp2/cycles-q4-results__tab-tong-quan.png | Tab "Tổng quan" của /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results |
+| hrbp2 | cycles-q4-results__tab-Thiết lập | screenshots/hrbp2/cycles-q4-results__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results |
+| hrbp2 | cycles-q4-nine-box | screenshots/hrbp2/cycles-q4-nine-box.png | /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box — Ma trận nhân tài (9-Box) |
+| hrbp2 | cycles-q4-nine-box__modal-Xem danh sách nhân viên | screenshots/hrbp2/cycles-q4-nine-box__modal-xem-danh-sach-nhan-vien.png | Modal/Drawer "Xem danh sách nhân viên" của /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box |
+| hrbp2 | cycles-q3-setup | screenshots/hrbp2/cycles-q3-setup.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup — DEV8 · Q3/2026 Đã kết thúc |
+| hrbp2 | cycles-q3-setup__tab-Tổng quan | screenshots/hrbp2/cycles-q3-setup__tab-tong-quan.png | Tab "Tổng quan" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup |
+| hrbp2 | cycles-q3-setup__tab-Thiết lập | screenshots/hrbp2/cycles-q3-setup__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup |
+| hrbp2 | cycles-q3-setup__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q3-setup__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup |
+| hrbp2 | cycles-q3-setup__tab-Tiến độ | screenshots/hrbp2/cycles-q3-setup__tab-tien-do.png | Tab "Tiến độ" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup |
+| hrbp2 | cycles-q3-setup__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q3-setup__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup |
+| hrbp2 | cycles-q3-setup__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q3-setup__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup |
+| hrbp2 | cycles-q3-setup__tab-Kết quả | screenshots/hrbp2/cycles-q3-setup__tab-ket-qua.png | Tab "Kết quả" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup |
+| hrbp2 | cycles-q3-progress | screenshots/hrbp2/cycles-q3-progress.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress — DEV8 · Q3/2026 Đã kết thúc |
+| hrbp2 | cycles-q3-progress__tab-Tổng quan | screenshots/hrbp2/cycles-q3-progress__tab-tong-quan.png | Tab "Tổng quan" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress |
+| hrbp2 | cycles-q3-progress__tab-Thiết lập | screenshots/hrbp2/cycles-q3-progress__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress |
+| hrbp2 | cycles-q3-progress__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q3-progress__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress |
+| hrbp2 | cycles-q3-progress__tab-Tiến độ | screenshots/hrbp2/cycles-q3-progress__tab-tien-do.png | Tab "Tiến độ" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress |
+| hrbp2 | cycles-q3-progress__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q3-progress__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress |
+| hrbp2 | cycles-q3-progress__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q3-progress__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress |
+| hrbp2 | cycles-q3-progress__tab-Kết quả | screenshots/hrbp2/cycles-q3-progress__tab-ket-qua.png | Tab "Kết quả" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress |
+| hrbp2 | cycles-q3-results | screenshots/hrbp2/cycles-q3-results.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results — DEV8 · Q3/2026 Đã kết thúc |
+| hrbp2 | cycles-q3-results__tab-Tổng quan | screenshots/hrbp2/cycles-q3-results__tab-tong-quan.png | Tab "Tổng quan" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results |
+| hrbp2 | cycles-q3-results__tab-Thiết lập | screenshots/hrbp2/cycles-q3-results__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results |
+| hrbp2 | cycles-q3-results__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q3-results__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results |
+| hrbp2 | cycles-q3-results__tab-Tiến độ | screenshots/hrbp2/cycles-q3-results__tab-tien-do.png | Tab "Tiến độ" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results |
+| hrbp2 | cycles-q3-results__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q3-results__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results |
+| hrbp2 | cycles-q3-results__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q3-results__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results |
+| hrbp2 | cycles-q3-results__tab-Kết quả | screenshots/hrbp2/cycles-q3-results__tab-ket-qua.png | Tab "Kết quả" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results |
 | hrbp2 | cycles-q3-nine-box | screenshots/hrbp2/cycles-q3-nine-box.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box — Ma trận nhân tài (9-Box) |
 | hrbp2 | cycles-q3-nine-box__modal-Xem danh sách nhân viên | screenshots/hrbp2/cycles-q3-nine-box__modal-xem-danh-sach-nhan-vien.png | Modal/Drawer "Xem danh sách nhân viên" của /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box |
-| hrbp2 | cycles-q2-setup | screenshots/hrbp2/cycles-q2-setup.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup —  |
-| hrbp2 | cycles-q2-progress | screenshots/hrbp2/cycles-q2-progress.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress —  |
-| hrbp2 | cycles-q2-results | screenshots/hrbp2/cycles-q2-results.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results —  |
-| hrbp2 | cycles-q2-nine-box | screenshots/hrbp2/cycles-q2-nine-box.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box —  |
+| hrbp2 | cycles-q2-setup | screenshots/hrbp2/cycles-q2-setup.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup — DEV8 · Q2/2026 Đã kết thúc |
+| hrbp2 | cycles-q2-setup__tab-Tổng quan | screenshots/hrbp2/cycles-q2-setup__tab-tong-quan.png | Tab "Tổng quan" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup |
+| hrbp2 | cycles-q2-setup__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q2-setup__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup |
+| hrbp2 | cycles-q2-setup__tab-Tiến độ | screenshots/hrbp2/cycles-q2-setup__tab-tien-do.png | Tab "Tiến độ" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup |
+| hrbp2 | cycles-q2-setup__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q2-setup__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup |
+| hrbp2 | cycles-q2-setup__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q2-setup__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup |
+| hrbp2 | cycles-q2-setup__tab-Kết quả | screenshots/hrbp2/cycles-q2-setup__tab-ket-qua.png | Tab "Kết quả" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup |
+| hrbp2 | cycles-q2-progress | screenshots/hrbp2/cycles-q2-progress.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress — DEV8 · Q2/2026 Đã kết thúc |
+| hrbp2 | cycles-q2-progress__tab-Tổng quan | screenshots/hrbp2/cycles-q2-progress__tab-tong-quan.png | Tab "Tổng quan" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress |
+| hrbp2 | cycles-q2-progress__tab-Thiết lập | screenshots/hrbp2/cycles-q2-progress__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress |
+| hrbp2 | cycles-q2-progress__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q2-progress__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress |
+| hrbp2 | cycles-q2-progress__tab-Tiến độ | screenshots/hrbp2/cycles-q2-progress__tab-tien-do.png | Tab "Tiến độ" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress |
+| hrbp2 | cycles-q2-progress__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q2-progress__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress |
+| hrbp2 | cycles-q2-progress__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q2-progress__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress |
+| hrbp2 | cycles-q2-progress__tab-Kết quả | screenshots/hrbp2/cycles-q2-progress__tab-ket-qua.png | Tab "Kết quả" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress |
+| hrbp2 | cycles-q2-results | screenshots/hrbp2/cycles-q2-results.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results — DEV8 · Q2/2026 Đã kết thúc |
+| hrbp2 | cycles-q2-results__tab-Tổng quan | screenshots/hrbp2/cycles-q2-results__tab-tong-quan.png | Tab "Tổng quan" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results |
+| hrbp2 | cycles-q2-results__tab-Thiết lập | screenshots/hrbp2/cycles-q2-results__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results |
+| hrbp2 | cycles-q2-results__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q2-results__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results |
+| hrbp2 | cycles-q2-results__tab-Tiến độ | screenshots/hrbp2/cycles-q2-results__tab-tien-do.png | Tab "Tiến độ" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results |
+| hrbp2 | cycles-q2-results__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q2-results__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results |
+| hrbp2 | cycles-q2-results__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q2-results__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results |
+| hrbp2 | cycles-q2-results__tab-Kết quả | screenshots/hrbp2/cycles-q2-results__tab-ket-qua.png | Tab "Kết quả" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results |
+| hrbp2 | cycles-q2-nine-box | screenshots/hrbp2/cycles-q2-nine-box.png | /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box — Ma trận nhân tài (9-Box) |
 | hrbp2 | cycles-q2-nine-box__modal-Xem danh sách nhân viên | screenshots/hrbp2/cycles-q2-nine-box__modal-xem-danh-sach-nhan-vien.png | Modal/Drawer "Xem danh sách nhân viên" của /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box |
-| hrbp2 | cycles-q1-setup | screenshots/hrbp2/cycles-q1-setup.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup —  |
-| hrbp2 | cycles-q1-progress | screenshots/hrbp2/cycles-q1-progress.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress —  |
-| hrbp2 | cycles-q1-results | screenshots/hrbp2/cycles-q1-results.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results —  |
-| hrbp2 | cycles-q1-nine-box | screenshots/hrbp2/cycles-q1-nine-box.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box — Ma trận nhân tài (9-Box) |
-| hrbp2 | cycles-q1-nine-box__modal-Xem danh sách nhân viên | screenshots/hrbp2/cycles-q1-nine-box__modal-xem-danh-sach-nhan-vien.png | Modal/Drawer "Xem danh sách nhân viên" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box |
+| hrbp2 | cycles-q1-setup | screenshots/hrbp2/cycles-q1-setup.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup — DEV8 · Q1/2026 Đã kết thúc |
+| hrbp2 | cycles-q1-setup__tab-Tổng quan | screenshots/hrbp2/cycles-q1-setup__tab-tong-quan.png | Tab "Tổng quan" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup |
+| hrbp2 | cycles-q1-setup__tab-Thiết lập | screenshots/hrbp2/cycles-q1-setup__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup |
+| hrbp2 | cycles-q1-setup__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q1-setup__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup |
+| hrbp2 | cycles-q1-setup__tab-Tiến độ | screenshots/hrbp2/cycles-q1-setup__tab-tien-do.png | Tab "Tiến độ" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup |
+| hrbp2 | cycles-q1-setup__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q1-setup__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup |
+| hrbp2 | cycles-q1-setup__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q1-setup__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup |
+| hrbp2 | cycles-q1-setup__tab-Kết quả | screenshots/hrbp2/cycles-q1-setup__tab-ket-qua.png | Tab "Kết quả" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup |
+| hrbp2 | cycles-q1-progress | screenshots/hrbp2/cycles-q1-progress.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress — DEV8 · Q1/2026 Đã kết thúc |
+| hrbp2 | cycles-q1-progress__tab-Tổng quan | screenshots/hrbp2/cycles-q1-progress__tab-tong-quan.png | Tab "Tổng quan" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress |
+| hrbp2 | cycles-q1-progress__tab-Thiết lập | screenshots/hrbp2/cycles-q1-progress__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress |
+| hrbp2 | cycles-q1-progress__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q1-progress__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress |
+| hrbp2 | cycles-q1-progress__tab-Tiến độ | screenshots/hrbp2/cycles-q1-progress__tab-tien-do.png | Tab "Tiến độ" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress |
+| hrbp2 | cycles-q1-progress__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q1-progress__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress |
+| hrbp2 | cycles-q1-progress__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q1-progress__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress |
+| hrbp2 | cycles-q1-progress__tab-Kết quả | screenshots/hrbp2/cycles-q1-progress__tab-ket-qua.png | Tab "Kết quả" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress |
+| hrbp2 | cycles-q1-results | screenshots/hrbp2/cycles-q1-results.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results — DEV8 · Q1/2026 Đã kết thúc |
+| hrbp2 | cycles-q1-results__tab-Tổng quan | screenshots/hrbp2/cycles-q1-results__tab-tong-quan.png | Tab "Tổng quan" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results |
+| hrbp2 | cycles-q1-results__tab-Thiết lập | screenshots/hrbp2/cycles-q1-results__tab-thiet-lap.png | Tab "Thiết lập" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results |
+| hrbp2 | cycles-q1-results__tab-Phiếu đánh giá | screenshots/hrbp2/cycles-q1-results__tab-phieu-danh-gia.png | Tab "Phiếu đánh giá" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results |
+| hrbp2 | cycles-q1-results__tab-Tiến độ | screenshots/hrbp2/cycles-q1-results__tab-tien-do.png | Tab "Tiến độ" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results |
+| hrbp2 | cycles-q1-results__tab-Tiến độ__Chi tiết theo dự án | screenshots/hrbp2/cycles-q1-results__tab-tien-do__chi-tiet-theo-du-an.png | Sub-tab "Chi tiết theo dự án" (Tiến độ) /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results |
+| hrbp2 | cycles-q1-results__tab-Tiến độ__Chi tiết theo nhân sự | screenshots/hrbp2/cycles-q1-results__tab-tien-do__chi-tiet-theo-nhan-su.png | Sub-tab "Chi tiết theo nhân sự" (Tiến độ) /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results |
+| hrbp2 | cycles-q1-results__tab-Kết quả | screenshots/hrbp2/cycles-q1-results__tab-ket-qua.png | Tab "Kết quả" của /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results |
+| hrbp2 | cycles-q1-nine-box | screenshots/hrbp2/cycles-q1-nine-box.png | /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box —  |
 | hrbp2 | projects-ID__own | screenshots/hrbp2/projects-ID__own.png | /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 — DEV8-BNK — Banking Gateway |
 | hrbp2 | projects-ID__own__tab-Tổng quan | screenshots/hrbp2/projects-ID__own__tab-tong-quan.png | Tab "Tổng quan" của /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
 | hrbp2 | projects-ID__own__tab-Tổng quan__modal-Chuyển đổi đồng loạt | screenshots/hrbp2/projects-ID__own__tab-tong-quan__modal-chuyen-doi-dong-loat.png | Modal "Chuyển đổi đồng loạt" (tab Tổng quan) /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
@@ -193,8 +278,14 @@ Tổng số ảnh: 976. Đường dẫn tương đối từ thư mục `as-is/`.
 | hrbp2 | projects-ID__own__tab-Phân bổ nhân sự__modal-Chuyển đổi đồng loạt | screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-chuyen-doi-dong-loat.png | Modal "Chuyển đổi đồng loạt" (tab Phân bổ nhân sự) /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
 | hrbp2 | projects-ID__own__tab-Phân bổ nhân sự__modal-Thay PM/TL | screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-thay-pm-tl.png | Modal "Thay PM/TL" (tab Phân bổ nhân sự) /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
 | hrbp2 | projects-ID__own__tab-Phân bổ nhân sự__modal-Phân công nhân sự | screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-phan-cong-nhan-su.png | Modal "Phân công nhân sự" (tab Phân bổ nhân sự) /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
-| hrbp2 | projects-ID__own__tab-Phân bổ nhân sự__modal-Đổi vai trò/% | screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-doi-vai-tro.png | Modal "Đổi vai trò/%" (tab Phân bổ nhân sự) /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
-| hrbp2 | mentoring-ID__own | screenshots/hrbp2/mentoring-ID__own.png | /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 —  |
+| hrbp2 | projects-ID__own__modal-Chuyển đổi đồng loạt | screenshots/hrbp2/projects-ID__own__modal-chuyen-doi-dong-loat.png | Modal/Drawer "Chuyển đổi đồng loạt" của /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
+| hrbp2 | projects-ID__own__modal-Thay PM/TL | screenshots/hrbp2/projects-ID__own__modal-thay-pm-tl.png | Modal/Drawer "Thay PM/TL" của /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
+| hrbp2 | projects-ID__own__modal-Phân công nhân sự | screenshots/hrbp2/projects-ID__own__modal-phan-cong-nhan-su.png | Modal/Drawer "Phân công nhân sự" của /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
+| hrbp2 | projects-ID__own__modal-Đổi Head | screenshots/hrbp2/projects-ID__own__modal-doi-head.png | Modal/Drawer "Đổi Head" của /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 |
+| hrbp2 | mentoring-ID__own | screenshots/hrbp2/mentoring-ID__own.png | /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 — Đỗ Hải Yến |
+| hrbp2 | mentoring-ID__own__tab-Tổng quan năng lực | screenshots/hrbp2/mentoring-ID__own__tab-tong-quan-nang-luc.png | Tab "Tổng quan năng lực" của /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 |
+| hrbp2 | mentoring-ID__own__tab-Kết quả đánh giá | screenshots/hrbp2/mentoring-ID__own__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 |
+| hrbp2 | mentoring-ID__own__tab-Kế hoạch & mục tiêu | screenshots/hrbp2/mentoring-ID__own__tab-ke-hoach-muc-tieu.png | Tab "Kế hoạch & mục tiêu" của /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 |
 | hrbp2 | goals-ID__own | screenshots/hrbp2/goals-ID__own.png | /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e — Code review & dẫn dắt buổi review kỹ thuật |
 | hrbp2 | goals-ID__own__tab-Tổng quan | screenshots/hrbp2/goals-ID__own__tab-tong-quan.png | Tab "Tổng quan" của /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e |
 | hrbp2 | goals-ID__own__tab-Tiến độ & minh chứng | screenshots/hrbp2/goals-ID__own__tab-tien-do-minh-chung.png | Tab "Tiến độ & minh chứng" của /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e |
@@ -202,6 +293,11 @@ Tổng số ảnh: 976. Đường dẫn tương đối từ thư mục `as-is/`.
 | hrbp2 | tasks-ID__pool | screenshots/hrbp2/tasks-ID__pool.png | /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712 —  |
 | hrbp2 | tasks-participant-ID__pool | screenshots/hrbp2/tasks-participant-ID__pool.png | /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3 —  |
 | hrbp2 | results-ID-review__pool | screenshots/hrbp2/results-ID-review__pool.png | /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review — Chi tiết kết quả đánh giá |
+| hrbp2 | results-ID-review__pool__tab-Thông tin nhân viên | screenshots/hrbp2/results-ID-review__pool__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review |
+| hrbp2 | results-ID-review__pool__tab-Kết quả đánh giá | screenshots/hrbp2/results-ID-review__pool__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review |
+| hrbp2 | results-ID-review__pool__tab-Lịch sử năng lực (3) | screenshots/hrbp2/results-ID-review__pool__tab-lich-su-nang-luc-3.png | Tab "Lịch sử năng lực (3)" của /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review |
+| hrbp2 | results-ID-review__pool__tab-Phát triển cá nhân (3) | screenshots/hrbp2/results-ID-review__pool__tab-phat-trien-ca-nhan-3.png | Tab "Phát triển cá nhân (3)" của /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review |
+| hrbp2 | results-ID-review__pool__tab-Dự án & Mentoring (8) | screenshots/hrbp2/results-ID-review__pool__tab-du-an-mentoring-8.png | Tab "Dự án & Mentoring (8)" của /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review |
 | hrbp2 | unknown-route-catchall | screenshots/hrbp2/unknown-route-catchall.png | /khong-ton-tai — redirect |
 | head1 | dashboard | screenshots/head1/dashboard.png | / — Tổng quan BU |
 | head1 | employees | screenshots/head1/employees.png | /employees — Danh sách nhân sự |
@@ -747,14 +843,26 @@ Tổng số ảnh: 976. Đường dẫn tương đối từ thư mục `as-is/`.
 | giaphuc | audit-logs | screenshots/giaphuc/audit-logs.png | /audit-logs — 403 ForbiddenPage |
 | giaphuc | projects | screenshots/giaphuc/projects.png | /projects — Dự án của tôi |
 | giaphuc | mentoring | screenshots/giaphuc/mentoring.png | /mentoring — Hướng dẫn nhân sự |
+| giaphuc | goals | screenshots/giaphuc/goals.png | /goals — Mục tiêu phát triển |
+| giaphuc | goals__tab-Mục tiêu của tôi (0) | screenshots/giaphuc/goals__tab-muc-tieu-cua-toi-0.png | Tab "Mục tiêu của tôi (0)" của /goals |
+| giaphuc | goals__tab-Mục tiêu của tôi (0)__modal-Tạo mục tiêu | screenshots/giaphuc/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png | Modal "Tạo mục tiêu" (tab Mục tiêu của tôi (0)) /goals |
+| giaphuc | goals__tab-Mục tiêu được giao (0) | screenshots/giaphuc/goals__tab-muc-tieu-duoc-giao-0.png | Tab "Mục tiêu được giao (0)" của /goals |
+| giaphuc | goals__tab-Mục tiêu được giao (0)__modal-Tạo mục tiêu | screenshots/giaphuc/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png | Modal "Tạo mục tiêu" (tab Mục tiêu được giao (0)) /goals |
+| giaphuc | goals__modal-Tạo mục tiêu | screenshots/giaphuc/goals__modal-tao-muc-tieu.png | Modal/Drawer "Tạo mục tiêu" của /goals |
 | giaphuc | cycles | screenshots/giaphuc/cycles.png | /cycles — 403 ForbiddenPage |
 | giaphuc | tasks | screenshots/giaphuc/tasks.png | /tasks — Nhiệm vụ đánh giá |
-| giaphuc | tasks__tab-Nhân sự cần đánh giá (0) | screenshots/giaphuc/tasks__tab-nhan-su-can-danh-gia-0.png | Tab "Nhân sự cần đánh giá (0)" của /tasks |
-| giaphuc | tasks__tab-Tự đánh giá (0) | screenshots/giaphuc/tasks__tab-tu-danh-gia-0.png | Tab "Tự đánh giá (0)" của /tasks |
-| giaphuc | my-results | screenshots/giaphuc/my-results.png | /my/results —  |
+| giaphuc | tasks__tab-Nhân sự cần đánh giá (6) | screenshots/giaphuc/tasks__tab-nhan-su-can-danh-gia-6.png | Tab "Nhân sự cần đánh giá (6)" của /tasks |
+| giaphuc | tasks__tab-Tự đánh giá (1) | screenshots/giaphuc/tasks__tab-tu-danh-gia-1.png | Tab "Tự đánh giá (1)" của /tasks |
+| giaphuc | my-results | screenshots/giaphuc/my-results.png | /my/results — GP Lý Gia Phúc (DEV8-015) |
+| giaphuc | my-results__tab-Thông tin nhân viên | screenshots/giaphuc/my-results__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /my/results |
+| giaphuc | my-results__tab-Kết quả đánh giá | screenshots/giaphuc/my-results__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /my/results |
+| giaphuc | my-results__tab-Lịch sử năng lực (3) | screenshots/giaphuc/my-results__tab-lich-su-nang-luc-3.png | Tab "Lịch sử năng lực (3)" của /my/results |
+| giaphuc | my-results__tab-Phát triển cá nhân (0) | screenshots/giaphuc/my-results__tab-phat-trien-ca-nhan-0.png | Tab "Phát triển cá nhân (0)" của /my/results |
+| giaphuc | my-results__tab-Dự án & Mentoring (5) | screenshots/giaphuc/my-results__tab-du-an-mentoring-5.png | Tab "Dự án & Mentoring (5)" của /my/results |
 | giaphuc | plans | screenshots/giaphuc/plans.png | /plans — Kế hoạch phát triển cá nhân (IDP) |
 | giaphuc | plans__tab-Kế hoạch của nhân sự (0) | screenshots/giaphuc/plans__tab-ke-hoach-cua-nhan-su-0.png | Tab "Kế hoạch của nhân sự (0)" của /plans |
 | giaphuc | plans__tab-Kế hoạch của tôi (0) | screenshots/giaphuc/plans__tab-ke-hoach-cua-toi-0.png | Tab "Kế hoạch của tôi (0)" của /plans |
+| giaphuc | plans__tab-Kế hoạch của tôi (0)__Kế hoạch của nhân sự (1) | screenshots/giaphuc/plans__tab-ke-hoach-cua-toi-0__ke-hoach-cua-nhan-su-1.png | Sub-tab "Kế hoạch của nhân sự (1)" (Kế hoạch của tôi (0)) /plans |
 | giaphuc | my-history | screenshots/giaphuc/my-history.png | /my/history — GP Lý Gia Phúc (DEV8-015) |
 | giaphuc | my-history__tab-Thông tin nhân viên | screenshots/giaphuc/my-history__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /my/history |
 | giaphuc | my-history__tab-Kết quả đánh giá | screenshots/giaphuc/my-history__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /my/history |
@@ -762,8 +870,13 @@ Tổng số ảnh: 976. Đường dẫn tương đối từ thư mục `as-is/`.
 | giaphuc | my-history__tab-Phát triển cá nhân (0) | screenshots/giaphuc/my-history__tab-phat-trien-ca-nhan-0.png | Tab "Phát triển cá nhân (0)" của /my/history |
 | giaphuc | my-history__tab-Dự án & Mentoring (5) | screenshots/giaphuc/my-history__tab-du-an-mentoring-5.png | Tab "Dự án & Mentoring (5)" của /my/history |
 | giaphuc | reports | screenshots/giaphuc/reports.png | /reports — 403 ForbiddenPage |
-| giaphuc | employees-ID__self | screenshots/giaphuc/employees-ID__self.png | /employees/cac848a6-2145-405b-9279-5c91e87da519 —  |
-| giaphuc | employees-ID__other | screenshots/giaphuc/employees-ID__other.png | /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 — 403 ForbiddenPage |
+| giaphuc | employees-ID__self | screenshots/giaphuc/employees-ID__self.png | /employees/cac848a6-2145-405b-9279-5c91e87da519 — GP Lý Gia Phúc (DEV8-015) |
+| giaphuc | employees-ID__self__tab-Thông tin nhân viên | screenshots/giaphuc/employees-ID__self__tab-thong-tin-nhan-vien.png | Tab "Thông tin nhân viên" của /employees/cac848a6-2145-405b-9279-5c91e87da519 |
+| giaphuc | employees-ID__self__tab-Kết quả đánh giá | screenshots/giaphuc/employees-ID__self__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /employees/cac848a6-2145-405b-9279-5c91e87da519 |
+| giaphuc | employees-ID__self__tab-Lịch sử năng lực (3) | screenshots/giaphuc/employees-ID__self__tab-lich-su-nang-luc-3.png | Tab "Lịch sử năng lực (3)" của /employees/cac848a6-2145-405b-9279-5c91e87da519 |
+| giaphuc | employees-ID__self__tab-Phát triển cá nhân (0) | screenshots/giaphuc/employees-ID__self__tab-phat-trien-ca-nhan-0.png | Tab "Phát triển cá nhân (0)" của /employees/cac848a6-2145-405b-9279-5c91e87da519 |
+| giaphuc | employees-ID__self__tab-Dự án & Mentoring (5) | screenshots/giaphuc/employees-ID__self__tab-du-an-mentoring-5.png | Tab "Dự án & Mentoring (5)" của /employees/cac848a6-2145-405b-9279-5c91e87da519 |
+| giaphuc | employees-ID__other | screenshots/giaphuc/employees-ID__other.png | /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 —  |
 | giaphuc | cycles-q3-setup | screenshots/giaphuc/cycles-q3-setup.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup — 403 ForbiddenPage |
 | giaphuc | cycles-q3-progress | screenshots/giaphuc/cycles-q3-progress.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress — 403 ForbiddenPage |
 | giaphuc | cycles-q3-results | screenshots/giaphuc/cycles-q3-results.png | /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results — 403 ForbiddenPage |
@@ -771,9 +884,17 @@ Tổng số ảnh: 976. Đường dẫn tương đối từ thư mục `as-is/`.
 | giaphuc | projects-ID__own | screenshots/giaphuc/projects-ID__own.png | /projects/9d938019-655e-465e-acb2-9867d14ddc45 — DEV8-MFG — Manufacturing Dashboard |
 | giaphuc | projects-ID__own__tab-Tổng quan | screenshots/giaphuc/projects-ID__own__tab-tong-quan.png | Tab "Tổng quan" của /projects/9d938019-655e-465e-acb2-9867d14ddc45 |
 | giaphuc | projects-ID__own__tab-Phân bổ nhân sự | screenshots/giaphuc/projects-ID__own__tab-phan-bo-nhan-su.png | Tab "Phân bổ nhân sự" của /projects/9d938019-655e-465e-acb2-9867d14ddc45 |
-| giaphuc | tasks-ID__own | screenshots/giaphuc/tasks-ID__own.png | /tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d —  |
-| giaphuc | tasks-participant-ID__own | screenshots/giaphuc/tasks-participant-ID__own.png | /tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d —  |
-| giaphuc | tasks-ID__pool | screenshots/giaphuc/tasks-ID__pool.png | /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712 —  |
+| giaphuc | projects-ID__pool | screenshots/giaphuc/projects-ID__pool.png | /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 —  |
+| giaphuc | mentoring-ID__own | screenshots/giaphuc/mentoring-ID__own.png | /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 — Đỗ Hải Yến |
+| giaphuc | mentoring-ID__own__tab-Tổng quan năng lực | screenshots/giaphuc/mentoring-ID__own__tab-tong-quan-nang-luc.png | Tab "Tổng quan năng lực" của /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 |
+| giaphuc | mentoring-ID__own__tab-Kết quả đánh giá | screenshots/giaphuc/mentoring-ID__own__tab-ket-qua-danh-gia.png | Tab "Kết quả đánh giá" của /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 |
+| giaphuc | mentoring-ID__own__tab-Kế hoạch & mục tiêu | screenshots/giaphuc/mentoring-ID__own__tab-ke-hoach-muc-tieu.png | Tab "Kế hoạch & mục tiêu" của /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 |
+| giaphuc | mentoring-ID__own__tab-Lịch sử hướng dẫn | screenshots/giaphuc/mentoring-ID__own__tab-lich-su-huong-dan.png | Tab "Lịch sử hướng dẫn" của /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 |
+| giaphuc | goals-ID__pool | screenshots/giaphuc/goals-ID__pool.png | /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e —  |
+| giaphuc | plans-ID__own | screenshots/giaphuc/plans-ID__own.png | /plans/6f94f307-2cca-4b8a-b619-393e54abab69 — Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự đ |
+| giaphuc | tasks-ID__own | screenshots/giaphuc/tasks-ID__own.png | /tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d — Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) |
+| giaphuc | tasks-participant-ID__own | screenshots/giaphuc/tasks-participant-ID__own.png | /tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d — Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) |
+| giaphuc | tasks-ID__pool | screenshots/giaphuc/tasks-ID__pool.png | /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712 — 403 ForbiddenPage |
 | giaphuc | tasks-participant-ID__pool | screenshots/giaphuc/tasks-participant-ID__pool.png | /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3 —  |
 | giaphuc | results-ID-review__pool | screenshots/giaphuc/results-ID-review__pool.png | /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review — 403 ForbiddenPage |
 | giaphuc | unknown-route-catchall | screenshots/giaphuc/unknown-route-catchall.png | /khong-ton-tai — redirect |

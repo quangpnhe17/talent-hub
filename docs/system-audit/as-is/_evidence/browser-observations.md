@@ -4,34 +4,10 @@ Sinh tự động từ JSON thô `_evidence/crawl/<role>.json` bằng Playwright
 ## Thống kê
 - Role đã duyệt: 17
 - Lượt mở route bằng browser: 562 (trong đó hiển thị ForbiddenPage: 152)
-- Lượt chuyển tab/sub-tab: 296
-- Modal/drawer đã mở rồi đóng: 85
-- Ảnh: 976
-- Chưa duyệt được: 
-  - hrbp2 /cycles: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/cycles", waiting until "domcontentloaded"[22m
-
-  - giaphuc /goals: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/goals", waiting until "load"[22m
-
-  - giaphuc /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01", waiting until "domcontentloaded"[22m
-
-  - giaphuc /mentoring/99357695-a46c-4ae3-91d0-f7808d195389: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/mentoring/99357695-a46c-4ae3-91d0-f7808d195389", waiting until "domcontentloaded"[22m
-
-  - giaphuc /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e", waiting until "domcontentloaded"[22m
-
-  - giaphuc /plans/6f94f307-2cca-4b8a-b619-393e54abab69: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/plans/6f94f307-2cca-4b8a-b619-393e54abab69", waiting until "domcontentloaded"[22m
-
+- Lượt chuyển tab/sub-tab: 408
+- Modal/drawer đã mở rồi đóng: 88
+- Ảnh: 1109 file png
+- Chưa duyệt được: không có route lỗi script.
 
 # Role: sysadmin — Võ Thanh Bình (Quản trị hệ thống, Senior)
 - rolesMask=9; capabilities(login)={"isEmployee":true,"isHrbp":false,"isHead":false,"isSysAdmin":true,"isCurrentMentor":false,"isCurrentPmOrTl":false,"pendingTasksCount":0,"totalTasksCount":0}
@@ -1061,44 +1037,44 @@ Call log:
 | Route | Kết quả FE | h1 | Tab | Redirect | Lỗi API (FE) |
 |---|---|---|---|---|---|
 | `/` (dashboard) | mở được | Tổng quan |  |  |  |
-| `/employees` (employees) | mở được | Quản lý nhân sự |  |  |  |
+| `/employees` (employees) | mở được | Danh sách nhân sự |  |  |  |
 | `/accounts` (accounts) | mở được | Quản lý Tài khoản & Phân quyền |  |  |  |
 | `/audit-logs` (audit-logs) | 403 ForbiddenPage |  |  |  |  |
 | `/projects` (projects) | mở được | Dự án | 2 |  |  |
 | `/mentoring` (mentoring) | mở được | Mentoring | 2 |  |  |
 | `/goals` (goals) | mở được | Mục tiêu phát triển | 2 |  |  |
-| `/cycles` (cycles) | LỖI SCRIPT |  |  |  |  |
+| `/cycles` (cycles) | mở được | Kỳ đánh giá nhân sự |  |  |  |
 | `/tasks` (tasks) | mở được | Nhiệm vụ đánh giá | 2 |  |  |
-| `/my/results` (my-results) | mở được |  |  |  |  |
+| `/my/results` (my-results) | mở được | TN Hồ Thảo Nguyên (DEV8-004) | 5 |  |  |
 | `/plans` (plans) | mở được | Kế hoạch phát triển cá nhân (IDP) | 2 |  |  |
-| `/my/history` (my-history) | mở được |  |  |  |  |
+| `/my/history` (my-history) | mở được | TN Hồ Thảo Nguyên (DEV8-004) | 5 |  |  |
 | `/reports` (reports) | mở được | Báo cáo Nhân tài & Độ phủ Đánh giá |  |  |  |
-| `/employees/a88f4bd2-b972-4d07-b504-2431efc2427e` (employees-ID__self) | mở được |  |  |  |  |
-| `/employees/77cfe37c-b044-47d7-b489-03cb715e79b4` (employees-ID__other) | mở được |  |  |  |  |
-| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup` (cycles-q4-setup) | mở được |  |  |  |  |
-| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress` (cycles-q4-progress) | mở được |  |  |  |  |
-| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results` (cycles-q4-results) | mở được |  |  |  |  |
-| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box` (cycles-q4-nine-box) | mở được |  |  |  |  |
-| `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup` (cycles-q3-setup) | mở được |  |  |  |  |
-| `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress` (cycles-q3-progress) | mở được |  |  |  |  |
-| `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results` (cycles-q3-results) | mở được |  |  |  |  |
+| `/employees/a88f4bd2-b972-4d07-b504-2431efc2427e` (employees-ID__self) | mở được | TN Hồ Thảo Nguyên (DEV8-004) | 5 |  |  |
+| `/employees/77cfe37c-b044-47d7-b489-03cb715e79b4` (employees-ID__other) | mở được | TB Võ Thanh Bình (DEV8-000) | 5 |  |  |
+| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup` (cycles-q4-setup) | mở được | DEV8 · Q4/2026 Bản nháp | 5 |  |  |
+| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress` (cycles-q4-progress) | mở được | DEV8 · Q4/2026 Bản nháp | 5 |  |  |
+| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results` (cycles-q4-results) | mở được | DEV8 · Q4/2026 Bản nháp | 5 |  |  |
+| `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box` (cycles-q4-nine-box) | mở được | Ma trận nhân tài (9-Box) |  |  |  |
+| `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup` (cycles-q3-setup) | mở được | DEV8 · Q3/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress` (cycles-q3-progress) | mở được | DEV8 · Q3/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results` (cycles-q3-results) | mở được | DEV8 · Q3/2026 Đã kết thúc | 5 |  |  |
 | `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box` (cycles-q3-nine-box) | mở được | Ma trận nhân tài (9-Box) |  |  |  |
-| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup` (cycles-q2-setup) | mở được |  |  |  |  |
-| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress` (cycles-q2-progress) | mở được |  |  |  |  |
-| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results` (cycles-q2-results) | mở được |  |  |  |  |
-| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box` (cycles-q2-nine-box) | mở được |  |  |  |  |
-| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup` (cycles-q1-setup) | mở được |  |  |  |  |
-| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress` (cycles-q1-progress) | mở được |  |  |  |  |
-| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results` (cycles-q1-results) | mở được |  |  |  |  |
-| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box` (cycles-q1-nine-box) | mở được | Ma trận nhân tài (9-Box) |  |  |  |
+| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup` (cycles-q2-setup) | mở được | DEV8 · Q2/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress` (cycles-q2-progress) | mở được | DEV8 · Q2/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results` (cycles-q2-results) | mở được | DEV8 · Q2/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box` (cycles-q2-nine-box) | mở được | Ma trận nhân tài (9-Box) |  |  |  |
+| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup` (cycles-q1-setup) | mở được | DEV8 · Q1/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress` (cycles-q1-progress) | mở được | DEV8 · Q1/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results` (cycles-q1-results) | mở được | DEV8 · Q1/2026 Đã kết thúc | 5 |  |  |
+| `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box` (cycles-q1-nine-box) | mở được |  |  |  |  |
 | `/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01` (projects-ID__own) | mở được | DEV8-BNK — Banking Gateway | 2 |  |  |
-| `/mentoring/99357695-a46c-4ae3-91d0-f7808d195389` (mentoring-ID__own) | mở được |  |  |  |  |
+| `/mentoring/99357695-a46c-4ae3-91d0-f7808d195389` (mentoring-ID__own) | mở được | Đỗ Hải Yến | 3 |  |  |
 | `/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e` (goals-ID__own) | mở được | Code review & dẫn dắt buổi review kỹ thu | 2 |  |  |
 | `/plans/6f94f307-2cca-4b8a-b619-393e54abab69` (plans-ID__own) | mở được | Kế hoạch phát triển: Q3 · Playwright – k |  |  |  |
 | `/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712` (tasks-ID__pool) | mở được |  |  |  | 403 GET /api/v1/assessment-tasks/by-participant/:id |
 | `/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3` (tasks-participant-ID__pool) | mở được |  |  |  | 403 GET /api/v1/assessment-tasks/by-participant/:id |
-| `/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review` (results-ID-review__pool) | mở được | Chi tiết kết quả đánh giá |  |  |  |
-| `/khong-ton-tai` (unknown-route-catchall) | redirect → / |  |  | / |  |
+| `/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review` (results-ID-review__pool) | mở được | Chi tiết kết quả đánh giá | 5 |  |  |
+| `/khong-ton-tai` (unknown-route-catchall) | redirect → / | Tổng quan |  | / |  |
 
 ## Chi tiết route (hrbp2)
 
@@ -1112,33 +1088,31 @@ Call log:
 
 ### [hrbp2] `/employees` — static — employees
 - Ảnh: screenshots/hrbp2/employees.png
-- Tiêu đề h1: Quản lý nhân sự
-- Mô tả/nội dung đầu: / Nhân sự / Quản lý nhân sự Quản lý nhân sự Quản lý hồ sơ, cấp bậc và trạng thái làm việc của nhân sự trong BU. Thêm nhân sự Dự án Tất cả Cấp bậc Tất cả Trạng thái Tất cả Đặt lại
-- Nút: Thêm nhân sự / Đặt lại(disabled)
-- Bộ lọc/điều khiển: ô "Tìm theo mã, họ tên, email..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: th-state-loading: 
+- Tiêu đề h1: Danh sách nhân sự
+- Mô tả/nội dung đầu: / Nhân sự / Danh sách nhân sự Danh sách nhân sự Tra cứu và xem thông tin chi tiết nhân sự trong BU. Dự án Tất cả Cấp bậc Tất cả Trạng thái Đang làm việc Đặt lại # Nhân sự Dự án Mentor Performance Potential Ô 9-Box Trạng 
+- Nút: Đặt lại(disabled)
+- Bộ lọc/điều khiển: ô "Tìm theo mã, họ tên, email..."; select ""=Tất cả; select ""=Tất cả; select ""=Đang làm việc; select ""=10
+- Bảng 1: cột [# | Nhân sự | Dự án | Mentor | Performance | Potential | Ô 9-Box | Trạng thái | Thao tác]; 10 dòng hiển thị; cột sort=7; mẫu: 1 \| TB Võ Thanh Bình Senior \| — \| — \| — \| — \| — \| Đang làm việc \| 
+- Phân trang: 1 2 3 4 5 6
 - Scroll trang: không
-- Modal/Drawer "Thêm nhân sự": tiêu đề "Thêm nhân sự mới"; field [Mã nhân viên, Họ và tên, Email, Chức danh, Cấp bậc, Ngày vào làm, Kỹ năng kỹ thuật (Technical), Ngoại ngữ, Kỹ năng khác (Other), Chứng chỉ (Certificate)]; nút [Close, Hủy, Tạo nhân sự]; ảnh screenshots/hrbp2/employees__modal-them-nhan-su.png (đã đóng, không lưu)
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
-- Click-through: {"via":"first-content-link","href":"/","to":"/"}
-- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+- Click-through: {"via":"link-in-first-row","href":"/employees/77cfe37c-b044-47d7-b489-03cb715e79b4","to":"/employees/77cfe37c-b044-47d7-b489-03cb715e79b4","modalOrDrawer":false}
 
 ### [hrbp2] `/accounts` — static — accounts
 - Ảnh: screenshots/hrbp2/accounts.png
 - Tiêu đề h1: Quản lý Tài khoản & Phân quyền
-- Mô tả/nội dung đầu: / Quản trị hệ thống / Tài khoản & Phân quyền Quản lý Tài khoản & Phân quyền Cấp tài khoản đăng nhập, phân quyền vai trò và đặt lại mật khẩu tạm thời. Cấp tài khoản Vai trò Tất cả Trạng thái Tất cả Mật khẩu Tất cả Đặt lại
-- Nút: Cấp tài khoản / Đặt lại(disabled)
-- Bộ lọc/điều khiển: ô "Tìm theo họ tên, email..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: th-state-loading: 
+- Mô tả/nội dung đầu: / Quản trị hệ thống / Tài khoản & Phân quyền Quản lý Tài khoản & Phân quyền Cấp tài khoản đăng nhập, phân quyền vai trò và đặt lại mật khẩu tạm thời. Vai trò Tất cả Trạng thái Tất cả Mật khẩu Tất cả Đặt lại Nhân sự Vai t
+- Nút: Đặt lại(disabled)
+- Bộ lọc/điều khiển: ô "Tìm theo họ tên, email..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Vai trò | Trạng thái | Mật khẩu | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: TB Võ Thanh Bình sysadmin@dev8.example.test \| Quản trị hệ thống Nhân viên \| Hoạt động \| — \| 
+- Phân trang: 1 2 3
 - Scroll trang: không
-- Modal/Drawer "Cấp tài khoản": tiêu đề "Cấp tài khoản đăng nhập"; field [Nhân sự, Mật khẩu tạm thời (12-128 ký tự), Vai trò]; nút [Close, Hủy, Tạo tài khoản]; ảnh screenshots/hrbp2/accounts__modal-cap-tai-khoan.png (đã đóng, không lưu)
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
-- Click-through: {"via":"first-content-link","href":"/","to":"/"}
-- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+- Click-through: {"via":"click-first-row","href":null,"to":"/accounts","modalOrDrawer":false}
 
 ### [hrbp2] `/audit-logs` — static — audit-logs
 - Ảnh: screenshots/hrbp2/audit-logs.png
@@ -1147,38 +1121,40 @@ Call log:
 ### [hrbp2] `/projects` — static — projects
 - Ảnh: screenshots/hrbp2/projects.png
 - Tiêu đề h1: Dự án
-- Mô tả/nội dung đầu: / Dự án / Danh sách dự án Dự án Quản lý danh sách dự án và phân bổ nhân sự trong BU. Tạo dự án Danh sách dự án Phân bổ nhân sự Trạng thái Tất cả Loại dự án Tất cả Đặt lại
+- Mô tả/nội dung đầu: / Dự án / Danh sách dự án Dự án Quản lý danh sách dự án và phân bổ nhân sự trong BU. Tạo dự án Danh sách dự án Phân bổ nhân sự Trạng thái Tất cả Loại dự án Tất cả Đặt lại Dự án Quản lý (PM) Trưởng nhóm (TL) Bắt đầu Kết t
 - Tab: Danh sách dự án [mặc định] / Phân bổ nhân sự
-- Nút: Tạo dự án / Đặt lại(disabled)
-- Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: th-state-loading: 
+- Nút: Tạo dự án / Đặt lại(disabled) / Hành động cho Banking Gateway / Hành động cho E-commerce Platform / Hành động cho Data Integration Hub / Hành động cho Document Workflow / Hành động cho ERP Portal / Hành động cho Smart Learning / Hành động cho Manufacturing Dashboard / Hành động cho Customer Support Platform
+- Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=10
+- Bảng 1: cột [Dự án | Quản lý (PM) | Trưởng nhóm (TL) | Bắt đầu | Kết thúc | Nhân sự | Trạng thái | Thao tác]; 8 dòng hiển thị; cột sort=7; mẫu: Banking Gateway Khách hàng \| Phan Tuấn Vũ \| Bùi Hải Đăng \| 05/01/2026 \| — \| 15 \| Đang thực hiện \| 
+- Phân trang: 1
 - Scroll trang: không
 - Tab mặc định: Danh sách dự án
   - Tab "Danh sách dự án": URL /projects?search=an → /projects?search=an (URL KHÔNG đổi); ảnh screenshots/hrbp2/projects__tab-danh-sach-du-an.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
-    - Mô tả/nội dung đầu: / Dự án / Danh sách dự án Dự án Quản lý danh sách dự án và phân bổ nhân sự trong BU. Tạo dự án Danh sách dự án Phân bổ nhân sự Trạng thái Tất cả Loại dự án Tất cả Đặt lại
+    - Mô tả/nội dung đầu: / Dự án / Danh sách dự án Dự án Quản lý danh sách dự án và phân bổ nhân sự trong BU. Tạo dự án Danh sách dự án Phân bổ nhân sự Trạng thái Tất cả Loại dự án Tất cả Đặt lại Dự án Quản lý (PM) Trưởng nhóm (TL) Bắt đầu Kết t
     - Tab: Danh sách dự án [mặc định] / Phân bổ nhân sự
-    - Nút: Tạo dự án / Đặt lại
-    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."=an; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Nút: Tạo dự án / Đặt lại / Hành động cho Banking Gateway / Hành động cho Manufacturing Dashboard
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."=an; select ""=Tất cả; select ""=Tất cả; select ""=10
+    - Bảng 1: cột [Dự án | Quản lý (PM) | Trưởng nhóm (TL) | Bắt đầu | Kết thúc | Nhân sự | Trạng thái | Thao tác]; 2 dòng hiển thị; cột sort=7; mẫu: Banking Gateway Khách hàng \| Phan Tuấn Vũ \| Bùi Hải Đăng \| 05/01/2026 \| — \| 15 \| Đang thực hiện \| 
+    - Phân trang: 1
     - Scroll trang: không
     - Modal "Tạo dự án": tiêu đề "Tạo dự án mới", field [Mã dự án, Tên dự án, Loại dự án, Mô tả, Ngày bắt đầu, Ngày kết thúc dự kiến (tùy chọn)], nút [Close, Hủy, Đồng ý]; ảnh screenshots/hrbp2/projects__tab-danh-sach-du-an__modal-tao-du-an.png
     - Nút "Đặt lại": /projects
   - Tab "Phân bổ nhân sự": URL /projects?search=an → /projects?tab=allocations; ảnh screenshots/hrbp2/projects__tab-phan-bo-nhan-su.png; ô tìm sau khi gõ "an" ở tab đầu = []
-    - Mô tả/nội dung đầu: / Dự án / Phân bổ nhân sự Phân bổ nhân sự Theo dõi kế hoạch và phân bổ nhân sự theo từng dự án trong BU. Danh sách dự án Phân bổ nhân sự Dự án Chọn dự án Vai trò Tất cả Trạng thái Tất cả Đặt lại
+    - Mô tả/nội dung đầu: / Dự án / Phân bổ nhân sự Phân bổ nhân sự Theo dõi kế hoạch và phân bổ nhân sự theo từng dự án trong BU. Thêm phân bổ Danh sách dự án Phân bổ nhân sự Dự án Banking Gateway Vai trò Tất cả Trạng thái Tất cả Đặt lại Nhân sự
     - Tab: Danh sách dự án / Phân bổ nhân sự [mặc định]
-    - Nút: Đặt lại(disabled)
-    - Bộ lọc/điều khiển: select "Chọn dự án"=-; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Nút: Thêm phân bổ / Đặt lại(disabled) / Hành động cho Bùi Hải Đăng / Hành động cho Đinh Bảo Linh / Hành động cho Võ Đình Khôi / Hành động cho Phan Đức Long / Hành động cho Nguyễn Hữu Tín / Hành động cho Lê Thị Hương / Hành động cho Trần Thu Giang / Hành động cho Phan Tuấn Vũ / Hành động cho Hồ Kim Chi
+    - Bộ lọc/điều khiển: select ""=Banking Gateway; select ""=Tất cả; select ""=Tất cả; select ""=10
+    - Bảng 1: cột [Nhân sự | Vai trò trong dự án | Bắt đầu | Kết thúc | Phân công bởi | Trạng thái | Thao tác]; 10 dòng hiển thị; cột sort=6; mẫu: HĐ Bùi Hải Đăng Kiến trúc sư tích hợp \| Trưởng nhóm kỹ thuật (TL) \| 23/11/2026 \| — \| — \| Đang tham gia \| 
+    - Phân trang: 1 2
     - Scroll trang: không
     - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
-    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
-Call log:
-[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Modal "Thêm phân bổ": tiêu đề "Phân công nhân sự vào dự án", field [Nhân sự, Vai trò, Tỷ lệ phân bổ (Allocation %, 1–100), Từ ngày, Đến ngày (tùy chọn)], nút [Close, Increase Value, Decrease Value, Hủy, Phân công]; ảnh screenshots/hrbp2/projects__tab-phan-bo-nhan-su__modal-them-phan-bo.png
 - Modal/Drawer "Tạo dự án": tiêu đề "Tạo dự án mới"; field [Mã dự án, Tên dự án, Loại dự án, Mô tả, Ngày bắt đầu, Ngày kết thúc dự kiến (tùy chọn)]; nút [Close, Hủy, Đồng ý]; ảnh screenshots/hrbp2/projects__modal-tao-du-an.png (đã đóng, không lưu)
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
-- Click-through: {"via":"first-content-link","href":"/","to":"/"}
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Hành động cho Banking Gateway / Hành động cho E-commerce Platform / Hành động cho Data Integration Hub / Hành động cho Document Workflow / Hành động cho ERP Portal / Hành động cho Smart Learning / Hành động cho Manufacturing Dashboard / Hành động cho Customer Support Platform
+- Click-through: {"via":"link-in-first-row","href":"/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01","to":"/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01","modalOrDrawer":false}
 - (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/mentoring` — static — mentoring
@@ -1188,7 +1164,7 @@ Call log:
 - Tab: Mentor (15) [mặc định] / Nhân sự chưa có Mentor (10)
 - Nút: Đăng ký Mentor / Phân công Mentee / Đặt lại(disabled) / Xem chi tiết / Hành động cho Nguyễn Đức Anh / Hành động cho Hoàng Tuấn Kiệt / Hành động cho Huỳnh Quốc Huy / Hành động cho Đỗ Quỳnh Trang / Hành động cho Vũ Thành Công / Hành động cho Bùi Hải Đăng / Hành động cho Phan Tuấn Vũ / Hành động cho Ngô Thanh Tùng / Hành động cho Võ Đình Khôi / Hành động cho Đinh Bảo Linh / Hành động cho Phạm Yến Nhi / Hành động cho Đặng Ngọc Hà / Hành động cho Lý Gia Phúc / Hành động cho Trần Quốc Bảo / Hành động cho Mai Thùy Dương
 - Bộ lọc/điều khiển: ô "Tìm Mentor, Mentee, chuyên môn..."; select ""=Tất cả; select ""=Tất cả; select ""=20
-- Bảng 1: cột [Mentor | Lĩnh vực hướng dẫn | Chuyên môn | Số Mentee | Trạng thái | Thao tác]; 15 dòng hiển thị; cột sort=5; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án · Senior \| Quản trị dự án \| Quản lý dự án \| 5/5 \| Đang hoạt động \| Xem chi tiết
+- Bảng 1: cột [Mentor | Lĩnh vực hướng dẫn | Chuyên môn | Số Mentee | Trạng thái | Thao tác]; 15 dòng hiển thị; cột sort=5; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án · Senior \| Quản trị dự án \| Quản lý dự án \| 5/5 \| Đang hoạt động \| 
 - Phân trang: 1
 - Scroll trang: không
 - Tab mặc định: Mentor (15)
@@ -1197,18 +1173,17 @@ Call log:
     - Tab: Mentor (15) [mặc định] / Nhân sự chưa có Mentor (10)
     - Nút: Đăng ký Mentor / Phân công Mentee / Đặt lại / Xem chi tiết / Hành động cho Nguyễn Đức Anh / Hành động cho Hoàng Tuấn Kiệt / Hành động cho Huỳnh Quốc Huy / Hành động cho Đỗ Quỳnh Trang / Hành động cho Vũ Thành Công / Hành động cho Phan Tuấn Vũ / Hành động cho Ngô Thanh Tùng / Hành động cho Võ Đình Khôi / Hành động cho Đinh Bảo Linh / Hành động cho Phạm Yến Nhi / Hành động cho Đặng Ngọc Hà
     - Bộ lọc/điều khiển: ô "Tìm Mentor, Mentee, chuyên môn..."=an; select ""=Tất cả; select ""=Tất cả; select ""=20
-    - Bảng 1: cột [Mentor | Lĩnh vực hướng dẫn | Chuyên môn | Số Mentee | Trạng thái | Thao tác]; 11 dòng hiển thị; cột sort=5; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án · Senior \| Quản trị dự án \| Quản lý dự án \| 5/5 \| Đang hoạt động \| Xem chi tiết
+    - Bảng 1: cột [Mentor | Lĩnh vực hướng dẫn | Chuyên môn | Số Mentee | Trạng thái | Thao tác]; 11 dòng hiển thị; cột sort=5; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án · Senior \| Quản trị dự án \| Quản lý dự án \| 5/5 \| Đang hoạt động \| 
     - Phân trang: 1
     - Scroll trang: không
     - Modal "Phân công Mentee": tiêu đề "Phân công Mentee", field [Mentor, Mentee, Từ ngày, Đến ngày (tùy chọn), Mục tiêu hướng dẫn], nút [Close, Hủy, Phân công]; ảnh screenshots/hrbp2/mentoring__tab-mentor-15__modal-phan-cong-mentee.png
     - Nút "Đặt lại": không mở gì
-    - Modal "Xem chi tiết": tiêu đề "ĐA Nguyễn Đức Anh Quản lý dự án · Senior", field [], nút [Close, Sửa hồ sơ, Đã đầy slot]; ảnh screenshots/hrbp2/mentoring__tab-mentor-15__modal-xem-chi-tiet.png
   - Tab "Nhân sự chưa có Mentor (10)": URL /mentoring → /mentoring (URL KHÔNG đổi); ảnh screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
     - Mô tả/nội dung đầu: / Phối hợp / Hướng dẫn (Mentoring) Mentoring Quản lý Mentor, phân công và theo dõi nhân sự được hướng dẫn. Đăng ký Mentor Phân công Mentee Mentor (15) Nhân sự chưa có Mentor (10) Đặt lại Nhân sự Chức danh Cấp bậc Thao tá
     - Tab: Mentor (15) / Nhân sự chưa có Mentor (10) [mặc định]
     - Nút: Đăng ký Mentor / Phân công Mentee / Đặt lại(disabled) / Phân công Mentor
     - Bộ lọc/điều khiển: ô "Tìm theo tên, chức danh..."; select ""=20
-    - Bảng 1: cột [Nhân sự | Chức danh | Cấp bậc | Thao tác]; 10 dòng hiển thị; cột sort=3; mẫu: LP Phạm Lê Phương Kỹ sư Frontend · Middle \| Kỹ sư Frontend \| Middle \| Phân công Mentor
+    - Bảng 1: cột [Nhân sự | Chức danh | Cấp bậc | Thao tác]; 10 dòng hiển thị; cột sort=3; mẫu: LP Phạm Lê Phương \| Kỹ sư Frontend \| Middle \| 
     - Phân trang: 1
     - Scroll trang: không
     - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
@@ -1216,12 +1191,10 @@ Call log:
     - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
-    - Modal "Phân công Mentor": tiêu đề "Phân công Mentee", field [Mentor, Mentee, Từ ngày, Đến ngày (tùy chọn), Mục tiêu hướng dẫn], nút [Close, Hủy, Phân công]; ảnh screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10__modal-phan-cong-mentor.png
 - Modal/Drawer "Phân công Mentee": tiêu đề "Phân công Mentee"; field [Mentor, Mentee, Từ ngày, Đến ngày (tùy chọn), Mục tiêu hướng dẫn]; nút [Close, Hủy, Phân công]; ảnh screenshots/hrbp2/mentoring__modal-phan-cong-mentee.png (đã đóng, không lưu)
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
-- Modal/Drawer "Xem chi tiết": tiêu đề "ĐA Nguyễn Đức Anh Quản lý dự án · Senior"; field []; nút [Close, Sửa hồ sơ, Đã đầy slot]; ảnh screenshots/hrbp2/mentoring__modal-xem-chi-tiet.png (đã đóng, không lưu)
 - Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Đăng ký Mentor / Hành động cho Nguyễn Đức Anh / Hành động cho Hoàng Tuấn Kiệt / Hành động cho Huỳnh Quốc Huy / Hành động cho Đỗ Quỳnh Trang / Hành động cho Vũ Thành Công / Hành động cho Bùi Hải Đăng / Hành động cho Phan Tuấn Vũ / Hành động cho Ngô Thanh Tùng / Hành động cho Võ Đình Khôi / Hành động cho Đinh Bảo Linh / Hành động cho Phạm Yến Nhi / Hành động cho Đặng Ngọc Hà / Hành động cho Lý Gia Phúc / Hành động cho Trần Quốc Bảo / Hành động cho Mai Thùy Dương
 - Click-through: {"via":"click-first-row","href":null,"to":"/mentoring","modalOrDrawer":false}
 - (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
@@ -1229,31 +1202,39 @@ Call log:
 ### [hrbp2] `/goals` — static — goals
 - Ảnh: screenshots/hrbp2/goals.png
 - Tiêu đề h1: Mục tiêu phát triển
-- Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năn
-- Tab: Mục tiêu của tôi (0) [mặc định] / Mục tiêu được giao (0)
+- Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (20) Trạng thái Tất cả Loại nă
+- Tab: Mục tiêu của tôi (0) [mặc định] / Mục tiêu được giao (20)
 - Nút: Tạo mục tiêu / Đặt lại(disabled)
-- Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: th-state-loading: 
+- Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [# | Mục tiêu phát triển | Năng lực | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=5
+- Phân trang: 1
+- Empty/alert/result: ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào ; th-state: Bạn chưa có mục tiêu phát triển nào. Chọn "Tạo mục tiêu" để thiết lập mục tiêu đầu tiên. ; anticon: 
 - Scroll trang: không
 - Tab mặc định: Mục tiêu của tôi (0)
   - Tab "Mục tiêu của tôi (0)": URL /goals → /goals (URL KHÔNG đổi); ảnh screenshots/hrbp2/goals__tab-muc-tieu-cua-toi-0.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
-    - Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năn
-    - Tab: Mục tiêu của tôi (0) [mặc định] / Mục tiêu được giao (0)
+    - Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (22) Trạng thái Tất cả Loại nă
+    - Tab: Mục tiêu của tôi (0) [mặc định] / Mục tiêu được giao (22)
     - Nút: Tạo mục tiêu / Đặt lại
-    - Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."=an; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."=an; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [# | Mục tiêu phát triển | Năng lực | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=5
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào ; th-state: Bạn chưa có mục tiêu phát triển nào. Chọn "Tạo mục tiêu" để thiết lập mục tiêu đầu tiên. ; anticon: 
     - Scroll trang: không
     - Modal "Tạo mục tiêu": tiêu đề "Tạo mục tiêu phát triển (Nháp)", field [Nhân sự sở hữu mục tiêu, Loại năng lực, Năng lực cần phát triển, Mức hiện tại, Mức mục tiêu, Hoạt động thực hành, Mô tả chi tiết, Tiêu chí hoàn thành, Ngày bắt đầu, Hạn hoàn thành], nút [Close, Hủy, Tạo mục tiêu]; ảnh screenshots/hrbp2/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png
     - Nút "Đặt lại": không mở gì
-  - Tab "Mục tiêu được giao (0)": URL /goals → /goals?tab=assigned; ảnh screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-0.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
-    - Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năn
-    - Tab: Mục tiêu của tôi (0) / Mục tiêu được giao (0) [mặc định]
+    - Sub-tab "Mục tiêu được giao (22)": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content
+  - Tab "Mục tiêu được giao (20)": URL /goals → /goals?tab=assigned; ảnh screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-20.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (20) Trạng thái Tất cả Loại nă
+    - Tab: Mục tiêu của tôi (0) / Mục tiêu được giao (20) [mặc định]
     - Nút: Tạo mục tiêu / Đặt lại(disabled)
-    - Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [# | Nhân sự | Mục tiêu phát triển | Năng lực | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: 1 \| HA Nguyễn Hoài An \| Điều phối review mô-đun đối soát Mục tiêu phát tri \| Code review & dẫn dắt buổi review kỹ thu
+    - Phân trang: 1
     - Scroll trang: không
     - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
-    - Modal "Tạo mục tiêu": tiêu đề "Tạo mục tiêu phát triển (Nháp)", field [Nhân sự sở hữu mục tiêu, Loại năng lực, Năng lực cần phát triển, Mức hiện tại, Mức mục tiêu, Hoạt động thực hành, Mô tả chi tiết, Tiêu chí hoàn thành, Ngày bắt đầu, Hạn hoàn thành], nút [Close, Hủy, Tạo mục tiêu]; ảnh screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png
+    - Modal "Tạo mục tiêu": tiêu đề "Tạo mục tiêu phát triển (Nháp)", field [Nhân sự sở hữu mục tiêu, Loại năng lực, Năng lực cần phát triển, Mức hiện tại, Mức mục tiêu, Hoạt động thực hành, Mô tả chi tiết, Tiêu chí hoàn thành, Ngày bắt đầu, Hạn hoàn thành], nút [Close, Hủy, Tạo mục tiêu]; ảnh screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-20__modal-tao-muc-tieu.png
     - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
@@ -1265,34 +1246,51 @@ Call log:
 - (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles` — static — cycles
-- KHÔNG duyệt được: page.goto: Timeout 8000ms exceeded.
+- Ảnh: screenshots/hrbp2/cycles.png
+- Tiêu đề h1: Kỳ đánh giá nhân sự
+- Mô tả/nội dung đầu: / Đánh giá nhân sự / Kỳ đánh giá Kỳ đánh giá nhân sự Quản lý các kỳ đánh giá, theo dõi tiến độ và kết quả đánh giá của toàn BU. Tạo kỳ đánh giá Trạng thái Tất cả Đặt lại Kỳ đánh giá Kỳ quan sát Thời gian nộp phiếu Trạng 
+- Nút: Tạo kỳ đánh giá / Đặt lại(disabled) / Hành động cho DEV8 · Q4/2026 / Hành động cho DEV8 · Q3/2026 / Hành động cho DEV8 · Q2/2026 / Hành động cho DEV8 · Q1/2026
+- Bộ lọc/điều khiển: ô "Tìm theo tên kỳ đánh giá..."; select ""=Tất cả; select ""=10
+- Bảng 1: cột [Kỳ đánh giá | Kỳ quan sát | Thời gian nộp phiếu | Trạng thái | Tiến độ nộp phiếu | Nhân sự | Thao tác]; 4 dòng hiển thị; cột sort=6; mẫu: DEV8 · Q4/2026 \| 01/10/2026 – 31/12/2026 \| 01/01/2027 – 12/01/2027 \| Bản nháp \| 0% \| 52 \| 
+- Phân trang: 1
+- Scroll trang: không
+- Modal/Drawer "Tạo kỳ đánh giá": tiêu đề "Tạo kỳ đánh giá mới"; field [Tên kỳ đánh giá, Khoảng thời gian quan sát, Khoảng thời gian nộp phiếu đánh giá]; nút [Close, Hủy, Đồng ý]; ảnh screenshots/hrbp2/cycles__modal-tao-ky-danh-gia.png (đã đóng, không lưu)
+- Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
-[2m  - navigating to "http://localhost:5271/cycles", waiting until "domcontentloaded"[22m
-
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Hành động cho DEV8 · Q4/2026 / Hành động cho DEV8 · Q3/2026 / Hành động cho DEV8 · Q2/2026 / Hành động cho DEV8 · Q1/2026
+- Click-through: {"via":"link-in-first-row","href":"/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup","to":"/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup","modalOrDrawer":false}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/tasks` — static — tasks
 - Ảnh: screenshots/hrbp2/tasks.png
 - Tiêu đề h1: Nhiệm vụ đánh giá
-- Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại
+- Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả T
 - Tab: Nhân sự cần đánh giá (0) [mặc định] / Tự đánh giá (0)
 - Nút: Đặt lại(disabled)
-- Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."; select ""=2026; select ""=Q4; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: th-state-loading: 
+- Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."; select ""=2026; select ""=Q3; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Vai trò đánh giá của bạn | Dự án | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=2
+- Phân trang: 1
+- Empty/alert/result: ant-table: Nhân sự Vai trò đánh giá của bạn Dự án Tiến độ Trạng thái Thao tác Bạn không có nhân sự nào cần đánh giá tron ; th-state: Bạn không có nhân sự nào cần đánh giá trong kỳ này. ; anticon: 
 - Scroll trang: không
 - Tab mặc định: Nhân sự cần đánh giá (0)
   - Tab "Nhân sự cần đánh giá (0)": URL /tasks?q=an → /tasks?q=an (URL KHÔNG đổi); ảnh screenshots/hrbp2/tasks__tab-nhan-su-can-danh-gia-0.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
-    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại
+    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả T
     - Tab: Nhân sự cần đánh giá (0) [mặc định] / Tự đánh giá (0)
     - Nút: Đặt lại
-    - Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."=an; select ""=2026; select ""=Q4; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."=an; select ""=2026; select ""=Q3; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Vai trò đánh giá của bạn | Dự án | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=2
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: Nhân sự Vai trò đánh giá của bạn Dự án Tiến độ Trạng thái Thao tác Bạn không có nhân sự nào cần đánh giá tron ; th-state: Bạn không có nhân sự nào cần đánh giá trong kỳ này. ; anticon: 
     - Scroll trang: không
     - Nút "Đặt lại": /tasks
   - Tab "Tự đánh giá (0)": URL /tasks?q=an → /tasks?q=an&tab=self; ảnh screenshots/hrbp2/tasks__tab-tu-danh-gia-0.png; ô tìm sau khi gõ "an" ở tab đầu = []
-    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4
+    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q3 Kỳ đánh giá Hạn nộp Đã nộ
     - Tab: Nhân sự cần đánh giá (0) / Tự đánh giá (0) [mặc định]
-    - Bộ lọc/điều khiển: select ""=2026; select ""=Q4
-    - Empty/alert/result: th-state-loading: 
+    - Bộ lọc/điều khiển: select ""=2026; select ""=Q3; select ""=20
+    - Bảng 1: cột [Kỳ đánh giá | Hạn nộp | Đã nộp lúc | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=0
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: Kỳ đánh giá Hạn nộp Đã nộp lúc Trạng thái Thao tác Bạn chưa có phiếu tự đánh giá trong kỳ này. ; th-state: Bạn chưa có phiếu tự đánh giá trong kỳ này. ; anticon: 
     - Scroll trang: không
     - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
@@ -1302,117 +1300,574 @@ Call log:
 
 ### [hrbp2] `/my/results` — static — my-results
 - Ảnh: screenshots/hrbp2/my-results.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: TN Hồ Thảo Nguyên (DEV8-004)
+- Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+- Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+- Nút: Tổng quan
+- Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này. ; ant-empty-image: Trống ; ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.
 - Scroll trang: không
+- Tab mặc định: Kết quả đánh giá
+  - Tab "Thông tin nhân viên": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-results__tab-thong-tin-nhan-vien.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên [mặc định] / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-results__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này. ; ant-empty-image: Trống ; ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.
+    - Scroll trang: không
+  - Tab "Lịch sử năng lực (0)": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-results__tab-lich-su-nang-luc-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) [mặc định] / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có lịch sử kỳ đánh giá đã công bố. ; ant-empty-image: Trống ; ant-empty-description: Chưa có lịch sử kỳ đánh giá đã công bố.
+    - Scroll trang: không
+  - Tab "Phát triển cá nhân (0)": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-results__tab-phat-trien-ca-nhan-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) [mặc định] / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Bảng 1: cột [Kế hoạch | Kỳ đánh giá | Mentor | Tiến độ mục tiêu | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Empty/alert/result: ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Hồ Thảo Nguyên chưa có kế hoạch phát triển (IDP) nào. ; th-state: Hồ Thảo Nguyên chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố,  ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Hồ Thảo Nguyên chưa có mục tiêu phát triển nào. Chư ; th-state: Hồ Thảo Nguyên chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính 
+    - Scroll trang: không
+  - Tab "Dự án & Mentoring (0)": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-results__tab-du-an-mentoring-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0) [mặc định]
+    - Nút: Tổng quan
+    - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 0 dòng hiển thị; cột sort=5
+    - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 0 dòng hiển thị; cột sort=4
+    - Empty/alert/result: ant-table: Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Hồ Thảo Nguyên chưa được phân công vào dự án nào. Nhân sự  ; th-state: Hồ Thảo Nguyên chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/T ; anticon:  ; ant-table: Quan hệ Từ ngày Đến ngày Lý do Trạng thái Hồ Thảo Nguyên chưa có quan hệ Mentoring nào (chưa có Mentor, cũng  ; th-state: Hồ Thảo Nguyên chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại 
+    - Scroll trang: không (content có scroll nội bộ)
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Tổng quan
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [hrbp2] `/plans` — static — plans
 - Ảnh: screenshots/hrbp2/plans.png
 - Tiêu đề h1: Kế hoạch phát triển cá nhân (IDP)
-- Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ 
-- Tab: Kế hoạch của nhân sự (0) [mặc định] / Kế hoạch của tôi (0)
+- Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (30) Kế hoạch của tôi (0) Năm 2026 Kỳ
+- Tab: Kế hoạch của nhân sự (30) [mặc định] / Kế hoạch của tôi (0)
 - Nút: Bộ lọc nâng cao / Đặt lại(disabled)
-- Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."; select ""=2026; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: th-state-loading: 
+- Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."; select ""=2026; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Kế hoạch phát triển | Mentor | Tiến độ | Hạn hoàn thành | Trạng thái | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: NV Võ Nhật Vy \| Q3 · Playwright – kiểm thử hồi quy tự động \| Lý Gia Phúc \| 0% \| 25/11/2026 \| Chờ nhân viên xác nhận
+- Phân trang: 1 2
 - Scroll trang: không
-- Tab mặc định: Kế hoạch của nhân sự (0)
-  - Tab "Kế hoạch của nhân sự (0)": URL /plans → /plans (URL KHÔNG đổi); ảnh screenshots/hrbp2/plans__tab-ke-hoach-cua-nhan-su-0.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
-    - Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ 
-    - Tab: Kế hoạch của nhân sự (0) [mặc định] / Kế hoạch của tôi (0)
+- Tab mặc định: Kế hoạch của nhân sự (30)
+  - Tab "Kế hoạch của nhân sự (30)": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Kế hoạch của tôi (0)": URL /plans → /plans?tab=mine; ảnh screenshots/hrbp2/plans__tab-ke-hoach-cua-toi-0.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
+    - Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (21) Kế hoạch của tôi (0) Năm 2026 Kỳ
+    - Tab: Kế hoạch của nhân sự (21) / Kế hoạch của tôi (0) [mặc định]
     - Nút: Bộ lọc nâng cao / Đặt lại
-    - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."=an; select ""=2026; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."=an; select ""=2026; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Kế hoạch phát triển | Mentor | Tiến độ | Hạn hoàn thành | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=5
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: Kế hoạch phát triển Mentor Tiến độ Hạn hoàn thành Trạng thái Thao tác Bạn chưa có kế hoạch phát triển cá nhân ; th-state: Bạn chưa có kế hoạch phát triển cá nhân nào. Mentor sẽ lập IDP cho bạn sau khi kết quả đánh giá được công bố. ; anticon: 
     - Scroll trang: không
     - Nút "Đặt lại": không mở gì
-  - Tab "Kế hoạch của tôi (0)": URL /plans → /plans?tab=mine; ảnh screenshots/hrbp2/plans__tab-ke-hoach-cua-toi-0.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
-    - Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ 
-    - Tab: Kế hoạch của nhân sự (0) / Kế hoạch của tôi (0) [mặc định]
-    - Nút: Bộ lọc nâng cao / Đặt lại(disabled)
-    - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."; select ""=2026; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
-    - Scroll trang: không
-    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
-    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+    - Sub-tab "Kế hoạch của nhân sự (21)": locator.click: Timeout 3000ms exceeded.
 Call log:
-[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+[2m  - waiting for locator('.th-workspace-content
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
 - Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Bộ lọc nâng cao
-- Click-through: {"via":"first-content-link","href":"/","to":"/"}
+- Click-through: {"via":"link-in-first-row","href":"/plans/6f94f307-2cca-4b8a-b619-393e54abab69","to":"/plans/6f94f307-2cca-4b8a-b619-393e54abab69","modalOrDrawer":false}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/my/history` — static — my-history
 - Ảnh: screenshots/hrbp2/my-history.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: TN Hồ Thảo Nguyên (DEV8-004)
+- Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+- Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) [mặc định] / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+- Nút: Tổng quan
+- Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có lịch sử kỳ đánh giá đã công bố. ; ant-empty-image: Trống ; ant-empty-description: Chưa có lịch sử kỳ đánh giá đã công bố.
 - Scroll trang: không
+- Tab mặc định: Lịch sử năng lực (0)
+  - Tab "Thông tin nhân viên": URL /my/history → /my/history (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-history__tab-thong-tin-nhan-vien.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên [mặc định] / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /my/history → /my/history (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-history__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này. ; ant-empty-image: Trống ; ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.
+    - Scroll trang: không
+  - Tab "Lịch sử năng lực (0)": URL /my/history → /my/history (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-history__tab-lich-su-nang-luc-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) [mặc định] / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có lịch sử kỳ đánh giá đã công bố. ; ant-empty-image: Trống ; ant-empty-description: Chưa có lịch sử kỳ đánh giá đã công bố.
+    - Scroll trang: không
+  - Tab "Phát triển cá nhân (0)": URL /my/history → /my/history (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-history__tab-phat-trien-ca-nhan-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) [mặc định] / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Bảng 1: cột [Kế hoạch | Kỳ đánh giá | Mentor | Tiến độ mục tiêu | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Empty/alert/result: ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Hồ Thảo Nguyên chưa có kế hoạch phát triển (IDP) nào. ; th-state: Hồ Thảo Nguyên chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố,  ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Hồ Thảo Nguyên chưa có mục tiêu phát triển nào. Chư ; th-state: Hồ Thảo Nguyên chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính 
+    - Scroll trang: không
+  - Tab "Dự án & Mentoring (0)": URL /my/history → /my/history (URL KHÔNG đổi); ảnh screenshots/hrbp2/my-history__tab-du-an-mentoring-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0) [mặc định]
+    - Nút: Tổng quan
+    - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 0 dòng hiển thị; cột sort=5
+    - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 0 dòng hiển thị; cột sort=4
+    - Empty/alert/result: ant-table: Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Hồ Thảo Nguyên chưa được phân công vào dự án nào. Nhân sự  ; th-state: Hồ Thảo Nguyên chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/T ; anticon:  ; ant-table: Quan hệ Từ ngày Đến ngày Lý do Trạng thái Hồ Thảo Nguyên chưa có quan hệ Mentoring nào (chưa có Mentor, cũng  ; th-state: Hồ Thảo Nguyên chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại 
+    - Scroll trang: không (content có scroll nội bộ)
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Tổng quan
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [hrbp2] `/reports` — static — reports
 - Ảnh: screenshots/hrbp2/reports.png
-- Tiêu đề h1: Báo cáo Nhân tài & Độ phủ Đánh giá
-- Mô tả/nội dung đầu: / Báo cáo / Báo cáo nhân tài Báo cáo Nhân tài & Độ phủ Đánh giá Tổng hợp phân bổ 9-Box, độ phủ theo nguồn đánh giá và điểm trung bình theo cấp bậc. Kỳ đánh giá Chọn kỳ đánh giá Cấp bậc Tất cả Dự án Tất cả Đặt lại Chọn mộ
+- Tiêu đề h1: Báo cáo Nhân tài & Độ phủ Đánh giá | h2: Phân bổ theo 9-Box; Tổng hợp theo Cấp bậc
+- Mô tả/nội dung đầu: / Báo cáo / Báo cáo nhân tài Báo cáo Nhân tài & Độ phủ Đánh giá Tổng hợp phân bổ 9-Box, độ phủ theo nguồn đánh giá và điểm trung bình theo cấp bậc. Kỳ đánh giá DEV8 · Q3/2026 — Đã kết thúc Cấp bậc Tất cả Dự án Tất cả Đặt
 - Nút: Đặt lại(disabled)
-- Bộ lọc/điều khiển: select "Chọn kỳ đánh giá"=-; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: ant-alert: Chọn một kỳ đánh giá để xem báo cáo.
-- Scroll trang: không
+- Bộ lọc/điều khiển: select ""=DEV8 · Q3/2026 — Đã kết thúc; select ""=Tất cả; select ""=Tất cả
+- Bảng 1: cột [Cấp bậc | Tổng tham gia | Đủ dữ liệu | Thiếu dữ liệu | TB Hiệu suất | TB Tiềm năng]; 5 dòng hiển thị; cột sort=6; mẫu: Fresher \| 4 \| 3 \| 1 \| 2.67 \| 3.02
+- Scroll trang: không (content có scroll nội bộ)
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
-- Click-through: {"via":"first-content-link","href":"/","to":"/"}
+- Click-through: {"via":"click-first-row","href":null,"to":"/reports","modalOrDrawer":false}
 
 ### [hrbp2] `/employees/a88f4bd2-b972-4d07-b504-2431efc2427e` — detail — employees-ID__self
 - Ảnh: screenshots/hrbp2/employees-ID__self.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: TN Hồ Thảo Nguyên (DEV8-004)
+- Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+- Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+- Nút: Tổng quan
+- Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này. ; ant-empty-image: Trống ; ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.
 - Scroll trang: không
+- Tab mặc định: Kết quả đánh giá
+  - Tab "Thông tin nhân viên": URL /employees/a88f4bd2-b972-4d07-b504-2431efc2427e → /employees/a88f4bd2-b972-4d07-b504-2431efc2427e (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__self__tab-thong-tin-nhan-vien.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên [mặc định] / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /employees/a88f4bd2-b972-4d07-b504-2431efc2427e → /employees/a88f4bd2-b972-4d07-b504-2431efc2427e (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__self__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này. ; ant-empty-image: Trống ; ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.
+    - Scroll trang: không
+  - Tab "Lịch sử năng lực (0)": URL /employees/a88f4bd2-b972-4d07-b504-2431efc2427e → /employees/a88f4bd2-b972-4d07-b504-2431efc2427e (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__self__tab-lich-su-nang-luc-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) [mặc định] / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có lịch sử kỳ đánh giá đã công bố. ; ant-empty-image: Trống ; ant-empty-description: Chưa có lịch sử kỳ đánh giá đã công bố.
+    - Scroll trang: không
+  - Tab "Phát triển cá nhân (0)": URL /employees/a88f4bd2-b972-4d07-b504-2431efc2427e → /employees/a88f4bd2-b972-4d07-b504-2431efc2427e (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__self__tab-phat-trien-ca-nhan-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) [mặc định] / Dự án & Mentoring (0)
+    - Nút: Tổng quan
+    - Bảng 1: cột [Kế hoạch | Kỳ đánh giá | Mentor | Tiến độ mục tiêu | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Empty/alert/result: ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Hồ Thảo Nguyên chưa có kế hoạch phát triển (IDP) nào. ; th-state: Hồ Thảo Nguyên chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố,  ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Hồ Thảo Nguyên chưa có mục tiêu phát triển nào. Chư ; th-state: Hồ Thảo Nguyên chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính 
+    - Scroll trang: không
+  - Tab "Dự án & Mentoring (0)": URL /employees/a88f4bd2-b972-4d07-b504-2431efc2427e → /employees/a88f4bd2-b972-4d07-b504-2431efc2427e (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__self__tab-du-an-mentoring-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TN Hồ Thảo Nguyên (DEV8-004) HR Business Partner · Middle Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0) [mặc định]
+    - Nút: Tổng quan
+    - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 0 dòng hiển thị; cột sort=5
+    - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 0 dòng hiển thị; cột sort=4
+    - Empty/alert/result: ant-table: Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Hồ Thảo Nguyên chưa được phân công vào dự án nào. Nhân sự  ; th-state: Hồ Thảo Nguyên chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/T ; anticon:  ; ant-table: Quan hệ Từ ngày Đến ngày Lý do Trạng thái Hồ Thảo Nguyên chưa có quan hệ Mentoring nào (chưa có Mentor, cũng  ; th-state: Hồ Thảo Nguyên chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại 
+    - Scroll trang: không (content có scroll nội bộ)
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Tổng quan
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [hrbp2] `/employees/77cfe37c-b044-47d7-b489-03cb715e79b4` — detail-xscope — employees-ID__other
 - Ảnh: screenshots/hrbp2/employees-ID__other.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: TB Võ Thanh Bình (DEV8-000)
+- Mô tả/nội dung đầu: Danh sách nhân sự / Nhân sự / Võ Thanh Bình (DEV8-000) TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nh
+- Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+- Nút: Danh sách nhân sự
+- Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này. ; ant-empty-image: Trống ; ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.
 - Scroll trang: không
+- Tab mặc định: Kết quả đánh giá
+  - Tab "Thông tin nhân viên": URL /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 → /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__other__tab-thong-tin-nhan-vien.png
+    - Mô tả/nội dung đầu: Danh sách nhân sự / Nhân sự / Võ Thanh Bình (DEV8-000) TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nh
+    - Tab: Thông tin nhân viên [mặc định] / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Danh sách nhân sự
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 → /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__other__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách nhân sự / Nhân sự / Võ Thanh Bình (DEV8-000) TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nh
+    - Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Danh sách nhân sự
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này. ; ant-empty-image: Trống ; ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.
+    - Scroll trang: không
+  - Tab "Lịch sử năng lực (0)": URL /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 → /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__other__tab-lich-su-nang-luc-0.png
+    - Mô tả/nội dung đầu: Danh sách nhân sự / Nhân sự / Võ Thanh Bình (DEV8-000) TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nh
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) [mặc định] / Phát triển cá nhân (0) / Dự án & Mentoring (0)
+    - Nút: Danh sách nhân sự
+    - Empty/alert/result: css-dev-only-do-not-override-phxszh: Chưa có lịch sử kỳ đánh giá đã công bố. ; ant-empty-image: Trống ; ant-empty-description: Chưa có lịch sử kỳ đánh giá đã công bố.
+    - Scroll trang: không
+  - Tab "Phát triển cá nhân (0)": URL /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 → /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__other__tab-phat-trien-ca-nhan-0.png
+    - Mô tả/nội dung đầu: Danh sách nhân sự / Nhân sự / Võ Thanh Bình (DEV8-000) TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nh
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) [mặc định] / Dự án & Mentoring (0)
+    - Nút: Danh sách nhân sự
+    - Bảng 1: cột [Kế hoạch | Kỳ đánh giá | Mentor | Tiến độ mục tiêu | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Empty/alert/result: ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Võ Thanh Bình chưa có kế hoạch phát triển (IDP) nào.  ; th-state: Võ Thanh Bình chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, b ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Võ Thanh Bình chưa có mục tiêu phát triển nào. Chưa ; th-state: Võ Thanh Bình chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính n
+    - Scroll trang: không
+  - Tab "Dự án & Mentoring (0)": URL /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 → /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 (URL KHÔNG đổi); ảnh screenshots/hrbp2/employees-ID__other__tab-du-an-mentoring-0.png
+    - Mô tả/nội dung đầu: Danh sách nhân sự / Nhân sự / Võ Thanh Bình (DEV8-000) TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nh
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (0) / Phát triển cá nhân (0) / Dự án & Mentoring (0) [mặc định]
+    - Nút: Danh sách nhân sự
+    - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 0 dòng hiển thị; cột sort=5
+    - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 0 dòng hiển thị; cột sort=4
+    - Empty/alert/result: ant-table: Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Võ Thanh Bình chưa được phân công vào dự án nào. Nhân sự c ; th-state: Võ Thanh Bình chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/TL ; anticon:  ; ant-table: Quan hệ Từ ngày Đến ngày Lý do Trạng thái Võ Thanh Bình chưa có quan hệ Mentoring nào (chưa có Mentor, cũng c ; th-state: Võ Thanh Bình chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại m
+    - Scroll trang: không (content có scroll nội bộ)
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách nhân sự
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [hrbp2] `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup` — detail — cycles-q4-setup
 - Ảnh: screenshots/hrbp2/cycles-q4-setup.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q4/2026 Bản nháp | h2: Thiết lập thông tin chung; Thông tin thiết lập
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Chỉnh sửa Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đ
+- Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Chỉnh sửa / Xuất báo cáo(disabled) / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Lưu và tiếp tục
+- Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q4/2026; ô "Ngày bắt đầu"=01/10/2026; ô "Ngày kết thúc"=31/12/2026; ô "Chọn thời điểm"=01/01/2027; ô "Chọn thời điểm"=12/01/2027; ô "Mẫu đánh giá"=v1
+- Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
 - Scroll trang: không
+- Tab mặc định: Thiết lập
+  - Tab "Tổng quan": URL /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q4-setup__tab-tong-quan.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá 1 Chuẩ
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo(disabled)
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup
+  - Tab "Thiết lập": URL /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress?tab=overview → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup; ảnh screenshots/hrbp2/cycles-q4-setup__tab-thiet-lap.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Chỉnh sửa Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đ
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Chỉnh sửa / Xuất báo cáo(disabled) / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Lưu và tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q4/2026; ô "Ngày bắt đầu"=01/10/2026; ô "Ngày kết thúc"=31/12/2026; ô "Chọn thời điểm"=01/01/2027; ô "Chọn thời điểm"=12/01/2027; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+    - Nút "Chỉnh sửa": không mở gì
+  - Tab "Phiếu đánh giá": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Tiến độ": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Kết quả": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+- Nút "Chỉnh sửa": không mở gì
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Lưu và tiếp tục
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress` — detail — cycles-q4-progress
 - Ảnh: screenshots/hrbp2/cycles-q4-progress.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q4/2026 Bản nháp | h2: Quy trình đánh giá; Chuẩn bị; Tiến độ hoàn thành; Tình trạng nhân sự; Thông tin kỳ đánh giá
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá 1 Chuẩ
+- Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo(disabled)
 - Scroll trang: không
+- Tab mặc định: Tổng quan
+  - Tab "Tổng quan": URL /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress (URL KHÔNG đổi); ảnh screenshots/hrbp2/cycles-q4-progress__tab-tong-quan.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá 1 Chuẩ
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo(disabled)
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup
+  - Tab "Thiết lập": URL /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup; ảnh screenshots/hrbp2/cycles-q4-progress__tab-thiet-lap.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Chỉnh sửa Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đ
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Chỉnh sửa / Xuất báo cáo(disabled) / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Lưu và tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q4/2026; ô "Ngày bắt đầu"=01/10/2026; ô "Ngày kết thúc"=31/12/2026; ô "Chọn thời điểm"=01/01/2027; ô "Chọn thời điểm"=12/01/2027; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+    - Nút "Chỉnh sửa": không mở gì
+  - Tab "Phiếu đánh giá": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Tiến độ": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Kết quả": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+- Nút "Xem thiết lập": điều hướng → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results` — detail — cycles-q4-results
 - Ảnh: screenshots/hrbp2/cycles-q4-results.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: DEV8 · Q4/2026 Bản nháp | h2: Kết quả tổng quan; Phân bố kết quả đánh giá; Top kết quả
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan — / 5.0
+- Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo(disabled) / 0 nhân sự xuất sắc / 0 nhân sự xếp loại tốt / 0 nhân sự cần cải thiện / Đặt lại(disabled) / Xem chi tiết(disabled) / Xem biểu đồ 9-Box(disabled)
+- Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án \| — \| — \| Chưa có kết quả \| — \| 
+- Phân trang: 1 2 3
+- Scroll trang: không (content có scroll nội bộ)
+- Tab mặc định: Kết quả
+  - Tab "Tổng quan": URL /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q4-results__tab-tong-quan.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá 1 Chuẩ
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo(disabled)
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup
+  - Tab "Thiết lập": URL /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress?tab=overview → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup; ảnh screenshots/hrbp2/cycles-q4-results__tab-thiet-lap.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 DEV8 · Q4/2026 Bản nháp 01/10/2026 – 31/12/2026 52 nhân sự Mẫu đánh giá v1 Chỉnh sửa Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đ
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Chỉnh sửa / Xuất báo cáo(disabled) / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Lưu và tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q4/2026; ô "Ngày bắt đầu"=01/10/2026; ô "Ngày kết thúc"=31/12/2026; ô "Chọn thời điểm"=01/01/2027; ô "Chọn thời điểm"=12/01/2027; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+    - Nút "Chỉnh sửa": không mở gì
+  - Tab "Phiếu đánh giá": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Tiến độ": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Kết quả": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+- Nút "Xem thiết lập": điều hướng → /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup
+- Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Nút "Xem biểu đồ 9-Box": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 0 nhân sự xuất sắc / 0 nhân sự xếp loại tốt / 0 nhân sự cần cải thiện
+- Click-through: {"via":"click-first-row","href":null,"to":"/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results","modalOrDrawer":false}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box` — detail — cycles-q4-nine-box
 - Ảnh: screenshots/hrbp2/cycles-q4-nine-box.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: Ma trận nhân tài (9-Box) | h2: Box 9 - Nhân tài xuất sắc; Phân bố nhân sự theo 9-Box; Biến động so với kỳ trước (DEV8 · Q3/2026 → DEV8 · Q4/2026)
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q4/2026 / Ma trận 9-Box Ma trận nhân tài (9-Box) Phân loại nhân sự theo Hiệu suất (Performance) và Tiềm năng (Potential) để định hướng phát triển. Kỳ đánh giá DEV8 · Q4/2026 Dự án Tất cả
+- Nút: Danh sách kỳ / Xuất báo cáo / Box 7 Tiềm năng chưa khai thác 0 / Box 8 Tiềm năng cao 0 / Box 9 Nhân tài xuất sắc 0 / Box 4 Cần cải thiện hiệu suất 0 / Box 5 Nhân sự nòng cốt 0 / Box 6 Hiệu suất cao 0 / Box 1 Cần hỗ trợ đặc biệt 0 / Box 2 Cần định hướng 0 / Box 3 Chuyên gia ổn định 0 / Xem danh sách nhân viên
+- Bộ lọc/điều khiển: select ""=DEV8 · Q4/2026; select "Tất cả"=-; select "Tất cả"=-
+- Empty/alert/result: head-nine-empty: Chưa có nhân sự đủ dữ liệu ở cả hai kỳ.
+- Scroll trang: không (content có scroll nội bộ)
+- Modal/Drawer "Xem danh sách nhân viên": tiêu đề "Ô 9 — Ngôi sao kế cận (0 nhân sự)"; field []; nút [Close]; ảnh screenshots/hrbp2/cycles-q4-nine-box__modal-xem-danh-sach-nhan-vien.png (đã đóng, không lưu)
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / Box 7 Tiềm năng chưa khai thác 0 / Box 8 Tiềm năng cao 0 / Box 9 Nhân tài xuất sắc 0 / Box 4 Cần cải thiện hiệu suất 0 / Box 5 Nhân sự nòng cốt 0 / Box 6 Hiệu suất cao 0 / Box 1 Cần hỗ trợ đặc biệt 0 / Box 2 Cần định hướng 0 / Box 3 Chuyên gia ổn định 0
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup` — detail — cycles-q3-setup
 - Ảnh: screenshots/hrbp2/cycles-q3-setup.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q3/2026 Đã kết thúc | h2: Thiết lập thông tin chung; Thông tin thiết lập
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+- Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+- Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q3/2026; ô "Ngày bắt đầu"=01/07/2026; ô "Ngày kết thúc"=30/09/2026; ô "Chọn thời điểm"=01/10/2026; ô "Chọn thời điểm"=12/10/2026; ô "Mẫu đánh giá"=v1
+- Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
 - Scroll trang: không
+- Tab mặc định: Thiết lập
+  - Tab "Tổng quan": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q3-setup__tab-tong-quan.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Xem kết quả": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results
+  - Tab "Thiết lập": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=overview → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup; ảnh screenshots/hrbp2/cycles-q3-setup__tab-thiet-lap.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q3/2026; ô "Ngày bắt đầu"=01/07/2026; ô "Ngày kết thúc"=30/09/2026; ô "Chọn thời điểm"=01/10/2026; ô "Chọn thời điểm"=12/10/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q3-setup__tab-phieu-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 188 / 197 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/10/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 10
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=tasks → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-setup__tab-tien-do.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 9 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 0 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 8 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 93 \| 84 \| 9 \| 90%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-setup__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-setup__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân
+  - Tab "Kết quả": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results; ảnh screenshots/hrbp2/cycles-q3-setup__tab-ket-qua.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.08
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 3 nhân sự xếp loại tốt / 24 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: XV Trương Xuân Vinh Kỹ sư Backend \| Banking Gateway \| 4.13 \| Tốt \| ▲ +0.20 \| 
+    - Phân trang: 1 2 3
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
 
 ### [hrbp2] `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress` — detail — cycles-q3-progress
 - Ảnh: screenshots/hrbp2/cycles-q3-progress.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q3/2026 Đã kết thúc | h2: Quy trình đánh giá; Đã kết thúc; Tiến độ hoàn thành; Tình trạng nhân sự; Thông tin kỳ đánh giá
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+- Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
 - Scroll trang: không
+- Tab mặc định: Tổng quan
+  - Tab "Tổng quan": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress (URL KHÔNG đổi); ảnh screenshots/hrbp2/cycles-q3-progress__tab-tong-quan.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Xem kết quả": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results
+  - Tab "Thiết lập": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup; ảnh screenshots/hrbp2/cycles-q3-progress__tab-thiet-lap.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q3/2026; ô "Ngày bắt đầu"=01/07/2026; ô "Ngày kết thúc"=30/09/2026; ô "Chọn thời điểm"=01/10/2026; ô "Chọn thời điểm"=12/10/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q3-progress__tab-phieu-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 188 / 197 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/10/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 10
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=tasks → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-progress__tab-tien-do.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 9 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 0 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 8 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 93 \| 84 \| 9 \| 90%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-progress__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-progress__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân
+  - Tab "Kết quả": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results; ảnh screenshots/hrbp2/cycles-q3-progress__tab-ket-qua.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.08
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 3 nhân sự xếp loại tốt / 24 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: XV Trương Xuân Vinh Kỹ sư Backend \| Banking Gateway \| 4.13 \| Tốt \| ▲ +0.20 \| 
+    - Phân trang: 1 2 3
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box
+- Nút "Xem thiết lập": điều hướng → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+- Nút "Xem kết quả": điều hướng → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results` — detail — cycles-q3-results
 - Ảnh: screenshots/hrbp2/cycles-q3-results.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: DEV8 · Q3/2026 Đã kết thúc | h2: Kết quả tổng quan; Phân bố kết quả đánh giá; Top kết quả
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.08
+- Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 3 nhân sự xếp loại tốt / 24 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+- Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: XV Trương Xuân Vinh Kỹ sư Backend \| Banking Gateway \| 4.13 \| Tốt \| ▲ +0.20 \| 
+- Phân trang: 1 2 3
+- Scroll trang: không (content có scroll nội bộ)
+- Tab mặc định: Kết quả
+  - Tab "Tổng quan": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q3-results__tab-tong-quan.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Xem kết quả": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results
+  - Tab "Thiết lập": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=overview → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup; ảnh screenshots/hrbp2/cycles-q3-results__tab-thiet-lap.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q3/2026; ô "Ngày bắt đầu"=01/07/2026; ô "Ngày kết thúc"=30/09/2026; ô "Chọn thời điểm"=01/10/2026; ô "Chọn thời điểm"=12/10/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q3-results__tab-phieu-danh-gia.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 188 / 197 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/10/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 10
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=tasks → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-results__tab-tien-do.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 9 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 0 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 8 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 93 \| 84 \| 9 \| 90%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-results__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q3-results__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân
+  - Tab "Kết quả": URL /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress?tab=coverage → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results; ảnh screenshots/hrbp2/cycles-q3-results__tab-ket-qua.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 DEV8 · Q3/2026 Đã kết thúc 01/07/2026 – 30/09/2026 48 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.08
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 3 nhân sự xếp loại tốt / 24 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: XV Trương Xuân Vinh Kỹ sư Backend \| Banking Gateway \| 4.13 \| Tốt \| ▲ +0.20 \| 
+    - Phân trang: 1 2 3
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box
+- Nút "Xem thiết lập": điều hướng → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup
+- Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Nút "Xem biểu đồ 9-Box": điều hướng → /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 0 nhân sự xuất sắc / 3 nhân sự xếp loại tốt / 24 nhân sự cần cải thiện
+- Click-through: {"via":"link-in-first-row","href":"/results/bf82aa49-6005-47ce-8e1d-111384b0d8d7/review","to":"/results/bf82aa49-6005-47ce-8e1d-111384b0d8d7/review","modalOrDrawer":false}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box` — detail — cycles-q3-nine-box
 - Ảnh: screenshots/hrbp2/cycles-q3-nine-box.png
@@ -1428,27 +1883,197 @@ Call log:
 
 ### [hrbp2] `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup` — detail — cycles-q2-setup
 - Ảnh: screenshots/hrbp2/cycles-q2-setup.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q2/2026 Đã kết thúc | h2: Thiết lập thông tin chung; Thông tin thiết lập
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+- Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+- Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q2/2026; ô "Ngày bắt đầu"=01/04/2026; ô "Ngày kết thúc"=30/06/2026; ô "Chọn thời điểm"=01/07/2026; ô "Chọn thời điểm"=12/07/2026; ô "Mẫu đánh giá"=v1
+- Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
 - Scroll trang: không
+- Tab mặc định: Thiết lập
+  - Tab "Tổng quan": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q2-setup__tab-tong-quan.png
+    - Mô tả/nội dung đầu: 
+    - Scroll trang: không
+  - Tab "Thiết lập": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+  - Tab "Phiếu đánh giá": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=overview → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q2-setup__tab-phieu-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 157 / 165 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/07/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 9
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=tasks → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-setup__tab-tien-do.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 8 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 1 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 7 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 85 \| 77 \| 8 \| 91%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-setup__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-setup__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân
+  - Tab "Kết quả": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results; ảnh screenshots/hrbp2/cycles-q2-setup__tab-ket-qua.png
+    - Mô tả/nội dung đầu: 
+    - Scroll trang: không
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
 
 ### [hrbp2] `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress` — detail — cycles-q2-progress
 - Ảnh: screenshots/hrbp2/cycles-q2-progress.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q2/2026 Đã kết thúc | h2: Quy trình đánh giá; Đã kết thúc; Tiến độ hoàn thành; Tình trạng nhân sự; Thông tin kỳ đánh giá
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+- Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
 - Scroll trang: không
+- Tab mặc định: Tổng quan
+  - Tab "Tổng quan": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress (URL KHÔNG đổi); ảnh screenshots/hrbp2/cycles-q2-progress__tab-tong-quan.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Xem kết quả": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results
+  - Tab "Thiết lập": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup; ảnh screenshots/hrbp2/cycles-q2-progress__tab-thiet-lap.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q2/2026; ô "Ngày bắt đầu"=01/04/2026; ô "Ngày kết thúc"=30/06/2026; ô "Chọn thời điểm"=01/07/2026; ô "Chọn thời điểm"=12/07/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q2-progress__tab-phieu-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 157 / 165 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/07/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 9
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=tasks → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-progress__tab-tien-do.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 8 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 1 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 7 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 85 \| 77 \| 8 \| 91%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-progress__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-progress__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân
+  - Tab "Kết quả": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results; ảnh screenshots/hrbp2/cycles-q2-progress__tab-ket-qua.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.08
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 2 nhân sự xếp loại tốt / 22 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án \| ERP Portal \| 4.35 \| Tốt \| ▲ +0.45 \| 
+    - Phân trang: 1 2 3
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box
 
 ### [hrbp2] `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results` — detail — cycles-q2-results
 - Ảnh: screenshots/hrbp2/cycles-q2-results.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: DEV8 · Q2/2026 Đã kết thúc | h2: Kết quả tổng quan; Phân bố kết quả đánh giá; Top kết quả
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.08
+- Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 2 nhân sự xếp loại tốt / 22 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+- Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án \| ERP Portal \| 4.35 \| Tốt \| ▲ +0.45 \| 
+- Phân trang: 1 2 3
+- Scroll trang: không (content có scroll nội bộ)
+- Tab mặc định: Kết quả
+  - Tab "Tổng quan": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q2-results__tab-tong-quan.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Xem kết quả": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results
+  - Tab "Thiết lập": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=overview → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup; ảnh screenshots/hrbp2/cycles-q2-results__tab-thiet-lap.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q2/2026; ô "Ngày bắt đầu"=01/04/2026; ô "Ngày kết thúc"=30/06/2026; ô "Chọn thời điểm"=01/07/2026; ô "Chọn thời điểm"=12/07/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q2-results__tab-phieu-danh-gia.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 157 / 165 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/07/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 9
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=tasks → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-results__tab-tien-do.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 8 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 1 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 7 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 85 \| 77 \| 8 \| 91%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-results__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q2-results__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân
+  - Tab "Kết quả": URL /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress?tab=coverage → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results; ảnh screenshots/hrbp2/cycles-q2-results__tab-ket-qua.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 DEV8 · Q2/2026 Đã kết thúc 01/04/2026 – 30/06/2026 44 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.08
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 2 nhân sự xếp loại tốt / 22 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: ĐA Nguyễn Đức Anh Quản lý dự án \| ERP Portal \| 4.35 \| Tốt \| ▲ +0.45 \| 
+    - Phân trang: 1 2 3
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box
+- Nút "Xem thiết lập": điều hướng → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup
+- Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Nút "Xem biểu đồ 9-Box": điều hướng → /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 0 nhân sự xuất sắc / 2 nhân sự xếp loại tốt / 22 nhân sự cần cải thiện
+- Click-through: {"via":"link-in-first-row","href":"/results/2889d898-1a6c-4e7d-8779-0b900c67d579/review","to":"/results/2889d898-1a6c-4e7d-8779-0b900c67d579/review","modalOrDrawer":false}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box` — detail — cycles-q2-nine-box
 - Ảnh: screenshots/hrbp2/cycles-q2-nine-box.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: Ma trận nhân tài (9-Box) | h2: Box 9 - Nhân tài xuất sắc; Phân bố nhân sự theo 9-Box; Biến động so với kỳ trước (DEV8 · Q1/2026 → DEV8 · Q2/2026)
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q2/2026 / Ma trận 9-Box Ma trận nhân tài (9-Box) Phân loại nhân sự theo Hiệu suất (Performance) và Tiềm năng (Potential) để định hướng phát triển. Kỳ đánh giá DEV8 · Q2/2026 Dự án Tất cả
+- Nút: Danh sách kỳ / Xuất báo cáo / Box 7 Tiềm năng chưa khai thác 1 / Box 8 Tiềm năng cao 4 / Box 9 Nhân tài xuất sắc 1 / Box 4 Cần cải thiện hiệu suất 0 / Box 5 Nhân sự nòng cốt 26 / Box 6 Hiệu suất cao 5 / Box 1 Cần hỗ trợ đặc biệt 2 / Box 2 Cần định hướng 0 / Box 3 Chuyên gia ổn định 1 / Xem danh sách nhân viên / Chưa đủ dữ liệu đánh giá (4)
+- Bộ lọc/điều khiển: select ""=DEV8 · Q2/2026; select "Tất cả"=-; select "Tất cả"=-
+- Scroll trang: không (content có scroll nội bộ)
 - Modal/Drawer "Xem danh sách nhân viên": tiêu đề "Ô 9 — Ngôi sao kế cận (1 nhân sự)"; field []; nút [Close]; ảnh screenshots/hrbp2/cycles-q2-nine-box__modal-xem-danh-sach-nhan-vien.png (đã đóng, không lưu)
 - Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / Box 7 Tiềm năng chưa khai thác 1 / Box 8 Tiềm năng cao 4 / Box 9 Nhân tài xuất sắc 1 / Box 4 Cần cải thiện hiệu suất 0 / Box 5 Nhân sự nòng cốt 26 / Box 6 Hiệu suất cao 5 / Box 1 Cần hỗ trợ đặc biệt 2 / Box 2 Cần định hướng 0 / Box 3 Chuyên gia ổn định 1 / Chưa đủ dữ liệu đánh giá (4)
 - Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
@@ -1456,34 +2081,218 @@ Call log:
 
 ### [hrbp2] `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup` — detail — cycles-q1-setup
 - Ảnh: screenshots/hrbp2/cycles-q1-setup.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q1/2026 Đã kết thúc | h2: Thiết lập thông tin chung; Thông tin thiết lập
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+- Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+- Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q1/2026; ô "Ngày bắt đầu"=01/01/2026; ô "Ngày kết thúc"=31/03/2026; ô "Chọn thời điểm"=01/04/2026; ô "Chọn thời điểm"=12/04/2026; ô "Mẫu đánh giá"=v1
+- Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
 - Scroll trang: không
+- Tab mặc định: Thiết lập
+  - Tab "Tổng quan": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q1-setup__tab-tong-quan.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Xem kết quả": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results
+  - Tab "Thiết lập": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=overview → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup; ảnh screenshots/hrbp2/cycles-q1-setup__tab-thiet-lap.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q1/2026; ô "Ngày bắt đầu"=01/01/2026; ô "Ngày kết thúc"=31/03/2026; ô "Chọn thời điểm"=01/04/2026; ô "Chọn thời điểm"=12/04/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q1-setup__tab-phieu-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 139 / 146 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/04/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 8
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=tasks → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-setup__tab-tien-do.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 7 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 3 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 6 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 78 \| 71 \| 7 \| 91%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-setup__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-setup__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân
+  - Tab "Kết quả": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results; ảnh screenshots/hrbp2/cycles-q1-setup__tab-ket-qua.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.15
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 1 nhân sự xếp loại tốt / 15 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: KD Lương Khánh Duy Kỹ sư Fullstack \| ERP Portal \| 4.13 \| Tốt \| — \| 
+    - Phân trang: 1 2
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
 
 ### [hrbp2] `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress` — detail — cycles-q1-progress
 - Ảnh: screenshots/hrbp2/cycles-q1-progress.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: DEV8 · Q1/2026 Đã kết thúc | h2: Quy trình đánh giá; Đã kết thúc; Tiến độ hoàn thành; Tình trạng nhân sự; Thông tin kỳ đánh giá
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+- Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
 - Scroll trang: không
+- Tab mặc định: Tổng quan
+  - Tab "Tổng quan": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress (URL KHÔNG đổi); ảnh screenshots/hrbp2/cycles-q1-progress__tab-tong-quan.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Xem kết quả": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results
+  - Tab "Thiết lập": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup; ảnh screenshots/hrbp2/cycles-q1-progress__tab-thiet-lap.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q1/2026; ô "Ngày bắt đầu"=01/01/2026; ô "Ngày kết thúc"=31/03/2026; ô "Chọn thời điểm"=01/04/2026; ô "Chọn thời điểm"=12/04/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q1-progress__tab-phieu-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 139 / 146 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/04/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 8
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=tasks → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-progress__tab-tien-do.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 7 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 3 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 6 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 78 \| 71 \| 7 \| 91%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-progress__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-progress__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân
+  - Tab "Kết quả": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results; ảnh screenshots/hrbp2/cycles-q1-progress__tab-ket-qua.png
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.15
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 1 nhân sự xếp loại tốt / 15 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: KD Lương Khánh Duy Kỹ sư Fullstack \| ERP Portal \| 4.13 \| Tốt \| — \| 
+    - Phân trang: 1 2
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box
+- Nút "Xem thiết lập": điều hướng → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+- Nút "Xem kết quả": điều hướng → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo
+- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results` — detail — cycles-q1-results
 - Ảnh: screenshots/hrbp2/cycles-q1-results.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: DEV8 · Q1/2026 Đã kết thúc | h2: Kết quả tổng quan; Phân bố kết quả đánh giá; Top kết quả
+- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.15
+- Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+- Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 1 nhân sự xếp loại tốt / 15 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+- Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: KD Lương Khánh Duy Kỹ sư Fullstack \| ERP Portal \| 4.13 \| Tốt \| — \| 
+- Phân trang: 1 2
+- Scroll trang: không (content có scroll nội bộ)
+- Tab mặc định: Kết quả
+  - Tab "Tổng quan": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=overview; ảnh screenshots/hrbp2/cycles-q1-results__tab-tong-quan.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Quy trình đánh giá Chu
+    - Tab: Tổng quan [mặc định] / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Xem kết quả
+    - Scroll trang: không
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Xem kết quả": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results
+  - Tab "Thiết lập": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=overview → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup; ảnh screenshots/hrbp2/cycles-q1-results__tab-thiet-lap.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 1 Thông tin chung 2 Phạm vi đánh giá
+    - Tab: Tổng quan / Thiết lập [mặc định] / Phiếu đánh giá / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xuất báo cáo / 1 Thông tin chung / 2 Phạm vi đánh giá / 3 Tiêu chí & thang điểm / 4 Mẫu phiếu đánh giá / 5 Xác nhận & kích hoạt / Hủy / Tiếp tục
+    - Bộ lọc/điều khiển: ô "Tên kỳ đánh giá"=DEV8 · Q1/2026; ô "Ngày bắt đầu"=01/01/2026; ô "Ngày kết thúc"=31/03/2026; ô "Chọn thời điểm"=01/04/2026; ô "Chọn thời điểm"=12/04/2026; ô "Mẫu đánh giá"=v1
+    - Field label: Tên kỳ đánh giá, Thời gian đánh giá, Bắt đầu nộp phiếu, Hạn hoàn thành phiếu, Mẫu đánh giá
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+  - Tab "Phiếu đánh giá": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=tasks; ảnh screenshots/hrbp2/cycles-q1-results__tab-phieu-danh-gia.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả 95% 139 / 146 phiếu Tì
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá [mặc định] / Tiến độ / Kết quả
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, người đánh giá..."; select ""=Tất cả; select ""=Phiếu được tính; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự được đánh giá | Vai trò đánh giá | Người đánh giá | Dự án | Trạng thái | Ngày gửi | Thao tác]; 20 dòng hiển thị; cột sort=6; mẫu: ĐA Nguyễn Đức Anh Senior \| Mentor \| Huỳnh Quốc Huy \| — \| Đã hoàn thành \| 08/04/2026 \| 
+    - Phân trang: 1 2 3 4 5 ••• 8
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+  - Tab "Tiến độ": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=tasks → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-results__tab-tien-do.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Tiến độ tổng thể 95% 1
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ [mặc định] / Kết quả / Chi tiết theo dự án [mặc định] / Chi tiết theo nhân sự
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / Đặt lại(disabled) / Phiếu đánh giá quá hạn 7 / Nhân sự thiếu dữ liệu Mentor 0 / Nhân sự thiếu dữ liệu PM và TL 3 / Phiếu đang lưu nháp 0 / Cập nhật tiến độ
+    - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả
+    - Bảng 1: cột [Dự án | Tổng phiếu | Đã hoàn thành | Chưa hoàn thành | Tiến độ]; 6 dòng hiển thị; cột sort=5; mẫu: Không gắn dự án \| 78 \| 71 \| 7 \| 91%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Cập nhật tiến độ": không mở gì
+    - Sub-tab "Chi tiết theo dự án": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-results__tab-tien-do__chi-tiet-theo-du-an.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân
+    - Sub-tab "Chi tiết theo nhân sự": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage; ảnh screenshots/hrbp2/cycles-q1-results__tab-tien-do__chi-tiet-theo-nhan-su.png; Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân
+  - Tab "Kết quả": URL /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress?tab=coverage → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results; ảnh screenshots/hrbp2/cycles-q1-results__tab-ket-qua.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 DEV8 · Q1/2026 Đã kết thúc 01/01/2026 – 31/03/2026 40 nhân sự Mẫu đánh giá v1 Xem thiết lập Xuất báo cáo Tổng quan Thiết lập Phiếu đánh giá Tiến độ Kết quả Kết quả tổng quan 3.15
+    - Tab: Tổng quan / Thiết lập / Phiếu đánh giá / Tiến độ / Kết quả [mặc định]
+    - Nút: Danh sách kỳ / Xem thiết lập / Xuất báo cáo / 0 nhân sự xuất sắc / 1 nhân sự xếp loại tốt / 15 nhân sự cần cải thiện / Đặt lại(disabled) / Xem biểu đồ 9-Box
+    - Bộ lọc/điều khiển: ô "Tìm theo nhân viên, chức danh, dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Dự án | Điểm hiệu suất | Xếp loại | So với kỳ trước | Thao tác]; 20 dòng hiển thị; cột sort=4; mẫu: KD Lương Khánh Duy Kỹ sư Fullstack \| ERP Portal \| 4.13 \| Tốt \| — \| 
+    - Phân trang: 1 2
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem thiết lập": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Nút "Xem biểu đồ 9-Box": /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box
+- Nút "Xem thiết lập": điều hướng → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup
+- Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Nút "Xem biểu đồ 9-Box": điều hướng → /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / 0 nhân sự xuất sắc / 1 nhân sự xếp loại tốt / 15 nhân sự cần cải thiện
+- Click-through: {"via":"link-in-first-row","href":"/results/c26f0346-f057-431f-98ba-870dc08b45b8/review","to":"/results/c26f0346-f057-431f-98ba-870dc08b45b8/review","modalOrDrawer":false}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box` — detail — cycles-q1-nine-box
 - Ảnh: screenshots/hrbp2/cycles-q1-nine-box.png
-- Tiêu đề h1: Ma trận nhân tài (9-Box) | h2: Box 9 - Nhân tài xuất sắc; Phân bố nhân sự theo 9-Box; Biến động so với kỳ trước
-- Mô tả/nội dung đầu: Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 / Ma trận 9-Box Ma trận nhân tài (9-Box) Phân loại nhân sự theo Hiệu suất (Performance) và Tiềm năng (Potential) để định hướng phát triển. Kỳ đánh giá DEV8 · Q1/2026 Dự án Tất cả
-- Nút: Danh sách kỳ / Xuất báo cáo / Box 7 Tiềm năng chưa khai thác 1 / Box 8 Tiềm năng cao 3 / Box 9 Nhân tài xuất sắc 1 / Box 4 Cần cải thiện hiệu suất 0 / Box 5 Nhân sự nòng cốt 21 / Box 6 Hiệu suất cao 6 / Box 1 Cần hỗ trợ đặc biệt 2 / Box 2 Cần định hướng 0 / Box 3 Chuyên gia ổn định 1 / Xem danh sách nhân viên / Chưa đủ dữ liệu đánh giá (5)
-- Bộ lọc/điều khiển: select ""=DEV8 · Q1/2026; select "Tất cả"=-; select "Tất cả"=-
-- Empty/alert/result: head-nine-empty: Chưa có kỳ đánh giá trước để so sánh.
-- Scroll trang: không (content có scroll nội bộ)
-- Modal/Drawer "Xem danh sách nhân viên": tiêu đề "Ô 9 — Ngôi sao kế cận (1 nhân sự)"; field []; nút [Close]; ảnh screenshots/hrbp2/cycles-q1-nine-box__modal-xem-danh-sach-nhan-vien.png (đã đóng, không lưu)
-- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách kỳ / Xuất báo cáo / Box 7 Tiềm năng chưa khai thác 1 / Box 8 Tiềm năng cao 3 / Box 9 Nhân tài xuất sắc 1 / Box 4 Cần cải thiện hiệu suất 0 / Box 5 Nhân sự nòng cốt 21 / Box 6 Hiệu suất cao 6 / Box 1 Cần hỗ trợ đặc biệt 2 / Box 2 Cần định hướng 0 / Box 3 Chuyên gia ổn định 1 / Chưa đủ dữ liệu đánh giá (5)
-- Click-through: {"via":"first-content-link","href":"/cycles","to":"/cycles"}
-- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+- Tiêu đề h1: (trống)
+- Mô tả/nội dung đầu: 
+- Scroll trang: không
 
 ### [hrbp2] `/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01` — detail — projects-ID__own
 - Ảnh: screenshots/hrbp2/projects-ID__own.png
@@ -1506,19 +2315,50 @@ Call log:
     - Mô tả/nội dung đầu: Danh sách dự án / Dự án / Banking Gateway DEV8-BNK — Banking Gateway Đang hoạt động Khách hàng Chuyển đổi đồng loạt Thay PM/TL Phân công nhân sự Tổng quan Phân bổ nhân sự Danh sách & Lịch sử phân công (19) Nhân sự Vai tr
     - Tab: Tổng quan / Phân bổ nhân sự [mặc định]
     - Nút: Danh sách dự án / Chuyển đổi đồng loạt / Thay PM/TL / Phân công nhân sự / Đổi vai trò/% / Hành động cho Bùi Hải Đăng / Hành động cho Đinh Bảo Linh / Hành động cho Võ Đình Khôi / Hành động cho Phan Đức Long / Hành động cho Nguyễn Hữu Tín / Hành động cho Lê Thị Hương / Hành động cho Trần Thu Giang / Hành động cho Phan Tuấn Vũ / Hành động cho Hồ Kim Chi / Hành động cho Bùi Minh Đức / Hành động cho Trương Xuân Vinh / Hành động cho Đặng Gia Hân / Hành động cho Nguyễn Tường Vi / Hành động cho Huỳnh Quốc Huy / Hành động cho Cao Hồng Phúc
-    - Bảng 1: cột [Nhân sự | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực | Thao tác]; 19 dòng hiển thị; cột sort=5; mẫu: HĐ Bùi Hải Đăng Kiến trúc sư tích hợp \| Trưởng nhóm kỹ thuật \| 40% \| 23/11/2026 \| Hiện tại \| Đang tham gia \| Đổi v
+    - Bảng 1: cột [Nhân sự | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực | Thao tác]; 19 dòng hiển thị; cột sort=5; mẫu: HĐ Bùi Hải Đăng Kiến trúc sư tích hợp \| Trưởng nhóm kỹ thuật \| 40% \| 23/11/2026 \| Hiện tại \| Đang tham gia \| 
     - Scroll trang: không
     - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
     - Modal "Chuyển đổi đồng loạt": tiêu đề "Chuyển đổi phân công đồng loạt (1 giao dịch)", field [], nút [Close, + Thêm nhân sự mới, Hủy, Xác nhận chuyển đổi]; ảnh screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-chuyen-doi-dong-loat.png
     - Modal "Thay PM/TL": tiêu đề "Thay thế Quản lý dự án / Trưởng nhóm kỹ thuật", field [Vai trò cần thay, Người đảm nhiệm mới, Tỷ lệ phân bổ (%), Ngày hiệu lực, Lý do thay thế], nút [Close, Increase Value, Decrease Value, Hủy, Xác nhận]; ảnh screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-thay-pm-tl.png
     - Modal "Phân công nhân sự": tiêu đề "Phân công nhân sự vào dự án", field [Nhân sự, Vai trò, Tỷ lệ phân bổ (Allocation %, 1–100), Từ ngày, Đến ngày (tùy chọn)], nút [Close, Increase Value, Decrease Value, Hủy, Phân công]; ảnh screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-phan-cong-nhan-su.png
-    - Modal "Đổi vai trò/%": tiêu đề "Đổi vai trò / Allocation — Bùi Hải Đăng", field [Vai trò mới, Tỷ lệ phân bổ mới (%), Ngày hiệu lực, Lý do thay đổi], nút [Close, Increase Value, Decrease Value, Hủy, Lưu thay đổi]; ảnh screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-doi-vai-tro.png
+- Modal/Drawer "Chuyển đổi đồng loạt": tiêu đề "Chuyển đổi phân công đồng loạt (1 giao dịch)"; field []; nút [Close, + Thêm nhân sự mới, Hủy, Xác nhận chuyển đổi]; ảnh screenshots/hrbp2/projects-ID__own__modal-chuyen-doi-dong-loat.png (đã đóng, không lưu)
+- Modal/Drawer "Thay PM/TL": tiêu đề "Thay thế Quản lý dự án / Trưởng nhóm kỹ thuật"; field [Vai trò cần thay, Người đảm nhiệm mới, Tỷ lệ phân bổ (%), Ngày hiệu lực, Lý do thay thế]; nút [Close, Increase Value, Decrease Value, Hủy, Xác nhận]; ảnh screenshots/hrbp2/projects-ID__own__modal-thay-pm-tl.png (đã đóng, không lưu)
+- Modal/Drawer "Phân công nhân sự": tiêu đề "Phân công nhân sự vào dự án"; field [Nhân sự, Vai trò, Tỷ lệ phân bổ (Allocation %, 1–100), Từ ngày, Đến ngày (tùy chọn)]; nút [Close, Increase Value, Decrease Value, Hủy, Phân công]; ảnh screenshots/hrbp2/projects-ID__own__modal-phan-cong-nhan-su.png (đã đóng, không lưu)
+- Modal/Drawer "Đổi Head": tiêu đề "Đổi BU Head phụ trách dự án"; field [BU Head phụ trách, Ngày hiệu lực, Lý do thay đổi]; nút [Close, Hủy, Xác nhận]; ảnh screenshots/hrbp2/projects-ID__own__modal-doi-head.png (đã đóng, không lưu)
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách dự án
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [hrbp2] `/mentoring/99357695-a46c-4ae3-91d0-f7808d195389` — detail — mentoring-ID__own
 - Ảnh: screenshots/hrbp2/mentoring-ID__own.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: Đỗ Hải Yến
+- Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Vị trí ·
+- Tab: Tổng quan năng lực [mặc định] / Kết quả đánh giá / Kế hoạch & mục tiêu
+- Nút: Quay lại
 - Scroll trang: không
+- Tab mặc định: Tổng quan năng lực
+  - Tab "Tổng quan năng lực": URL /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 → /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 (URL KHÔNG đổi); ảnh screenshots/hrbp2/mentoring-ID__own__tab-tong-quan-nang-luc.png
+    - Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Vị trí ·
+    - Tab: Tổng quan năng lực [mặc định] / Kết quả đánh giá / Kế hoạch & mục tiêu
+    - Nút: Quay lại
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 → /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 (URL KHÔNG đổi); ảnh screenshots/hrbp2/mentoring-ID__own__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Kỳ đánh giá Hiệu suất Tiềm năng Phân loại N
+    - Tab: Tổng quan năng lực / Kết quả đánh giá [mặc định] / Kế hoạch & mục tiêu
+    - Nút: Quay lại
+    - Bảng 1: cột [Kỳ đánh giá | Hiệu suất | Tiềm năng | Phân loại | Nhận xét tổng hợp]; 0 dòng hiển thị; cột sort=5
+    - Empty/alert/result: ant-table: Kỳ đánh giá Hiệu suất Tiềm năng Phân loại Nhận xét tổng hợp Đỗ Hải Yến chưa có kết quả đánh giá nào được công ; th-state: Đỗ Hải Yến chưa có kết quả đánh giá nào được công bố. ; anticon: 
+    - Scroll trang: không
+  - Tab "Kế hoạch & mục tiêu": URL /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 → /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 (URL KHÔNG đổi); ảnh screenshots/hrbp2/mentoring-ID__own__tab-ke-hoach-muc-tieu.png
+    - Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Kế hoạch phát triển (0) Kế hoạch phát triển
+    - Tab: Tổng quan năng lực / Kết quả đánh giá / Kế hoạch & mục tiêu [mặc định]
+    - Nút: Quay lại
+    - Bảng 1: cột [Kế hoạch phát triển | Định hướng phát triển | Hạn hoàn thành | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=4
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=4
+    - Empty/alert/result: ant-table: Kế hoạch phát triển Định hướng phát triển Hạn hoàn thành Trạng thái Thao tác Đỗ Hải Yến chưa có kế hoạch phát ; th-state: Đỗ Hải Yến chưa có kế hoạch phát triển. ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Thao tác Đỗ Hải Yến chưa có mục tiêu phát triển. ; th-state: Đỗ Hải Yến chưa có mục tiêu phát triển.
+    - Scroll trang: không
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Quay lại
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [hrbp2] `/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e` — detail — goals-ID__own
 - Ảnh: screenshots/hrbp2/goals-ID__own.png
@@ -1545,9 +2385,9 @@ Call log:
 ### [hrbp2] `/plans/6f94f307-2cca-4b8a-b619-393e54abab69` — detail — plans-ID__own
 - Ảnh: screenshots/hrbp2/plans-ID__own.png
 - Tiêu đề h1: Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động | h2: Hạng mục phát triển & Mục tiêu liên kết (1)
-- Mô tả/nội dung đầu: Danh sách IDP / Kế hoạch phát triển (IDP) / Q3 · Playwright – kiểm thử hồi quy tự động Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động Chờ nhân viên xác nhận DEV8 · Q3/2026 · DEV8-027 — Võ Nhật Vy Nhân sự
+- Mô tả/nội dung đầu: Danh sách IDP / Kế hoạch phát triển (IDP) / Q3 · Playwright – kiểm thử hồi quy tự động Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động Chờ nhân viên xác nhận DEV8 · Q3/2026 · Võ Nhật Vy Nhân sự Võ Nhật Vy
 - Nút: Danh sách IDP
-- Bảng 1: cột [Năng lực | Mức mục tiêu | Hoạt động thực hành | Tiêu chí hoàn thành | Hạn | Tiến độ | Trạng thái | Thao tác]; 1 dòng hiển thị; cột sort=6; mẫu: Playwright – kiểm thử hồi quy tự động Công nghệ /  \| Cơ bản → Đang phát triển \| Thực hành kiểm thử hồi quy \| Trong bu
+- Bảng 1: cột [Năng lực | Mức mục tiêu | Hoạt động thực hành | Hạn | Tiến độ | Trạng thái | Thao tác]; 1 dòng hiển thị; cột sort=5; mẫu: Playwright – kiểm thử hồi quy tự động Công nghệ /  \| Cơ bản → Đang phát triển \| Thực hành kiểm thử hồi quy \| 25/11/20
 - Scroll trang: không
 - Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách IDP
 - Click-through: {"via":"click-first-row","href":null,"to":"/plans/6f94f307-2cca-4b8a-b619-393e54abab69","modalOrDrawer":false}
@@ -1565,21 +2405,58 @@ Call log:
 - Mô tả/nội dung đầu: 
 - Scroll trang: không
 - Lỗi: console: Failed to load resource: the server responded with a status of 403 (Forbidden) || API lỗi: 403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3
-- (sau tương tác) Lỗi: console: Failed to load resource: the server responded with a status of 403 (Forbidden) || API lỗi: 403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Về trang tổng quan
 
 ### [hrbp2] `/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review` — detail-xscope — results-ID-review__pool
 - Ảnh: screenshots/hrbp2/results-ID-review__pool.png
-- Tiêu đề h1: Chi tiết kết quả đánh giá
-- Mô tả/nội dung đầu: Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt
-- Nút: Danh sách tổng hợp
-- Scroll trang: không
-- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách tổng hợp
-- Click-through: {"via":"first-content-link","href":"/","to":"/"}
+- Tiêu đề h1: Chi tiết kết quả đánh giá | h2: Nguyễn Đức Anh (DEV8-005)
+- Mô tả/nội dung đầu: Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt ĐA Nguyễn Đức Anh (DEV8-005) Quản lý dự án · Senior · Phân bổ hiện tại: 100% (1 dự án) Mở toàn màn 
+- Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (3) / Phát triển cá nhân (3) / Dự án & Mentoring (8)
+- Nút: Danh sách tổng hợp / Xem điểm chi tiết từng tiêu chí (5 tiêu chí) / Xem điểm chi tiết từng tiêu chí (4 tiêu chí)
+- Bộ lọc/điều khiển: select ""=DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)
+- Bảng 1: cột [Dự án | Vai trò | Giai đoạn | Allocation | Ngày quy đổi | PM | TL | BU Head | Điểm Segment | Độ phủ hợp lệ]; 1 dòng hiển thị; cột sort=8; mẫu: ERP Portal \| Quản lý dự án \| 01/07/2026 → 30/09/2026 (92d) \| 100% \| 92.00 \| — \| — \| 3.80 \| 3.80 \| 100%
+- Scroll trang: không (content có scroll nội bộ)
+- Tab mặc định: Kết quả đánh giá
+  - Tab "Thông tin nhân viên": URL /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review → /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review (URL KHÔNG đổi); ảnh screenshots/hrbp2/results-ID-review__pool__tab-thong-tin-nhan-vien.png
+    - Mô tả/nội dung đầu: Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt ĐA Nguyễn Đức Anh (DEV8-005) Quản lý dự án · Senior · Phân bổ hiện tại: 100% (1 dự án) Mở toàn màn 
+    - Tab: Thông tin nhân viên [mặc định] / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (3) / Dự án & Mentoring (8)
+    - Nút: Danh sách tổng hợp
+    - Scroll trang: không (content có scroll nội bộ)
+  - Tab "Kết quả đánh giá": URL /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review → /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review (URL KHÔNG đổi); ảnh screenshots/hrbp2/results-ID-review__pool__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt ĐA Nguyễn Đức Anh (DEV8-005) Quản lý dự án · Senior · Phân bổ hiện tại: 100% (1 dự án) Mở toàn màn 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (3) / Phát triển cá nhân (3) / Dự án & Mentoring (8)
+    - Nút: Danh sách tổng hợp / Xem điểm chi tiết từng tiêu chí (5 tiêu chí) / Xem điểm chi tiết từng tiêu chí (4 tiêu chí)
+    - Bộ lọc/điều khiển: select ""=DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)
+    - Bảng 1: cột [Dự án | Vai trò | Giai đoạn | Allocation | Ngày quy đổi | PM | TL | BU Head | Điểm Segment | Độ phủ hợp lệ]; 1 dòng hiển thị; cột sort=8; mẫu: ERP Portal \| Quản lý dự án \| 01/07/2026 → 30/09/2026 (92d) \| 100% \| 92.00 \| — \| — \| 3.80 \| 3.80 \| 100%
+    - Scroll trang: không (content có scroll nội bộ)
+    - Nút "Xem điểm chi tiết từng tiêu chí (5 tiêu chí)": không mở gì
+    - Nút "Xem điểm chi tiết từng tiêu chí (4 tiêu chí)": không mở gì
+  - Tab "Lịch sử năng lực (3)": URL /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review → /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review (URL KHÔNG đổi); ảnh screenshots/hrbp2/results-ID-review__pool__tab-lich-su-nang-luc-3.png
+    - Mô tả/nội dung đầu: Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt ĐA Nguyễn Đức Anh (DEV8-005) Quản lý dự án · Senior · Phân bổ hiện tại: 100% (1 dự án) Mở toàn màn 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) [mặc định] / Phát triển cá nhân (3) / Dự án & Mentoring (8)
+    - Nút: Danh sách tổng hợp
+    - Bảng 1: cột [Kỳ đánh giá | Hiệu suất | Tiềm năng | Phân loại 9-Box | Nhận xét tổng hợp]; 3 dòng hiển thị; cột sort=5; mẫu: DEV8 · Q3/2026 \| 3.80 \| 4.10 \| Ô 9 · Ngôi sao kế cận \| Nguyễn Đức Anh · Q3 · kế hoạch khóa sổ ERP. Trong 
+    - Scroll trang: không
+  - Tab "Phát triển cá nhân (3)": URL /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review → /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review (URL KHÔNG đổi); ảnh screenshots/hrbp2/results-ID-review__pool__tab-phat-trien-ca-nhan-3.png
+    - Mô tả/nội dung đầu: Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt ĐA Nguyễn Đức Anh (DEV8-005) Quản lý dự án · Senior · Phân bổ hiện tại: 100% (1 dự án) Mở toàn màn 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (3) [mặc định] / Dự án & Mentoring (8)
+    - Nút: Danh sách tổng hợp
+    - Bảng 1: cột [Kế hoạch | Kỳ đánh giá | Mentor | Tiến độ mục tiêu | Trạng thái]; 2 dòng hiển thị; cột sort=3; mẫu: Q3 · Quản lý rủi ro & kế hoạch cắt chuyển (cutover \| DEV8 · Q3/2026 \| Huỳnh Quốc Huy \| 100% \| Hoàn thành
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái]; 1 dòng hiển thị; cột sort=3; mẫu: Quản lý rủi ro & kế hoạch cắt chuyển (cutover) Hoạ \| 20/12/2026 \| 100% \| Hoàn thành
+    - Scroll trang: không
+  - Tab "Dự án & Mentoring (8)": URL /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review → /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review (URL KHÔNG đổi); ảnh screenshots/hrbp2/results-ID-review__pool__tab-du-an-mentoring-8.png
+    - Mô tả/nội dung đầu: Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt ĐA Nguyễn Đức Anh (DEV8-005) Quản lý dự án · Senior · Phân bổ hiện tại: 100% (1 dự án) Mở toàn màn 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (3) / Dự án & Mentoring (8) [mặc định]
+    - Nút: Danh sách tổng hợp
+    - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 2 dòng hiển thị; cột sort=5; mẫu: Manufacturing Dashboard \| Thành viên \| 100% \| 01/10/2026 \| Hiện tại \| Đang tham gia
+    - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 6 dòng hiển thị; cột sort=4; mẫu: Là Mentor của Hoàng Minh Tâm \| 15/06/2026 \| Hiện tại \| Chuẩn bị walkthrough cho phần việc đầu tiên phụ tr \| Đang hiệ
+    - Scroll trang: không (content có scroll nội bộ)
 
 ### [hrbp2] `/khong-ton-tai` — catchall — unknown-route-catchall
 - Ảnh: screenshots/hrbp2/unknown-route-catchall.png | redirect tới /
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: Tổng quan | h2: Quy trình kỳ đánh giá DEV8 · Q4/2026; Phân bổ nhân sự theo dự án; Tình trạng Mentoring; Công việc cần xử lý
+- Mô tả/nội dung đầu: Tổng quan Điều phối nhân sự và vận hành các quy trình đánh giá trong BU. DEV8 · Q4/2026 Tổng nhân sự 58 Dự án đang hoạt động 6 Mentor 15 Mentee 48 Quy trình kỳ đánh giá DEV8 · Q4/2026 01/10/2026 – 31/12/2026 Bản nháp 1 C
+- Bộ lọc/điều khiển: select ""=DEV8 · Q4/2026
 - Scroll trang: không
 
 ## Đối chiếu API GET (hrbp2)
@@ -6538,30 +7415,30 @@ Call log:
 | `/audit-logs` (audit-logs) | 403 ForbiddenPage |  |  |  |  |
 | `/projects` (projects) | mở được | Dự án của tôi |  |  |  |
 | `/mentoring` (mentoring) | mở được | Hướng dẫn nhân sự |  |  | 404 GET /api/v1/mentor-assignments/my-mentees |
-| `/goals` (goals) | LỖI SCRIPT | Mục tiêu phát triển | 2 |  |  |
+| `/goals` (goals) | mở được | Mục tiêu phát triển | 2 |  |  |
 | `/cycles` (cycles) | 403 ForbiddenPage |  |  |  |  |
 | `/tasks` (tasks) | mở được | Nhiệm vụ đánh giá | 2 |  |  |
-| `/my/results` (my-results) | mở được |  |  |  |  |
+| `/my/results` (my-results) | mở được | GP Lý Gia Phúc (DEV8-015) | 5 |  |  |
 | `/plans` (plans) | mở được | Kế hoạch phát triển cá nhân (IDP) | 2 |  |  |
 | `/my/history` (my-history) | mở được | GP Lý Gia Phúc (DEV8-015) | 5 |  |  |
 | `/reports` (reports) | 403 ForbiddenPage |  |  |  |  |
-| `/employees/cac848a6-2145-405b-9279-5c91e87da519` (employees-ID__self) | mở được |  |  |  |  |
-| `/employees/77cfe37c-b044-47d7-b489-03cb715e79b4` (employees-ID__other) | 403 ForbiddenPage |  |  |  | 403 GET /api/v1/employees/:id/tracking |
+| `/employees/cac848a6-2145-405b-9279-5c91e87da519` (employees-ID__self) | mở được | GP Lý Gia Phúc (DEV8-015) | 5 |  |  |
+| `/employees/77cfe37c-b044-47d7-b489-03cb715e79b4` (employees-ID__other) | mở được |  |  |  | 403 GET /api/v1/employees/:id/tracking |
 | `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup` (cycles-q3-setup) | 403 ForbiddenPage |  |  |  |  |
 | `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress` (cycles-q3-progress) | 403 ForbiddenPage |  |  |  |  |
 | `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results` (cycles-q3-results) | 403 ForbiddenPage |  |  |  |  |
 | `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box` (cycles-q3-nine-box) | 403 ForbiddenPage |  |  |  |  |
 | `/projects/9d938019-655e-465e-acb2-9867d14ddc45` (projects-ID__own) | mở được | DEV8-MFG — Manufacturing Dashboard | 2 |  |  |
-| `/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01` (projects-ID__pool) | LỖI SCRIPT |  |  |  |  |
-| `/mentoring/99357695-a46c-4ae3-91d0-f7808d195389` (mentoring-ID__own) | LỖI SCRIPT |  |  |  |  |
-| `/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e` (goals-ID__pool) | LỖI SCRIPT |  |  |  |  |
-| `/plans/6f94f307-2cca-4b8a-b619-393e54abab69` (plans-ID__own) | LỖI SCRIPT |  |  |  |  |
-| `/tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d` (tasks-ID__own) | mở được |  |  |  |  |
-| `/tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d` (tasks-participant-ID__own) | mở được |  |  |  |  |
-| `/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712` (tasks-ID__pool) | mở được |  |  |  |  |
-| `/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3` (tasks-participant-ID__pool) | mở được |  |  |  |  |
+| `/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01` (projects-ID__pool) | mở được |  |  |  | 403 GET /api/v1/projects/:id |
+| `/mentoring/99357695-a46c-4ae3-91d0-f7808d195389` (mentoring-ID__own) | mở được | Đỗ Hải Yến | 4 |  |  |
+| `/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e` (goals-ID__pool) | mở được |  |  |  | 403 GET /api/v1/goals/:id |
+| `/plans/6f94f307-2cca-4b8a-b619-393e54abab69` (plans-ID__own) | mở được | Kế hoạch phát triển: Q3 · Playwright – k |  |  |  |
+| `/tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d` (tasks-ID__own) | mở được | Đánh giá nhân sự — Lý Gia Phúc (DEV8-015 | 1 |  |  |
+| `/tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d` (tasks-participant-ID__own) | mở được | Đánh giá nhân sự — Lý Gia Phúc (DEV8-015 | 1 |  |  |
+| `/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712` (tasks-ID__pool) | 403 ForbiddenPage |  |  |  | 403 GET /api/v1/assessment-tasks/:id |
+| `/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3` (tasks-participant-ID__pool) | mở được |  |  |  | 403 GET /api/v1/assessment-tasks/by-participant/:id |
 | `/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review` (results-ID-review__pool) | 403 ForbiddenPage |  |  |  |  |
-| `/khong-ton-tai` (unknown-route-catchall) | redirect → / |  |  | / |  |
+| `/khong-ton-tai` (unknown-route-catchall) | redirect → / | Xin chào, Lý Gia Phúc |  | / |  |
 
 ## Chi tiết route (giaphuc)
 
@@ -6594,7 +7471,7 @@ Call log:
 - Mô tả/nội dung đầu: / Dự án / Dự án của tôi Dự án của tôi Các dự án bạn đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL). Trạng thái Tất cả Loại dự án Tất cả Đặt lại Dự án Quản lý (PM) Trưởng nhóm (TL) Nhân sự Bắt đầu Kết
 - Nút: Đặt lại(disabled)
 - Bộ lọc/điều khiển: ô "Tìm theo tên dự án..."; select ""=Tất cả; select ""=Tất cả; select ""=20
-- Bảng 1: cột [Dự án | Quản lý (PM) | Trưởng nhóm (TL) | Nhân sự | Bắt đầu | Kết thúc | Trạng thái | Thao tác]; 1 dòng hiển thị; cột sort=7; mẫu: Manufacturing Dashboard Khách hàng \| Đỗ Quỳnh Trang \| Lý Gia Phúc \| 11 \| 13/04/2026 \| — \| Đang thực hiện \| Xem ch
+- Bảng 1: cột [Dự án | Quản lý (PM) | Trưởng nhóm (TL) | Nhân sự | Bắt đầu | Kết thúc | Trạng thái | Thao tác]; 1 dòng hiển thị; cột sort=7; mẫu: Manufacturing Dashboard Khách hàng \| Đỗ Quỳnh Trang \| Lý Gia Phúc \| 11 \| 13/04/2026 \| — \| Đang thực hiện \| 
 - Phân trang: 1
 - Scroll trang: không
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
@@ -6618,10 +7495,48 @@ Call log:
 - (sau tương tác) Lỗi: console: Failed to load resource: the server responded with a status of 404 (Not Found) || API lỗi: 404 GET /api/v1/mentor-assignments/my-mentees
 
 ### [giaphuc] `/goals` — static — goals
-- KHÔNG duyệt được: page.goto: Timeout 8000ms exceeded.
+- Ảnh: screenshots/giaphuc/goals.png
+- Tiêu đề h1: Mục tiêu phát triển
+- Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năn
+- Tab: Mục tiêu của tôi (0) [mặc định] / Mục tiêu được giao (0)
+- Nút: Tạo mục tiêu / Đặt lại(disabled)
+- Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [# | Mục tiêu phát triển | Năng lực | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=5
+- Phân trang: 1
+- Empty/alert/result: ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào ; th-state: Bạn chưa có mục tiêu phát triển nào. Chọn "Tạo mục tiêu" để thiết lập mục tiêu đầu tiên. ; anticon: 
+- Scroll trang: không
+- Tab mặc định: Mục tiêu của tôi (0)
+  - Tab "Mục tiêu của tôi (0)": URL /goals → /goals (URL KHÔNG đổi); ảnh screenshots/giaphuc/goals__tab-muc-tieu-cua-toi-0.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
+    - Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năn
+    - Tab: Mục tiêu của tôi (0) [mặc định] / Mục tiêu được giao (0)
+    - Nút: Tạo mục tiêu / Đặt lại
+    - Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."=an; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [# | Mục tiêu phát triển | Năng lực | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=5
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào ; th-state: Bạn chưa có mục tiêu phát triển nào. Chọn "Tạo mục tiêu" để thiết lập mục tiêu đầu tiên. ; anticon: 
+    - Scroll trang: không
+    - Modal "Tạo mục tiêu": tiêu đề "Tạo mục tiêu phát triển (Nháp)", field [Nhân sự sở hữu mục tiêu, Loại năng lực, Năng lực cần phát triển, Mức hiện tại, Mức mục tiêu, Hoạt động thực hành, Mô tả chi tiết, Tiêu chí hoàn thành, Ngày bắt đầu, Hạn hoàn thành], nút [Close, Hủy, Tạo mục tiêu]; ảnh screenshots/giaphuc/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png
+    - Nút "Đặt lại": không mở gì
+  - Tab "Mục tiêu được giao (0)": URL /goals → /goals?tab=assigned; ảnh screenshots/giaphuc/goals__tab-muc-tieu-duoc-giao-0.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
+    - Mô tả/nội dung đầu: / Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năn
+    - Tab: Mục tiêu của tôi (0) / Mục tiêu được giao (0) [mặc định]
+    - Nút: Tạo mục tiêu / Đặt lại(disabled)
+    - Bộ lọc/điều khiển: ô "Tìm theo tên mục tiêu, năng lực..."; select ""=Tất cả; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [# | Nhân sự | Mục tiêu phát triển | Năng lực | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=6
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: # Nhân sự Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Chưa có mục tiêu nào được g ; th-state: Chưa có mục tiêu nào được giao cho nhân sự bạn phụ trách. ; anticon: 
+    - Scroll trang: không
+    - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
+    - Modal "Tạo mục tiêu": tiêu đề "Tạo mục tiêu phát triển (Nháp)", field [Nhân sự sở hữu mục tiêu, Loại năng lực, Năng lực cần phát triển, Mức hiện tại, Mức mục tiêu, Hoạt động thực hành, Mô tả chi tiết, Tiêu chí hoàn thành, Ngày bắt đầu, Hạn hoàn thành], nút [Close, Hủy, Tạo mục tiêu]; ảnh screenshots/giaphuc/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png
+    - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
-[2m  - navigating to "http://localhost:5271/goals", waiting until "load"[22m
-
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Modal/Drawer "Tạo mục tiêu": tiêu đề "Tạo mục tiêu phát triển (Nháp)"; field [Nhân sự sở hữu mục tiêu, Loại năng lực, Năng lực cần phát triển, Mức hiện tại, Mức mục tiêu, Hoạt động thực hành, Mô tả chi tiết, Tiêu chí hoàn thành, Ngày bắt đầu, Hạn hoàn thành]; nút [Close, Hủy, Tạo mục tiêu]; ảnh screenshots/giaphuc/goals__modal-tao-muc-tieu.png (đã đóng, không lưu)
+- Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content button, .th-workspa
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
+- (sau tương tác) Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 
 ### [giaphuc] `/cycles` — static — cycles
 - Ảnh: screenshots/giaphuc/cycles.png
@@ -6630,73 +7545,122 @@ Call log:
 ### [giaphuc] `/tasks` — static — tasks
 - Ảnh: screenshots/giaphuc/tasks.png
 - Tiêu đề h1: Nhiệm vụ đánh giá
-- Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại
-- Tab: Nhân sự cần đánh giá (0) [mặc định] / Tự đánh giá (0)
-- Nút: Đặt lại(disabled)
-- Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."; select ""=2026; select ""=Q4; select ""=Tất cả; select ""=Tất cả
-- Empty/alert/result: th-state-loading: 
+- Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả T
+- Tab: Nhân sự cần đánh giá (6) [mặc định] / Tự đánh giá (1)
+- Nút: Đặt lại(disabled) / Xem chi tiết
+- Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."; select ""=2026; select ""=Q3; select ""=Tất cả; select ""=Tất cả; select ""=20
+- Bảng 1: cột [Nhân sự | Vai trò đánh giá của bạn | Dự án | Tiến độ | Trạng thái | Thao tác]; 6 dòng hiển thị; cột sort=2; mẫu: NV Võ Nhật Vy Junior \| Mentor \| — \| 100% 1/1 phiếu đã nộp \| Đã hoàn thành \| 
+- Phân trang: 1
 - Scroll trang: không
-- Tab mặc định: Nhân sự cần đánh giá (0)
-  - Tab "Nhân sự cần đánh giá (0)": URL /tasks?q=an → /tasks?q=an (URL KHÔNG đổi); ảnh screenshots/giaphuc/tasks__tab-nhan-su-can-danh-gia-0.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
-    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại
-    - Tab: Nhân sự cần đánh giá (0) [mặc định] / Tự đánh giá (0)
-    - Nút: Đặt lại
-    - Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."=an; select ""=2026; select ""=Q4; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+- Tab mặc định: Nhân sự cần đánh giá (6)
+  - Tab "Nhân sự cần đánh giá (6)": URL /tasks?q=an → /tasks?q=an (URL KHÔNG đổi); ảnh screenshots/giaphuc/tasks__tab-nhan-su-can-danh-gia-6.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
+    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả T
+    - Tab: Nhân sự cần đánh giá (6) [mặc định] / Tự đánh giá (1)
+    - Nút: Đặt lại / Xem chi tiết
+    - Bộ lọc/điều khiển: ô "Tìm theo tên nhân sự..."=an; select ""=2026; select ""=Q3; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Vai trò đánh giá của bạn | Dự án | Tiến độ | Trạng thái | Thao tác]; 1 dòng hiển thị; cột sort=2; mẫu: TT Dương Thanh Trúc Junior \| Mentor \| — \| 100% 1/1 phiếu đã nộp \| Đã hoàn thành \| 
+    - Phân trang: 1
     - Scroll trang: không
     - Nút "Đặt lại": /tasks
-  - Tab "Tự đánh giá (0)": URL /tasks?q=an → /tasks?q=an&tab=self; ảnh screenshots/giaphuc/tasks__tab-tu-danh-gia-0.png; ô tìm sau khi gõ "an" ở tab đầu = []
-    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4
-    - Tab: Nhân sự cần đánh giá (0) / Tự đánh giá (0) [mặc định]
-    - Bộ lọc/điều khiển: select ""=2026; select ""=Q4
-    - Empty/alert/result: th-state-loading: 
+  - Tab "Tự đánh giá (1)": URL /tasks?q=an → /tasks?q=an&tab=self; ảnh screenshots/giaphuc/tasks__tab-tu-danh-gia-1.png; ô tìm sau khi gõ "an" ở tab đầu = []
+    - Mô tả/nội dung đầu: / Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Kỳ đánh giá Hạn nộp Đã nộ
+    - Tab: Nhân sự cần đánh giá (6) / Tự đánh giá (1) [mặc định]
+    - Nút: Xem phiếu
+    - Bộ lọc/điều khiển: select ""=2026; select ""=Q3; select ""=20
+    - Bảng 1: cột [Kỳ đánh giá | Hạn nộp | Đã nộp lúc | Trạng thái | Thao tác]; 1 dòng hiển thị; cột sort=0; mẫu: Q3/2026 \| 12/10/2026 \| — \| Đã nộp \| 
+    - Phân trang: 1
     - Scroll trang: không
     - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
-- Click-through: {"via":"first-content-link","href":"/","to":"/"}
+- Click-through: {"via":"click-first-row","href":null,"to":"/tasks","modalOrDrawer":false}
 
 ### [giaphuc] `/my/results` — static — my-results
 - Ảnh: screenshots/giaphuc/my-results.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: GP Lý Gia Phúc (DEV8-015)
+- Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+- Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+- Nút: Tổng quan
+- Bộ lọc/điều khiển: select ""=DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)
+- Bảng 1: cột [Dự án | Vai trò | Giai đoạn | Allocation | Ngày quy đổi | Độ phủ hợp lệ]; 1 dòng hiển thị; cột sort=4; mẫu: Manufacturing Dashboard \| Trưởng nhóm kỹ thuật \| 01/07/2026 → 30/09/2026 (92d) \| 100% \| 92.00 \| 100%
+- Scroll trang: không (content có scroll nội bộ)
+- Tab mặc định: Kết quả đánh giá
+  - Tab "Thông tin nhân viên": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/giaphuc/my-results__tab-thong-tin-nhan-vien.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên [mặc định] / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/giaphuc/my-results__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Bộ lọc/điều khiển: select ""=DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)
+    - Bảng 1: cột [Dự án | Vai trò | Giai đoạn | Allocation | Ngày quy đổi | Độ phủ hợp lệ]; 1 dòng hiển thị; cột sort=4; mẫu: Manufacturing Dashboard \| Trưởng nhóm kỹ thuật \| 01/07/2026 → 30/09/2026 (92d) \| 100% \| 92.00 \| 100%
+    - Scroll trang: không (content có scroll nội bộ)
+  - Tab "Lịch sử năng lực (3)": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/giaphuc/my-results__tab-lich-su-nang-luc-3.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) [mặc định] / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Bảng 1: cột [Kỳ đánh giá | Hiệu suất | Tiềm năng | Phân loại 9-Box | Nhận xét tổng hợp]; 3 dòng hiển thị; cột sort=5; mẫu: DEV8 · Q3/2026 \| 3.00 \| 2.90 \| Ô 5 · Nhân sự nòng cốt \| Lý Gia Phúc · Q3 · xử lý lỗi tích hợp. Trong kỳ, đ
+    - Scroll trang: không
+  - Tab "Phát triển cá nhân (0)": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/giaphuc/my-results__tab-phat-trien-ca-nhan-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (0) [mặc định] / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Bảng 1: cột [Kế hoạch | Kỳ đánh giá | Mentor | Tiến độ mục tiêu | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Empty/alert/result: ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. ID ; th-state: Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa c ; th-state: Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhâ
+    - Scroll trang: không
+  - Tab "Dự án & Mentoring (5)": URL /my/results → /my/results (URL KHÔNG đổi); ảnh screenshots/giaphuc/my-results__tab-du-an-mentoring-5.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5) [mặc định]
+    - Nút: Tổng quan
+    - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 1 dòng hiển thị; cột sort=5; mẫu: Manufacturing Dashboard \| Trưởng nhóm kỹ thuật \| 100% \| 13/04/2026 \| Hiện tại \| Đang tham gia
+    - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 4 dòng hiển thị; cột sort=4; mẫu: Là Mentor của Đỗ Hải Yến \| 07/12/2026 \| Hiện tại \| Chuẩn bị walkthrough cho phần việc đầu tiên phụ tr \| Đang hiệu lự
+    - Scroll trang: không
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Tổng quan
+- Click-through: {"via":"click-first-row","href":null,"to":"/my/results","modalOrDrawer":false}
 
 ### [giaphuc] `/plans` — static — plans
 - Ảnh: screenshots/giaphuc/plans.png
 - Tiêu đề h1: Kế hoạch phát triển cá nhân (IDP)
-- Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ 
+- Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (0) Kế 
 - Tab: Kế hoạch của nhân sự (0) [mặc định] / Kế hoạch của tôi (0)
-- Nút: Bộ lọc nâng cao / Đặt lại(disabled)
+- Nút: Tạo IDP từ kết quả đã công bố / Bộ lọc nâng cao / Đặt lại(disabled)
 - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."; select ""=2026; select ""=Tất cả; select ""=Tất cả
 - Empty/alert/result: th-state-loading: 
 - Scroll trang: không
 - Tab mặc định: Kế hoạch của nhân sự (0)
   - Tab "Kế hoạch của nhân sự (0)": URL /plans → /plans (URL KHÔNG đổi); ảnh screenshots/giaphuc/plans__tab-ke-hoach-cua-nhan-su-0.png; ô tìm sau khi gõ "an" ở tab đầu = ["an"]
-    - Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ 
+    - Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (0) Kế 
     - Tab: Kế hoạch của nhân sự (0) [mặc định] / Kế hoạch của tôi (0)
-    - Nút: Bộ lọc nâng cao / Đặt lại
-    - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."=an; select ""=2026; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Nút: Tạo IDP từ kết quả đã công bố / Bộ lọc nâng cao / Đặt lại
+    - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."=an; select ""=2026; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Nhân sự | Kế hoạch phát triển | Tiến độ | Hạn hoàn thành | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=5
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: Nhân sự Kế hoạch phát triển Tiến độ Hạn hoàn thành Trạng thái Thao tác Chưa có kế hoạch phát triển nào của nh ; th-state: Chưa có kế hoạch phát triển nào của nhân sự bạn phụ trách. ; anticon: 
     - Scroll trang: không
     - Nút "Đặt lại": không mở gì
   - Tab "Kế hoạch của tôi (0)": URL /plans → /plans?tab=mine; ảnh screenshots/giaphuc/plans__tab-ke-hoach-cua-toi-0.png; ô tìm sau khi gõ "an" ở tab đầu = [""]
-    - Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ 
-    - Tab: Kế hoạch của nhân sự (0) / Kế hoạch của tôi (0) [mặc định]
-    - Nút: Bộ lọc nâng cao / Đặt lại(disabled)
-    - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."; select ""=2026; select ""=Tất cả; select ""=Tất cả
-    - Empty/alert/result: th-state-loading: 
+    - Mô tả/nội dung đầu: / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (1) Kế 
+    - Tab: Kế hoạch của nhân sự (1) / Kế hoạch của tôi (0) [mặc định]
+    - Nút: Tạo IDP từ kết quả đã công bố / Bộ lọc nâng cao / Đặt lại(disabled)
+    - Bộ lọc/điều khiển: ô "Tìm theo kế hoạch, nhân sự, Mentor..."; select ""=2026; select ""=Tất cả; select ""=Tất cả; select ""=20
+    - Bảng 1: cột [Kế hoạch phát triển | Mentor | Tiến độ | Hạn hoàn thành | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=5
+    - Phân trang: 1
+    - Empty/alert/result: ant-table: Kế hoạch phát triển Mentor Tiến độ Hạn hoàn thành Trạng thái Thao tác Bạn chưa có kế hoạch phát triển cá nhân ; th-state: Bạn chưa có kế hoạch phát triển cá nhân nào. Mentor sẽ lập IDP cho bạn sau khi kết quả đánh giá được công bố. ; anticon: 
     - Scroll trang: không
     - Lỗi: console: Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for
     - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
+    - Sub-tab "Kế hoạch của nhân sự (1)": URL /plans?tab=team; ảnh screenshots/giaphuc/plans__tab-ke-hoach-cua-toi-0__ke-hoach-cua-nhan-su-1.png; / Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi
 - Nút "Đặt lại": locator.click: Timeout 3000ms exceeded.
 Call log:
 [2m  - waiting for locator('.th-workspace-content button, .th-workspa
 - Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Tạo IDP từ kết quả đã công bố / Bộ lọc nâng cao
-- Click-through: {"via":"link-in-first-row","href":"/plans/6f94f307-2cca-4b8a-b619-393e54abab69","to":"/plans/6f94f307-2cca-4b8a-b619-393e54abab69","modalOrDrawer":false}
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [giaphuc] `/my/history` — static — my-history
 - Ảnh: screenshots/giaphuc/my-history.png
@@ -6740,6 +7704,8 @@ Call log:
     - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 1 dòng hiển thị; cột sort=5; mẫu: Manufacturing Dashboard \| Trưởng nhóm kỹ thuật \| 100% \| 13/04/2026 \| Hiện tại \| Đang tham gia
     - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 4 dòng hiển thị; cột sort=4; mẫu: Là Mentor của Đỗ Hải Yến \| 07/12/2026 \| Hiện tại \| Chuẩn bị walkthrough cho phần việc đầu tiên phụ tr \| Đang hiệu lự
     - Scroll trang: không
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Tổng quan
+- Click-through: {"via":"click-first-row","href":null,"to":"/my/history","modalOrDrawer":false}
 
 ### [giaphuc] `/reports` — static — reports
 - Ảnh: screenshots/giaphuc/reports.png
@@ -6747,14 +7713,57 @@ Call log:
 
 ### [giaphuc] `/employees/cac848a6-2145-405b-9279-5c91e87da519` — detail — employees-ID__self
 - Ảnh: screenshots/giaphuc/employees-ID__self.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Tiêu đề h1: GP Lý Gia Phúc (DEV8-015)
+- Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+- Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+- Nút: Tổng quan
+- Bộ lọc/điều khiển: select ""=DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)
+- Bảng 1: cột [Dự án | Vai trò | Giai đoạn | Allocation | Ngày quy đổi | Độ phủ hợp lệ]; 1 dòng hiển thị; cột sort=4; mẫu: Manufacturing Dashboard \| Trưởng nhóm kỹ thuật \| 01/07/2026 → 30/09/2026 (92d) \| 100% \| 92.00 \| 100%
+- Scroll trang: không (content có scroll nội bộ)
+- Tab mặc định: Kết quả đánh giá
+  - Tab "Thông tin nhân viên": URL /employees/cac848a6-2145-405b-9279-5c91e87da519 → /employees/cac848a6-2145-405b-9279-5c91e87da519 (URL KHÔNG đổi); ảnh screenshots/giaphuc/employees-ID__self__tab-thong-tin-nhan-vien.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên [mặc định] / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /employees/cac848a6-2145-405b-9279-5c91e87da519 → /employees/cac848a6-2145-405b-9279-5c91e87da519 (URL KHÔNG đổi); ảnh screenshots/giaphuc/employees-ID__self__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá [mặc định] / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Bộ lọc/điều khiển: select ""=DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)
+    - Bảng 1: cột [Dự án | Vai trò | Giai đoạn | Allocation | Ngày quy đổi | Độ phủ hợp lệ]; 1 dòng hiển thị; cột sort=4; mẫu: Manufacturing Dashboard \| Trưởng nhóm kỹ thuật \| 01/07/2026 → 30/09/2026 (92d) \| 100% \| 92.00 \| 100%
+    - Scroll trang: không (content có scroll nội bộ)
+  - Tab "Lịch sử năng lực (3)": URL /employees/cac848a6-2145-405b-9279-5c91e87da519 → /employees/cac848a6-2145-405b-9279-5c91e87da519 (URL KHÔNG đổi); ảnh screenshots/giaphuc/employees-ID__self__tab-lich-su-nang-luc-3.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) [mặc định] / Phát triển cá nhân (0) / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Bảng 1: cột [Kỳ đánh giá | Hiệu suất | Tiềm năng | Phân loại 9-Box | Nhận xét tổng hợp]; 3 dòng hiển thị; cột sort=5; mẫu: DEV8 · Q3/2026 \| 3.00 \| 2.90 \| Ô 5 · Nhân sự nòng cốt \| Lý Gia Phúc · Q3 · xử lý lỗi tích hợp. Trong kỳ, đ
+    - Scroll trang: không
+  - Tab "Phát triển cá nhân (0)": URL /employees/cac848a6-2145-405b-9279-5c91e87da519 → /employees/cac848a6-2145-405b-9279-5c91e87da519 (URL KHÔNG đổi); ảnh screenshots/giaphuc/employees-ID__self__tab-phat-trien-ca-nhan-0.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (0) [mặc định] / Dự án & Mentoring (5)
+    - Nút: Tổng quan
+    - Bảng 1: cột [Kế hoạch | Kỳ đánh giá | Mentor | Tiến độ mục tiêu | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái]; 0 dòng hiển thị; cột sort=3
+    - Empty/alert/result: ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. ID ; th-state: Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa c ; th-state: Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhâ
+    - Scroll trang: không
+  - Tab "Dự án & Mentoring (5)": URL /employees/cac848a6-2145-405b-9279-5c91e87da519 → /employees/cac848a6-2145-405b-9279-5c91e87da519 (URL KHÔNG đổi); ảnh screenshots/giaphuc/employees-ID__self__tab-du-an-mentoring-5.png
+    - Mô tả/nội dung đầu: Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) 
+    - Tab: Thông tin nhân viên / Kết quả đánh giá / Lịch sử năng lực (3) / Phát triển cá nhân (0) / Dự án & Mentoring (5) [mặc định]
+    - Nút: Tổng quan
+    - Bảng 1: cột [Dự án | Vai trò | Allocation | Từ ngày | Đến ngày | Hiệu lực]; 1 dòng hiển thị; cột sort=5; mẫu: Manufacturing Dashboard \| Trưởng nhóm kỹ thuật \| 100% \| 13/04/2026 \| Hiện tại \| Đang tham gia
+    - Bảng 2: cột [Quan hệ | Từ ngày | Đến ngày | Lý do | Trạng thái]; 4 dòng hiển thị; cột sort=4; mẫu: Là Mentor của Đỗ Hải Yến \| 07/12/2026 \| Hiện tại \| Chuẩn bị walkthrough cho phần việc đầu tiên phụ tr \| Đang hiệu lự
+    - Scroll trang: không
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Tổng quan
+- Click-through: {"via":"click-first-row","href":null,"to":"/employees/cac848a6-2145-405b-9279-5c91e87da519","modalOrDrawer":false}
 
 ### [giaphuc] `/employees/77cfe37c-b044-47d7-b489-03cb715e79b4` — detail-xscope — employees-ID__other
 - Ảnh: screenshots/giaphuc/employees-ID__other.png
-- Hiển thị: ForbiddenPage (403)
+- Tiêu đề h1: (trống)
+- Mô tả/nội dung đầu: 
+- Scroll trang: không
 - Lỗi: console: Failed to load resource: the server responded with a status of 403 (Forbidden) || API lỗi: 403 GET /api/v1/employees/77cfe37c-b044-47d7-b489-03cb715e79b4/tracking
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Về trang tổng quan
 
 ### [giaphuc] `/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup` — detail — cycles-q3-setup
 - Ảnh: screenshots/giaphuc/cycles-q3-setup.png
@@ -6795,52 +7804,114 @@ Call log:
 - Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [giaphuc] `/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01` — detail-xscope — projects-ID__pool
-- KHÔNG duyệt được: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01", waiting until "domcontentloaded"[22m
-
+- Ảnh: screenshots/giaphuc/projects-ID__pool.png
+- Tiêu đề h1: (trống)
+- Mô tả/nội dung đầu: 
+- Scroll trang: không
+- Lỗi: console: Failed to load resource: the server responded with a status of 403 (Forbidden) || API lỗi: 403 GET /api/v1/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Về trang tổng quan
 
 ### [giaphuc] `/mentoring/99357695-a46c-4ae3-91d0-f7808d195389` — detail — mentoring-ID__own
-- KHÔNG duyệt được: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/mentoring/99357695-a46c-4ae3-91d0-f7808d195389", waiting until "domcontentloaded"[22m
-
+- Ảnh: screenshots/giaphuc/mentoring-ID__own.png
+- Tiêu đề h1: Đỗ Hải Yến
+- Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Vị trí ·
+- Tab: Tổng quan năng lực [mặc định] / Kết quả đánh giá / Kế hoạch & mục tiêu / Lịch sử hướng dẫn
+- Nút: Quay lại
+- Scroll trang: không
+- Tab mặc định: Tổng quan năng lực
+  - Tab "Tổng quan năng lực": URL /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 → /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 (URL KHÔNG đổi); ảnh screenshots/giaphuc/mentoring-ID__own__tab-tong-quan-nang-luc.png
+    - Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Vị trí ·
+    - Tab: Tổng quan năng lực [mặc định] / Kết quả đánh giá / Kế hoạch & mục tiêu / Lịch sử hướng dẫn
+    - Nút: Quay lại
+    - Scroll trang: không
+  - Tab "Kết quả đánh giá": URL /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 → /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 (URL KHÔNG đổi); ảnh screenshots/giaphuc/mentoring-ID__own__tab-ket-qua-danh-gia.png
+    - Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Kỳ đánh giá Hiệu suất Tiề
+    - Tab: Tổng quan năng lực / Kết quả đánh giá [mặc định] / Kế hoạch & mục tiêu / Lịch sử hướng dẫn
+    - Nút: Quay lại
+    - Bảng 1: cột [Kỳ đánh giá | Hiệu suất | Tiềm năng | Phân loại | Nhận xét tổng hợp]; 0 dòng hiển thị; cột sort=5
+    - Empty/alert/result: ant-table: Kỳ đánh giá Hiệu suất Tiềm năng Phân loại Nhận xét tổng hợp Đỗ Hải Yến chưa có kết quả đánh giá nào được công ; th-state: Đỗ Hải Yến chưa có kết quả đánh giá nào được công bố. ; anticon: 
+    - Scroll trang: không
+  - Tab "Kế hoạch & mục tiêu": URL /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 → /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 (URL KHÔNG đổi); ảnh screenshots/giaphuc/mentoring-ID__own__tab-ke-hoach-muc-tieu.png
+    - Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Kế hoạch phát triển (0) K
+    - Tab: Tổng quan năng lực / Kết quả đánh giá / Kế hoạch & mục tiêu [mặc định] / Lịch sử hướng dẫn
+    - Nút: Quay lại
+    - Bảng 1: cột [Kế hoạch phát triển | Định hướng phát triển | Hạn hoàn thành | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=4
+    - Bảng 2: cột [Năng lực cần phát triển | Hạn hoàn thành | Tiến độ | Trạng thái | Thao tác]; 0 dòng hiển thị; cột sort=4
+    - Empty/alert/result: ant-table: Kế hoạch phát triển Định hướng phát triển Hạn hoàn thành Trạng thái Thao tác Đỗ Hải Yến chưa có kế hoạch phát ; th-state: Đỗ Hải Yến chưa có kế hoạch phát triển. ; anticon:  ; ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Thao tác Đỗ Hải Yến chưa có mục tiêu phát triển. ; th-state: Đỗ Hải Yến chưa có mục tiêu phát triển.
+    - Scroll trang: không
+  - Tab "Lịch sử hướng dẫn": URL /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 → /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 (URL KHÔNG đổi); ảnh screenshots/giaphuc/mentoring-ID__own__tab-lich-su-huong-dan.png
+    - Mô tả/nội dung đầu: Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Lịch sử phản hồi & Trao đ
+    - Tab: Tổng quan năng lực / Kết quả đánh giá / Kế hoạch & mục tiêu / Lịch sử hướng dẫn [mặc định]
+    - Nút: Quay lại / Gửi phản hồi
+    - Bộ lọc/điều khiển: ô "Ghi nhận trao đổi, góp ý, định hướng cho mentee..."; select "Liên kết mục tiêu (tùy chọn)"=-
+    - Empty/alert/result: ant-list-empty-text: Chưa có phản hồi nào.
+    - Field label: Liên kết mục tiêu (tùy chọn), Nội dung phản hồi
+    - Scroll trang: không
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Quay lại
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [giaphuc] `/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e` — detail-xscope — goals-ID__pool
-- KHÔNG duyệt được: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e", waiting until "domcontentloaded"[22m
-
+- Ảnh: screenshots/giaphuc/goals-ID__pool.png
+- Tiêu đề h1: (trống)
+- Mô tả/nội dung đầu: 
+- Scroll trang: không
+- Lỗi: console: Failed to load resource: the server responded with a status of 403 (Forbidden) || API lỗi: 403 GET /api/v1/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Về trang tổng quan
 
 ### [giaphuc] `/plans/6f94f307-2cca-4b8a-b619-393e54abab69` — detail — plans-ID__own
-- KHÔNG duyệt được: page.goto: Timeout 8000ms exceeded.
-Call log:
-[2m  - navigating to "http://localhost:5271/plans/6f94f307-2cca-4b8a-b619-393e54abab69", waiting until "domcontentloaded"[22m
-
+- Ảnh: screenshots/giaphuc/plans-ID__own.png
+- Tiêu đề h1: Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động | h2: Hạng mục phát triển & Mục tiêu liên kết (1)
+- Mô tả/nội dung đầu: Danh sách IDP / Kế hoạch phát triển (IDP) / Q3 · Playwright – kiểm thử hồi quy tự động Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động Chờ nhân viên xác nhận DEV8 · Q3/2026 · Võ Nhật Vy Nhân sự Võ Nhật Vy
+- Nút: Danh sách IDP
+- Bảng 1: cột [Năng lực | Mức mục tiêu | Hoạt động thực hành | Hạn | Tiến độ | Trạng thái | Thao tác]; 1 dòng hiển thị; cột sort=5; mẫu: Playwright – kiểm thử hồi quy tự động Công nghệ /  \| Cơ bản → Đang phát triển \| Thực hành kiểm thử hồi quy \| 25/11/20
+- Scroll trang: không
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Danh sách IDP
+- Click-through: {"via":"click-first-row","href":null,"to":"/plans/6f94f307-2cca-4b8a-b619-393e54abab69","modalOrDrawer":false}
 
 ### [giaphuc] `/tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d` — detail — tasks-ID__own
 - Ảnh: screenshots/giaphuc/tasks-ID__own.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: Đánh giá nhân sự — Lý Gia Phúc (DEV8-015)
+- Mô tả/nội dung đầu: Nhiệm vụ đánh giá / Nhiệm vụ đánh giá / Lý Gia Phúc (DEV8-015) Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) DEV8 · Q3/2026 · Hạn nộp: 12/10/2026 · Đã nộp 1/1 phiếu Tự đánh giá Đã nộp Nguồn đánh giá Tự đánh giá Vai trò được 
+- Tab: Tự đánh giá Đã nộp [mặc định]
+- Nút: Nhiệm vụ đánh giá
+- Bộ lọc/điều khiển: ô "Tóm tắt kết quả đạt được, điểm mạnh, khó khăn và định hướng phát triển..."=Lý Gia Phúc · Q3. Phần tôi theo dõi trong kỳ là xử lý lỗi tích hợp. Tôi sẽ bổ sung ca kiểm thử cho dữ liệu đầu vào không đầy đủ.; ô "https://..."
+- Empty/alert/result: ant-alert: Phiếu đã hoàn thành — không thể chỉnh sửa.
 - Scroll trang: không
+- Tab mặc định: Tự đánh giá Đã nộp
+  - Tab "Tự đánh giá Đã nộp": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Nhiệm vụ đánh giá
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [giaphuc] `/tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d` — detail — tasks-participant-ID__own
 - Ảnh: screenshots/giaphuc/tasks-participant-ID__own.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: Đánh giá nhân sự — Lý Gia Phúc (DEV8-015)
+- Mô tả/nội dung đầu: Nhiệm vụ đánh giá / Nhiệm vụ đánh giá / Lý Gia Phúc (DEV8-015) Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) DEV8 · Q3/2026 · Hạn nộp: 12/10/2026 · Đã nộp 1/1 phiếu Tự đánh giá Đã nộp Nguồn đánh giá Tự đánh giá Vai trò được 
+- Tab: Tự đánh giá Đã nộp [mặc định]
+- Nút: Nhiệm vụ đánh giá
+- Bộ lọc/điều khiển: ô "Tóm tắt kết quả đạt được, điểm mạnh, khó khăn và định hướng phát triển..."=Lý Gia Phúc · Q3. Phần tôi theo dõi trong kỳ là xử lý lỗi tích hợp. Tôi sẽ bổ sung ca kiểm thử cho dữ liệu đầu vào không đầy đủ.; ô "https://..."
+- Empty/alert/result: ant-alert: Phiếu đã hoàn thành — không thể chỉnh sửa.
 - Scroll trang: không
+- Tab mặc định: Tự đánh giá Đã nộp
+  - Tab "Tự đánh giá Đã nộp": lỗi locator.click: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('.th-workspace-content [role=tab]').filter
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Nhiệm vụ đánh giá
+- Click-through: {"via":"first-content-link","href":"/","to":"/"}
 
 ### [giaphuc] `/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712` — detail-xscope — tasks-ID__pool
 - Ảnh: screenshots/giaphuc/tasks-ID__pool.png
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
-- Scroll trang: không
+- Hiển thị: ForbiddenPage (403)
+- Lỗi: console: Failed to load resource: the server responded with a status of 403 (Forbidden) || API lỗi: 403 GET /api/v1/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712
 
 ### [giaphuc] `/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3` — detail-xscope — tasks-participant-ID__pool
 - Ảnh: screenshots/giaphuc/tasks-participant-ID__pool.png
 - Tiêu đề h1: (trống)
 - Mô tả/nội dung đầu: 
 - Scroll trang: không
+- Lỗi: console: Failed to load resource: the server responded with a status of 403 (Forbidden) || API lỗi: 403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3
+- Nút KHÔNG bấm (không thuộc nhóm mở form / có thể ghi): Về trang tổng quan
 
 ### [giaphuc] `/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review` — detail-xscope — results-ID-review__pool
 - Ảnh: screenshots/giaphuc/results-ID-review__pool.png
@@ -6848,8 +7919,10 @@ Call log:
 
 ### [giaphuc] `/khong-ton-tai` — catchall — unknown-route-catchall
 - Ảnh: screenshots/giaphuc/unknown-route-catchall.png | redirect tới /
-- Tiêu đề h1: (trống)
-- Mô tả/nội dung đầu: 
+- Tiêu đề h1: Xin chào, Lý Gia Phúc | h2: Kết quả đánh giá gần nhất; Mục tiêu phát triển hiện tại (0)
+- Mô tả/nội dung đầu: Xin chào, Lý Gia Phúc Kỹ sư Fullstack · Senior Mục tiêu phát triển Nhiệm vụ đánh giá Phiếu đánh giá chờ nộp 0 Đã hoàn thành tất cả Mục tiêu đang thực hiện 0 Đúng tiến độ Kế hoạch phát triển (IDP) 0 Kế hoạch đang hoạt độn
+- Nút: Mục tiêu phát triển / Nhiệm vụ đánh giá / Kế hoạch phát triển (0) / Xem lịch sử các kỳ
+- Empty/alert/result: css-dev-only-do-not-override-phxszh: Bạn chưa có mục tiêu phát triển nào đang thực hiện. ; ant-empty-image: Trống ; ant-empty-description: Bạn chưa có mục tiêu phát triển nào đang thực hiện.
 - Scroll trang: không
 
 ## Đối chiếu API GET (giaphuc)
@@ -8365,7 +9438,6 @@ Call log:
 | /results/07d296f5… | 403 | object |
 | /assessment-tasks/d5856b09… | 403 | object |
 | /employees/77cfe37c… | 403 | object |
-
 ---
 # Phát hiện nổi bật & hạn chế của đợt crawl (tổng hợp tay từ JSON)
 - Chặn ghi: 0 request ghi nào bị chặn trong toàn bộ crawl (không có nút nào tự ghi khi chỉ mở modal).

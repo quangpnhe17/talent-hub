@@ -179,7 +179,7 @@ Tab chung: chuyển tab chỉ đổi `activeTab` (state), dữ liệu đã có s
 - Tìm kiếm/lọc: không. Chức năng: chỉ xem. Phạm vi: dữ liệu hồ sơ của người đó (xem mục 3).
 - Dữ liệu thực: kỹ năng/ngoại ngữ/kỹ năng khác/chứng chỉ của cả 60 nhân sự đều rỗng (đếm qua `GET /employees?pageSize=100`) ⇒ mọi người xem "Chưa cập nhật".
 - Trùng lặp: "Dự án đang tham gia", "Mentor hiện tại" lặp lại nội dung T5 và cột trong EMP-01.
-- Không có khái niệm "năng lực/competency" của nhân sự trong tab này; "kỹ năng" là chuỗi tag tự do do HRBP nhập (EMP-01.M1). Các thành phần `CompetencyCell/CompetencyFields` (shared) chỉ dùng cho Mục tiêu và IDP, không dùng ở hồ sơ.
+- Không có khái niệm "năng lực/competency" của nhân sự trong tab này; "kỹ năng" là chuỗi tag tự do do SysAdmin nhập (EMP-01.M1). Các thành phần `CompetencyCell/CompetencyFields` (shared) chỉ dùng cho Mục tiêu và IDP, không dùng ở hồ sơ.
 
 #### EMP-02.T2 – "Kết quả đánh giá" (`results`, MẶC ĐỊNH)
 - Hiển thị: mọi người xem hợp lệ.

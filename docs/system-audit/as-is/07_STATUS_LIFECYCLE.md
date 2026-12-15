@@ -1,6 +1,6 @@
 # 07 – Vòng đời trạng thái các thực thể (AS-IS)
 
-> Đối chiếu lại với code lúc 09:28 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt) – phần hiển thị UI/nhãn trạng thái của kỳ, phiếu, kết quả (§1–§3, §12) đã rà lại sau đợt "list-redesign"; bảng chuyển trạng thái BE không đổi (diff BE chưa commit chỉ thêm `ListCyclePeriodsAsync`/`GET assessment-tasks/my-cycles`, không đổi `CycleStatus`). Các phần IDP/Goal/Mentor/Nhân sự/Dự án thuộc cụm khác, chưa rà ở lượt này.
+> Đối chiếu lại với code lúc 09:28 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt) – phần hiển thị UI/nhãn trạng thái của kỳ, phiếu, kết quả (§1–§3, §12) đã rà lại sau đợt "list-redesign"; bảng chuyển trạng thái BE không đổi (diff BE chưa commit chỉ thêm `ListCyclePeriodsAsync`/`GET assessment-tasks/my-cycles`, không đổi `CycleStatus`). Đối chiếu bổ sung 09:40: §8 Nhân sự/Tài khoản đã sửa theo `EmployeeService` hiện tại (chỉ SysAdmin kích hoạt/vô hiệu); các phần IDP/Goal/Mentor/Dự án không đổi nghiệp vụ BE.
 
 > Nguồn: `Models/Enums.cs`, các Service (nêu `file:dòng`), ràng buộc DB `Data/AppDbContext.cs`, nhãn FE `frontend/src/shared/utils/labels.ts`, số liệu thực qua GET API demo (ngày hệ thống demo ≈ 2026-12-14).
 > **Phân biệt**: **[Thật]** = lưu trong DB (cột `Status`/cờ) · **[Tính]** = tính ở BE khi trả DTO (không lưu) · **[FE]** = tính ở giao diện (ngày trình duyệt, nhãn).
@@ -243,11 +243,11 @@ Số liệu thực: 51 assignment (48 đang hiệu lực, 3 đã kết thúc); 1
 
 | Từ → Đến | Ai | Điều kiện | Hiệu ứng |
 |---|---|---|---|
-| (tạo) → Active | HRBP | – | chưa có tài khoản |
-| Active → Inactive | HRBP (`deactivate`) | không phải BU Head active cuối; không còn task bắt buộc (≠Self) Pending/Draft trong kỳ Open | Cắt mọi ProjectAssignment/MentorAssignment mở tại hôm nay (xoá nếu bắt đầu ≥ hôm nay); `User.Active=false`, `TokenVersion+1`, thu hồi refresh token. **Không** động tới CycleParticipant, MentorProfile, ProjectHeadAssignment, Goal, IDP (`EmployeeService.cs:458-548`) |
-| Inactive → Active | HRBP (`activate`) | – | `User.Active=true`; **không khôi phục** phân công |
+| (tạo) → Active | **SysAdmin** (`POST /employees`, `EmployeeService.cs:367`; trước đây HRBP) | – | chưa có tài khoản (cấp ở bước riêng, cũng chỉ SysAdmin, `:602`) |
+| Active → Inactive | **SysAdmin** (`deactivate`, `:460`; HRBP/Head nhận 403 `SYSADMIN_REQUIRED`) | không phải BU Head active cuối; không còn task bắt buộc (≠Self) Pending/Draft trong kỳ Open | Cắt mọi ProjectAssignment/MentorAssignment mở tại hôm nay (xoá nếu bắt đầu ≥ hôm nay); `User.Active=false`, `TokenVersion+1`, thu hồi refresh token. **Không** động tới CycleParticipant, MentorProfile, ProjectHeadAssignment, Goal, IDP (`EmployeeService.cs:458-548`) |
+| Inactive → Active | **SysAdmin** (`activate`, `:552`) | – | `User.Active=true`; **không khôi phục** phân công |
 
-Tài khoản (`Users`): `Active` (Thật), `MustChangePassword` (Thật; BE chỉ lưu/trả, FE chặn), `TokenVersion` (vô hiệu token), khoá do rate-limit (**tạm thời trong bộ nhớ**, 5 lần sai/phút, `AuthService.cs:16-41`) — không có trạng thái "bị khoá" lưu DB. `RefreshToken`: Active / Revoked / Replaced / Expired (tính từ `RevokedAt/ReplacedById/ExpiresAt`).
+Tài khoản (`Users`): tạo/đổi `RolesMask`/đặt lại mật khẩu: chỉ SysAdmin (`:602,:646,:693`). `Active` (Thật), `MustChangePassword` (Thật; BE chỉ lưu/trả, FE chặn), `TokenVersion` (vô hiệu token), khoá do rate-limit (**tạm thời trong bộ nhớ**, 5 lần sai/phút, `AuthService.cs:16-41`) — không có trạng thái "bị khoá" lưu DB. `RefreshToken`: Active / Revoked / Replaced / Expired (tính từ `RevokedAt/ReplacedById/ExpiresAt`).
 Số liệu thực: 58 Active, 2 Inactive (DEV8-043 Vương Anh Khoa, DEV8-044 Dương Thanh Trúc — cả hai tài khoản `active=false`).
 Hiển thị FE: "Đang làm việc" / "Ngừng hoạt động" (`labels.ts:20-23`).
 

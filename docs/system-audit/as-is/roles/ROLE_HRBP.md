@@ -1,5 +1,7 @@
 # ROLE_HRBP – HR Business Partner (vận hành nhân sự & kỳ đánh giá) – AS-IS
 
+> Đối chiếu lại với code lúc 09:30 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt).
+
 > Tài liệu hiện trạng theo góc nhìn người dùng. Tổng hợp từ `02_ROLE_INVENTORY.md`, `03_NAVIGATION_INVENTORY.md`, `05_PERMISSION_DATA_SCOPE_MATRIX.md`, `06_BUSINESS_WORKFLOWS.md`, `07_STATUS_LIFECYCLE.md`, `_evidence/sidebar-by-role.md`, `screens/{DSH,EMP,ACC_AUD,PRJ,MEN,CYC,TSK,RES,HIS_RPT,GOL,IDP,AUTH_NAV}.md`, `_evidence/crawl/hrbp1.json` (39 route, 27 tab, 15 modal, 82 ảnh, 0 request ghi) và kiểm chứng lại bằng code (`MainLayout.tsx:66-150`, `App.tsx`, `workspaceAccess.ts`, `EmployeeService.cs`, `ReportingService.cs`, `MentoringPage.tsx`, `PlansPage.tsx`, `AccountsPage.tsx`).
 > Không có đề xuất. Phân loại: [A] hoạt động · [B] có code, không hiện UI · [C] hiện UI nhưng không chạy/lỗi · [D] có điều kiện · [E] chưa xác minh.
 > Đường dẫn ảnh tính từ `docs/system-audit/as-is/`; chỉ dẫn các file đã `ls` thấy tồn tại.
@@ -8,12 +10,12 @@
 
 ## 1. Mục đích & trách nhiệm
 
-HRBP là role **vận hành**: dựng dữ liệu nền (nhân sự, tài khoản, dự án, phân công, Mentor) và **điều phối vòng đời kỳ đánh giá** (tạo → thiết lập → mở → theo dõi → chuyển rà soát → công bố → đóng).
+HRBP là role **vận hành**: dựng dữ liệu nền (dự án, phân công, Mentor; nhân sự và tài khoản chỉ XEM từ 09:15) và **điều phối vòng đời kỳ đánh giá** (tạo → thiết lập → mở → theo dõi → chuyển rà soát → công bố → đóng).
 
 | Nhóm việc | Làm được | Không làm được |
 |---|---|---|
-| Nhân sự | Thêm/sửa hồ sơ, vô hiệu hoá/kích hoạt lại; xem hồ sơ + kết quả (cả chưa công bố) của mọi người | Sửa kỹ năng/hồ sơ của chính mình qua màn riêng (không có); đổi mã nhân viên |
-| Tài khoản | Xem danh sách, cấp tài khoản (vai trò Nhân viên/HRBP), đặt lại mật khẩu (trừ SysAdmin/Head) | Đổi vai trò (`Phân quyền`), cấp bit Head/SysAdmin, xem audit log |
+| Nhân sự | Xem danh sách + hồ sơ + kết quả (cả chưa công bố) của mọi người | Thêm/sửa hồ sơ, vô hiệu hoá/kích hoạt lại (từ 09:15 chỉ SysAdmin; trước đây HRBP làm được); sửa kỹ năng/hồ sơ của chính mình qua màn riêng (không có); đổi mã nhân viên |
+| Tài khoản | Xem danh sách (chỉ đọc) | Cấp tài khoản, đặt lại mật khẩu, đổi vai trò (`Phân quyền`) – từ 09:15 chỉ SysAdmin (trước đây HRBP cấp được và reset được); xem audit log |
 | Dự án | Tạo/đóng/đổi loại dự án; phân công PM/TL/Member + % allocation; thay PM/TL; đổi vai trò; kết thúc; chuyển đổi đồng loạt; gán/đổi BU Head cho dự án; xử lý xung đột allocation | – |
 | Mentoring | Đăng ký/sửa/tạm ngưng Mentor; phân công Mentee; đổi Mentor; kết thúc | Xem nội dung feedback mentoring |
 | Kỳ đánh giá | Tạo, sửa, chọn participant, sửa mẫu phiếu, mở kỳ, thay người đánh giá, miễn trừ, chuyển rà soát, **công bố**, **đóng**; (BE) huỷ kỳ | **Hiệu chỉnh/rà soát/phê duyệt** kết quả và phê duyệt toàn kỳ (chỉ BU Head) |
@@ -25,7 +27,7 @@ HRBP là role **vận hành**: dựng dữ liệu nền (nhân sự, tài khoả
 |---|---|---|
 | Cờ | `RolesMask` bit 2 = `HRBP`; luôn kèm bit 1 `Employee` | `Models/Enums.cs:3-11`; `02 §1` |
 | Tài khoản demo | `hrbp1@dev8.example.test` / `123456` – **Phạm Minh Châu** (DEV8-003, "HR Business Partner", Senior); `hrbp2@dev8.example.test` / `123456` – **Hồ Thảo Nguyên** (cùng phạm vi). `rolesMask=3`; capabilities `isHrbp=true`, các cờ khác `false`, `pending=0`, `total=0` | `docs/demo-data/DEMO_ACCOUNTS.md:8-9`; `hrbp1.json` `user` |
-| Cách được cấp | Khi cấp tài khoản (`POST /employees/{id}/account`): SysAdmin/HRBP/Head đều chọn được bit HRBP (HRBP **không** cấp được bit Head/SysAdmin). Đổi role sau đó (`PATCH /users/{id}/roles`): chỉ SysAdmin hoặc Head – **HRBP không tự thêm/bớt HRBP cho ai** | `EmployeeService.cs:602-625, 644-662` |
+| Cách được cấp | Khi cấp tài khoản (`POST /employees/{id}/account`): chỉ SysAdmin (`EmployeeService.cs:602`; trước 09:15 SysAdmin/HRBP/Head). Đổi role sau đó (`PATCH /users/{id}/roles`): chỉ SysAdmin (`:646`; trước đó cả Head) – **HRBP không tự thêm/bớt HRBP cho ai** | `EmployeeService.cs:602-662` |
 | Hiệu lực | BE tức thời (`TokenVersion+1`, middleware đọc lại `roles_mask`); FE (sidebar) cập nhật khi người đó đăng nhập/refresh | `Program.cs:127-160` |
 | Nhãn UI | Header "HRBP"; dòng nhỏ dưới logo "HR Operations" | `hrbp1.json` `sidebar` |
 | Không phải điều kiện | Cấp bậc (`Grade`) không cấp quyền; HRBP demo có `Grade=Senior` | `02 §2` |
@@ -37,10 +39,10 @@ Kiểm tra quyền nằm ở Service (`_currentUser.IsHrbp`); controller chỉ `
 
 | Dữ liệu | Phạm vi HRBP | Điều kiện BE | Quan sát `hrbp1` |
 |---|---|---|---|
-| Nhân sự (danh sách) | Toàn org, cả Inactive | `GET /employees/directory`: `IsHrbp‖IsHead` (`EmployeeService.cs:97`); `GET /employees` (`:44`) | 60 (58 Active + 2 Inactive) |
+| Nhân sự (danh sách) | Toàn org, cả Inactive (UI mặc định lọc "Đang làm việc" – 58; đổi "Tất cả" để thấy 60) | `GET /employees/directory`: `IsHrbp‖IsHead‖IsSysAdmin` (`EmployeeService.cs:97`); `GET /employees` (`:44`) | 60 (58 Active + 2 Inactive) |
 | Hồ sơ + tracking | Mọi người; thấy cả kết quả `Reviewing/Approved` của người khác | `canAccess = IsHrbp‖IsHead‖self` (`:147`); `canSeeUnpublished=(HRBP‖Head)&&!own` | 200 mọi người |
-| Ghi nhân sự | Tạo/sửa/vô hiệu hoá/kích hoạt | chỉ `IsHrbp` (`:367,414,460,552`) | – |
-| Tài khoản | Xem toàn bộ; cấp (không bit Head/SysAdmin); reset (không SysAdmin/Head); **không** đổi vai trò | `:579,602,619-625,646,693-706` | `/users` 200, 60 |
+| Ghi nhân sự | **Không** (từ 09:15: tạo/sửa/vô hiệu hoá/kích hoạt chỉ SysAdmin; trước đó chỉ HRBP) | `!IsSysAdmin` ⇒ 403 `SYSADMIN_REQUIRED` (`:367,414,460,552`) | – (code mới, [E]) |
+| Tài khoản | Xem toàn bộ (chỉ đọc); **không** cấp, **không** reset, **không** đổi vai trò (từ 09:15; trước đó cấp được trừ bit Head/SysAdmin và reset được trừ SysAdmin/Head) | `:579` (xem); `:602,646,693` chỉ SysAdmin | `/users` 200, 60 |
 | Dự án | Toàn bộ (kể cả Closed), không lọc BU/Head dự án | `ProjectService.cs:44-49`; ghi: `IsHrbp` (`:122,164,213,281,329…`) | 8 dự án |
 | Mentor/Mentee | Toàn bộ hồ sơ Mentor, coverage, mentor-assignments; ghi chỉ HRBP | `MentorProfileService.cs:33,143,164`; `MentoringService.cs:187,241,320` | 15 Mentor, 51 assignment, 10 chưa có Mentor |
 | Chi tiết assignment + feedback | Xem chi tiết, **không** xem feedback | `canViewFeedbacks = IsHead‖isParticipant` (`MentoringService.cs:132`) | `canViewFeedbacks=false` |
@@ -56,14 +58,14 @@ Kiểm tra quyền nằm ở Service (`_currentUser.IsHrbp`); controller chỉ `
 
 ## 4. Sidebar thật (dạng cây + route)
 
-Nguồn: `hrbp1.json` `sidebar.tree` + `MainLayout.tsx:73-102` (tổ hợp T2).
+Nguồn: `hrbp1.json` `sidebar.tree` + `MainLayout.tsx:74-105` (tổ hợp T2; sidebar HRBP không đổi trong đợt sửa 09:15).
 
 ```
 [Logo PeopleCore] – "HR Operations"
 ├─ Tổng quan                          /                       (DSH-04 HrbpDashboard)
 ├─ QUẢN LÝ NHÂN SỰ
 │  ├─ Nhân sự                         /employees              (EMP-01)
-│  ├─ Tài khoản                       /accounts               (ACC-01)  ← chỉ khi HRBP *không* là Head
+│  ├─ Tài khoản                       /accounts               (ACC-01)  ← chỉ khi HRBP *không* là Head; CHỈ XEM (không còn nút cấp/phân quyền/reset)
 │  ├─ Dự án                           /projects               (PRJ-01)
 │  └─ Hướng dẫn (Mentoring)           /mentoring              (MEN-01)
 ├─ ĐÁNH GIÁ NHÂN TÀI
@@ -74,7 +76,7 @@ Nguồn: `hrbp1.json` `sidebar.tree` + `MainLayout.tsx:73-102` (tổ hợp T2).
 ```
 - Menu avatar: `Hồ sơ cá nhân` (`/employees/<mình>`), `Tài khoản & Phân quyền` (`/accounts`), `Đổi mật khẩu`, `English`, `Đăng xuất` (`hrbp1.json` `accountMenu`; `screenshots/hrbp1/_account-menu.png`).
 - **Không có** trên sidebar: Mục tiêu (`/goals`), Kế hoạch (`/plans`), Kết quả cá nhân (`/my/results`), Lịch sử (`/my/history`), Ma trận 9-Box, Rà soát & phê duyệt (2 mục sau chỉ dành cho Head).
-- Mục "Tài khoản" trên sidebar mang nhãn cứng "Tài khoản" (khác nhãn "Tài khoản & Phân quyền" ở menu avatar và ở sidebar SysAdmin).
+- Mục "Tài khoản" trên sidebar mang nhãn cứng "Tài khoản" (khác nhãn "Tài khoản & Phân quyền" ở menu avatar và ở sidebar SysAdmin) (`MainLayout.tsx:82`, `:217-219`). Mục "Nhân sự" mới trong sidebar thuộc nhóm QUẢN TRỊ HỆ THỐNG của SysAdmin, HRBP không bị ảnh hưởng.
 - Route ngoài sidebar và cách vào: `/employees/:id` (click tên/mắt ở danh sách, link ở dự án/menu avatar), `/projects/:id`, `/mentoring/:id`, `/cycles/:id/{setup,progress,results,nine-box}` (menu "…" ở danh sách kỳ/tab header kỳ/link dashboard), `/results/:id/review` (nút mắt ở tổng hợp kết quả, drawer 9-Box), `/goals`, `/plans` (chỉ qua link dashboard "Nhân viên chưa có IDP" → `/plans`, link từ hồ sơ nhân sự/IDP), `/tasks/:id` (URL), `/my/results`, `/my/history` (URL).
 - Ảnh: `screenshots/hrbp1/_account-menu.png`, `screenshots/hrbp1/_modal-change-password.png`.
 
@@ -88,9 +90,9 @@ Ký hiệu **WRITE** = chỉ HRBP làm được (Head chỉ xem). `Khác role kh
 |---|---|---|---|---|
 | NAV-01..06, AUTH-01..03 | khung chung | có | – | `_account-menu.png` |
 | DSH-04 | `/` | có (bản HRBP) | không | `dashboard.png` |
-| EMP-01 | `/employees` | có | WRITE | `employees.png` |
+| EMP-01 | `/employees` | có | KHÔNG (chỉ xem; từ 09:15 ghi chỉ SysAdmin) | `employees.png` (ảnh cũ) |
 | EMP-02 (+EMP-03) | `/employees/:id` | có, mọi người | không (xem) | `employees-ID__other.png` |
-| ACC-01 | `/accounts` | có (giới hạn) | WRITE một phần | `accounts.png` |
+| ACC-01 | `/accounts` | có (chỉ xem) | KHÔNG (từ 09:15) | `accounts.png` (ảnh cũ có nút Cấp tài khoản) |
 | PRJ-01 | `/projects` | có | WRITE | `projects.png` |
 | PRJ-03 | `/projects/:id` | có | WRITE | `projects-ID__own.png` |
 | MEN-01 | `/mentoring` | có | WRITE | `mentoring.png` |
@@ -117,20 +119,20 @@ Ký hiệu **WRITE** = chỉ HRBP làm được (Head chỉ xem). `Khác role kh
 - Ảnh: `screenshots/hrbp1/dashboard.png` (đã đối chiếu nội dung).
 
 ### 5.2 EMP-01 – Quản lý nhân sự (`/employees`) → `screens/EMP.md` EMP-01
-- **Khác Head**: HRBP có `canManage` (nút "Thêm nhân sự", menu "⋯" Sửa hồ sơ / Vô hiệu hoá / Kích hoạt lại); tiêu đề "Quản lý nhân sự"; lọc trạng thái mặc định "Tất cả" (hiện cả Inactive), cỡ trang 20. Head: "Danh sách nhân sự", mặc định "Đang làm việc", 10/trang, không nút ghi. SysAdmin: FE 403.
-- **Tab**: không. **Bố cục**: ô tìm (mã/tên/email – BE khớp cả chức danh), lọc Dự án/Cấp bậc/Trạng thái; bảng `#`, Mã NV, Họ tên, Cấp bậc, Dự án, Mentor, Performance, Potential, Box, Trạng thái, Thao tác; sắp xếp cột chỉ trong trang hiện tại; lọc đồng bộ URL.
+- **Giống Head (đổi từ 09:15)**: HRBP KHÔNG còn `canManage` (`canManage = isSysAdmin`, `EmployeesPage.tsx:17,138`) – không có nút "Thêm nhân sự" và menu "⋯" Sửa/Vô hiệu/Kích hoạt; tiêu đề "Danh sách nhân sự"; lọc trạng thái mặc định "Đang làm việc" (58), cỡ trang 10 (đổi "Tất cả" để thấy cả Inactive). SysAdmin (không phải HRBP) mới thấy "Quản lý nhân sự", Tất cả, 20/trang, cột Mã NV và nút ghi.
+- **Tab**: không. **Bố cục**: ô tìm (mã/tên/email – BE khớp cả chức danh), lọc Dự án/Cấp bậc/Trạng thái + nút "Đặt lại"; bảng `#`, Nhân sự (tên + dòng phụ cấp bậc, là link), Dự án, Mentor, Performance, Potential, Ô 9-Box, Trạng thái, Thao tác (chỉ biểu tượng "Xem chi tiết"); KHÔNG có cột "Mã NV" cho HRBP; sắp xếp cột chỉ trong trang hiện tại; lọc + cỡ trang đồng bộ URL.
 - **Phạm vi**: toàn org (60 bản ghi; 41 có Box, 48 có Mentor, 53 có dự án); lọc `Cấp bậc` FE chỉ 7 giá trị (thiếu Intern/Director).
 - **Popup**:
-  - **EMP-01.M1 "Thêm nhân sự mới"/"Cập nhật hồ sơ — {mã}"**: Mã NV (khoá khi sửa), Họ tên, Email (cũng là tên đăng nhập), Chức danh, Cấp bậc, Ngày vào làm, 4 ô tag kỹ năng (kỹ thuật, ngoại ngữ, khác, chứng chỉ). Lưu: `POST/PATCH /employees` (`If-Match`). Không tạo tài khoản. [A]
+  - (Chỉ SysAdmin mở được từ 09:15; HRBP KHÔNG thấy 2 popup dưới) **EMP-01.M1 "Thêm nhân sự mới"/"Cập nhật hồ sơ — {mã}"**: Mã NV (khoá khi sửa), Họ tên, Email (cũng là tên đăng nhập), Chức danh, Cấp bậc, Ngày vào làm, 4 ô tag kỹ năng (kỹ thuật, ngoại ngữ, khác, chứng chỉ). Lưu: `POST/PATCH /employees` (`If-Match`). Không tạo tài khoản. [A]
   - **EMP-01.M2 "Vô hiệu hóa / Kích hoạt lại"**: vô hiệu = đóng mọi phân công dự án/mentoring hiện tại, huỷ phân công tương lai, khoá tài khoản + thu hồi phiên; bị chặn nếu là Head cuối cùng hoặc còn phiếu bắt buộc Pending/Draft của kỳ Open; kích hoạt lại **không** khôi phục phân công. Lý do là chuỗi cố định, người dùng không nhập. [A]
-- **Điều hướng**: tên/biểu tượng mắt → EMP-02; nút Quay lại hồ sơ giữ bộ lọc.
-- Ảnh: `screenshots/hrbp1/employees.png`, `screenshots/hrbp1/employees__modal-them-nhan-su.png`. *Không có ảnh cho M2 và modal Sửa.*
+- **Điều hướng**: tên/biểu tượng "Xem chi tiết" → EMP-02; nút Quay lại hồ sơ giữ bộ lọc.
+- Ảnh: `screenshots/hrbp1/employees.png`, `screenshots/hrbp1/employees__modal-them-nhan-su.png` – CHỤP TRƯỚC khi quyền ghi chuyển sang SysAdmin và trước khi đổi bố cục bảng (còn cột "Mã NV", nút "Thêm nhân sự" với HRBP); không còn khớp UI hiện tại của HRBP. *Không có ảnh cho M2 và modal Sửa.*
 
 ### 5.3 EMP-02 / EMP-03 – Hồ sơ & theo dõi năng lực (`/employees/:id`) → `screens/EMP.md` EMP-02, EMP-03
 - **Khác role khác**: HRBP xem **mọi người**; thấy thêm kỳ `Reviewing/Approved` (người khác), điểm từng nguồn + độ phủ, từng phiếu theo người đánh giá (kèm phiếu Self, Expired/Waived), bảng đoạn dự án có điểm PM/TL/Head, lịch sử hiệu chỉnh, cảnh báo "kiêm nhiều nguồn". Khi xem **chính mình**: như nhân viên (chỉ `Published/Closed`, không điểm nguồn). Head có thêm form Hiệu chỉnh/Nhận xét/Phê duyệt; HRBP **không có** form nào (kể cả kỳ Approved). SysAdmin chỉ xem chính mình.
 - **5 tab** (mặc định `Kết quả đánh giá`; `?tab=profile|results|history|development|projects` chỉ gõ URL): T1 Thông tin nhân viên (cơ bản + 4 nhóm kỹ năng, hiện đều "Chưa cập nhật"); T2 Kết quả đánh giá (bộ chọn kỳ + khối EMP-03); T3 Lịch sử năng lực (n) (chỉ kỳ Published/Closed); T4 Phát triển cá nhân (n) (IDP + Goals, mọi trạng thái); T5 Dự án & Mentoring (n) (timeline allocation + mentoring, cả đã kết thúc). Dữ liệu T4/T5 **không lọc theo người xem**.
 - **Popup**: không (modal phê duyệt EMP-03.M1 chỉ Head).
-- **Chức năng HRBP**: chỉ xem [A]; muốn sửa/vô hiệu hoá phải quay lại EMP-01 (EMP-OBS-17).
+- **Chức năng HRBP**: chỉ xem [A]; HRBP không còn quyền sửa/vô hiệu hoá nhân sự (chỉ SysAdmin; EMP-OBS-17).
 - **Điều hướng**: link dự án `/projects/:id`, `/plans/:id`, `/goals/:id`, quay lại `/employees` (giữ bộ lọc).
 - Quan sát: HRBP nhận breakdown đầy đủ dù comment code ghi "sanitized" (EMP-OBS-15; `ResultService.cs:133`).
 - Ảnh: `screenshots/hrbp1/employees-ID__other.png` (+ `…__other__tab-thong-tin-nhan-vien.png`, `…__tab-ket-qua-danh-gia.png`, `…__tab-lich-su-nang-luc-0.png`, `…__tab-phat-trien-ca-nhan-0.png`, `…__tab-du-an-mentoring-0.png`), `screenshots/hrbp1/employees-ID__self.png` (+ các tab `__self__tab-*.png`).
@@ -141,14 +143,14 @@ Ký hiệu **WRITE** = chỉ HRBP làm được (Head chỉ xem). `Khác role kh
 | Thao tác | HRBP | Điều kiện BE |
 |---|---|---|
 | Xem/tìm/lọc | có | `EmployeeService.cs:579` |
-| Cấp tài khoản (M1) | có – chỉ tích được "HRBP"; ô Head/SysAdmin bị khoá | bit Head cần SysAdmin/Head (`:622`); bit SysAdmin chỉ SysAdmin (`:619`) |
-| Đổi vai trò (M2 "Phân quyền") | **không** (ẩn) | `:646` chỉ SysAdmin/Head |
-| Đặt lại mật khẩu (M3) | có, trừ dòng SysAdmin và Head (icon ẩn) | `:703,706` |
+| Cấp tài khoản (M1) | **không** (nút ẩn; BE 403 từ 09:15, `:602`) | chỉ SysAdmin |
+| Đổi vai trò (M2 "Phân quyền") | **không** (ẩn) | `:646` chỉ SysAdmin |
+| Đặt lại mật khẩu (M3) | **không** (từ 09:15; trước đó có, trừ dòng SysAdmin/Head) | `:693` chỉ SysAdmin |
 
-- **Tab**: không. Bố cục: ô tìm "Tìm theo họ tên, email...", lọc Vai trò/Trạng thái/Mật khẩu, bảng `Nhân sự | Vai trò | Trạng thái | Mật khẩu | Thao tác`; với HRBP cột Thao tác chỉ có hành động "Đặt lại mật khẩu" (dòng SysAdmin/Head: không có hành động) (`AccountsPage.tsx:242-249`).
-- **Popup**: ACC-01.M1 Cấp tài khoản (danh sách chọn hiện **rỗng** vì 60/60 đã có tài khoản), ACC-01.M3 Đặt lại mật khẩu. M2 không mở được. Mật khẩu tạm 12–128 ký tự do HRBP tự nhập/giao tay.
+- **Tab**: không. Bố cục: breadcrumb "Quản trị hệ thống › Tài khoản & Phân quyền", ô tìm "Tìm theo họ tên, email...", lọc Vai trò/Trạng thái/Mật khẩu, bảng `Nhân sự | Vai trò | Trạng thái | Mật khẩu | Thao tác`; với HRBP cột Thao tác TRỐNG (không còn hành động "Đặt lại mật khẩu"; `AccountsPage.tsx:240-250`). Không có nút "Cấp tài khoản" (`:150`).
+- **Popup**: không mở được popup nào (M1/M2/M3 chỉ SysAdmin).
 - Cách vào: sidebar "Tài khoản" **và** menu avatar "Tài khoản & Phân quyền".
-- Ảnh: `screenshots/hrbp1/accounts.png`, `screenshots/hrbp1/accounts__modal-cap-tai-khoan.png`. *Không có ảnh modal reset.*
+- Ảnh: `screenshots/hrbp1/accounts.png`, `screenshots/hrbp1/accounts__modal-cap-tai-khoan.png` – CHỤP TRƯỚC khi HRBP mất quyền ghi (ảnh có nút "Cấp tài khoản" và modal M1); không còn khớp UI hiện tại. *Không có ảnh modal reset.*
 
 ### 5.5 PRJ-01 – Dự án (`/projects`) → `screens/PRJ.md` PRJ-01
 - **Khác role khác**: HRBP dùng bản quản lý `WorkspaceProjects` (canManage). Head: cùng dữ liệu nhưng nút "Tạo dự án" bị khoá, ẩn cột "Trưởng nhóm kỹ thuật", ẩn menu Đổi loại/Đóng. PM/TL/nhân viên: bản "Dự án của tôi" (PRJ-02, chỉ dự án mình có assignment).
@@ -251,18 +253,18 @@ AUTH-01/02/03, NAV-01..06 (đổi mật khẩu NAV-01.M1, ForbiddenPage NAV-05, 
 | Chế độ rà soát `/cycles/:id/results?view=review` (RES-03), nút "Phê duyệt toàn kỳ", Hiệu chỉnh/Nhận xét/Phê duyệt kết quả | không hiện (FE điều kiện `isHead`) | 403 `HEAD_REQUIRED` | khớp |
 | Sidebar "Ma trận 9-Box", "Rà soát & phê duyệt" | không dựng (chỉ Head) | – | vẫn vào được 9-Box qua danh sách kỳ |
 | Đổi vai trò (ACC-01.M2) | không hiện | 403 | – |
-| Reset mật khẩu / cấp tài khoản cho Head, SysAdmin; gán bit Head/SysAdmin | ô/icon ẩn-khoá | 403 `FORBIDDEN_ROLE_ASSIGNMENT` | `EmployeeService.cs:619-625,703-706` |
+| Cấp tài khoản, đặt lại mật khẩu (mọi tài khoản); Thêm/Sửa/Vô hiệu hóa/Kích hoạt nhân sự | không hiện nút (từ 09:15) | 403 `SYSADMIN_REQUIRED` (nhân sự, đổi role) / 403 `Forbidden()` (cấp tài khoản, reset) | `EmployeeService.cs:367,414,460,552,602,646,693` (code mới, [E]) |
 | Nội dung phiếu đánh giá (`/tasks/:id` response) | hiển thị thông báo bảo mật | `response=null` | `CycleService.cs:933` |
 | Chấm phiếu người khác `/tasks/participant/:id` | URL mở được, lỗi | 403 `TASK_ACCESS_FORBIDDEN` | – |
 | Feedback mentoring, feedback goal, tải minh chứng file | tab ẩn; nút "Tải xuống" vẫn hiện [C] | 403 / mảng rỗng | – |
 | Tạo goal/IDP cho người khác, nghiệm thu goal, kích hoạt IDP | – | 403 | chỉ chủ/Mentor |
 | Viết feedback mentoring | không hiện | 403 | chỉ Mentor hiện tại |
-| `/employees` cho vai trò khác: n/a (HRBP vào được) | – | – | – |
+| `/employees` cho vai trò khác: n/a (HRBP vào được; SysAdmin cũng vào được từ 09:15) | – | – | – |
 
 ## 7. Giới hạn quyền (tóm tắt)
 
-1. Toàn quyền ghi trên nhân sự/dự án/Mentor/kỳ **nhưng không duyệt kết quả**: tách khỏi BU Head (không calibrate/review/approve, không phê duyệt toàn kỳ); chỉ công bố và đóng kỳ (trình tự: Head duyệt → HRBP công bố).
-2. Quyền tài khoản hẹp hơn SysAdmin/Head (không đổi vai trò; không cấp Head/SysAdmin; không reset Head/SysAdmin).
+1. Toàn quyền ghi trên dự án/Mentor/kỳ (nhân sự: chỉ xem từ 09:15) **nhưng không duyệt kết quả**: tách khỏi BU Head (không calibrate/review/approve, không phê duyệt toàn kỳ); chỉ công bố và đóng kỳ (trình tự: Head duyệt → HRBP công bố).
+2. Quyền tài khoản: chỉ XEM danh sách (từ 09:15; trước đó cấp được tài khoản và reset mật khẩu, nhưng không đổi vai trò, không cấp/reset Head/SysAdmin). Thêm/sửa/vô hiệu hoá nhân sự cũng không còn.
 3. Xem breakdown điểm đầy đủ nhưng không đọc nội dung phiếu ở màn phiếu; không xem feedback mentoring/goal, không tải minh chứng.
 4. Không có phạm vi BU; mọi số liệu toàn org.
 5. Thao tác "Nhắc nhở" chỉ sao chép văn bản; không có gửi email/thông báo.
@@ -286,8 +288,8 @@ Dữ liệu demo **không có** tài khoản nhiều cờ đặc quyền → cá
 
 | Tổ hợp | Hiệu ứng |
 |---|---|
-| **HRBP + BU Head (mask 7)** | Sidebar = bản Head (có Ma trận 9-Box, Rà soát & phê duyệt, "Phát triển & báo cáo"); **mất mục "Tài khoản" ở sidebar** (`H&&!D`), chỉ còn menu avatar; Dashboard = `HeadDashboard` (không bao giờ thấy `HrbpDashboard`); `/reports` = `HeadDevelopment` (TalentReport chỉ còn ở tab "Báo cáo"); EMP/CYC/PRJ vẫn `canManage`/`canCreate` vì `isHrbp`; MEN-01 quản lý; ACC có thêm `Phân quyền` và cấp được bit Head; RES-01 thấy **cả** nút Head và HRBP khi trạng thái phù hợp; không có tách nhiệm vụ ngoài quy tắc không tự duyệt kết quả của chính mình |
-| **HRBP + SysAdmin (mask 11)** | Sidebar HRBP + nhóm QUẢN TRỊ HỆ THỐNG; `/accounts` xuất hiện 2 lần (NAV-OBS-3); Dashboard = HRBP (mất console); nhãn "HRBP"; ACC đầy đủ quyền SysAdmin + xem audit; menu avatar không có "Tài khoản & Phân quyền" |
+| **HRBP + BU Head (mask 7)** | Sidebar = bản Head (có Ma trận 9-Box, Rà soát & phê duyệt, "Phát triển & báo cáo"); **mất mục "Tài khoản" ở sidebar** (`H&&!D`), chỉ còn menu avatar; Dashboard = `HeadDashboard` (không bao giờ thấy `HrbpDashboard`); `/reports` = `HeadDevelopment` (TalentReport chỉ còn ở tab "Báo cáo"); CYC/PRJ vẫn `canManage`/`canCreate` vì `isHrbp` (EMP-01 KHÔNG còn: `canManage = isSysAdmin`); MEN-01 quản lý; ACC chỉ xem (không còn `Phân quyền`/cấp tài khoản, BE chỉ SysAdmin); RES-01 thấy **cả** nút Head và HRBP khi trạng thái phù hợp; không có tách nhiệm vụ ngoài quy tắc không tự duyệt kết quả của chính mình |
+| **HRBP + SysAdmin (mask 11)** | Sidebar HRBP + nhóm QUẢN TRỊ HỆ THỐNG (Nhân sự, Tài khoản & Phân quyền, Nhật ký); `/accounts` và `/employees` xuất hiện 2 lần (NAV-OBS-3); EMP-01 ở chế độ quản lý (`isSysAdmin`); Dashboard = HRBP (mất console); nhãn "HRBP"; ACC đầy đủ quyền SysAdmin + xem audit; menu avatar không có "Tài khoản & Phân quyền" |
 | **HRBP + PM/TL** (được HRBP khác phân công) | Cờ `isCurrentPmOrTl` chỉ làm hiện mục "CÁ NHÂN → Nhiệm vụ đánh giá"; nhóm PHỐI HỢP **không** dựng cho role `people`; `/projects` vẫn là bản quản lý (không có bản "Dự án của tôi"); có thể bị sinh phiếu đánh giá khi mở kỳ |
 | **HRBP + Mentor/Mentee** | `MentoringHome` rẽ theo `people` → chỉ thấy MEN-01, không có "Nhân sự tôi hướng dẫn"; `isCurrentMentor` chỉ bật mục Nhiệm vụ (HRBP Mentor có phiếu Mentor); `isCurrentMentee` không có tác dụng với HRBP |
 | **HRBP là participant của kỳ** | Có phiếu Self và có thể có phiếu PM/TL/Mentor; BE sanitize kết quả chính mình; nếu là evaluator thì điền phiếu như nhân viên |
@@ -295,9 +297,9 @@ Dữ liệu demo **không có** tài khoản nhiều cờ đặc quyền → cá
 
 ## 10. Quan sát UI/UX riêng của role (mã OBS)
 
-- **Menu/điều hướng**: HRBP không có menu Mục tiêu/Kế hoạch/Kết quả cá nhân dù BE cho xem toàn bộ (GOL-01-OBS-3, IDP-01-OBS-2, `08_UI_UX_OBSERVATIONS.md`); mục "Tài khoản" nhãn cứng khác nhãn menu avatar (NAV-OBS-2); mục "Nhiệm vụ" ẩn nếu chưa có phiếu (NAV-OBS-10, TSK-OBS-6); nhãn vai trò chỉ một giá trị (NAV-OBS-1).
+- **Menu/điều hướng**: HRBP không có menu Mục tiêu/Kế hoạch/Kết quả cá nhân dù BE cho xem toàn bộ (GOL-01-OBS-3, IDP-01-OBS-2, `08_UI_UX_OBSERVATIONS.md`); mục "Tài khoản" nhãn cứng khác nhãn menu avatar (NAV-OBS-2) và mở ra chỉ để xem (ACC-OBS-3 mới); mục "Nhiệm vụ" ẩn nếu chưa có phiếu (NAV-OBS-10, TSK-OBS-6); nhãn vai trò chỉ một giá trị (NAV-OBS-1).
 - **Dashboard** (DSH-OBS-2, 14–18): tiêu đề "trong BU" nhưng dữ liệu toàn org; stepper Approved/Closed; "Kỳ chờ công bố" đếm từ 20 kỳ đầu; "Nhân viên chưa có IDP" dẫn tới màn không có menu; chỉ top 4 dự án.
-- **Nhân sự/Tài khoản** (EMP-OBS-1…11, ACC-OBS-3…6): cột `#` rồi Mã NV rồi Họ tên; không có lý do khi vô hiệu hoá; sửa email đổi luôn tên đăng nhập không cảnh báo; tạo nhân sự và cấp tài khoản là hai màn rời nhau; HRBP cấp được HRBP nhưng không sửa vai trò sau đó; danh sách chọn nhân sự giới hạn 100.
+- **Nhân sự/Tài khoản** (EMP-OBS-1…11, ACC-OBS-3…6): HRBP không còn quyền ghi nhân sự/tài khoản (09:15) – màn Nhân sự và Tài khoản chỉ đọc; HRBP không thấy cột Mã NV; trang Tài khoản vẫn mang tiêu đề/phụ đề "cấp tài khoản, phân quyền, đặt lại mật khẩu" dù không có nút (ACC-OBS-3); các quan sát về vô hiệu hoá không lý do/sửa email đổi tên đăng nhập nay thuộc về SysAdmin.
 - **Dự án** (PRJ-OBS-1…9, 15–22): sắp xếp chỉ trong trang; icon thùng rác = "Kết thúc phân công"; T2 không hiện Allocation; "Phân công bởi" luôn "—"; đóng dự án xoá phân công tương lai không cảnh báo; thuật ngữ trạng thái không đồng nhất.
 - **Mentoring** (MEN-OBS-2…10): danh sách Mentee ở M4 không loại người đã có Mentor; sức chứa hiển thị theo ngày hôm nay nhưng BE kiểm theo khoảng thời gian; nhãn "Mục tiêu hướng dẫn" lưu vào `reason`; nhãn "Kết thúc" cho cả phân công chưa bắt đầu; HRBP không thấy phản hồi và không có thông báo vì sao tab ẩn (MEN-OBS-20).
 - **Kỳ đánh giá** (CYC-OBS-1…6, 2.1…2.8, 3.1…3.9, 4.1/4.2): tìm theo tên chỉ trong trang; hai % hoàn thành khác nhau; không có Hủy kỳ trên UI; "Hủy" ở bước 1 chỉ điều hướng; xoá participant không xác nhận; "Nhắc nhở" chỉ sao chép; "Thiếu dữ liệu Mentor" luôn 0 ở kỳ V2; tab "Kết quả" bật cả khi Open; "Xuất báo cáo" xuất nội dung khác nhau tuỳ màn.
@@ -310,7 +312,7 @@ Dữ liệu demo **không có** tài khoản nhiều cờ đặc quyền → cá
 2. Trạng thái kỳ `Open/Reviewing/Approved/Published`: dữ liệu chỉ có Q1–Q3 `Closed` + Q4 `Draft` ⇒ giao diện CYC-03 (nút chuyển rà soát/thay/miễn trừ), RES-01 (Công bố/Đóng) chưa quan sát trên máy thật.
 3. Tổ hợp HRBP + Head/SysAdmin/PM/TL/Mentor (mục 9): không có tài khoản demo.
 4. `hrbp2` chưa so sánh riêng từng màn với `hrbp1` (cùng `rolesMask=3`, bộ ảnh `screenshots/hrbp2/` tương ứng); chỉ dùng ảnh modal dự án từ `hrbp2` vì `hrbp1` không có.
-5. Lệch tài liệu so với code hiện tại (đã chỉnh trong tài liệu này, nhưng các file nguồn chưa sửa): `screens/MEN.md` MEN-01 (3 cột/KPI → 2 tab + Drawer), `screens/IDP.md` IDP-01 (không tab → 2 tab cho HRBP/Head/Mentor), `screens/ACC_AUD.md` (cột "Mã NV", nhãn cột audit).
+5. Lệch tài liệu so với code hiện tại (đã chỉnh trong tài liệu này, nhưng các file nguồn chưa sửa): `screens/MEN.md` MEN-01 (3 cột/KPI → 2 tab + Drawer), `screens/IDP.md` IDP-01 (không tab → 2 tab cho HRBP/Head/Mentor), `screens/ACC_AUD.md` (cột "Mã NV", nhãn cột audit) – các file nguồn này đã được sửa lúc 09:30 (khớp code hiện tại, kèm quyền ghi chuyển sang SysAdmin).
 6. Lệch bản build: API đang chạy cũ hơn working tree (không trả `isCurrentMentee`; `GET /mentors` 200 cho mọi người trong khi code mới chỉ HRBP/Head; `my-mentees` 404; `GET /mentor-assignments/{id}` thiếu `overview/plans/results`) ⇒ MEN-03 T1–T3 của HRBP có thể rỗng trên bản chạy [D]. Probe `GET /reports/talent` không kèm `cycleId` trả 404 trong crawl `hrbp1` (tài liệu HIS_RPT ghi `cycleId` bắt buộc) – chưa phân biệt 400/404.
 7. Ảnh: `mentoring.png` (hrbp1) chụp lúc đang tải (skeleton); không có ảnh cho EMP-01.M2, ACC-01.M3, CYC-03 popup (M1–M5), CYC-02 popup, RES drawer của `hrbp1`.
 8. Hành vi vô hiệu hoá nhân sự khi còn phiếu bắt buộc (chặn `UNRESOLVED_ASSESSMENT_TASKS`), `SOLE_HEAD_INCLUDED` khi mở kỳ: suy từ code.

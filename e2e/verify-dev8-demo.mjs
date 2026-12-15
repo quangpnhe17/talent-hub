@@ -108,7 +108,7 @@ try {
   await hr.screen('/mentoring', '07-hrbp-mentoring', /Mentor/);
   await hr.screen('/cycles', '08-hrbp-cycles', /Q[1-4]\/2026/);
   await hr.screen(`/cycles/${q4.id}/setup`, '09-hrbp-q4-preview', /Nhân sự|phiếu/, p =>
-    p.getByRole('button', { name: /Mẫu phiếu đánh giá/ }).click());
+    p.getByRole('button', { name: /Kiểm tra phân công đánh giá/ }).click());
   await hr.screen(`/cycles/${q3.id}/progress`, '10-hrbp-q3-progress', /Q3\/2026/);
   await hr.screen('/reports', '11-hrbp-reports', /Báo cáo|Nhân tài/);
   await hr.screen(`/employees/${e.employeeId}`, '12-hrbp-tracking', /Lê Thị Hương/);

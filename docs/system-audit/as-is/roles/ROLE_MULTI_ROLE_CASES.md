@@ -186,4 +186,6 @@ Mới:
 1. Tổ hợp HRBP+Head, SysAdmin+HRBP/Head, HRBP/Head + PM/TL/Mentor/Mentee: không có tài khoản demo → toàn bộ [E] suy từ code (`MainLayout.tsx`, `DashboardPage.tsx`).
 2. `quochuy` không có ảnh; sidebar và màn của `quochuy` suy từ API + code (cùng tổ hợp T7 như ducanh/thanhcong, đã xem ảnh các tài khoản tương đương).
 3. Giao diện sau khi bản BE mới (có `isCurrentMentee`, `my-mentees`) chạy: sidebar quangminh/thihuong, tab thứ hai của quochuy/haidang – chưa quan sát.
-4. Điền
+4. Điền/nộp phiếu thật, nút tạo mục tiêu/IDP, thao tác ghi: cấm ghi; không có kỳ `Open`.
+5. Lý do thiếu phiếu Mentor Q3 cho Mentee bắt đầu muộn (Tín từ 14/09; Tâm từ 15/06 ở Q2) – chưa xác minh.
+6. Mối quan hệ chính xác giữa việc Head chấm Mentor Potential và quy trình rà soát/duyệt kết quả của chính Mentee (ràng buộc "không tự review" chỉ theo chính chủ) – suy từ code [E].

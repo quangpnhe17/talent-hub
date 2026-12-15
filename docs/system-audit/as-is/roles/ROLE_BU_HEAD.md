@@ -1,9 +1,11 @@
 # ROLE – BU Head (Trưởng phòng ban / BU Head) – AS-IS
 
+> Đối chiếu lại với code lúc 09:30 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt).
+
 > Tài liệu hiện trạng, góc nhìn người dùng. Tổng hợp từ `02_ROLE_INVENTORY`, `03_NAVIGATION_INVENTORY`, `05_PERMISSION_DATA_SCOPE_MATRIX`, `06_BUSINESS_WORKFLOWS`, `07_STATUS_LIFECYCLE`, `08_UI_UX_OBSERVATIONS`, `screens/*.md`, `_evidence/*` và kiểm chứng lại bằng code + API GET (đăng nhập `head1`, `head2`, chỉ đọc) ngày 15/12/2026. Không ghi dữ liệu, không sửa code.
 > Phân loại: [A] hoạt động · [B] có ở code, không có trên UI · [C] có trên UI nhưng chưa chạy · [D] có điều kiện · [E] chưa xác minh được.
 > Mã màn (CYC-01, RES-03...) theo `screens/*.md`; mã quan sát (CYC-OBS-1...) theo `08_UI_UX_OBSERVATIONS.md`.
-> Lưu ý nguồn: working tree đang sửa dở (đợt "list-redesign", file `MentoringPage.tsx`, `HeadCycleReview.tsx`, `HeadEmployeeDirectory.tsx`... sửa lúc 08:43–09:06). Một số mô tả cũ trong `screens/MEN.md`, `screens/EMP.md` (bố cục 3 cột, tên cột) đã lệch với code hiện tại; mục dưới ghi theo **code hiện tại + ảnh head1** khi có sai khác.
+> Lưu ý nguồn: working tree đang sửa dở (đợt "list-redesign"; `HeadEmployeeDirectory.tsx`, `AccountsPage.tsx`, `MainLayout.tsx`... sửa đến 09:22). Đã đối chiếu lại lúc 09:30 15/12/2026: mục dưới ghi theo **code hiện tại**; ảnh `screenshots/head1/*` chụp trước đợt đổi nên có chỗ không còn khớp (bảng Nhân sự, trang Tài khoản). Từ 09:15 Head CHỈ XEM danh sách nhân sự và tài khoản (mọi quyền ghi hai nhóm này thuộc SysAdmin).
 
 ---
 
@@ -18,22 +20,22 @@ Theo code, BU Head là người **chốt kết quả đánh giá** và **theo d�
 | Phê duyệt | Từng kết quả (cần nhận xét đã lưu ≥10 ký tự) và **toàn kỳ** (khi mọi người đủ điều kiện đã `Approved`) | [D] |
 | Chấm phiếu | Là **người đánh giá nguồn `Head`**: chấm **PM** của dự án mình được gán (phiếu Head→PM); đồng thời có thể là Mentor | [A] khi kỳ Open (hiện chưa có kỳ Open) |
 | Theo dõi | Dashboard "Tổng quan BU", Nhân sự, Dự án, Mentoring (chỉ xem), Kỳ/tiến độ (chỉ xem), 9-Box, "Phát triển & báo cáo" | [A] |
-| Quản trị tài khoản | Cấp tài khoản (kể cả HRBP/Head), đổi vai trò, đặt lại mật khẩu | [A] (xem mục 5.14) |
+| Xem tài khoản | Xem danh sách tài khoản (chỉ đọc; Head KHÔNG còn Cấp tài khoản / Đổi vai trò / Đặt lại mật khẩu – từ 09:15 chỉ SysAdmin; trước đó làm được) | [A] xem (xem mục 5.14) |
 
-Không làm được: tạo/mở/huỷ/công bố/đóng kỳ, CRUD nhân sự/dự án/phân công/Mentor (chỉ HRBP), đọc nhật ký hệ thống (chỉ SysAdmin). Chi tiết mục 8.
+Không làm được: tạo/mở/huỷ/công bố/đóng kỳ, CRUD nhân sự/dự án/phân công/Mentor (nhân sự: chỉ SysAdmin; dự án/Mentor/kỳ: chỉ HRBP), cấp tài khoản/phân quyền/reset mật khẩu (chỉ SysAdmin), đọc nhật ký hệ thống (chỉ SysAdmin). Chi tiết mục 8.
 
 ## 2. Điều kiện có role
 
 ### 2.1 Role hệ thống (`RolesMask` bit 4 = BUHead)
 - `Models/Enums.cs:3-11`: `Employee=1, HRBP=2, BUHead=4, SysAdmin=8`. Mọi tài khoản luôn có bit 1. Head thuần = mask **5**.
-- Gán bởi: tạo tài khoản (SysAdmin/**Head** được cấp bit Head; HRBP **không**) hoặc đổi role (`PATCH /users/{id}/roles` – SysAdmin hoặc Head). Hiệu lực ngay (`TokenVersion+1`). Bảo vệ: không thu hồi/khoá **Head cuối cùng** (`LAST_HEAD_PROTECTED`). [A] (đọc code; không POST thử)
+- Gán bởi: tạo tài khoản và đổi role (`POST /employees/{id}/account`, `PATCH /users/{id}/roles`) – CHỈ SysAdmin (`EmployeeService.cs:602,646`; trước 09:15 SysAdmin/Head cấp, đổi được bit Head; HRBP không). Hiệu lực ngay (`TokenVersion+1`). Bảo vệ: không thu hồi/khoá **Head cuối cùng** (`LAST_HEAD_PROTECTED`). [A] (đọc code; không POST thử)
 - Cờ FE: `capabilities.isHead` (tính ở `AuthService.BuildUserDtoAsync`). API thực: `head1` → `rolesMask=5, isHead=true, isCurrentMentor=true, isCurrentPmOrTl=false, pendingTasksCount=0, totalTasksCount=14`; `head2` → `isHead=true`, mọi cờ khác false, `totalTasksCount=7` (đã GET lại ngày 15/12/2026). Nhãn góc phải: "BU Head"; dòng dưới logo: "BU Management" (ảnh `screenshots/head1/dashboard.png`).
 
 ### 2.2 Phân biệt "Head hệ thống" và "Head của dự án"
 | | Head hệ thống (`RolesMask & 4`) | Head của dự án (`ProjectHeadAssignment`) |
 |---|---|---|
-| Là gì | Quyền chức năng: duyệt kết quả, xem toàn bộ, báo cáo phát triển, đổi role | Quan hệ theo thời gian dự án ↔ Head `[StartOn, EndExclusive)` |
-| Ai gán | SysAdmin/Head | **HRBP** (PRJ-03.M4 "Gán/Đổi BU Head"); người được gán phải Active + có bit BUHead **tại thời điểm gán** |
+| Là gì | Quyền chức năng: duyệt kết quả, xem toàn bộ, báo cáo phát triển (đổi role: chỉ còn SysAdmin từ 09:15) | Quan hệ theo thời gian dự án ↔ Head `[StartOn, EndExclusive)` |
+| Ai gán | SysAdmin | **HRBP** (PRJ-03.M4 "Gán/Đổi BU Head"); người được gán phải Active + có bit BUHead **tại thời điểm gán** |
 | Tác dụng | Toàn bộ quyền của role | **Chỉ** để sinh phiếu `Head → PM` khi Open kỳ (và hiển thị "BU Head phụ trách"). **Không** lọc dữ liệu, **không** cấp thêm quyền |
 | Có cờ trên FE? | Có (`isHead`) | **Không** có cờ nào (`02_ROLE_INVENTORY §6`) |
 - Hệ quả: Head2 vẫn thấy/duyệt dự án và nhân sự do Head1 phụ trách (xem mục 3). Gỡ bit Head sau khi đã gán dự án không tự gỡ assignment [E – chỉ đọc code `EmployeeService.cs:644-689`].
@@ -60,7 +62,7 @@ Mật khẩu 123456. Cả hai **không có phân công dự án** và **không l
 
 ## 4. Sidebar thật (dạng cây) và route
 
-Nguồn: `MainLayout.tsx:66-176`; ảnh `screenshots/head1/dashboard.png` (khớp).
+Nguồn: `MainLayout.tsx:66-177` (sidebar Head không đổi trong đợt sửa 09:15); ảnh `screenshots/head1/dashboard.png` (khớp).
 
 ```
 Tổng quan                           /
@@ -80,7 +82,7 @@ CÁ NHÂN
 - "Kỳ có điểm gần nhất" = kỳ đầu danh sách có trạng thái Reviewing/Approved/Published/Closed ⇒ hiện tại **Q3/2026 (Closed)**; chưa có kỳ nào thì trỏ `/cycles?tab=...` rồi bị đưa về `/cycles` (`MainLayout.tsx:60-64`). [D]
 - Không có trên sidebar nhưng Head vào được: `/accounts` (chỉ qua menu avatar "Tài khoản & Phân quyền", ảnh `head1/_account-menu.png`), `/goals`, `/plans`, `/my/results`, `/my/history`, `/employees/<tôi>` ("Hồ sơ cá nhân"), `/results/:id/review`, `/tasks/:id`, `/tasks/participant/:id`, `/projects/:id`, `/mentoring/:id`, `/goals/:id`, `/plans/:id`.
 - Highlight: vào `/plans`, `/goals`, `/mentoring` thì **sáng "Phát triển & báo cáo"** (không sáng Mentoring) – NAV-OBS-4; ảnh `head1/goals.png`, `head1/mentoring.png`.
-- Menu avatar (ảnh `head1/_account-menu.png`): Hồ sơ cá nhân, Tài khoản & Phân quyền, Đổi mật khẩu, English/Tiếng Việt, Đăng xuất. (Ghi chú: dòng 145 của `05_…` nói Head "không thấy menu Tài khoản" – đã lỗi thời; ảnh và `MainLayout.tsx` xác nhận Head có mục này trong menu avatar.)
+- Menu avatar (ảnh `head1/_account-menu.png`): Hồ sơ cá nhân, Tài khoản & Phân quyền, Đổi mật khẩu, English/Tiếng Việt, Đăng xuất. Head CÓ mục "Tài khoản & Phân quyền" ở menu avatar (`MainLayout.tsx:217-219`, điều kiện `accounts(caps) && !audit`) và mục này mở danh sách tài khoản CHỈ ĐỌC. (Dòng ~145 của `05_…` cũ nói Head "không thấy menu Tài khoản" đã được sửa lúc 09:30.)
 
 ## 5. Tất cả màn Head truy cập
 
@@ -94,9 +96,9 @@ Chú giải cột "so với": **HRBP** (cùng màn nhưng khác quyền) / **NV*
 - Quan sát: DSH-OBS-2 (nhãn BU = toàn tổ chức), -4, -5 (không có phần cá nhân của Head), -10 (9/58 thay vì trên 41), -12 (đích `/plans`).
 
 ### 5.2 `/employees` – Danh sách nhân sự (EMP-01) [A xem; ghi: không]
-- Toàn bộ nhân sự; Head mặc định lọc "Đang làm việc" (58), cỡ trang 10; lọc: ô tìm (mã, tên, email, chức danh), Dự án, Cấp bậc, Trạng thái. Cột (code hiện tại): Nhân sự, Dự án, Mentor, Performance, Potential, Ô 9-Box, Trạng thái, Thao tác (cột "Mã NV" và menu "Sửa/Vô hiệu hóa" chỉ khi `canManage` = HRBP). Ảnh: `head1/employees.png`.
-- Không nút Thêm/Sửa/Vô hiệu hóa (BE cũng `HRBP_REQUIRED`). Sắp xếp cột chỉ trong trang hiện tại (EMP-OBS-3). Bộ lọc Cấp bậc thiếu `Director`/`Intern` (danh mục `GRADE_OPTIONS` của FE không có 2 giá trị này dù dữ liệu có – `02_ROLE_INVENTORY §2`).
-- Khác HRBP: HRBP có "Thêm nhân sự", mặc định "Tất cả" trạng thái, 20 dòng/trang. NV: 403.
+- Toàn bộ nhân sự; Head mặc định lọc "Đang làm việc" (58), cỡ trang 10; lọc: ô tìm (mã, tên, email, chức danh), Dự án, Cấp bậc, Trạng thái, nút "Đặt lại". Cột (code hiện tại): `#`, Nhân sự (tên + dòng phụ cấp bậc, là link), Dự án, Mentor, Performance, Potential, Ô 9-Box, Trạng thái, Thao tác ("Xem chi tiết"); cột "Mã NV" và menu "Sửa/Vô hiệu hóa" chỉ khi `canManage` = `isSysAdmin` (Head KHÔNG thấy mã nhân viên). Chân bảng "Hiển thị a – b trên N nhân sự", 10/20/50/100 dòng/trang. Ảnh: `head1/employees.png` (chụp trước khi đổi bố cục).
+- Không nút Thêm/Sửa/Vô hiệu hóa (BE cũng chặn bằng `SYSADMIN_REQUIRED`, `EmployeeService.cs:367,414,460,552`). Sắp xếp cột chỉ trong trang hiện tại (EMP-OBS-3). Bộ lọc Cấp bậc thiếu `Director`/`Intern` (danh mục `GRADE_OPTIONS` của FE không có 2 giá trị này dù dữ liệu có – `02_ROLE_INVENTORY §2`).
+- Khác HRBP: không khác (HRBP từ 09:15 cũng chỉ xem, cùng mặc định "Đang làm việc"/10 dòng). Khác SysAdmin: SysAdmin có "Thêm nhân sự", mặc định "Tất cả" trạng thái, 20 dòng/trang, cột Mã NV. NV: 403.
 
 ### 5.3 `/employees/:id` – Hồ sơ / theo dõi năng lực (EMP-02) [A]
 - Head xem **bất kỳ ai** (200); xem người khác thấy cả kỳ `Reviewing/Approved/Published/Closed` (kể cả chưa công bố). Xem **chính mình** chỉ thấy kỳ đã Published/Closed. Ảnh: `head1/employees-ID__other.png`, `employees-ID__self.png` (chụp lúc đang tải – chỉ thấy sidebar sáng "Nhân sự", không thấy nội dung).
@@ -171,9 +173,9 @@ Header "Phát triển & báo cáo" + bộ chọn Kỳ (mặc định Q4 Draft). 
 - Số liệu thật: 15 Mentor, 48/58 có Mentor, 10 chưa (gồm HRBP×2, SysAdmin, head1, head2 + 5 người). 
 
 ### 5.14 `/accounts` – Tài khoản & Phân quyền (ACC-01) [A]
-- Chỉ qua menu avatar. Danh sách 60 tài khoản (20/trang), lọc Vai trò/Trạng thái/Mật khẩu. Ảnh: `head1/accounts.png`, `accounts__modal-cap-tai-khoan.png`, `accounts__modal-phan-quyen.png`.
-- Popup: **M1 Cấp tài khoản** (Head được tick HRBP và Head; ô SysAdmin khoá); **M2 Phân quyền** (Head sửa được bit HRBP/Head, không sửa bit SysAdmin; ảnh `accounts__modal-phan-quyen.png` cho thấy Head mở được trên dòng SysAdmin "Võ Thanh Bình", ô SysAdmin bị khoá) ; **M3 Đặt lại mật khẩu** (không cho tài khoản SysAdmin).
-- Khác HRBP: HRBP chỉ cấp tài khoản (không cấp Head/SysAdmin), không đổi vai trò, không reset Head/SysAdmin. Khác SysAdmin: Head không cấp/gỡ bit SysAdmin. Quan sát ACC-OBS-8 (Head tự đổi role của chính mình, chặn bởi "Head cuối cùng"). Thao tác ghi [E] (không thử).
+- Chỉ qua menu avatar. Danh sách 60 tài khoản (20/trang; "Hiển thị a – b trên N tài khoản"), lọc Vai trò/Trạng thái/Mật khẩu; bảng `Nhân sự` (tên + email) | `Vai trò` | `Trạng thái` | `Mật khẩu` | `Thao tác` (TRỐNG với Head). Ảnh `head1/accounts.png`, `accounts__modal-cap-tai-khoan.png`, `accounts__modal-phan-quyen.png` chụp TRƯỚC khi Head mất quyền ghi – không còn khớp.
+- Popup: KHÔNG có popup nào mở được cho Head (từ 09:15): M1 Cấp tài khoản, M2 Phân quyền, M3 Đặt lại mật khẩu chỉ SysAdmin (nút "Cấp tài khoản" `AccountsPage.tsx:150`; cột Thao tác `:240-250`; BE `EmployeeService.cs:602,646,693` → 403).
+- Khác HRBP/SysAdmin: HRBP và Head giống nhau (chỉ xem); SysAdmin làm được tất cả. Các quan sát cũ ACC-OBS-8 (Head tự đổi role/sửa dòng SysAdmin) không còn hiệu lực. Thao tác ghi [E] (không thử).
 
 ### 5.15 Màn cá nhân mà Head vào được bằng URL
 - `/goals`, `/plans` (GOL-01, IDP-01): BE trả **toàn bộ** mục tiêu (22) và IDP (30) của tổ chức; tab "Mục tiêu của tôi (0)" / "Mục tiêu được giao (n)" (với Head = mọi người khác). Nút "Tạo mục tiêu" vẫn hiện nhưng chỉ tạo cho mình/mentee (BE `GOAL_CREATE_FORBIDDEN` cho người khác). Ảnh `head1/goals.png` (đang tải), `goals-ID__own*.png`, `plans.png`, `plans-ID__own.png`. Chi tiết `/goals/:id`, `/plans/:id`: **chỉ xem**; tab "Phản hồi" Head đọc được (HRBP không); Head tải được minh chứng file (HRBP bị 403 – GOL-02). Back-link IDP của Head về `/reports?tab=idp`.
@@ -206,12 +208,12 @@ Header "Phát triển & báo cáo" + bộ chọn Kỳ (mặc định Q4 Draft). 
 | `/audit-logs` | **403** (FE `ForbiddenPage` + BE 403) | ảnh `head1/audit-logs.png`; GET → 403 |
 | Nút "Tạo kỳ đánh giá" | disabled; BE `HRBP_REQUIRED` | `head1/cycles.png` |
 | "Tạo dự án", "Đóng dự án", "Đổi loại", mọi popup PRJ-03.M1–M7 | ẩn/disabled; BE chỉ HRBP | `head1/projects.png` |
-| "Thêm nhân sự", Sửa/Vô hiệu hoá | không hiển thị; BE `HRBP_REQUIRED` | EMP-01 |
+| "Thêm nhân sự", Sửa/Vô hiệu hoá | không hiển thị; BE `SYSADMIN_REQUIRED` (trước 09:15: `HRBP_REQUIRED`) | EMP-01 |
 | Đăng ký Mentor, Phân công, Đổi, Kết thúc Mentoring | không hiển thị | MEN-01 |
 | Mở kỳ, Chuyển rà soát, Thay người, Miễn trừ, Công bố, Đóng kỳ | không có/disabled | CYC-02/03, RES-01 |
 | Hủy kỳ | [B] không có UI cho ai | CYC-OBS-3 |
 | Yêu cầu bổ sung (RES-03) | [C] disabled | `HeadCycleReview.tsx:340` |
-| Cấp/gỡ bit SysAdmin | không (ô khoá, BE 403) | ACC-01 |
+| Cấp tài khoản / Phân quyền / Đặt lại mật khẩu (kể cả bit SysAdmin) | không có nút (cột Thao tác trống); BE 403 (chỉ SysAdmin) | ACC-01 |
 | Phiếu/participant của người khác khi không phải evaluator (`/tasks/participant/:id`) | 403 `TASK_ACCESS_FORBIDDEN` | TSK-02 |
 | Route không tồn tại | `*` → về `/` | `head1/unknown-route-catchall.png` (hiện Tổng quan BU) |
 | API GET Head được (xác nhận 15/12): `/reports/development` 200, `/employees/directory` 200, `/users` 200, `/mentors` 200 | | GET head1/head2 |
@@ -231,8 +233,8 @@ Header "Phát triển & báo cáo" + bộ chọn Kỳ (mặc định Q4 Draft). 
 - **Head khác**: duyệt kết quả của nhau (rule không tự duyệt); cả hai thấy cùng dữ liệu.
 
 ## 10. Tổ hợp role (không có tài khoản demo → [E], suy từ code)
-- **Head + HRBP (mask 7)**: sidebar như Head (không có "Tài khoản" vì `H && !D` sai; chỉ qua menu avatar); dashboard luôn là bản Head; `/reports` luôn là `HeadDevelopment` (mất `TalentReport` – `ReportsPage.tsx:24`); `EmployeesPage`/`ProjectsPage`/`CyclesPage` ở chế độ quản lý (nút Thêm/Tạo hiện). Một người có thể tạo + mở kỳ rồi duyệt kết quả của người khác (không có tách nhiệm vụ ngoài rule không-tự-duyệt – `05_… §Nhận xét 2`; RES-OBS-2: thấy cả nút Phê duyệt toàn kỳ và Công bố).
-- **Head + SysAdmin (mask 13)**: sidebar Head + nhóm "QUẢN TRỊ HỆ THỐNG" (Tài khoản & Phân quyền, Nhật ký hệ thống); dashboard Head (không thấy console SysAdmin); nhãn "BU Head"; được vào `/audit-logs`; menu avatar không có "Tài khoản & Phân quyền" (do `!audit`). Khi đó Head cấp/gỡ được bit SysAdmin. Cả hai tổ hợp: `PT/MR/ME` không tạo nhóm PHỐI HỢP (nhánh `else if`).
+- **Head + HRBP (mask 7)**: sidebar như Head (không có "Tài khoản" vì `H && !D` sai; chỉ qua menu avatar, chỉ xem); dashboard luôn là bản Head; `/reports` luôn là `HeadDevelopment` (mất `TalentReport` – `ReportsPage.tsx:24`); `ProjectsPage`/`CyclesPage` ở chế độ quản lý (nút Tạo hiện); `EmployeesPage` KHÔNG ở chế độ quản lý nữa (`canManage = isSysAdmin`). Một người có thể tạo + mở kỳ rồi duyệt kết quả của người khác (không có tách nhiệm vụ ngoài rule không-tự-duyệt – `05_… §Nhận xét 2`; RES-OBS-2: thấy cả nút Phê duyệt toàn kỳ và Công bố).
+- **Head + SysAdmin (mask 13)**: sidebar Head + nhóm "QUẢN TRỊ HỆ THỐNG" (Nhân sự, Tài khoản & Phân quyền, Nhật ký hệ thống; `/employees` trùng key với nhóm nhân sự); dashboard Head (không thấy console SysAdmin); nhãn "BU Head"; được vào `/audit-logs`; menu avatar không có "Tài khoản & Phân quyền" (do `!audit`). Khi đó (nhờ bit SysAdmin) người này cấp/đổi vai trò/reset và quản lý nhân sự được. Cả hai tổ hợp: `PT/MR/ME` không tạo nhóm PHỐI HỢP (nhánh `else if`).
 - Head + Head đồng thời là Mentor/PM: quyền tính theo OR; chỉ khác ở sidebar "Nhiệm vụ" (Head luôn có).
 
 ## 11. Quan sát UI/UX riêng của Head (tham chiếu mã)

@@ -1,5 +1,7 @@
 # Mô hình dữ liệu (AS-IS) – tóm tắt entity, quan hệ, ràng buộc
 
+> Đối chiếu lại với code lúc 09:40 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt) – không có dòng nào về quyền/phạm vi `EmployeeService`/`UsersController` trong file này; mô hình dữ liệu không đổi (không có migration mới sau 2026-12-15).
+
 > Nguồn: `backend/src/TalentHub.API/Models/*.cs`, `Data/AppDbContext.cs` (cấu hình EF + check constraint + index), migrations `Data/Migrations/*` (10 migration: InitialCreate → … → RefineEmployeeSkillCategories, 2026-12-12…12-15). CSDL: SQL Server (`UseSqlServer`, `EnableRetryOnFailure(3)`). DB không truy cập trực tiếp được trong lần khảo sát này; số liệu lấy qua API.
 > Ký hiệu `file:dòng` ở dưới là `AppDbContext.cs` nếu không ghi khác.
 

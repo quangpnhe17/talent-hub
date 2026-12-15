@@ -212,4 +212,11 @@ Ghi chú [E]: các bước Gửi xác nhận / Xác nhận / Nghiệm thu / Hủ
 
 ## 10. Chưa xác minh
 
-1. **Lệch build BE/FE**: API đang chạy (build 08:08) không có `/mentor-assignments/my-mentees`, `isCurrentMentee`, DTO `overview/plans/results`, và `GET /mentors` mở cho mọi người; working tree khác nhau → mọi mô tả "theo code" cho
+1. **Lệch build BE/FE**: API đang chạy (build 08:08) không có `/mentor-assignments/my-mentees`, `isCurrentMentee`, DTO `overview/plans/results`, và `GET /mentors` mở cho mọi người; working tree khác nhau → mọi mô tả "theo code" cho các mục này chưa chạy thực tế [E].
+2. Mọi thao tác **ghi** của Mentor (tạo mục tiêu/IDP, xác nhận, nghiệm thu, hủy, gửi phản hồi, nộp phiếu Mentor) chưa chạy – cấm ghi; mô tả theo code. Không có kỳ `Open` để điền phiếu.
+3. Mentor thấy mục tiêu `Draft`: dữ liệu không có mục tiêu Draft/Pending/Cancelled; chỉ suy từ code (`ListAsync` không lọc status) [E].
+4. `quochuy` không có thư mục ảnh (`screenshots/quochuy/`); quan sát dựa API và code.
+5. Giao diện `/goals`, `/plans`, `/employees/:id` khi **Head** là Mentor (head1) gõ URL: chưa duyệt đủ bằng ảnh.
+6. Mentor là HRBP: không có dữ liệu demo [E].
+7. Việc mentee của Mentor cũ thực sự bị lộ dữ liệu ở MEN-03 (RMR-OBS-3) chưa chứng kiến bằng dữ liệu (Mentee Trúc không có mục tiêu/IDP) [E].
+8. Lý do một số Mentee không có phiếu Mentor ở kỳ (RMR-OBS-8) [E].

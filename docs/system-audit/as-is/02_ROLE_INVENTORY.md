@@ -1,5 +1,7 @@
 # 02 – Kiểm kê vai trò (AS-IS): role hệ thống, cấp bậc, vai trò dự án, Mentor/Mentee, vai trò trong đánh giá
 
+> Đối chiếu lại với code lúc 09:40 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt). Thay đổi chính: BE `EmployeeService` nay chỉ **SysAdmin** được thêm/sửa/vô hiệu/kích hoạt nhân sự, cấp tài khoản, đổi role, reset mật khẩu; HRBP/Head chỉ **xem** `/employees` và `/accounts`. Chi tiết: `_evidence/reconcile-log-D.md`.
+
 > Chỉ ghi **hiện trạng** theo code `backend/src/TalentHub.API` (working tree) và dữ liệu demo đọc qua API GET. Không đề xuất.
 > Ký hiệu: [A] hoạt động · [B] có trong code, không hiện trên UI · [C] UI có, BE chưa chạy · [D] có điều kiện · [E] chưa xác minh/chỉ khẳng định bằng đọc code.
 > Chi tiết endpoint: `_evidence/backend-endpoint-inventory.md`. Ma trận quyền: `05_PERMISSION_DATA_SCOPE_MATRIX.md`. Trạng thái: `07_STATUS_LIFECYCLE.md`.
@@ -8,8 +10,8 @@
 
 | Lớp | Lưu ở đâu | Do ai/gì gán | Ảnh hưởng gì |
 |---|---|---|---|
-| L1. **Role hệ thống** `RolesMask` (Employee/HRBP/BUHead/SysAdmin) | `Users.RolesMask` (bit-flag) | SysAdmin/Head (đổi), SysAdmin/HRBP/Head (tạo tài khoản) | **Toàn bộ quyền chức năng** (BE chặn ở Service) |
-| L2. **Cấp bậc nhân sự** (`Grade`, `Title`) | `Employees.Grade/Title` (chuỗi tự do) | HRBP | **Chỉ hiển thị/lọc/thống kê**; không dùng để cấp quyền |
+| L1. **Role hệ thống** `RolesMask` (Employee/HRBP/BUHead/SysAdmin) | `Users.RolesMask` (bit-flag) | **Chỉ SysAdmin** (tạo tài khoản, đổi role, reset mật khẩu) | **Toàn bộ quyền chức năng** (BE chặn ở Service) |
+| L2. **Cấp bậc nhân sự** (`Grade`, `Title`) | `Employees.Grade/Title` (chuỗi tự do) | **Chỉ SysAdmin** (thêm/sửa hồ sơ nhân sự) | **Chỉ hiển thị/lọc/thống kê**; không dùng để cấp quyền |
 | L3. **Vai trò dự án** PM/TL/Member (+ % allocation, theo thời gian) và **BU Head phụ trách dự án** | `ProjectAssignments`, `ProjectHeadAssignments` | HRBP | Quyết định **ai đánh giá ai** khi mở kỳ; quyền xem dự án; cờ `isCurrentPmOrTl` |
 | L4. **Mentor/Mentee** | `MentorProfiles` (đăng ký Mentor), `MentorAssignments` (theo thời gian) | HRBP | Quyền xem hồ sơ/goal/IDP của mentee, tạo goal/IDP, nghiệm thu goal; sinh phiếu Mentor; cờ `isCurrentMentor/Mentee` |
 | L5. **Vai trò phát sinh trong một kỳ đánh giá** (nguồn `AssessmentSource`: PM/TL/Mentor/Head/Self; tư cách `CycleParticipant`) | `AssessmentTasks.Source/EvaluatorId/EvaluateeRole`, `CycleParticipants` | Hệ thống sinh khi **Open** kỳ (chụp snapshot) | Ai được điền phiếu nào |
@@ -28,10 +30,10 @@
 | Một người nhiều role? | **Có thể về mặt dữ liệu & code** (mask 1,3,5,7,9,11,13,15). Không có ràng buộc loại trừ lẫn nhau. | `EmployeeService.cs:745-749` |
 | Dữ liệu seed demo | Mỗi người chỉ **Employee + tối đa 1 cờ**: idx0=SysAdmin (mask 9), idx1–2=BUHead (mask 5), idx3–4=HRBP (mask 3), còn lại = 1 | `Data/Demo2026Organisation.cs` (khối `RolesMask = ...`) |
 | Dữ liệu API đang chạy | 60 nhân sự đều có tài khoản: mask 9 ×1 (sysadmin), 5 ×2 (head1, head2), 3 ×2 (hrbp1, hrbp2), 1 ×55 (trong đó 2 tài khoản `active=false`: DEV8-043, DEV8-044). **Không có ai mang ≥2 cờ đặc quyền** → hành vi tổ hợp (HRBP+Head…) chỉ xác nhận bằng đọc code [E] | `GET /employees` (hrbp1) |
-| Cách gán | (1) Tạo tài khoản `POST /employees/{id}/account` (SysAdmin/HRBP/Head; `rolesMask` tuỳ chọn mặc định 1; HRBP không được cấp BUHead; chỉ SysAdmin cấp SysAdmin). (2) Đổi role `PATCH /users/{id}/roles` (**SysAdmin hoặc Head**; HRBP không). | `EmployeeService.cs:600-642,644-689` |
-| Bảo vệ "người cuối" | Không thu hồi SysAdmin cuối; không thu hồi BUHead cuối; không vô hiệu hoá BU Head cuối | `EmployeeService.cs:661-678,471-478` |
+| Cách gán | (1) Tạo tài khoản `POST /employees/{id}/account` (**chỉ SysAdmin**, `EmployeeService.cs:602`; `rolesMask` tuỳ chọn, mặc định 1; nhân sự phải Active và chưa có tài khoản). (2) Đổi role `PATCH /users/{id}/roles` (**chỉ SysAdmin**, `:646`; HRBP/Head nhận 403 `SYSADMIN_REQUIRED`). Các nhánh "HRBP không cấp BUHead/SysAdmin" (`:619-623`, `:658`) còn trong code nhưng không bao giờ đạt tới vì cổng SysAdmin đứng trước. | `EmployeeService.cs:600-642,644-689` |
+| Bảo vệ "người cuối" | Không thu hồi SysAdmin cuối (`LAST_SYSADMIN_PROTECTED`); không thu hồi BUHead cuối; không vô hiệu hoá BU Head cuối (`LAST_HEAD_PROTECTED`). Không có bảo vệ "không vô hiệu hoá SysAdmin cuối" [E: chỉ đọc code]. | `EmployeeService.cs:660-678,472-478` |
 | Hiệu lực | Ngay lập tức: `TokenVersion+1` + middleware đọc lại `roles_mask` mỗi request | `EmployeeService.cs:682`; `Program.cs:149-155` |
-| Khi tài khoản bị khoá | `Employee.Inactive` ⇒ `User.Active=false`, token vô hiệu; `Activate` bật lại user nhưng **không** khôi phục phân công | `EmployeeService.cs:531-541,563-567` |
+| Khi tài khoản bị khoá | `Employee.Inactive` (chỉ SysAdmin thao tác được) ⇒ `User.Active=false`, token vô hiệu; `Activate` (chỉ SysAdmin) bật lại user nhưng **không** khôi phục phân công | `EmployeeService.cs:531-541,563-567` |
 | `isEmployee` | luôn `true` (bit 1 bắt buộc) | `AuthService.cs:301`, DB check |
 
 ### Mô tả từng role hệ thống
@@ -39,9 +41,9 @@
 | Role | Mục đích (theo code) | Điều kiện phát sinh | Phạm vi dữ liệu | Giới hạn quyền | Quan hệ với role khác |
 |---|---|---|---|---|---|
 | **Employee** (bit 1) | Người dùng cơ bản: xem/điền phiếu của mình, mục tiêu, IDP, kết quả của mình | Mọi tài khoản | Bản thân; + mentee hiện tại (goal/IDP); + dự án mình có assignment | Không thấy danh sách nhân sự/kỳ đánh giá/kết quả người khác | Nền cho mọi role khác |
-| **HRBP** (bit 2) | Vận hành nhân sự & chu kỳ: tạo/mở/huỷ/rà soát-khởi động/công bố/đóng kỳ; CRUD nhân sự, dự án, phân công, Mentor; thay/miễn trừ phiếu | Gán qua tài khoản/đổi role | **Toàn org**, không theo BU | Không phê duyệt/hiệu chỉnh kết quả (chỉ Head); không đọc audit; không xem nội dung phiếu response (xem #23); không xem feedback mentoring; không tải minh chứng goal; không dùng `/reports/development` | Hoàn toàn tách khỏi Head. Cùng người có cả 2 cờ vẫn không tự duyệt kết quả của mình (rule "không tự…") |
-| **BUHead** (bit 4) | Rà soát nhận xét, hiệu chỉnh (calibration), phê duyệt từng kết quả và toàn kỳ; xem báo cáo phát triển; đổi role/reset mật khẩu | Gán qua role | **Toàn org** (không lọc theo dự án/BU mình phụ trách). Xem phiếu response của mọi người (trừ chính mình) | Không tạo/mở/công bố kỳ; không ghi nhân sự/dự án/Mentor; không đọc audit; không hiệu chỉnh/rà soát/phê duyệt kết quả của chính mình | **Tách biệt** với `ProjectHeadAssignment` (Head phụ trách dự án). Cờ `isHead` ≠ "Head của dự án nào" |
-| **SysAdmin** (bit 8) | Quản trị tài khoản + nhật ký | Gán qua role | Danh sách user, audit log, danh sách nhân sự (`GET /employees`); đối với nghiệp vụ khác bị coi như nhân viên thường | **Không** xem chi tiết nhân sự (`GET /employees/{id}` → 403), không xem kỳ/kết quả/báo cáo | Thường kèm Employee; cho phép Head/HRBP cùng lúc nếu gán |
+| **HRBP** (bit 2) | Vận hành chu kỳ & dự án: tạo/mở/huỷ/rà soát-khởi động/công bố/đóng kỳ; CRUD dự án, phân công, Mentor; thay/miễn trừ phiếu. **Nhân sự/tài khoản: chỉ xem** (`/employees`, `/accounts`) | Gán qua tài khoản/đổi role | **Toàn org**, không theo BU | Không phê duyệt/hiệu chỉnh kết quả (chỉ Head); **không thêm/sửa/vô hiệu nhân sự, không cấp tài khoản/đổi role/reset mật khẩu (chỉ SysAdmin)**; không đọc audit; không xem nội dung phiếu response (xem #23); không xem feedback mentoring; không tải minh chứng goal; không dùng `/reports/development` | Hoàn toàn tách khỏi Head. Cùng người có cả 2 cờ vẫn không tự duyệt kết quả của mình (rule "không tự…") |
+| **BUHead** (bit 4) | Rà soát nhận xét, hiệu chỉnh (calibration), phê duyệt từng kết quả và toàn kỳ; xem báo cáo phát triển | Gán qua role | **Toàn org** (không lọc theo dự án/BU mình phụ trách). Xem phiếu response của mọi người (trừ chính mình) | Không tạo/mở/công bố kỳ; không ghi nhân sự/tài khoản/dự án/Mentor (chỉ xem danh sách nhân sự và tài khoản); không đọc audit; không hiệu chỉnh/rà soát/phê duyệt kết quả của chính mình | **Tách biệt** với `ProjectHeadAssignment` (Head phụ trách dự án). Cờ `isHead` ≠ "Head của dự án nào" |
+| **SysAdmin** (bit 8) | **Quản trị nhân sự + tài khoản + nhật ký**: thêm/sửa/vô hiệu/kích hoạt nhân sự; cấp tài khoản, đổi role, reset mật khẩu; xem audit log | Gán qua role | Danh sách user, audit log, danh sách nhân sự (`GET /employees`, `/employees/directory`) và `GET /employees/{id}` (code mới cho phép SysAdmin, `EmployeeService.cs:97,147`; build API chạy 08:08 vẫn 403 [E]); đối với nghiệp vụ khác bị coi như nhân viên thường | `GET /employees/{id}/tracking` chỉ hồ sơ của mình (`:215-222`) ⇒ bấm hồ sơ người khác từ danh sách sẽ 403 (EMP-OBS-27, [E]); không xem kỳ/kết quả/báo cáo | Thường kèm Employee; cho phép Head/HRBP cùng lúc nếu gán |
 
 > Lưu ý [E]: `ICurrentUser.IsEmployee/IsHrbp/…` đều là phép kiểm tra bit độc lập; một user mask 15 sẽ qua **mọi** kiểm tra (trừ các rule "không tự …" theo EmployeeId).
 
@@ -53,14 +55,14 @@
 
 | Trường | Kiểu / ràng buộc | Ý nghĩa & dùng ở đâu |
 |---|---|---|
-| `Code`, `NormalizedCode` | ≤30, **duy nhất** | Mã nhân viên (không sửa được sau khi tạo – `UpdateEmployeeRequest` không có Code) |
+| `Code`, `NormalizedCode` | ≤30, **duy nhất** | Mã nhân viên (không sửa được sau khi tạo – `UpdateEmployeeRequest` không có Code). FE chỉ hiện cột Mã NV cho SysAdmin |
 | `FullName` ≤150, `Email` ≤254 (duy nhất) | | Email là khoá đăng nhập (`NormalizedEmail`) |
 | `Title` ≤100 | chuỗi tự do | **Chức danh** (vd "Kỹ sư Backend", "Quản lý dự án"). Chỉ hiển thị. |
 | `Grade` ≤30 | **chuỗi tự do, không enum, không bảng tham chiếu** | **Cấp bậc**. Dùng để: lọc danh sách (`grade`), lọc kết quả/báo cáo, thống kê phân bố (dashboard, talent report, development overview), hiển thị trên task/result. **Không dùng cấp quyền, không ảnh hưởng template, tiêu chí, trọng số hay ngưỡng.** |
 | `JoinedOn` | `DateOnly` | Quyết định đủ điều kiện kỳ (≥30 ngày làm việc trong kỳ quan sát) & chặn phân công trước ngày vào làm |
 | `Status` | Active/Inactive | xem `07_STATUS_LIFECYCLE.md §8` |
 | `CareerDirection`, `NoPlanReason` | cột tồn tại | **[B]** Không có API ghi (grep chỉ thấy `CareerDirection` của **DevelopmentPlan** được đọc). `NoPlanReason`: không dùng ở service. |
-| `Skills/Languages/OtherSkills/Certificates` | CSV ≤500/300 | HRBP nhập; hiển thị cho mentor/hồ sơ |
+| `Skills/Languages/OtherSkills/Certificates` | CSV ≤500/300 | SysAdmin nhập (cùng modal sửa hồ sơ); hiển thị cho mentor/hồ sơ |
 
 **Giá trị Grade trong dữ liệu demo** (58 active + 2 inactive): `Intern 2, Fresher 6, Junior 15, Middle 14, Senior 16, Lead 5, Director 2` (Director = 2 BU Head).
 **Thứ tự cấp bậc trong BE dashboard**: `Fresher, Junior, Middle, Senior, Lead, Manager, Head of Department` (`ReportingService.cs:172`) — `Intern` và `Director` không có trong danh sách ⇒ xếp cuối (idx 99).
@@ -219,8 +221,8 @@ Với **từng participant Eligible**, `empInterval = (khoảng quan sát) ∩ [
 
 | Vai trò | Mục đích | Điều kiện phát sinh | Phạm vi dữ liệu thực tế | Giới hạn quyền | Quan hệ |
 |---|---|---|---|---|---|
-| **SysAdmin** | quản trị tài khoản, nhật ký | bit 8 | users, audit, dashboard số liệu tài khoản; `GET /employees` | Không có quyền nghiệp vụ nhân sự/đánh giá | Có thể cộng thêm HRBP/Head |
-| **HRBP** | vận hành | bit 2 | toàn org | xem mục 1 | độc lập Head |
+| **SysAdmin** | quản trị nhân sự (ghi), tài khoản, nhật ký | bit 8 | users, audit, dashboard số liệu tài khoản; `GET /employees` + `directory` + `{id}` (code mới) | Không có quyền nghiệp vụ đánh giá/dự án/Mentor | Có thể cộng thêm HRBP/Head |
+| **HRBP** | vận hành kỳ/dự án/Mentor (nhân sự, tài khoản: chỉ xem) | bit 2 | toàn org | xem mục 1 | độc lập Head |
 | **BU Head** | duyệt kết quả | bit 4 | toàn org (không BU) | xem mục 1 | độc lập `ProjectHeadAssignment` |
 | **Employee thuần** | tự phục vụ | bit 1 | bản thân; dự án mình có assignment; mentee hiện tại (nếu là Mentor) | không xem người khác (trừ mentee, đồng đội dự án) | nền |
 | **PM** (dự án) | được HRBP giao quản lý dự án | ProjectAssignment `PM`, thời gian | xem dự án + assignments (cả % của đồng đội); **điền phiếu PM** cho Member/TL; **được Head đánh giá** | **Không** sửa dự án/phân công; **không xem** phiếu/điểm người mình đã đánh giá sau đó | PM có thể đồng thời là Mentor/Mentee/Member dự án khác |

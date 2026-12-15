@@ -164,4 +164,9 @@ Mentee là **chủ mục tiêu**:
 
 ## 10. Chưa xác minh
 
-1. Hành vi MEN-02 tab Mentee **theo code** chưa chạy trên instance thật (build chưa có `isCurrentMentee`); nội dung 5.1 là theo code + ảnh môi trường chạy (khung r�
+1. Hành vi MEN-02 tab Mentee **theo code** chưa chạy trên instance thật (build chưa có `isCurrentMentee`); nội dung 5.1 là theo code + ảnh môi trường chạy (khung rỗng).
+2. Bước xác nhận / trả về mục tiêu và kích hoạt IDP chưa quan sát bằng thao tác thật (cấm ghi) và dữ liệu hiện không có mục tiêu Pending/Draft [E].
+3. Nội dung `overview/plans/results` trong MEN-03 cho Mentee: chưa có trong API đang chạy [E].
+4. `quochuy` không có ảnh; mô tả theo API/code. `haidang` ảnh MEN-03 (`mentoring-ID__own.png`) chưa xem nội dung (chỉ xác nhận tồn tại bằng `ls`).
+5. Số Mentee thuần ≈ 34 là suy ra (48 Mentee − 14 Mentor-kiêm-Mentee), chưa liệt kê tên.
+6. Hành vi khi Mentee có phân công bắt đầu tương lai (không có dữ liệu thật; theo code không bật cờ, không có menu) [E].

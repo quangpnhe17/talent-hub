@@ -1,6 +1,6 @@
 # 06 – Luồng nghiệp vụ liên role – AS-IS
 
-> Đối chiếu lại với code lúc 09:28 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt) – phần LUỒNG 1 đã đồng bộ lại theo `_evidence/assessment-flow-notes.md`; các luồng khác (2–6) chưa thuộc cụm này nên giữ nguyên.
+> Đối chiếu lại với code lúc 09:40 15/12/2026 (snapshot: _evidence/code-snapshot-1.txt) – LUỒNG 1 đồng bộ theo `_evidence/assessment-flow-notes.md` (09:28, đã kiểm nhất quán); LUỒNG 2–6 đối chiếu lại với `screens/{GOL,IDP,PRJ,MEN,EMP,ACC_AUD}.md`, `roles/*` mới và `EmployeeService` hiện tại (**LUỒNG 5 viết lại: ghi nhân sự/tài khoản chỉ SysAdmin**). Chi tiết: `_evidence/reconcile-log-D.md`.
 
 > Chỉ mô tả luồng thực sự tồn tại trong code/dữ liệu. Chi tiết màn: `screens/*.md`. Mã [A]–[E]: xem `00_INDEX.md`. Mọi bước "ghi" (tạo/sửa/nộp/duyệt…) được xác minh **bằng đọc code**, không thao tác thực (nguyên tắc không đổi dữ liệu) trừ khi nói khác.
 
@@ -79,7 +79,7 @@ Lưu ý: người có tổng ngày quy đổi dự án <30% số ngày làm vi�
 - **Vừa Head vừa Mentor** (`head1`): phiếu Head→PM và Mentor trong cùng sidebar "Nhiệm vụ đánh giá".
 - **Vừa PM dự án A vừa Member dự án B** (vd. người có ≥2 phân công): được BU Head chấm đoạn A, PM+TL chấm đoạn B; Performance = trung bình có trọng số hai đoạn.
 - **Vừa là người đánh giá vừa là người được đánh giá** (mọi nhân sự): tab Self tách riêng; hồ sơ kết quả cá nhân tách biệt phiếu mình chấm.
-- **Cờ role kép HRBP + Head**: FE cho phép (ẩn "Tài khoản" khi `isHrbp && !isHead`), người đó thấy nút của cả hai role trên RES-01; BE kiểm quyền độc lập từng thao tác; không có kiểm tra tách nhiệm vụ.
+- **Cờ role kép HRBP + Head**: FE cho phép (mục sidebar "Tài khoản" chỉ dựng khi `isHrbp && !isHead`; Head vào `/accounts` chỉ-đọc qua menu avatar), người đó thấy nút của cả hai role trên RES-01; BE kiểm quyền độc lập từng thao tác; không có kiểm tra tách nhiệm vụ.
 - **Capabilities** (`isCurrentPmOrTl/isCurrentMentor/pendingTasksCount/totalTasksCount`) quyết định hiện sidebar "Nhiệm vụ" cho HRBP/Head/SysAdmin; PM/TL/Mentor hiện tại tính theo ngày hôm nay chứ không theo kỳ.
 
 ### 5.2 Thay đổi phân công giữa kỳ
@@ -125,8 +125,8 @@ Nguồn: code BE/FE (working tree 15/12/2026) + quan sát API `GET` (11 tài kho
 | # | Bước | Ai làm | Điều kiện (BE) | Kết quả | Bằng chứng |
 |---|---|---|---|---|---|
 | 1 | Kết quả đánh giá được công bố | HRBP/Head (module CYC/RES, ngoài phạm vi tài liệu này) | kỳ ở trạng thái `Published`/`Closed` | `AssessmentResult` (ô 9-Box, điểm) khả dụng | `IdpService.cs:36-42` |
-| 2 | Mentor thấy kết quả "đủ điều kiện lập IDP" | Mentor hiện tại | kết quả của **mentee hiện tại**, kỳ `Published`/`Closed`, chưa có IDP | nút "Tạo IDP từ kết quả đã công bố" ở `/plans` | `GET /development-plans/eligible-results`; `PlansPage.tsx:123-137` |
-| 3 | Mentor lập IDP (`Draft`) | Mentor hiện tại | 1 IDP / 1 kết quả; ≥1 hạng mục; không kiểm tra ngày | IDP `Draft`, `MentorId = người tạo`, các hạng mục (năng lực, mức hiện tại → đích, hoạt động, tiêu chí, hạn) | `IdpService.cs:103-156` |
+| 2 | Mentor thấy kết quả "đủ điều kiện lập IDP" | Mentor hiện tại | kết quả của **mentee hiện tại**, kỳ `Published`/`Closed`, chưa có IDP | nút "Tạo IDP từ kết quả đã công bố" ở `/plans` (IDP-01; Mentor/HRBP/Head có 2 tab "Kế hoạch của nhân sự" / "Kế hoạch của tôi") | `GET /development-plans/eligible-results`; `PlansPage.tsx:123-137` |
+| 3 | Mentor lập IDP (`Draft`) | Mentor hiện tại | 1 IDP / 1 kết quả; ≥1 hạng mục; không kiểm tra ngày | IDP `Draft`, `MentorId = người tạo`, các hạng mục (năng lực, mức hiện tại → đích, hoạt động, tiêu chí, hạn); form IDP-01.M1 **không có** ô "định hướng"; tiêu chí hạng mục chỉ nhập ở popup, **không hiển thị lại** ở IDP-02 (IDP-02-OBS-8) | `IdpService.cs:103-156` |
 | 4 | Nhân viên đọc IDP và bấm "Xác nhận & Kích hoạt IDP" | chủ IDP | IDP `Draft`, ≥1 hạng mục | IDP `Active`; **mỗi hạng mục tự sinh một `DevelopmentGoal` trạng thái `InProgress`**, `CreatedById = Mentor`, `StartOn = hôm nay`, mô tả cố định "Mục tiêu phát triển từ IDP: …" | `IdpService.cs:204-254`; `PlanDetailPage.tsx:123-137` |
 | 5 | Nhân viên thực hiện: cập nhật tiến độ (có ghi chú), thêm minh chứng (Link HTTPS / Text / tệp PDF-PNG-JPEG ≤10MB) | chủ mục tiêu | mục tiêu `InProgress` | `GoalUpdate`, `Evidence`; `Progress` | `GoalService.cs:288-424` |
 | 6 | Nhân viên "Gửi nghiệm thu" | chủ mục tiêu | `Progress == 100` và ≥1 minh chứng và có Mentor hiện tại | `InProgress → InReview` | `GoalService.cs:450-481` |
@@ -176,15 +176,15 @@ Luồng **tạo mục tiêu tay** (không qua IDP), song song với bước 4: c
 
 # LUỒNG 3 – PHÂN CÔNG DỰ ÁN → TRÁCH NHIỆM ĐÁNH GIÁ
 
-Nguồn: `screens/PRJ.md`, `02_ROLE_INVENTORY.md` (mục e), `ProjectService`, `CycleService.ComputeParticipantPlanV2`. Role thao tác: **HRBP** (Head chỉ xem).
+Nguồn: `screens/PRJ.md` (PRJ-01 2 tab; PRJ-02 danh sách cho PM/TL, chỉ xem; PRJ-03 chi tiết 2 tab + 7 popup), `02_ROLE_INVENTORY.md` (mục e), `ProjectService`, `CycleService.ComputeParticipantPlanV2`. Role thao tác: **HRBP** (Head và PM/TL chỉ xem; việc tạo nhân sự để có người phân công do SysAdmin, xem LUỒNG 5).
 
 | # | Bước | Role | Màn | Điều kiện / kết quả |
 |---|---|---|---|---|
-| 1 | Tạo dự án | HRBP | PRJ-01.M1 | Dự án `Active`; loại ban đầu có thể `Unclassified` |
+| 1 | Tạo dự án | HRBP | PRJ-01.M1 (nút "Tạo dự án" ở PRJ-01.T1) | Dự án `Active`; loại ban đầu có thể `Unclassified`; mã dự án duy nhất. Danh sách không còn cột Mã DA |
 | 2 | Gán BU Head cho dự án | HRBP | PRJ-03.M4 | Ghi `ProjectHeadAssignment` (theo thời gian). Chỉ dùng để sinh phiếu Head→PM; **không lọc quyền xem** của Head |
 | 3 | Phân công nhân sự (PM/TL/Member + Allocation %) | HRBP | PRJ-03.M1 | Có ngày bắt đầu/kết thúc; có kiểm tra xung đột Allocation (tổng % của một người) → PRJ-03.M7 xử lý |
-| 4 | Thay PM/TL, đổi vai trò/Allocation, kết thúc phân công, chuyển đồng loạt | HRBP | PRJ-03.M2/M3/M5/M6 | Bản ghi cũ đóng ngày, bản mới tạo (lịch sử theo đoạn thời gian) |
-| 5 | Đóng dự án | HRBP | PRJ-01.M2 | Phân công bắt đầu sau ngày đóng bị xoá, hộp thoại không cảnh báo (PRJ-OBS) |
+| 4 | Thay PM/TL, đổi vai trò/Allocation, kết thúc phân công, chuyển đồng loạt | HRBP | PRJ-03.M2/M3/M5/M6 (từ PRJ-03.T2: icon "Thay người" + menu "…"; hoặc từ PRJ-01.T2 qua link `?action=replace|end` sang PRJ-03) | Bản ghi cũ đóng ngày, bản mới tạo (lịch sử theo đoạn thời gian). Lý do kết thúc chỉ xem được qua tooltip cột Hiệu lực |
+| 5 | Đóng dự án (đổi loại: PRJ-01.M3) | HRBP | PRJ-01.M2 (menu "…" ở PRJ-01.T1) | Phân công bắt đầu sau ngày đóng bị xoá, hộp thoại không cảnh báo (PRJ-OBS) |
 | 6 | Mở kỳ đánh giá | HRBP | CYC-02 bước 5 | **Chốt snapshot**: phiếu được sinh từ phân công tại thời điểm mở; BE chặn mở nếu còn phân công chưa xác nhận Allocation |
 | 7 | Phát sinh trách nhiệm chấm | hệ thống | — | PM/TL → Member; PM → TL; BU Head (của dự án) → PM; Mentor → Potential; Self (trọng số 0) |
 
@@ -192,29 +192,37 @@ Sau khi mở kỳ: đổi phân công **không** sinh phiếu mới; HRBP chỉ 
 
 # LUỒNG 4 – MENTOR–MENTEE
 
-Nguồn: `screens/MEN.md` (bảng vòng đời), `MentorProfileService`, `MentoringService`. Hầu hết thao tác ghi chỉ **HRBP**.
+Nguồn: `screens/MEN.md` (bảng vòng đời), `MentorProfileService`, `MentoringService`. Hầu hết thao tác ghi chỉ **HRBP**. MEN-01 (HRBP/Head) = 2 tab trang ("Mentor", "Nhân sự chưa có Mentor") + Drawer chi tiết Mentor 3 tab (Thông tin / Mentee đang hướng dẫn / Lịch sử phân công); MEN-02/03 cho Mentor–Mentee.
 
 | # | Bước | Role | Màn | Điều kiện / kết quả |
 |---|---|---|---|---|
-| 1 | Đăng ký nhân sự làm Mentor (lĩnh vực, chuyên môn, số Mentee tối đa) | HRBP | MEN-01.M1 | Tạo `MentorProfile` (Active) |
-| 2 | Tạm ngưng / kích hoạt lại Mentor | HRBP | MEN-01.M3 | Đổi trạng thái hồ sơ; không tự kết thúc phân công đang có |
-| 3 | Ghép Mentor–Mentee | HRBP | MEN-01.M4 | Kiểm tra sức chứa theo khoảng thời gian; Mentee không được có 2 Mentor trùng thời gian |
-| 4 | Hướng dẫn: Mentor xem chi tiết Mentee, gửi phản hồi một chiều | Mentor | MEN-02 → MEN-03 | Phản hồi không sửa/xoá được. Không có chức năng Mentee đánh giá Mentor |
+| 1 | Đăng ký nhân sự làm Mentor (lĩnh vực, chuyên môn, số Mentee tối đa) | HRBP | MEN-01.M1 (nút header "Đăng ký Mentor") | Tạo `MentorProfile` (Active); nhân sự phải đã tồn tại và Active (tạo nhân sự: SysAdmin, LUỒNG 5) |
+| 2 | Tạm ngưng / kích hoạt lại Mentor | HRBP | MEN-01.M3 (menu "…" ở dòng Mentor, tab Mentor) | Đổi trạng thái hồ sơ; không tự kết thúc phân công đang có |
+| 3 | Ghép Mentor–Mentee | HRBP | MEN-01.M4 (từ nút header, menu "…"/Drawer của Mentor, hoặc nút "Phân công Mentor" ở tab "Nhân sự chưa có Mentor") | Kiểm tra sức chứa theo khoảng thời gian; Mentee không được có 2 Mentor trùng thời gian |
+| 4 | Hướng dẫn: Mentor xem chi tiết Mentee, gửi phản hồi một chiều | Mentor | MEN-02 (bảng "Nhân sự tôi hướng dẫn") → MEN-03 (4 tab; phản hồi ở T4) | Phản hồi không sửa/xoá được. Không có chức năng Mentee đánh giá Mentor |
 | 5 | Mentor chấm phiếu Potential trong kỳ đánh giá | Mentor | TSK-02 | Sinh khi mở kỳ cho quan hệ mentor–mentee giao với kỳ quan sát |
 | 6 | Mentor lập IDP từ kết quả đã công bố, đặt mục tiêu, nghiệm thu | Mentor | IDP-01/02, GOL-01/02 | Xem LUỒNG 2 |
-| 7 | Đổi Mentor / Kết thúc Mentoring | HRBP | MEN-01.M5 / M6 | Đặt ngày kết thúc (phân công không có cột Status, trạng thái suy từ ngày) |
+| 7 | Đổi Mentor / Kết thúc Mentoring | HRBP | MEN-01.M5 / M6 (menu "…" ở Drawer D1.T3 "Lịch sử phân công", chỉ bản ghi còn hiệu lực) | Đặt ngày kết thúc (phân công không có cột Status, trạng thái suy từ ngày) |
 
 Trường hợp thực tế (dữ liệu demo): 13/15 Mentor có ≥2 Mentee; 14/15 Mentor cũng là Mentee của người khác; 10 người chưa có Mentor. Hệ thống KHÔNG chặn người vừa là Mentor vừa là Mentee.
 
 # LUỒNG 5 – NHÂN SỰ & TÀI KHOẢN
 
+Nguồn: `EmployeeService.cs` (code hiện tại), `screens/EMP.md`, `screens/ACC_AUD.md`, `05_PERMISSION_DATA_SCOPE_MATRIX.md`. **Mọi thao tác GHI nhân sự/tài khoản chỉ SysAdmin** (BE trả 403 `SYSADMIN_REQUIRED` cho người khác; FE ẩn nút/cột thao tác: `canManage = isSysAdmin`). HRBP/Head chỉ **xem** `/employees` và `/accounts` (0 popup mở được). API đang chạy là build cũ 08:08 nên nhánh `SYSADMIN_REQUIRED` chỉ xác nhận bằng đọc code [E].
+
 | Bước | Role | Màn | Ghi chú |
 |---|---|---|---|
-| Thêm/sửa/vô hiệu hoá nhân sự | HRBP (và Head nếu `canManage`) | EMP-01.M1/M2 | Vô hiệu hoá nhân sự ⇒ tài khoản "Đã khóa" (không có khoá riêng); sửa email đổi tên đăng nhập không cảnh báo |
-| Cấp tài khoản đăng nhập | HRBP/Head/SysAdmin | ACC-01.M1 | Mật khẩu tạm; bắt buộc đổi lần đầu (chỉ FE cưỡng chế) |
-| Đổi vai trò (RolesMask) | SysAdmin; Head (không cấp bit SysAdmin); HRBP không đổi | ACC-01.M2 | Xem `05_PERMISSION_DATA_SCOPE_MATRIX.md` |
-| Đặt lại mật khẩu | theo cấp (HRBP không reset Head/SysAdmin) | ACC-01.M3 | |
+| Xem danh sách nhân sự, mở hồ sơ | HRBP, Head, SysAdmin | EMP-01 → EMP-02 | HRBP/Head xem toàn org (mặc định lọc Active, 10 dòng/trang); SysAdmin thấy thêm cột Mã NV, mặc định Tất cả/20. SysAdmin mở hồ sơ người khác → `/employees/{id}/tracking` chỉ cho hồ sơ của mình ⇒ 403 (EMP-OBS-27, [E]) |
+| Thêm nhân sự | **SysAdmin** | EMP-01.M1 | `POST /employees` (`EmployeeService.cs:367`). Chỉ tạo hồ sơ, **chưa có tài khoản**. Mã/email duy nhất. Hồ sơ gồm chức danh, cấp bậc, ngày vào làm, kỹ năng/ngoại ngữ/chứng chỉ |
+| Sửa hồ sơ | **SysAdmin** | EMP-01.M1 (chế độ sửa) | `PATCH` + If-Match (`:414`); mã không sửa được; sửa email đổi luôn tên đăng nhập, modal không cảnh báo |
+| Cấp tài khoản đăng nhập | **SysAdmin** | ACC-01.M1 | `POST /employees/{id}/account` (`:602`): nhân sự Active chưa có tài khoản; mật khẩu tạm 12–128 ký tự; `MustChangePassword=true` (chỉ FE cưỡng chế); chọn role HRBP/Head/SysAdmin ngoài Employee; không gửi email |
+| Đổi vai trò (RolesMask) | **SysAdmin** | ACC-01.M2 | `PATCH /users/{id}/roles` (`:646`): hiệu lực ngay (`TokenVersion+1`); không thu hồi SysAdmin/Head cuối cùng |
+| Đặt lại mật khẩu | **SysAdmin** | ACC-01.M3 | `POST /users/{id}/reset-password` (`:693`): đăng xuất mọi nơi, bắt đổi khi đăng nhập lại |
+| Vô hiệu hoá / kích hoạt lại nhân sự | **SysAdmin** | EMP-01.M2 | `:460,552`. Vô hiệu ⇒ tài khoản "Đã khóa", cắt phân công dự án/Mentor mở, thu hồi phiên; chặn nếu là BU Head cuối hoặc còn phiếu bắt buộc Pending/Draft trong kỳ Open. Kích hoạt lại **không** khôi phục phân công. Đây là cách duy nhất "khóa" tài khoản |
+| Xem danh sách tài khoản | SysAdmin, HRBP, Head | ACC-01 | `GET /users`; HRBP/Head cột Thao tác trống |
 | Nhật ký hệ thống | SysAdmin | AUD-01 | Chỉ xem |
+
+Hệ quả luồng: HRBP phân công dự án/đăng ký Mentor/đưa vào kỳ đánh giá chỉ chọn được nhân sự đã có hồ sơ Active; HRBP/Head không có đường tự thêm người hay cấp tài khoản — phải do SysAdmin thực hiện (không có luồng yêu cầu/duyệt trong hệ thống).
 
 # LUỒNG 6 – CÁC TRƯỜNG HỢP PHỨC TẠP (tổng hợp)
 
@@ -229,4 +237,5 @@ Trường hợp thực tế (dữ liệu demo): 13/15 Mentor có ≥2 Mentee; 14
 | Kỳ đã đóng / kết quả đã công bố | Kết quả nhân sự xem được khi `Published`/`Closed`; không có bước mở lại/thu hồi | `07_STATUS_LIFECYCLE.md` |
 | Người không có nhiệm vụ trong kỳ | Trang `/tasks` hiển thị empty-state; `hoaian`: `pend=0` | TSK-01 |
 | Head/HRBP vừa là Mentor | Chỉ thấy giao diện quản lý Mentoring, không có màn "Nhân sự tôi hướng dẫn" | MEN-OBS-1 |
-| SysAdmin kiêm vai khác | Không có tài khoản demo; chỉ suy từ code [E] | `_evidence/sidebar-by-role.md` T11 |
+| SysAdmin kiêm vai khác | Không có tài khoản demo; chỉ suy từ code [E]. Sidebar S+H/S+D/S+H+D trùng key `/accounts` và `/employees` | `_evidence/sidebar-by-role.md` T11 |
+| HRBP/Head cần thêm nhân sự, cấp tài khoản, đổi role, reset mật khẩu | Không làm được: chỉ SysAdmin; HRBP/Head chỉ xem danh sách (0 popup) | LUỒNG 5 |
