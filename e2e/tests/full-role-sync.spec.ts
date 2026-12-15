@@ -46,7 +46,7 @@ test.describe('Full-Role UI/UX Sync & API Verification', () => {
     const auditResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/v1/audit-logs') && res.url().includes('entityType=User') && res.status() === 200,
     );
-    await page.locator('.th-filter-bar .ant-select').click();
+    await page.locator('.th-fb .ant-select').first().click();
     await page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option', { hasText: 'Tài khoản' }).click();
     await auditResponsePromise;
 
@@ -164,7 +164,7 @@ test.describe('Full-Role UI/UX Sync & API Verification', () => {
     await expect(page.locator('.th-metric-card')).toHaveCount(4);
 
     await page.goto('/tasks');
-    await expect(page.getByRole('heading', { name: 'Nhiệm vụ đánh giá của tôi' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Nhiệm vụ đánh giá' })).toBeVisible();
 
     await page.goto('/goals');
     await expect(page.getByRole('heading', { name: 'Mục tiêu phát triển' })).toBeVisible();

@@ -1,0 +1,2863 @@
+{
+ "role": "hoaian",
+ "user": {
+  "name": "Nguyễn Hoài An",
+  "email": "hoaian@dev8.example.test",
+  "title": "Kỹ sư Backend",
+  "grade": "Junior",
+  "rolesMask": 1,
+  "caps": {
+   "isEmployee": true,
+   "isHrbp": false,
+   "isHead": false,
+   "isSysAdmin": false,
+   "isCurrentMentor": false,
+   "isCurrentPmOrTl": false,
+   "pendingTasksCount": 0,
+   "totalTasksCount": 3
+  }
+ },
+ "sidebar": {
+  "brandSub": "My Workspace",
+  "headerName": "Nguyễn Hoài An",
+  "headerRole": "Nhân viên",
+  "tree": [
+   {
+    "type": "item",
+    "label": "Tổng quan",
+    "route": "/",
+    "badge": null,
+    "selected": true
+   },
+   {
+    "type": "group",
+    "label": "CÔNG VIỆC CÁ NHÂN",
+    "open": true,
+    "items": [
+     {
+      "label": "Nhiệm vụ đánh giá",
+      "route": "/tasks",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Mục tiêu phát triển",
+      "route": "/goals",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kế hoạch phát triển",
+      "route": "/plans",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kết quả cá nhân",
+      "route": "/my/results",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "accountMenu": [
+  "Nguyễn Hoài An Nhân viên hoaian@dev8.example.test",
+  "Nguyễn Hoài An Nhân viên hoaian@dev8.example.test",
+  "Hồ sơ cá nhân",
+  "Đổi mật khẩu",
+  "English",
+  "Đăng xuất"
+ ],
+ "changePasswordModal": {
+  "url": "/",
+  "h1": "Xin chào, Nguyễn Hoài An",
+  "h2": [
+   "Kết quả đánh giá gần nhất",
+   "Mục tiêu phát triển hiện tại (1)"
+  ],
+  "modalTitle": "Đổi mật khẩu",
+  "desc": "Đổi mật khẩu Mật khẩu hiện tại Mật khẩu mới Hủy Cập nhật",
+  "tabs": [],
+  "buttons": [
+   {
+    "text": "Close",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Hủy",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Cập nhật",
+    "disabled": false,
+    "cls": "primary"
+   }
+  ],
+  "tables": [],
+  "inputs": [
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu hiện tại"
+   },
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu mới"
+   }
+  ],
+  "selects": [],
+  "segmented": [],
+  "radios": [],
+  "formLabels": [
+   "Mật khẩu hiện tại",
+   "Mật khẩu mới"
+  ],
+  "pagination": [],
+  "empties": [],
+  "links": [],
+  "forbidden": false,
+  "pageScroll": false,
+  "contentScroll": false,
+  "scrollH": 900,
+  "shot": "screenshots/hoaian/_modal-change-password.png"
+ },
+ "routes": [
+  {
+   "path": "/",
+   "slug": "dashboard",
+   "kind": "static",
+   "requested": "/",
+   "finalUrl": "/",
+   "redirected": false,
+   "state": {
+    "url": "/",
+    "h1": "Xin chào, Nguyễn Hoài An",
+    "h2": [
+     "Kết quả đánh giá gần nhất",
+     "Mục tiêu phát triển hiện tại (1)"
+    ],
+    "modalTitle": null,
+    "desc": "Xin chào, Nguyễn Hoài An Kỹ sư Backend · Junior Mục tiêu phát triển Nhiệm vụ đánh giá Phiếu đánh giá chờ nộp 0 Đã hoàn thành tất cả Mục tiêu đang thực hiện 1 Đúng tiến độ Kế hoạch phát triển (IDP) 2 Kế hoạch đang hoạt động Kết quả gần nhất Ô 9 Ngôi sao kế cận Kết quả đánh giá gần nhất Chi tiết DEV8 · Q3/2026 Ô 9 · Ngôi sao kế cận Hiệu suất (Perform",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Kế hoạch phát triển (2)",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem lịch sử các kỳ",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/tasks",
+     "/goals",
+     "/plans",
+     "/my/results",
+     "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/dashboard.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Xem lịch sử các kỳ",
+      "navigatedTo": "/my/history"
+     }
+    ],
+    "skippedButtons": [
+     "Mục tiêu phát triển",
+     "Nhiệm vụ đánh giá",
+     "Kế hoạch phát triển (2)"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/tasks",
+    "to": "/tasks"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees",
+   "slug": "employees",
+   "kind": "static",
+   "requested": "/employees",
+   "finalUrl": "/employees",
+   "redirected": false,
+   "state": {
+    "url": "/employees",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/employees.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/accounts",
+   "slug": "accounts",
+   "kind": "static",
+   "requested": "/accounts",
+   "finalUrl": "/accounts",
+   "redirected": false,
+   "state": {
+    "url": "/accounts",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/accounts.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/audit-logs",
+   "slug": "audit-logs",
+   "kind": "static",
+   "requested": "/audit-logs",
+   "finalUrl": "/audit-logs",
+   "redirected": false,
+   "state": {
+    "url": "/audit-logs",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/audit-logs.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects",
+   "slug": "projects",
+   "kind": "static",
+   "requested": "/projects",
+   "finalUrl": "/projects",
+   "redirected": false,
+   "state": {
+    "url": "/projects",
+    "h1": "Dự án của tôi",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Dự án / Dự án của tôi Dự án của tôi Các dự án bạn đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL). Trạng thái Tất cả Loại dự án Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên dự án...",
+      "value": "",
+      "label": "Tìm theo tên dự án..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/projects.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring",
+   "slug": "mentoring",
+   "kind": "static",
+   "requested": "/mentoring",
+   "finalUrl": "/mentoring",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring",
+    "h1": "Hướng dẫn nhân sự",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Hướng dẫn nhân sự Đồng hành cùng nhân sự trong quá trình phát triển năng lực. Bạn chưa được phân công hướng dẫn nhân sự nào và chưa có người hướng dẫn. HRBP sẽ phân công khi có nhu cầu.",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Bạn chưa được phân công hướng dẫn nhân sự nào và chưa có người hướng dẫn. HRBP sẽ phân công khi có nhu cầu.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Bạn chưa được phân công hướng dẫn nhân sự nào và chưa có người hướng dẫn. HRBP sẽ phân công khi có nhu cầu."
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/mentoring.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals",
+   "slug": "goals",
+   "kind": "static",
+   "requested": "/goals",
+   "finalUrl": "/goals",
+   "redirected": false,
+   "state": {
+    "url": "/goals",
+    "h1": "Mục tiêu phát triển",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+    "tabs": [
+     {
+      "text": "Mục tiêu của tôi (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Mục tiêu được giao (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo mục tiêu",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+      "value": "",
+      "label": "Tìm theo tên mục tiêu, năng lực..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/goals.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Mục tiêu của tôi (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals",
+     "state": {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "an",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hoaian/goals__tab-muc-tieu-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-022 — Nguyễn Hoài An (Bản thân) Loại năng lực Nghiệp vụ (Domain) Thường cho BA, Tester Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho module thanh toán. Mô",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-022 — Nguyễn Hoài An (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Nghiệp vụ (Domain)",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/hoaian/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Mục tiêu được giao (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals?tab=assigned",
+     "state": {
+      "url": "/goals?tab=assigned",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hoaian/goals__tab-muc-tieu-duoc-giao-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals?tab=assigned",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-022 — Nguyễn Hoài An (Bản thân) Loại năng lực Nghiệp vụ (Domain) Thường cho BA, Tester Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho module thanh toán. Mô",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-022 — Nguyễn Hoài An (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Nghiệp vụ (Domain)",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/hoaian/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Mục tiêu của tôi (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+      "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-022 — Nguyễn Hoài An (Bản thân) Loại năng lực Nghiệp vụ (Domain) Thường cho BA, Tester Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho module thanh toán. Mô",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "",
+        "value": "",
+        "label": "Hoạt động thực hành"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Mô tả chi tiết"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Tiêu chí hoàn thành"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "15/12/2026",
+        "label": "Ngày bắt đầu"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "13/02/2027",
+        "label": "Hạn hoàn thành"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8-022 — Nguyễn Hoài An (Bản thân)",
+        "label": "Nhân sự sở hữu mục tiêu"
+       },
+       {
+        "placeholder": "",
+        "value": "Nghiệp vụ (Domain)",
+        "label": "Loại năng lực"
+       },
+       {
+        "placeholder": "Chọn gợi ý hoặc tự nhập",
+        "value": "",
+        "label": "Năng lực cần phát triển"
+       },
+       {
+        "placeholder": "",
+        "value": "2. Đang phát triển",
+        "label": "Mức hiện tại"
+       },
+       {
+        "placeholder": "",
+        "value": "3. Thành thạo",
+        "label": "Mức mục tiêu"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự sở hữu mục tiêu",
+       "Loại năng lực",
+       "Năng lực cần phát triển",
+       "Mức hiện tại",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Mô tả chi tiết",
+       "Tiêu chí hoàn thành",
+       "Ngày bắt đầu",
+       "Hạn hoàn thành"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Tạo mục tiêu",
+      "shot": "screenshots/hoaian/goals__modal-tao-muc-tieu.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "link-in-first-row",
+    "href": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "to": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles",
+   "slug": "cycles",
+   "kind": "static",
+   "requested": "/cycles",
+   "finalUrl": "/cycles",
+   "redirected": false,
+   "state": {
+    "url": "/cycles",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/cycles.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks",
+   "slug": "tasks",
+   "kind": "static",
+   "requested": "/tasks",
+   "finalUrl": "/tasks",
+   "redirected": false,
+   "state": {
+    "url": "/tasks",
+    "h1": "Nhiệm vụ đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ.",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/tasks.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/results",
+   "slug": "my-results",
+   "kind": "static",
+   "requested": "/my/results",
+   "finalUrl": "/my/results",
+   "redirected": false,
+   "state": {
+    "url": "/my/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/my-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans",
+   "slug": "plans",
+   "kind": "static",
+   "requested": "/plans",
+   "finalUrl": "/plans",
+   "redirected": false,
+   "state": {
+    "url": "/plans",
+    "h1": "Kế hoạch phát triển cá nhân (IDP)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Năm 2026 Kỳ đánh giá Tất cả Q1 Q2 Q3 Q4 Trạng thái IDP Ô 9-Box",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "search",
+      "placeholder": "Tìm tiêu đề IDP, nhân sự, Mentor...",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "Trạng thái IDP",
+      "value": "",
+      "label": ""
+     },
+     {
+      "placeholder": "Ô 9-Box",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "segmented": [
+     [
+      {
+       "text": "Tất cả",
+       "active": true
+      },
+      {
+       "text": "Q1",
+       "active": false
+      },
+      {
+       "text": "Q2",
+       "active": false
+      },
+      {
+       "text": "Q3",
+       "active": false
+      },
+      {
+       "text": "Q4",
+       "active": false
+      }
+     ]
+    ],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/plans.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/history",
+   "slug": "my-history",
+   "kind": "static",
+   "requested": "/my/history",
+   "finalUrl": "/my/history",
+   "redirected": false,
+   "state": {
+    "url": "/my/history",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/my-history.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/reports",
+   "slug": "reports",
+   "kind": "static",
+   "requested": "/reports",
+   "finalUrl": "/reports",
+   "redirected": false,
+   "state": {
+    "url": "/reports",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/reports.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/22dd48de-8521-4e12-b09c-b3f0192775ec",
+   "slug": "employees-ID__self",
+   "kind": "detail",
+   "requested": "/employees/22dd48de-8521-4e12-b09c-b3f0192775ec",
+   "finalUrl": "/employees/22dd48de-8521-4e12-b09c-b3f0192775ec",
+   "redirected": false,
+   "state": {
+    "url": "/employees/22dd48de-8521-4e12-b09c-b3f0192775ec",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/employees-ID__self.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "slug": "employees-ID__other",
+   "kind": "detail-xscope",
+   "requested": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "finalUrl": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "redirected": false,
+   "state": {
+    "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/employees-ID__other.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/employees/77cfe37c-b044-47d7-b489-03cb715e79b4/tracking"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "slug": "cycles-q3-setup",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/cycles-q3-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "slug": "cycles-q3-progress",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/cycles-q3-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "slug": "cycles-q3-results",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/cycles-q3-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "slug": "cycles-q3-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/cycles-q3-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+   "slug": "projects-ID__own",
+   "kind": "detail",
+   "requested": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+   "finalUrl": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+   "redirected": false,
+   "state": {
+    "url": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+    "h1": "DEV8-ERP — ERP Portal",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Danh sách dự án / Dự án / ERP Portal DEV8-ERP — ERP Portal Đang hoạt động Nội bộ Tổng quan Phân bổ nhân sự Mã dự án DEV8-ERP Loại dự án Nội bộ Trạng thái Đang hoạt động PM hiện tại Đặng Ngọc Hà TL hiện tại Trần Quang Minh BU Head phụ trách Lê Hoàng Nam Thời gian 06/10/2025 → Hiện tại Mô tả Đối soát chi phí, phân quyền theo phòng ban và khóa sổ thán",
+    "tabs": [
+     {
+      "text": "Tổng quan",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phân bổ nhân sự",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Danh sách dự án",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/projects"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/projects-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan",
+     "urlBefore": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+     "urlAfter": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+     "state": {
+      "url": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+      "h1": "DEV8-ERP — ERP Portal",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / ERP Portal DEV8-ERP — ERP Portal Đang hoạt động Nội bộ Tổng quan Phân bổ nhân sự Mã dự án DEV8-ERP Loại dự án Nội bộ Trạng thái Đang hoạt động PM hiện tại Đặng Ngọc Hà TL hiện tại Trần Quang Minh BU Head phụ trách Lê Hoàng Nam Thời gian 06/10/2025 → Hiện tại Mô tả Đối soát chi phí, phân quyền theo phòng ban và khóa sổ thán",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hoaian/projects-ID__own__tab-tong-quan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phân bổ nhân sự",
+     "urlBefore": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+     "urlAfter": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+     "state": {
+      "url": "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+      "h1": "DEV8-ERP — ERP Portal",
+      "h2": [
+       "Danh sách & Lịch sử phân công (15)"
+      ],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / ERP Portal DEV8-ERP — ERP Portal Đang hoạt động Nội bộ Tổng quan Phân bổ nhân sự Danh sách & Lịch sử phân công (15) Nhân sự Vai trò Allocation Từ ngày Đến ngày Hiệu lực Ghi chú kết thúc KL Lưu Khánh Linh Kỹ sư kiểm thử Thành viên 100% 09/11/2026 Hiện tại Đang tham gia NH Đặng Ngọc Hà Quản lý dự án Quản lý dự án 100% 01/10/",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực",
+         "Ghi chú kết thúc"
+        ],
+        "rowCount": 15,
+        "sample": [
+         "KL Lưu Khánh Linh Kỹ sư kiểm thử | Thành viên | 100% | 09/11/2026 | Hiện tại | Đang tham gia | ",
+         "NH Đặng Ngọc Hà Quản lý dự án | Quản lý dự án | 100% | 01/10/2026 | Hiện tại | Đang tham gia | "
+        ],
+        "sortable": 6
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects",
+       "/employees/22dd48de-8521-4e12-b09c-b3f0192775ec"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hoaian/projects-ID__own__tab-phan-bo-nhan-su.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách dự án"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "slug": "projects-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "finalUrl": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "redirected": false,
+   "state": {
+    "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/projects-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/c39425ff-e7c0-4995-922c-393f9abf2ec5",
+   "slug": "mentoring-ID__own",
+   "kind": "detail",
+   "requested": "/mentoring/c39425ff-e7c0-4995-922c-393f9abf2ec5",
+   "finalUrl": "/mentoring/c39425ff-e7c0-4995-922c-393f9abf2ec5",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/c39425ff-e7c0-4995-922c-393f9abf2ec5",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/mentoring-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "slug": "mentoring-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "finalUrl": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/mentoring-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "slug": "goals-ID__own",
+   "kind": "detail",
+   "requested": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "finalUrl": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "redirected": false,
+   "state": {
+    "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/goals-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/c0241005-100d-495f-a66b-d14a0cf0ffa2",
+   "slug": "plans-ID__own",
+   "kind": "detail",
+   "requested": "/plans/c0241005-100d-495f-a66b-d14a0cf0ffa2",
+   "finalUrl": "/plans/c0241005-100d-495f-a66b-d14a0cf0ffa2",
+   "redirected": false,
+   "state": {
+    "url": "/plans/c0241005-100d-495f-a66b-d14a0cf0ffa2",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/plans-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "slug": "plans-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "finalUrl": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "redirected": false,
+   "state": {
+    "url": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/plans-ID__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/d2666bc2-6480-4d4e-bf73-da2268cdb618",
+   "slug": "tasks-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/d2666bc2-6480-4d4e-bf73-da2268cdb618",
+   "finalUrl": "/tasks/d2666bc2-6480-4d4e-bf73-da2268cdb618",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/d2666bc2-6480-4d4e-bf73-da2268cdb618",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/tasks-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/a8d616bd-787b-4bf5-9721-f8c19407149d",
+   "slug": "tasks-participant-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/participant/a8d616bd-787b-4bf5-9721-f8c19407149d",
+   "finalUrl": "/tasks/participant/a8d616bd-787b-4bf5-9721-f8c19407149d",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/a8d616bd-787b-4bf5-9721-f8c19407149d",
+    "h1": "Đánh giá nhân sự — Nguyễn Hoài An (DEV8-022)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá / Nhiệm vụ đánh giá / Nguyễn Hoài An (DEV8-022) Đánh giá nhân sự — Nguyễn Hoài An (DEV8-022) DEV8 · Q3/2026 · Hạn nộp: 12/10/2026 · Đã nộp 1/1 phiếu [Tự đánh giá] Tự đánh giá Đã nộp Nguồn đánh giá Tự đánh giá Vai trò được đánh giá Chung (Toàn kỳ) Trạng thái Đã nộp Dự án — Giai đoạn quan sát 01/07/2026 → 30/09/2026 (92 ngày) Alloca",
+    "tabs": [
+     {
+      "text": "[Tự đánh giá] Tự đánh giá Đã nộp",
+      "active": true,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "textarea",
+      "placeholder": "Tóm tắt kết quả đạt được, điểm mạnh, khó khăn và định hướng phát triển...",
+      "value": "Nguyễn Hoài An · Q3. Phần tôi theo dõi trong kỳ là API đối soát chi phí. Tôi sẽ phụ trách trọn một thay đổi từ phân tích đến bàn giao.",
+      "label": ""
+     },
+     {
+      "type": "textarea",
+      "placeholder": "https://...",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/tasks"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/tasks-participant-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "[Tự đánh giá] Tự đánh giá Đã nộp",
+     "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content [role=tab]').filter"
+    }
+   ],
+   "defaultTab": "[Tự đánh giá] Tự đánh giá Đã nộp",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Nhiệm vụ đánh giá"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "slug": "tasks-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "finalUrl": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/tasks-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "slug": "tasks-participant-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "finalUrl": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/tasks-participant-ID__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "slug": "results-ID-review__pool",
+   "kind": "detail-xscope",
+   "requested": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "finalUrl": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "redirected": false,
+   "state": {
+    "url": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/results-ID-review__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/khong-ton-tai",
+   "slug": "unknown-route-catchall",
+   "kind": "catchall",
+   "requested": "/khong-ton-tai",
+   "finalUrl": "/",
+   "redirected": true,
+   "state": {
+    "url": "/",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hoaian/unknown-route-catchall.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  }
+ ],
+ "apiProbes": [
+  {
+   "path": "/dashboard",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/directory?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/users?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/audit-logs?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects?pageSize=5",
+   "status": 200,
+   "count": 1
+  },
+  {
+   "path": "/goals?pageSize=5",
+   "status": 200,
+   "count": 2
+  },
+  {
+   "path": "/development-plans?pageSize=5",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/mentor-assignments?pageSize=5",
+   "status": 200,
+   "count": 1
+  },
+  {
+   "path": "/mentor-assignments/my-mentees",
+   "status": 404,
+   "count": null
+  },
+  {
+   "path": "/mentors?pageSize=5",
+   "status": 200,
+   "count": 15
+  },
+  {
+   "path": "/mentors/coverage?withoutMentorOnly=true&page=1&pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/my-grouped",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/assessment-tasks/my-cycles",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/me/results",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/reports/talent",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/reports/development",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/preview",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "status": 403,
+   "count": "object"
+  }
+ ],
+ "blockedWrites": [],
+ "stats": {
+  "routes": 32,
+  "tabs": 4,
+  "modals": 4,
+  "shots": 41
+ },
+ "notVisited": [],
+ "accountMenuShot": "screenshots/hoaian/_account-menu.png",
+ "idsUsed": {
+  "own": {
+   "project": "872211a6-fc38-4e5e-bad7-59208d71d39f",
+   "mentoring": "c39425ff-e7c0-4995-922c-393f9abf2ec5",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "c0241005-100d-495f-a66b-d14a0cf0ffa2",
+   "task": "d2666bc2-6480-4d4e-bf73-da2268cdb618",
+   "participant": "a8d616bd-787b-4bf5-9721-f8c19407149d"
+  },
+  "pool": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+   "result": "07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+  },
+  "cycles": [
+   "q4=7d1332ae-924e-4a88-80ba-fb8c22357426",
+   "q3=fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "q2=4a486b13-859d-4671-97e1-c18f7b1273bc",
+   "q1=85c2e387-d83a-46f9-b1dd-54897b908acc"
+  ]
+ },
+ "seconds": 231
+}

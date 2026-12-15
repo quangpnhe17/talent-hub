@@ -1,0 +1,42 @@
+{
+ "cycles": [
+  {
+   "id": "7d1332ae-924e-4a88-80ba-fb8c22357426",
+   "name": "DEV8 · Q4/2026",
+   "status": "Draft",
+   "tag": "q4"
+  },
+  {
+   "id": "fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "name": "DEV8 · Q3/2026",
+   "status": "Closed",
+   "tag": "q3"
+  },
+  {
+   "id": "4a486b13-859d-4671-97e1-c18f7b1273bc",
+   "name": "DEV8 · Q2/2026",
+   "status": "Closed",
+   "tag": "q2"
+  },
+  {
+   "id": "85c2e387-d83a-46f9-b1dd-54897b908acc",
+   "name": "DEV8 · Q1/2026",
+   "status": "Closed",
+   "tag": "q1"
+  }
+ ],
+ "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+ "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+ "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+ "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+ "result": "07d296f5-a916-4689-830c-d7e2f600ff2a",
+ "employees": [
+  "77cfe37c-b044-47d7-b489-03cb715e79b4",
+  "ae950125-0f4a-4c73-8160-8a0328f9298b",
+  "3f55a3dd-2b0d-4b95-aab6-6579551f67e2",
+  "4f994caa-3205-44ef-b3b1-0e51e82378f8",
+  "a88f4bd2-b972-4d07-b504-2431efc2427e"
+ ],
+ "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+ "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+}

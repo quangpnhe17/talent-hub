@@ -1,0 +1,167 @@
+quynhtrang dashboard /  Xin chào, Đỗ Quỳnh Trang tabs 0
+quynhtrang employees /employees FORBIDDEN  tabs 0
+quynhtrang accounts /accounts FORBIDDEN  tabs 0
+quynhtrang audit-logs /audit-logs FORBIDDEN  tabs 0
+quynhtrang projects /projects  Dự án của tôi tabs 0
+quynhtrang mentoring /mentoring  Hướng dẫn nhân sự tabs 1
+quynhtrang goals /goals  Mục tiêu phát triển tabs 2
+quynhtrang cycles /cycles FORBIDDEN  tabs 0
+quynhtrang tasks /tasks  Nhiệm vụ đánh giá tabs 0
+quynhtrang my-results /my/results   tabs 0
+quynhtrang plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 0
+quynhtrang my-history /my/history   tabs 0
+quynhtrang reports /reports FORBIDDEN  tabs 0
+quynhtrang employees-ID__self /employees/9b1fc070-ed49-411b-b605-d1377b1e35e2   tabs 0
+quynhtrang employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+quynhtrang cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+quynhtrang cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+quynhtrang cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+quynhtrang cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+quynhtrang projects-ID__own /projects/7b6a6cec-7618-47ae-a614-74ac227c456a  DEV8-DOC — Document Workflow tabs 2
+quynhtrang projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+quynhtrang mentoring-ID__own /mentoring/f52f7552-059c-4078-b390-4c84237e526a  Vũ Hà Phương tabs 4
+quynhtrang mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+quynhtrang goals-ID__own /goals/5c577f88-2c0f-4603-8882-abb9736f60d7  Quản lý stakeholder & phụ thuộc giữa các nhóm tabs 3
+quynhtrang goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+quynhtrang plans-ID__own /plans/b215feda-1863-497d-8394-6d9d28002f32  Kế hoạch phát triển: Q2 · Quản lý stakeholder & phụ thuộc giữa các nhóm tabs 0
+quynhtrang plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+quynhtrang tasks-ID__own /tasks/8d3dc515-6289-4498-945c-1f3e080e41ca  Đánh giá nhân sự — Đỗ Quỳnh Trang (DEV8-006) tabs 1
+quynhtrang tasks-participant-ID__own /tasks/participant/ed02b6ec-d0bc-4f17-b1f0-ed90206f12c8  Đánh giá nhân sự — Đỗ Quỳnh Trang (DEV8-006) tabs 1
+quynhtrang tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+quynhtrang tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3  Đánh giá nhân sự — Vũ Thành Công (DEV8-010) tabs 1
+quynhtrang results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+quynhtrang unknown-route-catchall /  Xin chào, Đỗ Quỳnh Trang tabs 0
+quynhtrang DONE {"routes":33,"tabs":11,"modals":3,"shots":48} 354s
+quangminh dashboard /  Xin chào, Trần Quang Minh tabs 0
+quangminh employees /employees FORBIDDEN  tabs 0
+quangminh accounts /accounts FORBIDDEN  tabs 0
+quangminh audit-logs /audit-logs FORBIDDEN  tabs 0
+quangminh projects /projects  Dự án của tôi tabs 0
+quangminh mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+quangminh goals /goals  Mục tiêu phát triển tabs 2
+quangminh cycles /cycles FORBIDDEN  tabs 0
+quangminh tasks /tasks  Nhiệm vụ đánh giá tabs 0
+quangminh my-results /my/results   tabs 0
+quangminh plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 0
+quangminh my-history /my/history   tabs 0
+quangminh reports /reports FORBIDDEN  tabs 0
+quangminh employees-ID__self /employees/9155afc4-cac2-4cb6-a4a2-5f46a6ffcb90   tabs 0
+quangminh employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 FORBIDDEN  tabs 0
+quangminh cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+quangminh cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+quangminh cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+quangminh cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+quangminh projects-ID__own /projects/872211a6-fc38-4e5e-bad7-59208d71d39f  DEV8-ERP — ERP Portal tabs 2
+quangminh projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+quangminh mentoring-ID__own /mentoring/1ac06abc-0279-4484-9e60-a8ff444c0367   tabs 0
+quangminh mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+quangminh goals-ID__own /goals/b98844ed-962f-4c87-b83c-31e653c59b0c   tabs 0
+quangminh goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+quangminh plans-ID__own /plans/6d1280ea-f7bd-4c0b-8b7b-53ae4b8c237c  Kế hoạch phát triển: Q3 · Thiết kế phân quyền (RBAC) & code review tabs 0
+quangminh plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+quangminh tasks-ID__own /tasks/f469a71f-b4b3-4188-8d90-1bbfee83aa33   tabs 0
+quangminh tasks-participant-ID__own /tasks/participant/22580f52-71c7-43f0-a4b5-8c3e3d866c85   tabs 0
+quangminh tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+quangminh tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+quangminh results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+quangminh unknown-route-catchall /   tabs 0
+quangminh DONE {"routes":33,"tabs":4,"modals":4,"shots":42} 292s
+ducanh dashboard /   tabs 0
+ducanh employees /employees FORBIDDEN  tabs 0
+ducanh accounts /accounts FORBIDDEN  tabs 0
+ducanh audit-logs /audit-logs FORBIDDEN  tabs 0
+ducanh projects /projects  Dự án của tôi tabs 0
+ducanh mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+ducanh goals /goals  Mục tiêu phát triển tabs 2
+ducanh cycles /cycles FORBIDDEN  tabs 0
+ducanh tasks /tasks  Nhiệm vụ đánh giá tabs 2
+ducanh my-results /my/results  ĐA Nguyễn Đức Anh (DEV8-005) tabs 5
+ducanh plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+ducanh my-history /my/history   tabs 0
+ducanh reports /reports FORBIDDEN  tabs 0
+ducanh employees-ID__self /employees/5c298104-f8ef-4190-921a-d531fbdcd989   tabs 0
+ducanh employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+ducanh cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+ducanh cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+ducanh cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+ducanh cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+ducanh projects-ID__own /projects/872211a6-fc38-4e5e-bad7-59208d71d39f  DEV8-ERP — ERP Portal tabs 2
+ducanh projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+ducanh mentoring-ID__own /mentoring/e0d110fe-b35e-4382-a0fb-4e9041881a3f  Hoàng Minh Tâm tabs 4
+ducanh mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 FORBIDDEN  tabs 0
+ducanh goals-ID__own /goals/59f37e0d-ce5c-4ec8-b9a4-b5e1b5ef6c7d  Nghiệp vụ đối soát ERP – Core Banking tabs 3
+ducanh goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e FORBIDDEN  tabs 0
+ducanh plans-ID__own /plans/aa0e2054-3465-457e-a9ad-790e234d99aa  Kế hoạch phát triển: Q3 · Nghiệp vụ đối soát ERP – Core Banking tabs 0
+ducanh plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+ducanh tasks-ID__own /tasks/e3ef6ae6-8c63-43fb-a3d1-46315c5b9645   tabs 0
+ducanh tasks-participant-ID__own /tasks/participant/28d3fef6-bf4f-484c-9e22-449f667a0df0   tabs 0
+ducanh tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+ducanh tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+ducanh results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+ducanh unknown-route-catchall /   tabs 0
+ducanh DONE {"routes":33,"tabs":19,"modals":4,"shots":57} 573s
+thanhcong dashboard /  Xin chào, Vũ Thành Công tabs 0
+thanhcong employees /employees FORBIDDEN  tabs 0
+thanhcong accounts /accounts FORBIDDEN  tabs 0
+thanhcong audit-logs /audit-logs FORBIDDEN  tabs 0
+thanhcong projects /projects  Dự án của tôi tabs 0
+thanhcong mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+thanhcong goals /goals  Mục tiêu phát triển tabs 2
+thanhcong cycles /cycles FORBIDDEN  tabs 0
+thanhcong tasks /tasks  Nhiệm vụ đánh giá tabs 2
+thanhcong my-results /my/results   tabs 0
+thanhcong plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+thanhcong my-history /my/history   tabs 0
+thanhcong reports /reports FORBIDDEN  tabs 0
+thanhcong employees-ID__self /employees/488acad7-5b94-43d1-bf01-f2a38c6ba74c   tabs 0
+thanhcong employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 FORBIDDEN  tabs 0
+thanhcong cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+thanhcong cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+thanhcong cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+thanhcong cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+thanhcong projects-ID__own /projects/7b6a6cec-7618-47ae-a614-74ac227c456a  DEV8-DOC — Document Workflow tabs 2
+thanhcong projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 FORBIDDEN  tabs 0
+thanhcong mentoring-ID__own /mentoring/7cfc389c-2740-430b-ba41-522f15524ce3  Nguyễn Hữu Tín tabs 4
+thanhcong mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+thanhcong goals-ID__own /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e  Code review & dẫn dắt buổi review kỹ thuật tabs 3
+thanhcong plans-ID__own /plans/6d1280ea-f7bd-4c0b-8b7b-53ae4b8c237c  Kế hoạch phát triển: Q3 · Thiết kế phân quyền (RBAC) & code review tabs 0
+thanhcong plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+thanhcong tasks-ID__own /tasks/1d8028ca-652c-417a-9dce-7eec60d821e7  Đánh giá nhân sự — Vũ Thành Công (DEV8-010) tabs 1
+thanhcong tasks-participant-ID__own /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3  Đánh giá nhân sự — Vũ Thành Công (DEV8-010) tabs 1
+thanhcong tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+thanhcong results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+thanhcong unknown-route-catchall /  Xin chào, Vũ Thành Công tabs 0
+thanhcong DONE {"routes":31,"tabs":15,"modals":4,"shots":51} 538s
+quochuy dashboard /  Xin chào, Huỳnh Quốc Huy tabs 0
+quochuy employees /employees FORBIDDEN  tabs 0
+quochuy accounts /accounts FORBIDDEN  tabs 0
+quochuy audit-logs /audit-logs FORBIDDEN  tabs 0
+quochuy projects /projects  Dự án của tôi tabs 0
+quochuy mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+quochuy goals /goals  Mục tiêu phát triển tabs 2
+quochuy cycles /cycles FORBIDDEN  tabs 0
+quochuy tasks /tasks  Nhiệm vụ đánh giá tabs 2
+quochuy my-results /my/results   tabs 0
+quochuy plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+quochuy my-history /my/history   tabs 0
+quochuy reports /reports FORBIDDEN  tabs 0
+quochuy employees-ID__self /employees/8ee1aff7-d4de-4ffd-8503-78246ebe6363  QH Huỳnh Quốc Huy (DEV8-018) tabs 5
+quochuy employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 FORBIDDEN  tabs 0
+quochuy cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+quochuy cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+quochuy cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+quochuy cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+quochuy projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01  DEV8-BNK — Banking Gateway tabs 2
+quochuy mentoring-ID__own /mentoring/167d8e65-7cc2-4e1a-9ce1-e92f5e98c76f  Ngô Đức Thiện tabs 4
+quochuy mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 FORBIDDEN  tabs 0
+quochuy goals-ID__own /goals/3b0d0e18-b668-432f-b3bd-17af34afc14a  Quản lý rủi ro & kế hoạch cắt chuyển (cutover) tabs 3
+quochuy goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+quochuy plans-ID__own /plans/d87a1393-abd4-4f4a-93bf-a54da914b5d9  Kế hoạch phát triển: Q3 · Điều phối xử lý sự cố (incident management) tabs 0
+quochuy plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69 FORBIDDEN  tabs 0
+quochuy tasks-ID__own /tasks/e4679644-1b6b-441f-82b7-63370ed8bb29   tabs 0
+quochuy tasks-participant-ID__own /tasks/participant/28d3fef6-bf4f-484c-9e22-449f667a0df0   tabs 0
+quochuy tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+quochuy tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+quochuy results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+quochuy unknown-route-catchall /   tabs 0
+quochuy DONE {"routes":32,"tabs":22,"modals":4,"shots":59} 386s

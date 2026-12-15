@@ -38,7 +38,7 @@ test.describe('PeopleCore V2 Multi-Project, Multi-Role & Unified Tracking Golden
   test('E2E-V2-02: Evaluator (PM kiêm Mentor) grouped MyTasks & unified TaskFormPage', async ({ page }) => {
     await loginAs(page, 'pmA@talenthub.test');
     await page.goto('/tasks');
-    await expect(page.getByRole('heading', { name: 'Nhiệm vụ đánh giá của tôi' })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('heading', { name: 'Nhiệm vụ đánh giá' })).toBeVisible({ timeout: 10000 });
     await expect(page.getByRole('columnheader', { name: 'Tiến độ phiếu' })).toBeVisible();
 
     // Open a participant's unified evaluation screen
@@ -53,9 +53,9 @@ test.describe('PeopleCore V2 Multi-Project, Multi-Role & Unified Tracking Golden
   test('E2E-V2-03: BU Head always sees /tasks menu & unified EmployeeTrackingView with 9-Box 3x3', async ({ page }) => {
     await loginAs(page, 'head1@talenthub.test');
 
-    // Sidebar never hides Nhiệm vụ của tôi (/tasks) for BU Head
+    // Sidebar never hides Nhiệm vụ đánh giá (/tasks) for BU Head
     await expect(
-      page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('menuitem', { name: /Nhiệm vụ của tôi/i }),
+      page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('menuitem', { name: /Nhiệm vụ đánh giá/i }),
     ).toBeVisible({ timeout: 10000 });
 
     // Open Employees directory -> search EMP010 (Nguyễn Văn An)

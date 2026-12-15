@@ -1,0 +1,192 @@
+sysadmin dashboard /  Bảng điều khiển Quản trị hệ thống tabs 0
+sysadmin employees /employees FORBIDDEN  tabs 0
+sysadmin accounts /accounts  Quản lý Tài khoản & Phân quyền tabs 0
+sysadmin audit-logs /audit-logs  Nhật ký hệ thống tabs 0
+sysadmin projects /projects  Dự án của tôi tabs 0
+sysadmin mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+sysadmin goals /goals  Mục tiêu phát triển tabs 2
+sysadmin cycles /cycles FORBIDDEN  tabs 0
+sysadmin tasks /tasks  Nhiệm vụ đánh giá tabs 0
+sysadmin my-results /my/results  TB Võ Thanh Bình (DEV8-000) tabs 5
+sysadmin plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 0
+sysadmin my-history /my/history   tabs 0
+sysadmin reports /reports FORBIDDEN  tabs 0
+sysadmin employees-ID__self /employees/77cfe37c-b044-47d7-b489-03cb715e79b4  TB Võ Thanh Bình (DEV8-000) tabs 5
+sysadmin employees-ID__other /employees/ae950125-0f4a-4c73-8160-8a0328f9298b   tabs 0
+sysadmin cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+sysadmin cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+sysadmin cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+sysadmin cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+sysadmin projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+sysadmin mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+sysadmin goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e FORBIDDEN  tabs 0
+sysadmin plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+sysadmin tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+sysadmin tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+sysadmin results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+sysadmin unknown-route-catchall /  Bảng điều khiển Quản trị hệ thống tabs 0
+sysadmin DONE {"routes":27,"tabs":12,"modals":6,"shots":46} 302s
+hrbp1 dashboard /  Tổng quan tabs 0
+hrbp1 employees /employees  Quản lý nhân sự tabs 0
+hrbp1 accounts /accounts  Quản lý Tài khoản & Phân quyền tabs 0
+hrbp1 audit-logs /audit-logs FORBIDDEN  tabs 0
+hrbp1 projects /projects  Dự án tabs 2
+hrbp1 mentoring /mentoring  Mentoring tabs 2
+hrbp1 goals /goals  Mục tiêu phát triển tabs 2
+hrbp1 cycles /cycles  Kỳ đánh giá nhân sự tabs 0
+hrbp1 tasks /tasks  Nhiệm vụ đánh giá tabs 2
+hrbp1 my-results /my/results   tabs 0
+hrbp1 plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+hrbp1 my-history /my/history   tabs 0
+hrbp1 reports /reports  Báo cáo Nhân tài & Độ phủ Đánh giá tabs 0
+hrbp1 employees-ID__self /employees/4f994caa-3205-44ef-b3b1-0e51e82378f8  MC Phạm Minh Châu (DEV8-003) tabs 5
+hrbp1 employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4  TB Võ Thanh Bình (DEV8-000) tabs 5
+hrbp1 cycles-q4-setup /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup   tabs 0
+hrbp1 cycles-q4-progress /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress   tabs 0
+hrbp1 cycles-q4-results /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results   tabs 0
+hrbp1 cycles-q4-nine-box /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box   tabs 0
+hrbp1 cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup   tabs 0
+hrbp1 cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress   tabs 0
+hrbp1 cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results   tabs 0
+hrbp1 cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box   tabs 0
+hrbp1 cycles-q2-setup /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup   tabs 0
+hrbp1 cycles-q2-progress /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress   tabs 0
+hrbp1 cycles-q2-results /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results   tabs 0
+hrbp1 cycles-q2-nine-box /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box   tabs 0
+hrbp1 cycles-q1-setup /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup   tabs 0
+hrbp1 cycles-q1-progress /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress   tabs 0
+hrbp1 cycles-q1-results /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results   tabs 0
+hrbp1 cycles-q1-nine-box /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box   tabs 0
+hrbp1 projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+hrbp1 mentoring-ID__own /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+hrbp1 goals-ID__own /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e  Code review & dẫn dắt buổi review kỹ thuật tabs 2
+hrbp1 plans-ID__own /plans/6f94f307-2cca-4b8a-b619-393e54abab69  Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động tabs 0
+hrbp1 tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+hrbp1 tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+hrbp1 results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review   tabs 0
+hrbp1 unknown-route-catchall /  Tổng quan tabs 0
+hrbp1 DONE {"routes":39,"tabs":27,"modals":15,"shots":82} 523s
+hrbp2 dashboard /  Tổng quan tabs 0
+hrbp2 employees /employees  Quản lý nhân sự tabs 0
+hrbp2 accounts /accounts  Quản lý Tài khoản & Phân quyền tabs 0
+hrbp2 audit-logs /audit-logs FORBIDDEN  tabs 0
+hrbp2 projects /projects  Dự án tabs 2
+hrbp2 mentoring /mentoring  Mentoring tabs 2
+hrbp2 goals /goals  Mục tiêu phát triển tabs 2
+hrbp2 cycles undefined   tabs 0
+hrbp2 tasks /tasks  Nhiệm vụ đánh giá tabs 2
+hrbp2 my-results /my/results   tabs 0
+hrbp2 plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+hrbp2 my-history /my/history   tabs 0
+hrbp2 reports /reports  Báo cáo Nhân tài & Độ phủ Đánh giá tabs 0
+hrbp2 employees-ID__self /employees/a88f4bd2-b972-4d07-b504-2431efc2427e   tabs 0
+hrbp2 employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+hrbp2 cycles-q4-setup /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup   tabs 0
+hrbp2 cycles-q4-progress /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress   tabs 0
+hrbp2 cycles-q4-results /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results   tabs 0
+hrbp2 cycles-q4-nine-box /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box   tabs 0
+hrbp2 cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup   tabs 0
+hrbp2 cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress   tabs 0
+hrbp2 cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results   tabs 0
+hrbp2 cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box  Ma trận nhân tài (9-Box) tabs 0
+hrbp2 cycles-q2-setup /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup   tabs 0
+hrbp2 cycles-q2-progress /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress   tabs 0
+hrbp2 cycles-q2-results /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results   tabs 0
+hrbp2 cycles-q2-nine-box /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box   tabs 0
+hrbp2 cycles-q1-setup /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup   tabs 0
+hrbp2 cycles-q1-progress /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress   tabs 0
+hrbp2 cycles-q1-results /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results   tabs 0
+hrbp2 cycles-q1-nine-box /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box  Ma trận nhân tài (9-Box) tabs 0
+hrbp2 projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01  DEV8-BNK — Banking Gateway tabs 2
+hrbp2 mentoring-ID__own /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+hrbp2 goals-ID__own /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e  Code review & dẫn dắt buổi review kỹ thuật tabs 2
+hrbp2 plans-ID__own /plans/6f94f307-2cca-4b8a-b619-393e54abab69  Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động tabs 0
+hrbp2 tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+hrbp2 tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+hrbp2 results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review  Chi tiết kết quả đánh giá tabs 0
+hrbp2 unknown-route-catchall /   tabs 0
+hrbp2 DONE {"routes":38,"tabs":14,"modals":25,"shots":78} 637s
+head1 dashboard /  Tổng quan BU tabs 0
+head1 employees /employees  Danh sách nhân sự tabs 0
+head1 accounts /accounts  Quản lý Tài khoản & Phân quyền tabs 0
+head1 audit-logs /audit-logs FORBIDDEN  tabs 0
+head1 projects /projects  Dự án tabs 2
+head1 mentoring /mentoring  Mentoring tabs 2
+head1 goals /goals  Mục tiêu phát triển tabs 2
+head1 cycles /cycles  Kỳ đánh giá nhân sự tabs 0
+head1 tasks /tasks  Nhiệm vụ đánh giá tabs 2
+head1 my-results /my/results   tabs 0
+head1 plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+head1 my-history /my/history   tabs 0
+head1 reports /reports  Phát triển & báo cáo tabs 4
+head1 employees-ID__self /employees/ae950125-0f4a-4c73-8160-8a0328f9298b   tabs 0
+head1 employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+head1 cycles-q4-setup /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup   tabs 0
+head1 cycles-q4-progress /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress   tabs 0
+head1 cycles-q4-results /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results   tabs 0
+head1 cycles-q4-nine-box /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box   tabs 0
+head1 cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup   tabs 0
+head1 cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress   tabs 0
+head1 cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results   tabs 0
+head1 cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box   tabs 0
+head1 cycles-q2-setup /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup   tabs 0
+head1 cycles-q2-progress /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress   tabs 0
+head1 cycles-q2-results /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results   tabs 0
+head1 cycles-q2-nine-box /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box   tabs 0
+head1 cycles-q1-setup /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup   tabs 0
+head1 cycles-q1-progress /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress   tabs 0
+head1 cycles-q1-results /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results   tabs 0
+head1 cycles-q1-nine-box /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box   tabs 0
+head1 projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+head1 mentoring-ID__own /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+head1 goals-ID__own /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e  Code review & dẫn dắt buổi review kỹ thuật tabs 3
+head1 plans-ID__own /plans/6f94f307-2cca-4b8a-b619-393e54abab69  Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động tabs 0
+head1 tasks-ID__own /tasks/e492e868-1844-49a8-b635-50b03cf81ccc  Đánh giá nhân sự — Nguyễn Đức Anh (DEV8-005) tabs 1
+head1 tasks-participant-ID__own /tasks/participant/28d3fef6-bf4f-484c-9e22-449f667a0df0  Đánh giá nhân sự — Nguyễn Đức Anh (DEV8-005) tabs 1
+head1 tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+head1 tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+head1 results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review   tabs 0
+head1 unknown-route-catchall /  Tổng quan BU tabs 0
+head1 DONE {"routes":41,"tabs":19,"modals":6,"shots":67} 557s
+head2 dashboard /  Tổng quan BU tabs 0
+head2 employees /employees  Danh sách nhân sự tabs 0
+head2 accounts /accounts  Quản lý Tài khoản & Phân quyền tabs 0
+head2 audit-logs /audit-logs FORBIDDEN  tabs 0
+head2 projects /projects  Dự án tabs 2
+head2 mentoring /mentoring  Mentoring tabs 2
+head2 goals /goals  Mục tiêu phát triển tabs 2
+head2 cycles /cycles  Kỳ đánh giá nhân sự tabs 0
+head2 tasks /tasks  Nhiệm vụ đánh giá tabs 2
+head2 my-results /my/results  HN Lê Hoàng Nam (DEV8-002) tabs 5
+head2 plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+head2 my-history /my/history  HN Lê Hoàng Nam (DEV8-002) tabs 5
+head2 reports /reports   tabs 0
+head2 employees-ID__self /employees/3f55a3dd-2b0d-4b95-aab6-6579551f67e2  HN Lê Hoàng Nam (DEV8-002) tabs 5
+head2 employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4  TB Võ Thanh Bình (DEV8-000) tabs 5
+head2 cycles-q4-setup /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup  DEV8 · Q4/2026 Bản nháp tabs 5
+head2 cycles-q4-progress /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress  DEV8 · Q4/2026 Bản nháp tabs 5
+head2 cycles-q4-results /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results  DEV8 · Q4/2026 Bản nháp tabs 5
+head2 cycles-q4-nine-box /cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box  Ma trận nhân tài (9-Box) tabs 0
+head2 cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup  DEV8 · Q3/2026 Đã kết thúc tabs 5
+head2 cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress  DEV8 · Q3/2026 Đã kết thúc tabs 5
+head2 cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results   tabs 0
+head2 cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box   tabs 0
+head2 cycles-q2-setup /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup   tabs 0
+head2 cycles-q2-progress /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress   tabs 0
+head2 cycles-q2-results /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results   tabs 0
+head2 cycles-q2-nine-box /cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box   tabs 0
+head2 cycles-q1-setup /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup   tabs 0
+head2 cycles-q1-progress /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress   tabs 0
+head2 cycles-q1-results /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results   tabs 0
+head2 cycles-q1-nine-box /cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box   tabs 0
+head2 projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+head2 mentoring-ID__own /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+head2 goals-ID__own /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+head2 plans-ID__own /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+head2 tasks-ID__own /tasks/b9118d12-ea55-4e5d-914a-649e823ddaf2   tabs 0
+head2 tasks-participant-ID__own /tasks/participant/7d34a363-7f3e-4554-b793-e83589235e8d   tabs 0
+head2 tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+head2 tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+head2 results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review   tabs 0
+head2 unknown-route-catchall /khong-ton-tai   tabs 0
+head2 DONE {"routes":41,"tabs":49,"modals":7,"shots":98} 422s

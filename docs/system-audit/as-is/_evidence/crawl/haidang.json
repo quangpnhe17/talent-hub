@@ -1,0 +1,3772 @@
+{
+ "role": "haidang",
+ "user": {
+  "name": "Bùi Hải Đăng",
+  "email": "haidang@dev8.example.test",
+  "title": "Kiến trúc sư tích hợp",
+  "grade": "Lead",
+  "rolesMask": 1,
+  "caps": {
+   "isEmployee": true,
+   "isHrbp": false,
+   "isHead": false,
+   "isSysAdmin": false,
+   "isCurrentMentor": true,
+   "isCurrentPmOrTl": true,
+   "pendingTasksCount": 0,
+   "totalTasksCount": 45
+  }
+ },
+ "sidebar": {
+  "brandSub": "My Workspace",
+  "headerName": "Bùi Hải Đăng",
+  "headerRole": "Nhân viên",
+  "tree": [
+   {
+    "type": "item",
+    "label": "Tổng quan",
+    "route": "/",
+    "badge": null,
+    "selected": true
+   },
+   {
+    "type": "group",
+    "label": "CÔNG VIỆC CÁ NHÂN",
+    "open": true,
+    "items": [
+     {
+      "label": "Nhiệm vụ đánh giá",
+      "route": "/tasks",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Mục tiêu phát triển",
+      "route": "/goals",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kế hoạch phát triển",
+      "route": "/plans",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kết quả cá nhân",
+      "route": "/my/results",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "label": "PHỐI HỢP",
+    "open": true,
+    "items": [
+     {
+      "label": "Dự án",
+      "route": "/projects",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Hướng dẫn (Mentoring)",
+      "route": "/mentoring",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "accountMenu": [
+  "Bùi Hải Đăng Nhân viên haidang@dev8.example.test",
+  "Bùi Hải Đăng Nhân viên haidang@dev8.example.test",
+  "Hồ sơ cá nhân",
+  "Đổi mật khẩu",
+  "English",
+  "Đăng xuất"
+ ],
+ "changePasswordModal": {
+  "url": "/",
+  "h1": "Xin chào, Bùi Hải Đăng",
+  "h2": [
+   "Kết quả đánh giá gần nhất",
+   "Mục tiêu phát triển hiện tại (1)"
+  ],
+  "modalTitle": "Đổi mật khẩu",
+  "desc": "Đổi mật khẩu Mật khẩu hiện tại Mật khẩu mới Hủy Cập nhật",
+  "tabs": [],
+  "buttons": [
+   {
+    "text": "Close",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Hủy",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Cập nhật",
+    "disabled": false,
+    "cls": "primary"
+   }
+  ],
+  "tables": [],
+  "inputs": [
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu hiện tại"
+   },
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu mới"
+   }
+  ],
+  "selects": [],
+  "segmented": [],
+  "radios": [],
+  "formLabels": [
+   "Mật khẩu hiện tại",
+   "Mật khẩu mới"
+  ],
+  "pagination": [],
+  "empties": [],
+  "links": [],
+  "forbidden": false,
+  "pageScroll": false,
+  "contentScroll": false,
+  "scrollH": 900,
+  "shot": "screenshots/haidang/_modal-change-password.png"
+ },
+ "routes": [
+  {
+   "path": "/",
+   "slug": "dashboard",
+   "kind": "static",
+   "requested": "/",
+   "finalUrl": "/",
+   "redirected": false,
+   "state": {
+    "url": "/",
+    "h1": "Xin chào, Bùi Hải Đăng",
+    "h2": [
+     "Kết quả đánh giá gần nhất",
+     "Mục tiêu phát triển hiện tại (1)"
+    ],
+    "modalTitle": null,
+    "desc": "Xin chào, Bùi Hải Đăng Kiến trúc sư tích hợp · Lead Mục tiêu phát triển Nhiệm vụ đánh giá Phiếu đánh giá chờ nộp 0 Đã hoàn thành tất cả Mục tiêu đang thực hiện 1 1 mục tiêu quá hạn Kế hoạch phát triển (IDP) 1 Kế hoạch đang hoạt động Kết quả gần nhất Ô 9 Ngôi sao kế cận Kết quả đánh giá gần nhất Chi tiết DEV8 · Q3/2026 Ô 9 · Ngôi sao kế cận Hiệu suấ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Kế hoạch phát triển (1)",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem lịch sử các kỳ",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/tasks",
+     "/goals",
+     "/plans",
+     "/my/results",
+     "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/dashboard.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Xem lịch sử các kỳ",
+      "navigatedTo": "/my/history"
+     }
+    ],
+    "skippedButtons": [
+     "Mục tiêu phát triển",
+     "Nhiệm vụ đánh giá",
+     "Kế hoạch phát triển (1)"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/tasks",
+    "to": "/tasks"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees",
+   "slug": "employees",
+   "kind": "static",
+   "requested": "/employees",
+   "finalUrl": "/employees",
+   "redirected": false,
+   "state": {
+    "url": "/employees",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/employees.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/accounts",
+   "slug": "accounts",
+   "kind": "static",
+   "requested": "/accounts",
+   "finalUrl": "/accounts",
+   "redirected": false,
+   "state": {
+    "url": "/accounts",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/accounts.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/audit-logs",
+   "slug": "audit-logs",
+   "kind": "static",
+   "requested": "/audit-logs",
+   "finalUrl": "/audit-logs",
+   "redirected": false,
+   "state": {
+    "url": "/audit-logs",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/audit-logs.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects",
+   "slug": "projects",
+   "kind": "static",
+   "requested": "/projects",
+   "finalUrl": "/projects",
+   "redirected": false,
+   "state": {
+    "url": "/projects",
+    "h1": "Dự án của tôi",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Dự án / Dự án của tôi Dự án của tôi Các dự án bạn đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL). Trạng thái Tất cả Loại dự án Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên dự án...",
+      "value": "",
+      "label": "Tìm theo tên dự án..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/projects.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring",
+   "slug": "mentoring",
+   "kind": "static",
+   "requested": "/mentoring",
+   "finalUrl": "/mentoring",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring",
+    "h1": "Hướng dẫn nhân sự",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Hướng dẫn nhân sự Đồng hành cùng nhân sự trong quá trình phát triển năng lực. Trạng thái Tất cả Năng lực Tất cả Đặt lại Không tìm thấy dữ liệu.",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên Mentee...",
+      "value": "",
+      "label": "Tìm theo tên Mentee..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state: Không tìm thấy dữ liệu.",
+     "anticon: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/mentoring.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "404 GET /api/v1/mentor-assignments/my-mentees"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "404 GET /api/v1/mentor-assignments/my-mentees"
+    ]
+   }
+  },
+  {
+   "path": "/goals",
+   "slug": "goals",
+   "kind": "static",
+   "requested": "/goals",
+   "finalUrl": "/goals",
+   "redirected": false,
+   "state": {
+    "url": "/goals",
+    "h1": "Mục tiêu phát triển",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+    "tabs": [
+     {
+      "text": "Mục tiêu của tôi (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Mục tiêu được giao (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo mục tiêu",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+      "value": "",
+      "label": "Tìm theo tên mục tiêu, năng lực..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/goals.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Mục tiêu của tôi (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals",
+     "state": {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "an",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/goals__tab-muc-tieu-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-012 — Bùi Hải Đăng (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho m",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-012 — Bùi Hải Đăng (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/haidang/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Mục tiêu được giao (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals?tab=assigned",
+     "state": {
+      "url": "/goals?tab=assigned",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (1) Mục tiêu được giao (2) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Nhân sự Mục tiêu phát triển Năng lực Mức độ Hạn hoàn thành Tiến độ Trạng th",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (1)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (2)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "#",
+         "Nhân sự",
+         "Mục tiêu phát triển",
+         "Năng lực",
+         "Mức độ",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 2,
+        "sample": [
+         "1 | TC Vũ Thành Công | Thực hành đợt tách quyền duyệt ERP Mục tiêu phát t | Ủy quyền & phân công review kỹ thuật cho nhóm Quản | Đang phát triển → Thành thạo | 20/06/2026 | 0% | Quá hạn | Xem chi tiết",
+         "2 | QH Huỳnh Quốc Huy | Thực hành pipeline đối soát Mục tiêu phát triển từ | SQL Server – tối ưu truy vấn dữ liệu đối soát Công | Thành thạo → Nâng cao | 26/05/2026 | 0% | Quá hạn | Xem chi tiết"
+        ],
+        "sortable": 6
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/",
+       "/goals/146161c4-69d6-49f3-8983-ce24c8715b33",
+       "/goals/41a8c7d4-79b0-4f25-a0ab-cee0cecd91f3"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/goals__tab-muc-tieu-duoc-giao-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals?tab=assigned",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-012 — Bùi Hải Đăng (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho m",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-012 — Bùi Hải Đăng (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/haidang/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": [
+      {
+       "tab": "Mục tiêu của tôi (1)",
+       "urlAfter": "/goals",
+       "state": {
+        "url": "/goals",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": null,
+        "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (1) Mục tiêu được giao (2) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Mục tiêu phát triển Năng lực Mức độ Hạn hoàn thành Tiến độ Trạng thái Thao ",
+        "tabs": [
+         {
+          "text": "Mục tiêu của tôi (1)",
+          "active": true,
+          "disabled": false
+         },
+         {
+          "text": "Mục tiêu được giao (2)",
+          "active": false,
+          "disabled": false
+         }
+        ],
+        "buttons": [
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         },
+         {
+          "text": "Đặt lại",
+          "disabled": true,
+          "cls": ""
+         }
+        ],
+        "tables": [
+         {
+          "headers": [
+           "#",
+           "Mục tiêu phát triển",
+           "Năng lực",
+           "Mức độ",
+           "Hạn hoàn thành",
+           "Tiến độ",
+           "Trạng thái",
+           "Thao tác"
+          ],
+          "rowCount": 1,
+          "sample": [
+           "1 | Thực hành dịch vụ tích hợp giao dịch Mục tiêu phát | Kafka + Outbox pattern cho tích hợp giao dịch Công | Thành thạo → Nâng cao | 25/08/2026 | 35% | Quá hạn | Xem chi tiết"
+          ],
+          "sortable": 5
+         }
+        ],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+          "value": "",
+          "label": "Tìm theo tên mục tiêu, năng lực..."
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "20",
+          "label": ""
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [],
+        "pagination": [
+         "1"
+        ],
+        "empties": [],
+        "links": [
+         "/",
+         "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653"
+        ],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900
+       },
+       "shot": "screenshots/haidang/goals__tab-muc-tieu-duoc-giao-0__muc-tieu-cua-toi-1.png",
+       "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "apiErrors": []
+       }
+      },
+      {
+       "tab": "Mục tiêu được giao (2)",
+       "urlAfter": "/goals?tab=assigned",
+       "state": {
+        "url": "/goals?tab=assigned",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": null,
+        "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (1) Mục tiêu được giao (2) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Nhân sự Mục tiêu phát triển Năng lực Mức độ Hạn hoàn thành Tiến độ Trạng th",
+        "tabs": [
+         {
+          "text": "Mục tiêu của tôi (1)",
+          "active": false,
+          "disabled": false
+         },
+         {
+          "text": "Mục tiêu được giao (2)",
+          "active": true,
+          "disabled": false
+         }
+        ],
+        "buttons": [
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         },
+         {
+          "text": "Đặt lại",
+          "disabled": true,
+          "cls": ""
+         }
+        ],
+        "tables": [
+         {
+          "headers": [
+           "#",
+           "Nhân sự",
+           "Mục tiêu phát triển",
+           "Năng lực",
+           "Mức độ",
+           "Hạn hoàn thành",
+           "Tiến độ",
+           "Trạng thái",
+           "Thao tác"
+          ],
+          "rowCount": 2,
+          "sample": [
+           "1 | TC Vũ Thành Công | Thực hành đợt tách quyền duyệt ERP Mục tiêu phát t | Ủy quyền & phân công review kỹ thuật cho nhóm Quản | Đang phát triển → Thành thạo | 20/06/2026 | 0% | Quá hạn | Xem chi tiết",
+           "2 | QH Huỳnh Quốc Huy | Thực hành pipeline đối soát Mục tiêu phát triển từ | SQL Server – tối ưu truy vấn dữ liệu đối soát Công | Thành thạo → Nâng cao | 26/05/2026 | 0% | Quá hạn | Xem chi tiết"
+          ],
+          "sortable": 6
+         }
+        ],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+          "value": "",
+          "label": "Tìm theo tên mục tiêu, năng lực..."
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "20",
+          "label": ""
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [],
+        "pagination": [
+         "1"
+        ],
+        "empties": [],
+        "links": [
+         "/",
+         "/goals/146161c4-69d6-49f3-8983-ce24c8715b33",
+         "/goals/41a8c7d4-79b0-4f25-a0ab-cee0cecd91f3"
+        ],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900
+       },
+       "shot": "screenshots/haidang/goals__tab-muc-tieu-duoc-giao-0__muc-tieu-duoc-giao-2.png",
+       "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "apiErrors": []
+       }
+      }
+     ]
+    }
+   ],
+   "defaultTab": "Mục tiêu của tôi (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+      "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-012 — Bùi Hải Đăng (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho m",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "",
+        "value": "",
+        "label": "Hoạt động thực hành"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Mô tả chi tiết"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Tiêu chí hoàn thành"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "15/12/2026",
+        "label": "Ngày bắt đầu"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "13/02/2027",
+        "label": "Hạn hoàn thành"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8-012 — Bùi Hải Đăng (Bản thân)",
+        "label": "Nhân sự sở hữu mục tiêu"
+       },
+       {
+        "placeholder": "",
+        "value": "Công nghệ / Framework / Công cụ",
+        "label": "Loại năng lực"
+       },
+       {
+        "placeholder": "Chọn gợi ý hoặc tự nhập",
+        "value": "",
+        "label": "Năng lực cần phát triển"
+       },
+       {
+        "placeholder": "",
+        "value": "2. Đang phát triển",
+        "label": "Mức hiện tại"
+       },
+       {
+        "placeholder": "",
+        "value": "3. Thành thạo",
+        "label": "Mức mục tiêu"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự sở hữu mục tiêu",
+       "Loại năng lực",
+       "Năng lực cần phát triển",
+       "Mức hiện tại",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Mô tả chi tiết",
+       "Tiêu chí hoàn thành",
+       "Ngày bắt đầu",
+       "Hạn hoàn thành"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Tạo mục tiêu",
+      "shot": "screenshots/haidang/goals__modal-tao-muc-tieu.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles",
+   "slug": "cycles",
+   "kind": "static",
+   "requested": "/cycles",
+   "finalUrl": "/cycles",
+   "redirected": false,
+   "state": {
+    "url": "/cycles",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/cycles.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks",
+   "slug": "tasks",
+   "kind": "static",
+   "requested": "/tasks",
+   "finalUrl": "/tasks",
+   "redirected": false,
+   "state": {
+    "url": "/tasks",
+    "h1": "Nhiệm vụ đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ.",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/tasks.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/results",
+   "slug": "my-results",
+   "kind": "static",
+   "requested": "/my/results",
+   "finalUrl": "/my/results",
+   "redirected": false,
+   "state": {
+    "url": "/my/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/my-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans",
+   "slug": "plans",
+   "kind": "static",
+   "requested": "/plans",
+   "finalUrl": "/plans",
+   "redirected": false,
+   "state": {
+    "url": "/plans",
+    "h1": "Kế hoạch phát triển cá nhân (IDP)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại",
+    "tabs": [
+     {
+      "text": "Kế hoạch của nhân sự (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Kế hoạch của tôi (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Bộ lọc nâng cao",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+      "value": "",
+      "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/plans.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Kế hoạch của nhân sự (0)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans",
+     "state": {
+      "url": "/plans",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "an",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/plans__tab-ke-hoach-cua-nhan-su-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": [
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kế hoạch của tôi (0)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans?tab=mine",
+     "state": {
+      "url": "/plans?tab=mine",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/plans__tab-ke-hoach-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": [
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kế hoạch của nhân sự (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": [
+     "Bộ lọc nâng cao"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/history",
+   "slug": "my-history",
+   "kind": "static",
+   "requested": "/my/history",
+   "finalUrl": "/my/history",
+   "redirected": false,
+   "state": {
+    "url": "/my/history",
+    "h1": "HĐ Bùi Hải Đăng (DEV8-012)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân HĐ Bùi Hải Đăng (DEV8-012) Kiến trúc sư tích hợp · Lead Đang làm việc Phân bổ: 100% (3 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (2) Dự án & Mentoring (9) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm nă",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (3)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (2)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (9)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Kỳ đánh giá",
+       "Hiệu suất",
+       "Tiềm năng",
+       "Phân loại 9-Box",
+       "Nhận xét tổng hợp"
+      ],
+      "rowCount": 3,
+      "sample": [
+       "DEV8 · Q3/2026 | 3.98 | 4.00 | Ô 9 · Ngôi sao kế cận | Bùi Hải Đăng · Q3 · dịch vụ tích hợp giao dịch. Tr",
+       "DEV8 · Q2/2026 | 3.94 | 4.15 | Ô 9 · Ngôi sao kế cận | Bùi Hải Đăng · Q2 · dịch vụ tích hợp giao dịch. Tr"
+      ],
+      "sortable": 5
+     }
+    ],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/my-history.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "HĐ Bùi Hải Đăng (DEV8-012)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân HĐ Bùi Hải Đăng (DEV8-012) Kiến trúc sư tích hợp · Lead Đang làm việc Phân bổ: 100% (3 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (2) Dự án & Mentoring (9) Thông tin cơ bản Mã nhân viên DEV8-012 Họ và tên Bùi Hải Đăng Email haidang@dev8.example.test Chức danh",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (2)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (9)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+       "/projects/1e2736ed-8701-4565-8d05-814d3f99e702",
+       "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/my-history__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "HĐ Bùi Hải Đăng (DEV8-012)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân HĐ Bùi Hải Đăng (DEV8-012) Kiến trúc sư tích hợp · Lead Đang làm việc Phân bổ: 100% (3 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (2) Dự án & Mentoring (9) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performa",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (2)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (9)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Giai đoạn",
+         "Allocation",
+         "Ngày quy đổi",
+         "Độ phủ hợp lệ"
+        ],
+        "rowCount": 2,
+        "sample": [
+         "Banking Gateway | Trưởng nhóm kỹ thuật | 01/07/2026 → 30/09/2026 (92d) | 65% | 59.80 | 100%",
+         "ERP Portal | Thành viên | 01/07/2026 → 30/09/2026 (92d) | 35% | 32.20 | 100%"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/my-history__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (3)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "HĐ Bùi Hải Đăng (DEV8-012)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân HĐ Bùi Hải Đăng (DEV8-012) Kiến trúc sư tích hợp · Lead Đang làm việc Phân bổ: 100% (3 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (2) Dự án & Mentoring (9) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm nă",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (2)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (9)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại 9-Box",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "DEV8 · Q3/2026 | 3.98 | 4.00 | Ô 9 · Ngôi sao kế cận | Bùi Hải Đăng · Q3 · dịch vụ tích hợp giao dịch. Tr",
+         "DEV8 · Q2/2026 | 3.94 | 4.15 | Ô 9 · Ngôi sao kế cận | Bùi Hải Đăng · Q2 · dịch vụ tích hợp giao dịch. Tr"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/my-history__tab-lich-su-nang-luc-3.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (2)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "HĐ Bùi Hải Đăng (DEV8-012)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân HĐ Bùi Hải Đăng (DEV8-012) Kiến trúc sư tích hợp · Lead Đang làm việc Phân bổ: 100% (3 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (2) Dự án & Mentoring (9) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Q2 · Kafka + Outbox p",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (2)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (9)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Q2 · Kafka + Outbox pattern cho tích hợp giao dịch | DEV8 · Q2/2026 | Trần Quốc Bảo | 0% | Đang thực hiện"
+        ],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Kafka + Outbox pattern cho tích hợp giao dịch Hoạt | 25/08/2026 | 35% | Đang thực hiện"
+        ],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/plans/e37664c1-72fc-475b-b871-672edd80e126",
+       "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/my-history__tab-phat-trien-ca-nhan-2.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (9)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "HĐ Bùi Hải Đăng (DEV8-012)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân HĐ Bùi Hải Đăng (DEV8-012) Kiến trúc sư tích hợp · Lead Đang làm việc Phân bổ: 100% (3 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (2) Dự án & Mentoring (9) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu l",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (2)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (9)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "Banking Gateway | Trưởng nhóm kỹ thuật | 40% | 23/11/2026 | Hiện tại | Đang tham gia",
+         "Data Integration Hub | Quản lý dự án | 25% | 23/11/2026 | Hiện tại | Đang tham gia"
+        ],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 5,
+        "sample": [
+         "Là Mentor của Võ Quỳnh Mai | 05/10/2026 | Hiện tại | Luyện trình bày lựa chọn kỹ thuật trong buổi bàn g | Đang hiệu lực",
+         "Là Mentor của Vũ Thành Công | 01/01/2026 | Hiện tại | Rà soát điểm bàn giao phụ trách và cách theo dõi r | Đang hiệu lực"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+       "/projects/1e2736ed-8701-4565-8d05-814d3f99e702",
+       "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/my-history__tab-du-an-mentoring-9.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Lịch sử năng lực (3)",
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/reports",
+   "slug": "reports",
+   "kind": "static",
+   "requested": "/reports",
+   "finalUrl": "/reports",
+   "redirected": false,
+   "state": {
+    "url": "/reports",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/reports.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/58add148-7652-4d87-a865-c4335723775f",
+   "slug": "employees-ID__self",
+   "kind": "detail",
+   "requested": "/employees/58add148-7652-4d87-a865-c4335723775f",
+   "finalUrl": "/employees/58add148-7652-4d87-a865-c4335723775f",
+   "redirected": false,
+   "state": {
+    "url": "/employees/58add148-7652-4d87-a865-c4335723775f",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/employees-ID__self.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "slug": "employees-ID__other",
+   "kind": "detail-xscope",
+   "requested": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "finalUrl": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "redirected": false,
+   "state": {
+    "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/employees-ID__other.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/employees/77cfe37c-b044-47d7-b489-03cb715e79b4/tracking"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "slug": "cycles-q3-setup",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/cycles-q3-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "slug": "cycles-q3-progress",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/cycles-q3-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "slug": "cycles-q3-results",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/cycles-q3-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "slug": "cycles-q3-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/cycles-q3-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "slug": "projects-ID__own",
+   "kind": "detail",
+   "requested": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "finalUrl": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "redirected": false,
+   "state": {
+    "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+    "h1": "DEV8-BNK — Banking Gateway",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Danh sách dự án / Dự án / Banking Gateway DEV8-BNK — Banking Gateway Đang hoạt động Khách hàng Tổng quan Phân bổ nhân sự Mã dự án DEV8-BNK Loại dự án Khách hàng Trạng thái Đang hoạt động PM hiện tại Phan Tuấn Vũ TL hiện tại Bùi Hải Đăng BU Head phụ trách Lê Hoàng Nam Thời gian 05/01/2026 → Hiện tại Mô tả Định tuyến giao dịch, chống gửi lặp và đối s",
+    "tabs": [
+     {
+      "text": "Tổng quan",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phân bổ nhân sự",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Danh sách dự án",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/projects"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/projects-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan",
+     "urlBefore": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "urlAfter": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "state": {
+      "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+      "h1": "DEV8-BNK — Banking Gateway",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Banking Gateway DEV8-BNK — Banking Gateway Đang hoạt động Khách hàng Tổng quan Phân bổ nhân sự Mã dự án DEV8-BNK Loại dự án Khách hàng Trạng thái Đang hoạt động PM hiện tại Phan Tuấn Vũ TL hiện tại Bùi Hải Đăng BU Head phụ trách Lê Hoàng Nam Thời gian 05/01/2026 → Hiện tại Mô tả Định tuyến giao dịch, chống gửi lặp và đối s",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/projects-ID__own__tab-tong-quan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phân bổ nhân sự",
+     "urlBefore": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "urlAfter": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "state": {
+      "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+      "h1": "DEV8-BNK — Banking Gateway",
+      "h2": [
+       "Danh sách & Lịch sử phân công (19)"
+      ],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Banking Gateway DEV8-BNK — Banking Gateway Đang hoạt động Khách hàng Tổng quan Phân bổ nhân sự Danh sách & Lịch sử phân công (19) Nhân sự Vai trò Allocation Từ ngày Đến ngày Hiệu lực Ghi chú kết thúc HĐ Bùi Hải Đăng Kiến trúc sư tích hợp Trưởng nhóm kỹ thuật 40% 23/11/2026 Hiện tại Đang tham gia BL Đinh Bảo Linh Kỹ sư dữ l",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực",
+         "Ghi chú kết thúc"
+        ],
+        "rowCount": 19,
+        "sample": [
+         "HĐ Bùi Hải Đăng Kiến trúc sư tích hợp | Trưởng nhóm kỹ thuật | 40% | 23/11/2026 | Hiện tại | Đang tham gia | ",
+         "BL Đinh Bảo Linh Kỹ sư dữ liệu | Thành viên | 25% | 23/11/2026 | Hiện tại | Đang tham gia | "
+        ],
+        "sortable": 6
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects",
+       "/employees/58add148-7652-4d87-a865-c4335723775f"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/haidang/projects-ID__own__tab-phan-bo-nhan-su.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách dự án"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/28ae3465-6d91-40e2-b6d1-029a0560e7e3",
+   "slug": "mentoring-ID__own",
+   "kind": "detail",
+   "requested": "/mentoring/28ae3465-6d91-40e2-b6d1-029a0560e7e3",
+   "finalUrl": "/mentoring/28ae3465-6d91-40e2-b6d1-029a0560e7e3",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/28ae3465-6d91-40e2-b6d1-029a0560e7e3",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/mentoring-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "slug": "mentoring-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "finalUrl": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/mentoring-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389"
+    ]
+   }
+  },
+  {
+   "path": "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653",
+   "slug": "goals-ID__own",
+   "kind": "detail",
+   "requested": "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653",
+   "finalUrl": "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653",
+   "redirected": false,
+   "state": {
+    "url": "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/goals-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "slug": "goals-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "finalUrl": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "redirected": false,
+   "state": {
+    "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/goals-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/e37664c1-72fc-475b-b871-672edd80e126",
+   "slug": "plans-ID__own",
+   "kind": "detail",
+   "requested": "/plans/e37664c1-72fc-475b-b871-672edd80e126",
+   "finalUrl": "/plans/e37664c1-72fc-475b-b871-672edd80e126",
+   "redirected": false,
+   "state": {
+    "url": "/plans/e37664c1-72fc-475b-b871-672edd80e126",
+    "h1": "Kế hoạch phát triển: Q2 · Kafka + Outbox pattern cho tích hợp giao dịch",
+    "h2": [
+     "Hạng mục phát triển & Mục tiêu liên kết (1)"
+    ],
+    "modalTitle": null,
+    "desc": "Danh sách IDP / Kế hoạch phát triển (IDP) / Q2 · Kafka + Outbox pattern cho tích hợp giao dịch Kế hoạch phát triển: Q2 · Kafka + Outbox pattern cho tích hợp giao dịch Đang thực hiện DEV8 · Q2/2026 · DEV8-012 — Bùi Hải Đăng Nhân sự DEV8-012 — Bùi Hải Đăng Mentor Trần Quốc Bảo Kỳ đánh giá DEV8 · Q2/2026 Hạn hoàn thành 25/08/2026 Phân loại 9-Box Ô 9 —",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Danh sách IDP",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Năng lực cần phát triển",
+       "Tiêu chí hoàn thành",
+       "Hạn",
+       "Mục tiêu liên kết",
+       "Thao tác"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Kafka + Outbox pattern cho tích hợp giao dịch Công | Trong buổi bàn giao, trình bày cách thống nhất SLA | 25/08/2026 | Xem mục tiêu Đang thực hiện 35% | "
+      ],
+      "sortable": 2
+     }
+    ],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/plans",
+     "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/plans-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách IDP"
+    ]
+   },
+   "clickThrough": {
+    "via": "link-in-first-row",
+    "href": "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653",
+    "to": "/goals/c8b40ee1-1579-4f57-8df0-3a882774f653",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "slug": "plans-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "finalUrl": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "redirected": false,
+   "state": {
+    "url": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/plans-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69"
+    ]
+   }
+  },
+  {
+   "path": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "slug": "tasks-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "finalUrl": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/tasks-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "slug": "tasks-participant-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "finalUrl": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/tasks-participant-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "slug": "results-ID-review__pool",
+   "kind": "detail-xscope",
+   "requested": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "finalUrl": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "redirected": false,
+   "state": {
+    "url": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/results-ID-review__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/khong-ton-tai",
+   "slug": "unknown-route-catchall",
+   "kind": "catchall",
+   "requested": "/khong-ton-tai",
+   "finalUrl": "/",
+   "redirected": true,
+   "state": {
+    "url": "/",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/haidang/unknown-route-catchall.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  }
+ ],
+ "apiProbes": [
+  {
+   "path": "/dashboard",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/directory?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/users?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/audit-logs?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects?pageSize=5",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/goals?pageSize=5",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/development-plans?pageSize=5",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/mentor-assignments?pageSize=5",
+   "status": 200,
+   "count": 5
+  },
+  {
+   "path": "/mentor-assignments/my-mentees",
+   "status": 404,
+   "count": null
+  },
+  {
+   "path": "/mentors?pageSize=5",
+   "status": 200,
+   "count": 15
+  },
+  {
+   "path": "/mentors/coverage?withoutMentorOnly=true&page=1&pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/my-grouped",
+   "status": 200,
+   "count": 41
+  },
+  {
+   "path": "/assessment-tasks/my-cycles",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/me/results",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/reports/talent",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/reports/development",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/preview",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "status": 403,
+   "count": "object"
+  }
+ ],
+ "blockedWrites": [],
+ "stats": {
+  "routes": 30,
+  "tabs": 13,
+  "modals": 4,
+  "shots": 48
+ },
+ "notVisited": [],
+ "accountMenuShot": "screenshots/haidang/_account-menu.png",
+ "idsUsed": {
+  "own": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "28ae3465-6d91-40e2-b6d1-029a0560e7e3",
+   "goal": "c8b40ee1-1579-4f57-8df0-3a882774f653",
+   "plan": "e37664c1-72fc-475b-b871-672edd80e126",
+   "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+  },
+  "pool": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+   "result": "07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+  },
+  "cycles": [
+   "q4=7d1332ae-924e-4a88-80ba-fb8c22357426",
+   "q3=fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "q2=4a486b13-859d-4671-97e1-c18f7b1273bc",
+   "q1=85c2e387-d83a-46f9-b1dd-54897b908acc"
+  ]
+ },
+ "seconds": 377
+}

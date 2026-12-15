@@ -1,0 +1,31 @@
+giaphuc dashboard /  Xin chào, Lý Gia Phúc tabs 0
+giaphuc employees /employees FORBIDDEN  tabs 0
+giaphuc accounts /accounts FORBIDDEN  tabs 0
+giaphuc audit-logs /audit-logs FORBIDDEN  tabs 0
+giaphuc projects /projects  Dự án của tôi tabs 0
+giaphuc mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+giaphuc goals /goals  Mục tiêu phát triển tabs 2
+giaphuc cycles /cycles FORBIDDEN  tabs 0
+giaphuc tasks /tasks  Nhiệm vụ đánh giá tabs 2
+giaphuc my-results /my/results  GP Lý Gia Phúc (DEV8-015) tabs 5
+giaphuc plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+giaphuc my-history /my/history  GP Lý Gia Phúc (DEV8-015) tabs 5
+giaphuc reports /reports FORBIDDEN  tabs 0
+giaphuc employees-ID__self /employees/cac848a6-2145-405b-9279-5c91e87da519  GP Lý Gia Phúc (DEV8-015) tabs 5
+giaphuc employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+giaphuc cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+giaphuc cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+giaphuc cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+giaphuc cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+giaphuc projects-ID__own /projects/9d938019-655e-465e-acb2-9867d14ddc45  DEV8-MFG — Manufacturing Dashboard tabs 2
+giaphuc projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+giaphuc mentoring-ID__own /mentoring/99357695-a46c-4ae3-91d0-f7808d195389  Đỗ Hải Yến tabs 4
+giaphuc goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+giaphuc plans-ID__own /plans/6f94f307-2cca-4b8a-b619-393e54abab69  Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động tabs 0
+giaphuc tasks-ID__own /tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d  Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) tabs 1
+giaphuc tasks-participant-ID__own /tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d  Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) tabs 1
+giaphuc tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712 FORBIDDEN  tabs 0
+giaphuc tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+giaphuc results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+giaphuc unknown-route-catchall /  Xin chào, Lý Gia Phúc tabs 0
+giaphuc DONE {"routes":30,"tabs":28,"modals":4,"shots":63} 218s

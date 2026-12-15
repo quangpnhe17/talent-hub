@@ -1,0 +1,5710 @@
+{
+ "role": "giaphuc",
+ "user": {
+  "name": "Lý Gia Phúc",
+  "email": "giaphuc@dev8.example.test",
+  "title": "Kỹ sư Fullstack",
+  "grade": "Senior",
+  "rolesMask": 1,
+  "caps": {
+   "isEmployee": true,
+   "isHrbp": false,
+   "isHead": false,
+   "isSysAdmin": false,
+   "isCurrentMentor": true,
+   "isCurrentPmOrTl": true,
+   "pendingTasksCount": 0,
+   "totalTasksCount": 16
+  }
+ },
+ "sidebar": {
+  "brandSub": "My Workspace",
+  "headerName": "Lý Gia Phúc",
+  "headerRole": "Nhân viên",
+  "tree": [
+   {
+    "type": "item",
+    "label": "Tổng quan",
+    "route": "/",
+    "badge": null,
+    "selected": true
+   },
+   {
+    "type": "group",
+    "label": "CÔNG VIỆC CÁ NHÂN",
+    "open": true,
+    "items": [
+     {
+      "label": "Nhiệm vụ đánh giá",
+      "route": "/tasks",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Mục tiêu phát triển",
+      "route": "/goals",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kế hoạch phát triển",
+      "route": "/plans",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kết quả cá nhân",
+      "route": "/my/results",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "label": "PHỐI HỢP",
+    "open": true,
+    "items": [
+     {
+      "label": "Dự án",
+      "route": "/projects",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Hướng dẫn (Mentoring)",
+      "route": "/mentoring",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "accountMenu": [
+  "Lý Gia Phúc Nhân viên giaphuc@dev8.example.test",
+  "Lý Gia Phúc Nhân viên giaphuc@dev8.example.test",
+  "Hồ sơ cá nhân",
+  "Đổi mật khẩu",
+  "English",
+  "Đăng xuất"
+ ],
+ "changePasswordModal": {
+  "url": "/",
+  "h1": "Xin chào, Lý Gia Phúc",
+  "h2": [
+   "Kết quả đánh giá gần nhất",
+   "Mục tiêu phát triển hiện tại (0)"
+  ],
+  "modalTitle": "Đổi mật khẩu",
+  "desc": "Đổi mật khẩu Mật khẩu hiện tại Mật khẩu mới Hủy Cập nhật",
+  "tabs": [],
+  "buttons": [
+   {
+    "text": "Close",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Hủy",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Cập nhật",
+    "disabled": false,
+    "cls": "primary"
+   }
+  ],
+  "tables": [],
+  "inputs": [
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu hiện tại"
+   },
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu mới"
+   }
+  ],
+  "selects": [],
+  "segmented": [],
+  "radios": [],
+  "formLabels": [
+   "Mật khẩu hiện tại",
+   "Mật khẩu mới"
+  ],
+  "pagination": [],
+  "empties": [],
+  "links": [],
+  "forbidden": false,
+  "pageScroll": false,
+  "contentScroll": false,
+  "scrollH": 900,
+  "shot": "screenshots/giaphuc/_modal-change-password.png"
+ },
+ "routes": [
+  {
+   "path": "/",
+   "slug": "dashboard",
+   "kind": "static",
+   "requested": "/",
+   "finalUrl": "/",
+   "redirected": false,
+   "state": {
+    "url": "/",
+    "h1": "Xin chào, Lý Gia Phúc",
+    "h2": [
+     "Kết quả đánh giá gần nhất",
+     "Mục tiêu phát triển hiện tại (0)"
+    ],
+    "modalTitle": null,
+    "desc": "Xin chào, Lý Gia Phúc Kỹ sư Fullstack · Senior Mục tiêu phát triển Nhiệm vụ đánh giá Phiếu đánh giá chờ nộp 0 Đã hoàn thành tất cả Mục tiêu đang thực hiện 0 Đúng tiến độ Kế hoạch phát triển (IDP) 0 Kế hoạch đang hoạt động Kết quả gần nhất Ô 5 Nhân sự nòng cốt Kết quả đánh giá gần nhất Chi tiết DEV8 · Q3/2026 Ô 5 · Nhân sự nòng cốt Hiệu suất (Perfor",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Kế hoạch phát triển (0)",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem lịch sử các kỳ",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Bạn chưa có mục tiêu phát triển nào đang thực hiện.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Bạn chưa có mục tiêu phát triển nào đang thực hiện."
+    ],
+    "links": [
+     "/tasks",
+     "/goals",
+     "/plans",
+     "/my/results"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/dashboard.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Xem lịch sử các kỳ",
+      "navigatedTo": "/my/history"
+     }
+    ],
+    "skippedButtons": [
+     "Mục tiêu phát triển",
+     "Nhiệm vụ đánh giá",
+     "Kế hoạch phát triển (0)"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/tasks",
+    "to": "/tasks"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees",
+   "slug": "employees",
+   "kind": "static",
+   "requested": "/employees",
+   "finalUrl": "/employees",
+   "redirected": false,
+   "state": {
+    "url": "/employees",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/employees.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/accounts",
+   "slug": "accounts",
+   "kind": "static",
+   "requested": "/accounts",
+   "finalUrl": "/accounts",
+   "redirected": false,
+   "state": {
+    "url": "/accounts",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/accounts.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/audit-logs",
+   "slug": "audit-logs",
+   "kind": "static",
+   "requested": "/audit-logs",
+   "finalUrl": "/audit-logs",
+   "redirected": false,
+   "state": {
+    "url": "/audit-logs",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/audit-logs.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects",
+   "slug": "projects",
+   "kind": "static",
+   "requested": "/projects",
+   "finalUrl": "/projects",
+   "redirected": false,
+   "state": {
+    "url": "/projects",
+    "h1": "Dự án của tôi",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Dự án / Dự án của tôi Dự án của tôi Các dự án bạn đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL). Trạng thái Tất cả Loại dự án Tất cả Đặt lại Dự án Quản lý (PM) Trưởng nhóm (TL) Nhân sự Bắt đầu Kết thúc Trạng thái Thao tác Manufacturing Dashboard Khách hàng Đỗ Quỳnh Trang Lý Gia Phúc 11 13/04/2026 — Đang thực hiện Hiển thị 1 ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Dự án",
+       "Quản lý (PM)",
+       "Trưởng nhóm (TL)",
+       "Nhân sự",
+       "Bắt đầu",
+       "Kết thúc",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Manufacturing Dashboard Khách hàng | Đỗ Quỳnh Trang | Lý Gia Phúc | 11 | 13/04/2026 | — | Đang thực hiện | "
+      ],
+      "sortable": 7
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên dự án...",
+      "value": "",
+      "label": "Tìm theo tên dự án..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [],
+    "links": [
+     "/",
+     "/projects/9d938019-655e-465e-acb2-9867d14ddc45"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/projects.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "link-in-first-row",
+    "href": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+    "to": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring",
+   "slug": "mentoring",
+   "kind": "static",
+   "requested": "/mentoring",
+   "finalUrl": "/mentoring",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring",
+    "h1": "Hướng dẫn nhân sự",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Hướng dẫn nhân sự Đồng hành cùng nhân sự trong quá trình phát triển năng lực. Trạng thái Tất cả Năng lực Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên Mentee...",
+      "value": "",
+      "label": "Tìm theo tên Mentee..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/mentoring.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "404 GET /api/v1/mentor-assignments/my-mentees"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "404 GET /api/v1/mentor-assignments/my-mentees"
+    ]
+   }
+  },
+  {
+   "path": "/goals",
+   "slug": "goals",
+   "kind": "static",
+   "requested": "/goals",
+   "finalUrl": "/goals",
+   "redirected": false,
+   "state": {
+    "url": "/goals",
+    "h1": "Mục tiêu phát triển",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn",
+    "tabs": [
+     {
+      "text": "Mục tiêu của tôi (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Mục tiêu được giao (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo mục tiêu",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "#",
+       "Mục tiêu phát triển",
+       "Năng lực",
+       "Hạn hoàn thành",
+       "Tiến độ",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 0,
+      "sample": [],
+      "sortable": 5
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+      "value": "",
+      "label": "Tìm theo tên mục tiêu, năng lực..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [
+     "ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+     "th-state: Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+     "anticon: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/goals.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Mục tiêu của tôi (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals",
+     "state": {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "#",
+         "Mục tiêu phát triển",
+         "Năng lực",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "an",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [
+       "ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+       "th-state: Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+       "anticon: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/goals__tab-muc-tieu-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-015 — Lý Gia Phúc (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho mo",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-015 — Lý Gia Phúc (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/giaphuc/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Mục tiêu được giao (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals?tab=assigned",
+     "state": {
+      "url": "/goals?tab=assigned",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Nhân sự Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "#",
+         "Nhân sự",
+         "Mục tiêu phát triển",
+         "Năng lực",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 6
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [
+       "ant-table: # Nhân sự Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Chưa có mục tiêu nào được giao cho nhân sự bạn phụ trách.",
+       "th-state: Chưa có mục tiêu nào được giao cho nhân sự bạn phụ trách.",
+       "anticon: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/goals__tab-muc-tieu-duoc-giao-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals?tab=assigned",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-015 — Lý Gia Phúc (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho mo",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-015 — Lý Gia Phúc (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/giaphuc/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Mục tiêu của tôi (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+      "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-015 — Lý Gia Phúc (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho mo",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "",
+        "value": "",
+        "label": "Hoạt động thực hành"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Mô tả chi tiết"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Tiêu chí hoàn thành"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "15/12/2026",
+        "label": "Ngày bắt đầu"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "13/02/2027",
+        "label": "Hạn hoàn thành"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8-015 — Lý Gia Phúc (Bản thân)",
+        "label": "Nhân sự sở hữu mục tiêu"
+       },
+       {
+        "placeholder": "",
+        "value": "Công nghệ / Framework / Công cụ",
+        "label": "Loại năng lực"
+       },
+       {
+        "placeholder": "Chọn gợi ý hoặc tự nhập",
+        "value": "",
+        "label": "Năng lực cần phát triển"
+       },
+       {
+        "placeholder": "",
+        "value": "2. Đang phát triển",
+        "label": "Mức hiện tại"
+       },
+       {
+        "placeholder": "",
+        "value": "3. Thành thạo",
+        "label": "Mức mục tiêu"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự sở hữu mục tiêu",
+       "Loại năng lực",
+       "Năng lực cần phát triển",
+       "Mức hiện tại",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Mô tả chi tiết",
+       "Tiêu chí hoàn thành",
+       "Ngày bắt đầu",
+       "Hạn hoàn thành"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Tạo mục tiêu",
+      "shot": "screenshots/giaphuc/goals__modal-tao-muc-tieu.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles",
+   "slug": "cycles",
+   "kind": "static",
+   "requested": "/cycles",
+   "finalUrl": "/cycles",
+   "redirected": false,
+   "state": {
+    "url": "/cycles",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/cycles.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks",
+   "slug": "tasks",
+   "kind": "static",
+   "requested": "/tasks",
+   "finalUrl": "/tasks",
+   "redirected": false,
+   "state": {
+    "url": "/tasks",
+    "h1": "Nhiệm vụ đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại Nhân sự Vai trò đánh giá của bạn Dự án Tiến độ Trạng thái Thao tác NV Võ Nhật Vy Junior Mentor — 100% 1/1",
+    "tabs": [
+     {
+      "text": "Nhân sự cần đánh giá (6)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Tự đánh giá (1)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Nhân sự",
+       "Vai trò đánh giá của bạn",
+       "Dự án",
+       "Tiến độ",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 6,
+      "sample": [
+       "NV Võ Nhật Vy Junior | Mentor | — | 100% 1/1 phiếu đã nộp | Đã hoàn thành | ",
+       "TT Dương Thanh Trúc Junior | Mentor | — | 100% 1/1 phiếu đã nộp | Đã hoàn thành | "
+      ],
+      "sortable": 2
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên nhân sự...",
+      "value": "",
+      "label": "Tìm theo tên nhân sự..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Q3",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/tasks.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Nhân sự cần đánh giá (6)",
+     "urlBefore": "/tasks?q=an",
+     "urlAfter": "/tasks?q=an",
+     "state": {
+      "url": "/tasks?q=an",
+      "h1": "Nhiệm vụ đánh giá",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại Nhân sự Vai trò đánh giá của bạn Dự án Tiến độ Trạng thái Thao tác TT Dương Thanh Trúc Junior Mentor — 10",
+      "tabs": [
+       {
+        "text": "Nhân sự cần đánh giá (6)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Tự đánh giá (1)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Vai trò đánh giá của bạn",
+         "Dự án",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "TT Dương Thanh Trúc Junior | Mentor | — | 100% 1/1 phiếu đã nộp | Đã hoàn thành | "
+        ],
+        "sortable": 2
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên nhân sự...",
+        "value": "an",
+        "label": "Tìm theo tên nhân sự..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Q3",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/tasks__tab-nhan-su-can-danh-gia-6.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "navigatedTo": "/tasks"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Tự đánh giá (1)",
+     "urlBefore": "/tasks?q=an",
+     "urlAfter": "/tasks?q=an&tab=self",
+     "state": {
+      "url": "/tasks?q=an&tab=self",
+      "h1": "Nhiệm vụ đánh giá",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Kỳ đánh giá Hạn nộp Đã nộp lúc Trạng thái Thao tác Q3/2026 12/10/2026 — Đã nộp Hiển thị 1 – 1 trên 1 phiếu Số dòng/trang 20 1",
+      "tabs": [
+       {
+        "text": "Nhân sự cần đánh giá (6)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Tự đánh giá (1)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Xem phiếu",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hạn nộp",
+         "Đã nộp lúc",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Q3/2026 | 12/10/2026 | — | Đã nộp | "
+        ],
+        "sortable": 0
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Q3",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/tasks__tab-tu-danh-gia-1.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [],
+     "modals": {
+      "opened": [],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Nhân sự cần đánh giá (6)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/tasks",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/results",
+   "slug": "my-results",
+   "kind": "static",
+   "requested": "/my/results",
+   "finalUrl": "/my/results",
+   "redirected": false,
+   "state": {
+    "url": "/my/results",
+    "h1": "GP Lý Gia Phúc (DEV8-015)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (3)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (5)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Dự án",
+       "Vai trò",
+       "Giai đoạn",
+       "Allocation",
+       "Ngày quy đổi",
+       "Độ phủ hợp lệ"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 01/07/2026 → 30/09/2026 (92d) | 100% | 92.00 | 100%"
+      ],
+      "sortable": 4
+     }
+    ],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": true,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/my-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Thông tin cơ bản Mã nhân viên DEV8-015 Họ và tên Lý Gia Phúc Email giaphuc@dev8.example.test Chức danh Kỹ sư",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/9d938019-655e-465e-acb2-9867d14ddc45"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-results__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Giai đoạn",
+         "Allocation",
+         "Ngày quy đổi",
+         "Độ phủ hợp lệ"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 01/07/2026 → 30/09/2026 (92d) | 100% | 92.00 | 100%"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-results__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (3)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại 9-Box",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "DEV8 · Q3/2026 | 3.00 | 2.90 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q3 · xử lý lỗi tích hợp. Trong kỳ, đ",
+         "DEV8 · Q2/2026 | 2.80 | 3.00 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q2 · xử lý lỗi tích hợp. Trong kỳ, đ"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-results__tab-lich-su-nang-luc-3.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn M",
+       "th-state: Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-results__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (5)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Ma",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 100% | 13/04/2026 | Hiện tại | Đang tham gia"
+        ],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "Là Mentor của Đỗ Hải Yến | 07/12/2026 | Hiện tại | Chuẩn bị walkthrough cho phần việc đầu tiên phụ tr | Đang hiệu lực",
+         "Là Mentor của Võ Nhật Vy | 01/01/2026 | Hiện tại | Phân loại lỗi giao diện và lỗi đồng bộ trong báo c | Đang hiệu lực"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/9d938019-655e-465e-acb2-9867d14ddc45"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-results__tab-du-an-mentoring-5.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kết quả đánh giá",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/my/results",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans",
+   "slug": "plans",
+   "kind": "static",
+   "requested": "/plans",
+   "finalUrl": "/plans",
+   "redirected": false,
+   "state": {
+    "url": "/plans",
+    "h1": "Kế hoạch phát triển cá nhân (IDP)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại",
+    "tabs": [
+     {
+      "text": "Kế hoạch của nhân sự (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Kế hoạch của tôi (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo IDP từ kết quả đã công bố",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Bộ lọc nâng cao",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+      "value": "",
+      "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/plans.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Kế hoạch của nhân sự (0)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans",
+     "state": {
+      "url": "/plans",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại Nhân sự Kế hoạch phát triển Tiến độ Hạn ho",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo IDP từ kết quả đã công bố",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Kế hoạch phát triển",
+         "Tiến độ",
+         "Hạn hoàn thành",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "an",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [
+       "ant-table: Nhân sự Kế hoạch phát triển Tiến độ Hạn hoàn thành Trạng thái Thao tác Chưa có kế hoạch phát triển nào của nhân sự bạn phụ trách.",
+       "th-state: Chưa có kế hoạch phát triển nào của nhân sự bạn phụ trách.",
+       "anticon: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/plans__tab-ke-hoach-cua-nhan-su-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": [
+       "Tạo IDP từ kết quả đã công bố",
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kế hoạch của tôi (0)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans?tab=mine",
+     "state": {
+      "url": "/plans?tab=mine",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (1) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại Kế hoạch phát triển Mentor Tiến độ Hạn hoà",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (1)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo IDP từ kết quả đã công bố",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch phát triển",
+         "Mentor",
+         "Tiến độ",
+         "Hạn hoàn thành",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [
+       "ant-table: Kế hoạch phát triển Mentor Tiến độ Hạn hoàn thành Trạng thái Thao tác Bạn chưa có kế hoạch phát triển cá nhân nào. Mentor sẽ lập IDP cho bạn sau khi kết quả đánh giá được công bố.",
+       "th-state: Bạn chưa có kế hoạch phát triển cá nhân nào. Mentor sẽ lập IDP cho bạn sau khi kết quả đánh giá được công bố.",
+       "anticon: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/plans__tab-ke-hoach-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": [
+       "Tạo IDP từ kết quả đã công bố",
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": [
+      {
+       "tab": "Kế hoạch của nhân sự (1)",
+       "urlAfter": "/plans?tab=team",
+       "state": {
+        "url": "/plans?tab=team",
+        "h1": "Kế hoạch phát triển cá nhân (IDP)",
+        "h2": [],
+        "modalTitle": null,
+        "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (1) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại Nhân sự Kế hoạch phát triển Tiến độ Hạn ho",
+        "tabs": [
+         {
+          "text": "Kế hoạch của nhân sự (1)",
+          "active": true,
+          "disabled": false
+         },
+         {
+          "text": "Kế hoạch của tôi (0)",
+          "active": false,
+          "disabled": false
+         }
+        ],
+        "buttons": [
+         {
+          "text": "Tạo IDP từ kết quả đã công bố",
+          "disabled": false,
+          "cls": "primary"
+         },
+         {
+          "text": "Bộ lọc nâng cao",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Đặt lại",
+          "disabled": true,
+          "cls": ""
+         }
+        ],
+        "tables": [
+         {
+          "headers": [
+           "Nhân sự",
+           "Kế hoạch phát triển",
+           "Tiến độ",
+           "Hạn hoàn thành",
+           "Trạng thái",
+           "Thao tác"
+          ],
+          "rowCount": 1,
+          "sample": [
+           "NV Võ Nhật Vy | Q3 · Playwright – kiểm thử hồi quy tự động | 0% | 25/11/2026 | Chờ nhân viên xác nhận | "
+          ],
+          "sortable": 5
+         }
+        ],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+          "value": "",
+          "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "2026",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Tất cả",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "20",
+          "label": ""
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [],
+        "pagination": [
+         "1"
+        ],
+        "empties": [],
+        "links": [
+         "/",
+         "/plans/6f94f307-2cca-4b8a-b619-393e54abab69"
+        ],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900
+       },
+       "shot": "screenshots/giaphuc/plans__tab-ke-hoach-cua-toi-0__ke-hoach-cua-nhan-su-1.png",
+       "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "apiErrors": []
+       }
+      }
+     ]
+    }
+   ],
+   "defaultTab": "Kế hoạch của nhân sự (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": [
+     "Tạo IDP từ kết quả đã công bố",
+     "Bộ lọc nâng cao"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/history",
+   "slug": "my-history",
+   "kind": "static",
+   "requested": "/my/history",
+   "finalUrl": "/my/history",
+   "redirected": false,
+   "state": {
+    "url": "/my/history",
+    "h1": "GP Lý Gia Phúc (DEV8-015)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (3)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (5)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Kỳ đánh giá",
+       "Hiệu suất",
+       "Tiềm năng",
+       "Phân loại 9-Box",
+       "Nhận xét tổng hợp"
+      ],
+      "rowCount": 3,
+      "sample": [
+       "DEV8 · Q3/2026 | 3.00 | 2.90 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q3 · xử lý lỗi tích hợp. Trong kỳ, đ",
+       "DEV8 · Q2/2026 | 2.80 | 3.00 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q2 · xử lý lỗi tích hợp. Trong kỳ, đ"
+      ],
+      "sortable": 5
+     }
+    ],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/my-history.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Thông tin cơ bản Mã nhân viên DEV8-015 Họ và tên Lý Gia Phúc Email giaphuc@dev8.example.test Chức danh Kỹ sư",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/9d938019-655e-465e-acb2-9867d14ddc45"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-history__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Giai đoạn",
+         "Allocation",
+         "Ngày quy đổi",
+         "Độ phủ hợp lệ"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 01/07/2026 → 30/09/2026 (92d) | 100% | 92.00 | 100%"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-history__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (3)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại 9-Box",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "DEV8 · Q3/2026 | 3.00 | 2.90 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q3 · xử lý lỗi tích hợp. Trong kỳ, đ",
+         "DEV8 · Q2/2026 | 2.80 | 3.00 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q2 · xử lý lỗi tích hợp. Trong kỳ, đ"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-history__tab-lich-su-nang-luc-3.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn M",
+       "th-state: Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-history__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (5)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Ma",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 100% | 13/04/2026 | Hiện tại | Đang tham gia"
+        ],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "Là Mentor của Đỗ Hải Yến | 07/12/2026 | Hiện tại | Chuẩn bị walkthrough cho phần việc đầu tiên phụ tr | Đang hiệu lực",
+         "Là Mentor của Võ Nhật Vy | 01/01/2026 | Hiện tại | Phân loại lỗi giao diện và lỗi đồng bộ trong báo c | Đang hiệu lực"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/9d938019-655e-465e-acb2-9867d14ddc45"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/my-history__tab-du-an-mentoring-5.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Lịch sử năng lực (3)",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/my/history",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/reports",
+   "slug": "reports",
+   "kind": "static",
+   "requested": "/reports",
+   "finalUrl": "/reports",
+   "redirected": false,
+   "state": {
+    "url": "/reports",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/reports.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+   "slug": "employees-ID__self",
+   "kind": "detail",
+   "requested": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+   "finalUrl": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+   "redirected": false,
+   "state": {
+    "url": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+    "h1": "GP Lý Gia Phúc (DEV8-015)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (3)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (5)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Dự án",
+       "Vai trò",
+       "Giai đoạn",
+       "Allocation",
+       "Ngày quy đổi",
+       "Độ phủ hợp lệ"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 01/07/2026 → 30/09/2026 (92d) | 100% | 92.00 | 100%"
+      ],
+      "sortable": 4
+     }
+    ],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": true,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/employees-ID__self.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "urlAfter": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "state": {
+      "url": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Thông tin cơ bản Mã nhân viên DEV8-015 Họ và tên Lý Gia Phúc Email giaphuc@dev8.example.test Chức danh Kỹ sư",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/9d938019-655e-465e-acb2-9867d14ddc45"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/employees-ID__self__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "urlAfter": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "state": {
+      "url": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Giai đoạn",
+         "Allocation",
+         "Ngày quy đổi",
+         "Độ phủ hợp lệ"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 01/07/2026 → 30/09/2026 (92d) | 100% | 92.00 | 100%"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/employees-ID__self__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (3)",
+     "urlBefore": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "urlAfter": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "state": {
+      "url": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại 9-Box",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "DEV8 · Q3/2026 | 3.00 | 2.90 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q3 · xử lý lỗi tích hợp. Trong kỳ, đ",
+         "DEV8 · Q2/2026 | 2.80 | 3.00 | Ô 5 · Nhân sự nòng cốt | Lý Gia Phúc · Q2 · xử lý lỗi tích hợp. Trong kỳ, đ"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/employees-ID__self__tab-lich-su-nang-luc-3.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "urlAfter": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "state": {
+      "url": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Lý Gia Phúc chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn M",
+       "th-state: Lý Gia Phúc chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/employees-ID__self__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (5)",
+     "urlBefore": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "urlAfter": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+     "state": {
+      "url": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+      "h1": "GP Lý Gia Phúc (DEV8-015)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân GP Lý Gia Phúc (DEV8-015) Kỹ sư Fullstack · Senior Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (5) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Ma",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (5)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Manufacturing Dashboard | Trưởng nhóm kỹ thuật | 100% | 13/04/2026 | Hiện tại | Đang tham gia"
+        ],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "Là Mentor của Đỗ Hải Yến | 07/12/2026 | Hiện tại | Chuẩn bị walkthrough cho phần việc đầu tiên phụ tr | Đang hiệu lực",
+         "Là Mentor của Võ Nhật Vy | 01/01/2026 | Hiện tại | Phân loại lỗi giao diện và lỗi đồng bộ trong báo c | Đang hiệu lực"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/9d938019-655e-465e-acb2-9867d14ddc45"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/employees-ID__self__tab-du-an-mentoring-5.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kết quả đánh giá",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/employees/cac848a6-2145-405b-9279-5c91e87da519",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "slug": "employees-ID__other",
+   "kind": "detail-xscope",
+   "requested": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "finalUrl": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "redirected": false,
+   "state": {
+    "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/employees-ID__other.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/employees/77cfe37c-b044-47d7-b489-03cb715e79b4/tracking"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "slug": "cycles-q3-setup",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/cycles-q3-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "slug": "cycles-q3-progress",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/cycles-q3-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "slug": "cycles-q3-results",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/cycles-q3-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "slug": "cycles-q3-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/cycles-q3-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+   "slug": "projects-ID__own",
+   "kind": "detail",
+   "requested": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+   "finalUrl": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+   "redirected": false,
+   "state": {
+    "url": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+    "h1": "DEV8-MFG — Manufacturing Dashboard",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Danh sách dự án / Dự án / Manufacturing Dashboard DEV8-MFG — Manufacturing Dashboard Đang hoạt động Khách hàng Tổng quan Phân bổ nhân sự Mã dự án DEV8-MFG Loại dự án Khách hàng Trạng thái Đang hoạt động PM hiện tại Đỗ Quỳnh Trang TL hiện tại Lý Gia Phúc BU Head phụ trách Trần Quốc Bảo Thời gian 13/04/2026 → Hiện tại Mô tả Theo dõi dừng máy, sản lượ",
+    "tabs": [
+     {
+      "text": "Tổng quan",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phân bổ nhân sự",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Danh sách dự án",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/projects"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/projects-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan",
+     "urlBefore": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+     "urlAfter": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+     "state": {
+      "url": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+      "h1": "DEV8-MFG — Manufacturing Dashboard",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Manufacturing Dashboard DEV8-MFG — Manufacturing Dashboard Đang hoạt động Khách hàng Tổng quan Phân bổ nhân sự Mã dự án DEV8-MFG Loại dự án Khách hàng Trạng thái Đang hoạt động PM hiện tại Đỗ Quỳnh Trang TL hiện tại Lý Gia Phúc BU Head phụ trách Trần Quốc Bảo Thời gian 13/04/2026 → Hiện tại Mô tả Theo dõi dừng máy, sản lượ",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/projects-ID__own__tab-tong-quan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phân bổ nhân sự",
+     "urlBefore": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+     "urlAfter": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+     "state": {
+      "url": "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+      "h1": "DEV8-MFG — Manufacturing Dashboard",
+      "h2": [
+       "Danh sách & Lịch sử phân công (12)"
+      ],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Manufacturing Dashboard DEV8-MFG — Manufacturing Dashboard Đang hoạt động Khách hàng Tổng quan Phân bổ nhân sự Danh sách & Lịch sử phân công (12) Nhân sự Vai trò Allocation Từ ngày Đến ngày Hiệu lực KD Lương Khánh Duy Kỹ sư Fullstack Thành viên 100% 12/10/2026 Hiện tại Đang tham gia ĐA Nguyễn Đức Anh Quản lý dự án Thành vi",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 12,
+        "sample": [
+         "KD Lương Khánh Duy Kỹ sư Fullstack | Thành viên | 100% | 12/10/2026 | Hiện tại | Đang tham gia",
+         "ĐA Nguyễn Đức Anh Quản lý dự án | Thành viên | 100% | 01/10/2026 | Hiện tại | Đang tham gia"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects",
+       "/employees/cac848a6-2145-405b-9279-5c91e87da519"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/projects-ID__own__tab-phan-bo-nhan-su.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách dự án"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "slug": "projects-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "finalUrl": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "redirected": false,
+   "state": {
+    "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/projects-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "slug": "mentoring-ID__own",
+   "kind": "detail",
+   "requested": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "finalUrl": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+    "h1": "Đỗ Hải Yến",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Vị trí ·",
+    "tabs": [
+     {
+      "text": "Tổng quan năng lực",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kế hoạch & mục tiêu",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử hướng dẫn",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Quay lại",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/mentoring"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/mentoring-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan năng lực",
+     "urlBefore": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "urlAfter": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "state": {
+      "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+      "h1": "Đỗ Hải Yến",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Vị trí ·",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/mentoring-ID__own__tab-tong-quan-nang-luc.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "urlAfter": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "state": {
+      "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+      "h1": "Đỗ Hải Yến",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Kỳ đánh giá Hiệu suất Tiềm năng Phân loại Nhận xét tổng hợp Đỗ Hải Yến chưa có kết quả đánh giá nào được công bố.",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kỳ đánh giá Hiệu suất Tiềm năng Phân loại Nhận xét tổng hợp Đỗ Hải Yến chưa có kết quả đánh giá nào được công bố.",
+       "th-state: Đỗ Hải Yến chưa có kết quả đánh giá nào được công bố.",
+       "anticon: "
+      ],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/mentoring-ID__own__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kế hoạch & mục tiêu",
+     "urlBefore": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "urlAfter": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "state": {
+      "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+      "h1": "Đỗ Hải Yến",
+      "h2": [
+       "Kế hoạch phát triển (0)",
+       "Mục tiêu phát triển của Đỗ Hải Yến (0)"
+      ],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Kế hoạch phát triển (0) Kế hoạch phát triển Định hướng phát triển Hạn hoàn thành Trạng thái Thao tác Đỗ Hải Yến chưa có kế hoạch phát triển. Mục tiêu phát ",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch phát triển",
+         "Định hướng phát triển",
+         "Hạn hoàn thành",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 4
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch phát triển Định hướng phát triển Hạn hoàn thành Trạng thái Thao tác Đỗ Hải Yến chưa có kế hoạch phát triển.",
+       "th-state: Đỗ Hải Yến chưa có kế hoạch phát triển.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Thao tác Đỗ Hải Yến chưa có mục tiêu phát triển.",
+       "th-state: Đỗ Hải Yến chưa có mục tiêu phát triển."
+      ],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/mentoring-ID__own__tab-ke-hoach-muc-tieu.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử hướng dẫn",
+     "urlBefore": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "urlAfter": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+     "state": {
+      "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+      "h1": "Đỗ Hải Yến",
+      "h2": [
+       "Lịch sử phản hồi & Trao đổi (0)"
+      ],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Đỗ Hải Yến Đỗ Hải Yến Người hướng dẫn: Lý Gia Phúc · 07/12/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Lịch sử phản hồi & Trao đổi (0) Liên kết mục tiêu (tùy chọn) Chọn mục tiêu liên quan Nội dung phản hồi 0 / 4000 Gửi phản hồi Chưa có phản hồi nào.",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Gửi phản hồi",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "textarea",
+        "placeholder": "Ghi nhận trao đổi, góp ý, định hướng cho mentee...",
+        "value": "",
+        "label": "Nội dung phản hồi"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "Chọn mục tiêu liên quan",
+        "value": "",
+        "label": "Liên kết mục tiêu (tùy chọn)"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Liên kết mục tiêu (tùy chọn)",
+       "Nội dung phản hồi"
+      ],
+      "pagination": [],
+      "empties": [
+       "ant-list-empty-text: Chưa có phản hồi nào."
+      ],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/giaphuc/mentoring-ID__own__tab-lich-su-huong-dan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại",
+       "Gửi phản hồi"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan năng lực",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Quay lại"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "slug": "goals-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "finalUrl": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "redirected": false,
+   "state": {
+    "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/goals-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "slug": "plans-ID__own",
+   "kind": "detail",
+   "requested": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "finalUrl": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "redirected": false,
+   "state": {
+    "url": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "h1": "Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động",
+    "h2": [
+     "Hạng mục phát triển & Mục tiêu liên kết (1)"
+    ],
+    "modalTitle": null,
+    "desc": "Danh sách IDP / Kế hoạch phát triển (IDP) / Q3 · Playwright – kiểm thử hồi quy tự động Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động Chờ nhân viên xác nhận DEV8 · Q3/2026 · Võ Nhật Vy Nhân sự Võ Nhật Vy Mentor Lý Gia Phúc Kỳ đánh giá DEV8 · Q3/2026 Hạn hoàn thành 25/11/2026 Phân loại 9-Box Ô 5 — Nhân sự nòng cốt Trạng thái Chờ nhâ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Danh sách IDP",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Năng lực",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Hạn",
+       "Tiến độ",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Playwright – kiểm thử hồi quy tự động Công nghệ /  | Cơ bản → Đang phát triển | Thực hành kiểm thử hồi quy | 25/11/2026 | Chưa sinh mục tiêu | — | "
+      ],
+      "sortable": 5
+     }
+    ],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/plans"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/plans-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách IDP"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d",
+   "slug": "tasks-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d",
+   "finalUrl": "/tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d",
+    "h1": "Đánh giá nhân sự — Lý Gia Phúc (DEV8-015)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá / Nhiệm vụ đánh giá / Lý Gia Phúc (DEV8-015) Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) DEV8 · Q3/2026 · Hạn nộp: 12/10/2026 · Đã nộp 1/1 phiếu Tự đánh giá Đã nộp Nguồn đánh giá Tự đánh giá Vai trò được đánh giá Chung (Toàn kỳ) Trạng thái Đã nộp Dự án — Giai đoạn quan sát 01/07/2026 → 30/09/2026 (92 ngày) Allocation / Ngày quy đổi ",
+    "tabs": [
+     {
+      "text": "Tự đánh giá Đã nộp",
+      "active": true,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "textarea",
+      "placeholder": "Tóm tắt kết quả đạt được, điểm mạnh, khó khăn và định hướng phát triển...",
+      "value": "Lý Gia Phúc · Q3. Phần tôi theo dõi trong kỳ là xử lý lỗi tích hợp. Tôi sẽ bổ sung ca kiểm thử cho dữ liệu đầu vào không đầy đủ.",
+      "label": ""
+     },
+     {
+      "type": "textarea",
+      "placeholder": "https://...",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-alert: Phiếu đã hoàn thành — không thể chỉnh sửa."
+    ],
+    "links": [
+     "/",
+     "/tasks"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/tasks-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tự đánh giá Đã nộp",
+     "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content [role=tab]').filter"
+    }
+   ],
+   "defaultTab": "Tự đánh giá Đã nộp",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Nhiệm vụ đánh giá"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d",
+   "slug": "tasks-participant-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d",
+   "finalUrl": "/tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d",
+    "h1": "Đánh giá nhân sự — Lý Gia Phúc (DEV8-015)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá / Nhiệm vụ đánh giá / Lý Gia Phúc (DEV8-015) Đánh giá nhân sự — Lý Gia Phúc (DEV8-015) DEV8 · Q3/2026 · Hạn nộp: 12/10/2026 · Đã nộp 1/1 phiếu Tự đánh giá Đã nộp Nguồn đánh giá Tự đánh giá Vai trò được đánh giá Chung (Toàn kỳ) Trạng thái Đã nộp Dự án — Giai đoạn quan sát 01/07/2026 → 30/09/2026 (92 ngày) Allocation / Ngày quy đổi ",
+    "tabs": [
+     {
+      "text": "Tự đánh giá Đã nộp",
+      "active": true,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "textarea",
+      "placeholder": "Tóm tắt kết quả đạt được, điểm mạnh, khó khăn và định hướng phát triển...",
+      "value": "Lý Gia Phúc · Q3. Phần tôi theo dõi trong kỳ là xử lý lỗi tích hợp. Tôi sẽ bổ sung ca kiểm thử cho dữ liệu đầu vào không đầy đủ.",
+      "label": ""
+     },
+     {
+      "type": "textarea",
+      "placeholder": "https://...",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-alert: Phiếu đã hoàn thành — không thể chỉnh sửa."
+    ],
+    "links": [
+     "/",
+     "/tasks"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/tasks-participant-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tự đánh giá Đã nộp",
+     "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content [role=tab]').filter"
+    }
+   ],
+   "defaultTab": "Tự đánh giá Đã nộp",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Nhiệm vụ đánh giá"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "slug": "tasks-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "finalUrl": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/tasks-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "slug": "tasks-participant-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "finalUrl": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/tasks-participant-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "slug": "results-ID-review__pool",
+   "kind": "detail-xscope",
+   "requested": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "finalUrl": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "redirected": false,
+   "state": {
+    "url": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/results-ID-review__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/khong-ton-tai",
+   "slug": "unknown-route-catchall",
+   "kind": "catchall",
+   "requested": "/khong-ton-tai",
+   "finalUrl": "/",
+   "redirected": true,
+   "state": {
+    "url": "/",
+    "h1": "Xin chào, Lý Gia Phúc",
+    "h2": [
+     "Kết quả đánh giá gần nhất",
+     "Mục tiêu phát triển hiện tại (0)"
+    ],
+    "modalTitle": null,
+    "desc": "Xin chào, Lý Gia Phúc Kỹ sư Fullstack · Senior Mục tiêu phát triển Nhiệm vụ đánh giá Phiếu đánh giá chờ nộp 0 Đã hoàn thành tất cả Mục tiêu đang thực hiện 0 Đúng tiến độ Kế hoạch phát triển (IDP) 0 Kế hoạch đang hoạt động Kết quả gần nhất Ô 5 Nhân sự nòng cốt Kết quả đánh giá gần nhất Chi tiết DEV8 · Q3/2026 Ô 5 · Nhân sự nòng cốt Hiệu suất (Perfor",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Kế hoạch phát triển (0)",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem lịch sử các kỳ",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Bạn chưa có mục tiêu phát triển nào đang thực hiện.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Bạn chưa có mục tiêu phát triển nào đang thực hiện."
+    ],
+    "links": [
+     "/tasks",
+     "/goals",
+     "/plans",
+     "/my/results"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/giaphuc/unknown-route-catchall.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  }
+ ],
+ "apiProbes": [
+  {
+   "path": "/dashboard",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/directory?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/users?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/audit-logs?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects?pageSize=5",
+   "status": 200,
+   "count": 1
+  },
+  {
+   "path": "/goals?pageSize=5",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/development-plans?pageSize=5",
+   "status": 200,
+   "count": 1
+  },
+  {
+   "path": "/mentor-assignments?pageSize=5",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/mentor-assignments/my-mentees",
+   "status": 404,
+   "count": null
+  },
+  {
+   "path": "/mentors?pageSize=5",
+   "status": 200,
+   "count": 15
+  },
+  {
+   "path": "/mentors/coverage?withoutMentorOnly=true&page=1&pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/my-grouped",
+   "status": 200,
+   "count": 16
+  },
+  {
+   "path": "/assessment-tasks/my-cycles",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/me/results",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/reports/talent",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/reports/development",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/preview",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "status": 200,
+   "count": 1
+  },
+  {
+   "path": "/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "status": 403,
+   "count": "object"
+  }
+ ],
+ "blockedWrites": [],
+ "stats": {
+  "routes": 30,
+  "tabs": 28,
+  "modals": 4,
+  "shots": 63
+ },
+ "notVisited": [],
+ "accountMenuShot": "screenshots/giaphuc/_account-menu.png",
+ "idsUsed": {
+  "own": {
+   "project": "9d938019-655e-465e-acb2-9867d14ddc45",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+   "task": "2476b9f3-b1c4-4797-a6fa-705ec7d0e47d",
+   "participant": "cd1e4797-ea40-4bad-be1f-ef24f504846d"
+  },
+  "pool": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+   "result": "07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+  },
+  "cycles": [
+   "q4=7d1332ae-924e-4a88-80ba-fb8c22357426",
+   "q3=fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "q2=4a486b13-859d-4671-97e1-c18f7b1273bc",
+   "q1=85c2e387-d83a-46f9-b1dd-54897b908acc"
+  ]
+ },
+ "seconds": 218
+}

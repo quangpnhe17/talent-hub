@@ -1,0 +1,6816 @@
+{
+ "role": "hrbp2",
+ "user": {
+  "name": "Hồ Thảo Nguyên",
+  "email": "hrbp2@dev8.example.test",
+  "title": "HR Business Partner",
+  "grade": "Middle",
+  "rolesMask": 3,
+  "caps": {
+   "isEmployee": true,
+   "isHrbp": true,
+   "isHead": false,
+   "isSysAdmin": false,
+   "isCurrentMentor": false,
+   "isCurrentPmOrTl": false,
+   "pendingTasksCount": 0,
+   "totalTasksCount": 0
+  }
+ },
+ "sidebar": {
+  "brandSub": "HR Operations",
+  "headerName": "Hồ Thảo Nguyên",
+  "headerRole": "HRBP",
+  "tree": [
+   {
+    "type": "item",
+    "label": "Tổng quan",
+    "route": "/",
+    "badge": null,
+    "selected": true
+   },
+   {
+    "type": "group",
+    "label": "QUẢN LÝ NHÂN SỰ",
+    "open": true,
+    "items": [
+     {
+      "label": "Nhân sự",
+      "route": "/employees",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Tài khoản",
+      "route": "/accounts",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Dự án",
+      "route": "/projects",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Hướng dẫn (Mentoring)",
+      "route": "/mentoring",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "label": "ĐÁNH GIÁ NHÂN TÀI",
+    "open": true,
+    "items": [
+     {
+      "label": "Kỳ đánh giá",
+      "route": "/cycles",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "label": "PHÁT TRIỂN",
+    "open": true,
+    "items": [
+     {
+      "label": "Báo cáo nhân tài",
+      "route": "/reports",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "accountMenu": [
+  "Hồ Thảo Nguyên HRBP hrbp2@dev8.example.test",
+  "Hồ Thảo Nguyên HRBP hrbp2@dev8.example.test",
+  "Hồ sơ cá nhân",
+  "Tài khoản & Phân quyền",
+  "Đổi mật khẩu",
+  "English",
+  "Đăng xuất"
+ ],
+ "changePasswordModal": {
+  "url": "/",
+  "h1": "",
+  "h2": [],
+  "modalTitle": "Đổi mật khẩu",
+  "desc": "Đổi mật khẩu Mật khẩu hiện tại Mật khẩu mới Hủy Cập nhật",
+  "tabs": [],
+  "buttons": [
+   {
+    "text": "Close",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Hủy",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Cập nhật",
+    "disabled": false,
+    "cls": "primary"
+   }
+  ],
+  "tables": [],
+  "inputs": [
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu hiện tại"
+   },
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu mới"
+   }
+  ],
+  "selects": [],
+  "segmented": [],
+  "radios": [],
+  "formLabels": [
+   "Mật khẩu hiện tại",
+   "Mật khẩu mới"
+  ],
+  "pagination": [],
+  "empties": [],
+  "links": [],
+  "forbidden": false,
+  "pageScroll": false,
+  "contentScroll": false,
+  "scrollH": 900,
+  "shot": "screenshots/hrbp2/_modal-change-password.png"
+ },
+ "routes": [
+  {
+   "path": "/",
+   "slug": "dashboard",
+   "kind": "static",
+   "requested": "/",
+   "finalUrl": "/",
+   "redirected": false,
+   "state": {
+    "url": "/",
+    "h1": "Tổng quan",
+    "h2": [
+     "Quy trình kỳ đánh giá DEV8 · Q4/2026",
+     "Phân bổ nhân sự theo dự án",
+     "Tình trạng Mentoring",
+     "Công việc cần xử lý"
+    ],
+    "modalTitle": null,
+    "desc": "Tổng quan Điều phối nhân sự và vận hành các quy trình đánh giá trong BU. DEV8 · Q4/2026 Tổng nhân sự 58 Dự án đang hoạt động 6 Mentor 15 Mentee 48 Quy trình kỳ đánh giá DEV8 · Q4/2026 01/10/2026 – 31/12/2026 Bản nháp 1 Chuẩn bị Đang thực hiện 2 Thu thập đánh giá Chờ thực hiện 3 Rà soát Chờ thực hiện 4 Phê duyệt Chờ thực hiện 5 Công bố Chờ thực hiện",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "DEV8 · Q4/2026",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/employees",
+     "/projects",
+     "/mentoring",
+     "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "/projects/9d938019-655e-465e-acb2-9867d14ddc45",
+     "/projects/7b6a6cec-7618-47ae-a614-74ac227c456a",
+     "/projects/872211a6-fc38-4e5e-bad7-59208d71d39f",
+     "/cycles",
+     "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress",
+     "/plans"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/dashboard.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/employees",
+    "to": "/employees"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees",
+   "slug": "employees",
+   "kind": "static",
+   "requested": "/employees",
+   "finalUrl": "/employees",
+   "redirected": false,
+   "state": {
+    "url": "/employees",
+    "h1": "Quản lý nhân sự",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Nhân sự / Quản lý nhân sự Quản lý nhân sự Quản lý hồ sơ, cấp bậc và trạng thái làm việc của nhân sự trong BU. Thêm nhân sự Dự án Tất cả Cấp bậc Tất cả Trạng thái Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Thêm nhân sự",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo mã, họ tên, email...",
+      "value": "",
+      "label": "Tìm theo mã, họ tên, email..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/employees.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "url": "/employees",
+      "h1": "Quản lý nhân sự",
+      "h2": [],
+      "modalTitle": "Thêm nhân sự mới",
+      "desc": "Thêm nhân sự mới Mã nhân viên Họ và tên Email Chức danh Cấp bậc Ngày vào làm Kỹ năng kỹ thuật (Technical) Nhập và bấm Enter (VD: Java, Docker, AWS, Playwright...) Ngoại ngữ VD: Tiếng Anh B2, Tiếng Nhật N3... Kỹ năng khác (Other) VD: Agile/Scrum, Quản trị rủi ro, Giao tiếp khách hàng... Chứng chỉ (Certificate) VD: AWS SAA, ISTQB Foundation, PSM I...",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo nhân sự",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "VD: EMP045",
+        "value": "",
+        "label": "Mã nhân viên"
+       },
+       {
+        "type": "text",
+        "placeholder": "Nguyễn Văn An",
+        "value": "",
+        "label": "Họ và tên"
+       },
+       {
+        "type": "text",
+        "placeholder": "an@talenthub.test",
+        "value": "",
+        "label": "Email"
+       },
+       {
+        "type": "text",
+        "placeholder": "Software Engineer",
+        "value": "",
+        "label": "Chức danh"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "",
+        "label": "Ngày vào làm"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "",
+        "label": "Cấp bậc"
+       },
+       {
+        "placeholder": "Nhập và bấm Enter (VD: Java, Docker, AWS, Playwright...)",
+        "value": "",
+        "label": "Kỹ năng kỹ thuật (Technical)"
+       },
+       {
+        "placeholder": "VD: Tiếng Anh B2, Tiếng Nhật N3...",
+        "value": "",
+        "label": "Ngoại ngữ"
+       },
+       {
+        "placeholder": "VD: Agile/Scrum, Quản trị rủi ro, Giao tiếp khách hàng...",
+        "value": "",
+        "label": "Kỹ năng khác (Other)"
+       },
+       {
+        "placeholder": "VD: AWS SAA, ISTQB Foundation, PSM I...",
+        "value": "",
+        "label": "Chứng chỉ (Certificate)"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Mã nhân viên",
+       "Họ và tên",
+       "Email",
+       "Chức danh",
+       "Cấp bậc",
+       "Ngày vào làm",
+       "Kỹ năng kỹ thuật (Technical)",
+       "Ngoại ngữ",
+       "Kỹ năng khác (Other)",
+       "Chứng chỉ (Certificate)"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Thêm nhân sự",
+      "shot": "screenshots/hrbp2/employees__modal-them-nhan-su.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/accounts",
+   "slug": "accounts",
+   "kind": "static",
+   "requested": "/accounts",
+   "finalUrl": "/accounts",
+   "redirected": false,
+   "state": {
+    "url": "/accounts",
+    "h1": "Quản lý Tài khoản & Phân quyền",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Quản trị hệ thống / Tài khoản & Phân quyền Quản lý Tài khoản & Phân quyền Cấp tài khoản đăng nhập, phân quyền vai trò và đặt lại mật khẩu tạm thời. Cấp tài khoản Vai trò Tất cả Trạng thái Tất cả Mật khẩu Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Cấp tài khoản",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo họ tên, email...",
+      "value": "",
+      "label": "Tìm theo họ tên, email..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/accounts.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "url": "/accounts",
+      "h1": "Quản lý Tài khoản & Phân quyền",
+      "h2": [],
+      "modalTitle": "Cấp tài khoản đăng nhập",
+      "desc": "Cấp tài khoản đăng nhập Nhân sự Chọn nhân sự chưa có tài khoản Mật khẩu tạm thời (12-128 ký tự) Vai trò Nhân viên (Mặc định) Nhân sự (HRBP) Trưởng phòng ban (Head of Department) Quản trị hệ thống (SysAdmin) Hủy Tạo tài khoản",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo tài khoản",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "password",
+        "placeholder": "",
+        "value": "",
+        "label": "Mật khẩu tạm thời (12-128 ký tự)"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "1",
+        "label": "Vai trò"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "2",
+        "label": "Vai trò"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "4",
+        "label": "Vai trò"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "8",
+        "label": "Vai trò"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "Chọn nhân sự chưa có tài khoản",
+        "value": "",
+        "label": "Nhân sự"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự",
+       "Mật khẩu tạm thời (12-128 ký tự)",
+       "Vai trò"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Cấp tài khoản",
+      "shot": "screenshots/hrbp2/accounts__modal-cap-tai-khoan.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/audit-logs",
+   "slug": "audit-logs",
+   "kind": "static",
+   "requested": "/audit-logs",
+   "finalUrl": "/audit-logs",
+   "redirected": false,
+   "state": {
+    "url": "/audit-logs",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/audit-logs.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects",
+   "slug": "projects",
+   "kind": "static",
+   "requested": "/projects",
+   "finalUrl": "/projects",
+   "redirected": false,
+   "state": {
+    "url": "/projects",
+    "h1": "Dự án",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Dự án / Danh sách dự án Dự án Quản lý danh sách dự án và phân bổ nhân sự trong BU. Tạo dự án Danh sách dự án Phân bổ nhân sự Trạng thái Tất cả Loại dự án Tất cả Đặt lại",
+    "tabs": [
+     {
+      "text": "Danh sách dự án",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phân bổ nhân sự",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo dự án",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên dự án...",
+      "value": "",
+      "label": "Tìm theo tên dự án..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/projects.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Danh sách dự án",
+     "urlBefore": "/projects?search=an",
+     "urlAfter": "/projects?search=an",
+     "state": {
+      "url": "/projects?search=an",
+      "h1": "Dự án",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Dự án / Danh sách dự án Dự án Quản lý danh sách dự án và phân bổ nhân sự trong BU. Tạo dự án Danh sách dự án Phân bổ nhân sự Trạng thái Tất cả Loại dự án Tất cả Đặt lại",
+      "tabs": [
+       {
+        "text": "Danh sách dự án",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo dự án",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên dự án...",
+        "value": "an",
+        "label": "Tìm theo tên dự án..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/projects__tab-danh-sach-du-an.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/projects?search=an",
+        "h1": "Dự án",
+        "h2": [],
+        "modalTitle": "Tạo dự án mới",
+        "desc": "Tạo dự án mới Mã dự án Tên dự án Loại dự án Chưa phân loại Mô tả Ngày bắt đầu Ngày kết thúc dự kiến (tùy chọn) Hủy Đồng ý",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Đồng ý",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "VD: PRJ-ALPHA",
+          "value": "",
+          "label": "Mã dự án"
+         },
+         {
+          "type": "text",
+          "placeholder": "Core Banking Platform",
+          "value": "",
+          "label": "Tên dự án"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Ngày kết thúc dự kiến (tùy chọn)"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "Chưa phân loại",
+          "value": "",
+          "label": "Loại dự án"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Mã dự án",
+         "Tên dự án",
+         "Loại dự án",
+         "Mô tả",
+         "Ngày bắt đầu",
+         "Ngày kết thúc dự kiến (tùy chọn)"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo dự án",
+        "shot": "screenshots/hrbp2/projects__tab-danh-sach-du-an__modal-tao-du-an.png"
+       },
+       {
+        "button": "Đặt lại",
+        "navigatedTo": "/projects"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phân bổ nhân sự",
+     "urlBefore": "/projects?search=an",
+     "urlAfter": "/projects?tab=allocations",
+     "state": {
+      "url": "/projects?tab=allocations",
+      "h1": "Phân bổ nhân sự",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Dự án / Phân bổ nhân sự Phân bổ nhân sự Theo dõi kế hoạch và phân bổ nhân sự theo từng dự án trong BU. Danh sách dự án Phân bổ nhân sự Dự án Chọn dự án Vai trò Tất cả Trạng thái Tất cả Đặt lại",
+      "tabs": [
+       {
+        "text": "Danh sách dự án",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "Chọn dự án",
+        "value": "",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/projects__tab-phan-bo-nhan-su.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Danh sách dự án",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/projects",
+      "h1": "Dự án",
+      "h2": [],
+      "modalTitle": "Tạo dự án mới",
+      "desc": "Tạo dự án mới Mã dự án Tên dự án Loại dự án Chưa phân loại Mô tả Ngày bắt đầu Ngày kết thúc dự kiến (tùy chọn) Hủy Đồng ý",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đồng ý",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "VD: PRJ-ALPHA",
+        "value": "",
+        "label": "Mã dự án"
+       },
+       {
+        "type": "text",
+        "placeholder": "Core Banking Platform",
+        "value": "",
+        "label": "Tên dự án"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Mô tả"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "",
+        "label": "Ngày bắt đầu"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "",
+        "label": "Ngày kết thúc dự kiến (tùy chọn)"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "Chưa phân loại",
+        "value": "",
+        "label": "Loại dự án"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Mã dự án",
+       "Tên dự án",
+       "Loại dự án",
+       "Mô tả",
+       "Ngày bắt đầu",
+       "Ngày kết thúc dự kiến (tùy chọn)"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Tạo dự án",
+      "shot": "screenshots/hrbp2/projects__modal-tao-du-an.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring",
+   "slug": "mentoring",
+   "kind": "static",
+   "requested": "/mentoring",
+   "finalUrl": "/mentoring",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring",
+    "h1": "Mentoring",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Mentoring Quản lý Mentor, phân công và theo dõi nhân sự được hướng dẫn. Đăng ký Mentor Phân công Mentee Mentor (15) Nhân sự chưa có Mentor (10) Lĩnh vực Tất cả Trạng thái Tất cả Đặt lại Mentor Lĩnh vực hướng dẫn Chuyên môn Số Mentee Trạng thái Thao tác ĐA Nguyễn Đức Anh Quản lý dự án · Senior Quản trị dự án Quản l",
+    "tabs": [
+     {
+      "text": "Mentor (15)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Nhân sự chưa có Mentor (10)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Đăng ký Mentor",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân công Mentee",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Nguyễn Đức Anh",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Hoàng Tuấn Kiệt",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Huỳnh Quốc Huy",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Đỗ Quỳnh Trang",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Vũ Thành Công",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Bùi Hải Đăng",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Phan Tuấn Vũ",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Ngô Thanh Tùng",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Võ Đình Khôi",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Đinh Bảo Linh",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Phạm Yến Nhi",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Đặng Ngọc Hà",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Lý Gia Phúc",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Trần Quốc Bảo",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Mai Thùy Dương",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Mentor",
+       "Lĩnh vực hướng dẫn",
+       "Chuyên môn",
+       "Số Mentee",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 15,
+      "sample": [
+       "ĐA Nguyễn Đức Anh Quản lý dự án · Senior | Quản trị dự án | Quản lý dự án | 5/5 | Đang hoạt động | Xem chi tiết",
+       "TK Hoàng Tuấn Kiệt Kỹ sư Fullstack · Lead | Kỹ thuật chuyên môn | Kỹ sư Fullstack | 5/5 | Đang hoạt động | Xem chi tiết"
+      ],
+      "sortable": 5
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm Mentor, Mentee, chuyên môn...",
+      "value": "",
+      "label": "Tìm Mentor, Mentee, chuyên môn..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/mentoring.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Mentor (15)",
+     "urlBefore": "/mentoring",
+     "urlAfter": "/mentoring",
+     "state": {
+      "url": "/mentoring",
+      "h1": "Mentoring",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Mentoring Quản lý Mentor, phân công và theo dõi nhân sự được hướng dẫn. Đăng ký Mentor Phân công Mentee Mentor (15) Nhân sự chưa có Mentor (10) Lĩnh vực Tất cả Trạng thái Tất cả Đặt lại Mentor Lĩnh vực hướng dẫn Chuyên môn Số Mentee Trạng thái Thao tác ĐA Nguyễn Đức Anh Quản lý dự án · Senior Quản trị dự án Quản l",
+      "tabs": [
+       {
+        "text": "Mentor (15)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Nhân sự chưa có Mentor (10)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Đăng ký Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentee",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Nguyễn Đức Anh",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Hoàng Tuấn Kiệt",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Huỳnh Quốc Huy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Đỗ Quỳnh Trang",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Vũ Thành Công",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Phan Tuấn Vũ",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Ngô Thanh Tùng",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Võ Đình Khôi",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Đinh Bảo Linh",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Phạm Yến Nhi",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Đặng Ngọc Hà",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Mentor",
+         "Lĩnh vực hướng dẫn",
+         "Chuyên môn",
+         "Số Mentee",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 11,
+        "sample": [
+         "ĐA Nguyễn Đức Anh Quản lý dự án · Senior | Quản trị dự án | Quản lý dự án | 5/5 | Đang hoạt động | Xem chi tiết",
+         "TK Hoàng Tuấn Kiệt Kỹ sư Fullstack · Lead | Kỹ thuật chuyên môn | Kỹ sư Fullstack | 5/5 | Đang hoạt động | Xem chi tiết"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm Mentor, Mentee, chuyên môn...",
+        "value": "an",
+        "label": "Tìm Mentor, Mentee, chuyên môn..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/mentoring__tab-mentor-15.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/mentoring",
+        "h1": "Mentoring",
+        "h2": [],
+        "modalTitle": "Phân công Mentee",
+        "desc": "Phân công Mentee Mentor Chỉ hiển thị nhân sự đã đăng ký làm Mentor. Mentee Từ ngày Đến ngày (tùy chọn) Mục tiêu hướng dẫn Hủy Phân công",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Phân công",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Từ ngày"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Đến ngày (tùy chọn)"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "VD: Định hướng lên Senior Backend trong 6 tháng",
+          "value": "",
+          "label": "Mục tiêu hướng dẫn"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Mentor"
+         },
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Mentee"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Mentor",
+         "Mentee",
+         "Từ ngày",
+         "Đến ngày (tùy chọn)",
+         "Mục tiêu hướng dẫn"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Phân công Mentee",
+        "shot": "screenshots/hrbp2/mentoring__tab-mentor-15__modal-phan-cong-mentee.png"
+       },
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       },
+       {
+        "url": "/mentoring",
+        "h1": "Mentoring",
+        "h2": [],
+        "modalTitle": "ĐA Nguyễn Đức Anh Quản lý dự án · Senior",
+        "desc": "ĐA Nguyễn Đức Anh Quản lý dự án · Senior Sửa hồ sơ Đã đầy slot Thông tin Mentee đang hướng dẫn (5) Lịch sử phân công Lĩnh vực hướng dẫn Quản trị dự án Trạng thái Đang hoạt động Số Mentee hiện tại 100% 5/5 Mentee Chuyên môn hướng dẫn Quản lý dự án",
+        "tabs": [
+         {
+          "text": "Thông tin",
+          "active": true,
+          "disabled": false
+         },
+         {
+          "text": "Mentee đang hướng dẫn (5)",
+          "active": false,
+          "disabled": false
+         },
+         {
+          "text": "Lịch sử phân công",
+          "active": false,
+          "disabled": false
+         }
+        ],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Sửa hồ sơ",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Đã đầy slot",
+          "disabled": true,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [],
+        "selects": [],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Xem chi tiết",
+        "shot": "screenshots/hrbp2/mentoring__tab-mentor-15__modal-xem-chi-tiet.png"
+       }
+      ],
+      "skippedButtons": [
+       "Đăng ký Mentor",
+       "Hành động cho Nguyễn Đức Anh",
+       "Hành động cho Hoàng Tuấn Kiệt",
+       "Hành động cho Huỳnh Quốc Huy",
+       "Hành động cho Đỗ Quỳnh Trang",
+       "Hành động cho Vũ Thành Công",
+       "Hành động cho Phan Tuấn Vũ",
+       "Hành động cho Ngô Thanh Tùng",
+       "Hành động cho Võ Đình Khôi",
+       "Hành động cho Đinh Bảo Linh",
+       "Hành động cho Phạm Yến Nhi",
+       "Hành động cho Đặng Ngọc Hà"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Nhân sự chưa có Mentor (10)",
+     "urlBefore": "/mentoring",
+     "urlAfter": "/mentoring",
+     "state": {
+      "url": "/mentoring",
+      "h1": "Mentoring",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Mentoring Quản lý Mentor, phân công và theo dõi nhân sự được hướng dẫn. Đăng ký Mentor Phân công Mentee Mentor (15) Nhân sự chưa có Mentor (10) Đặt lại Nhân sự Chức danh Cấp bậc Thao tác LP Phạm Lê Phương Kỹ sư Frontend · Middle Kỹ sư Frontend Middle Phân công Mentor TV Nguyễn Tường Vi Kỹ sư kiểm thử · Junior Kỹ s",
+      "tabs": [
+       {
+        "text": "Mentor (15)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Nhân sự chưa có Mentor (10)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Đăng ký Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentee",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công Mentor",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Chức danh",
+         "Cấp bậc",
+         "Thao tác"
+        ],
+        "rowCount": 10,
+        "sample": [
+         "LP Phạm Lê Phương Kỹ sư Frontend · Middle | Kỹ sư Frontend | Middle | Phân công Mentor",
+         "TV Nguyễn Tường Vi Kỹ sư kiểm thử · Junior | Kỹ sư kiểm thử | Junior | Phân công Mentor"
+        ],
+        "sortable": 3
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên, chức danh...",
+        "value": "",
+        "label": "Tìm theo tên, chức danh..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/mentoring",
+        "h1": "Mentoring",
+        "h2": [],
+        "modalTitle": "Phân công Mentee",
+        "desc": "Phân công Mentee Mentor Chỉ hiển thị nhân sự đã đăng ký làm Mentor. Mentee Từ ngày Đến ngày (tùy chọn) Mục tiêu hướng dẫn Hủy Phân công",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Phân công",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Từ ngày"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Đến ngày (tùy chọn)"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "VD: Định hướng lên Senior Backend trong 6 tháng",
+          "value": "",
+          "label": "Mục tiêu hướng dẫn"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Mentor"
+         },
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Mentee"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Mentor",
+         "Mentee",
+         "Từ ngày",
+         "Đến ngày (tùy chọn)",
+         "Mục tiêu hướng dẫn"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Phân công Mentee",
+        "shot": "screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10__modal-phan-cong-mentee.png"
+       },
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       },
+       {
+        "url": "/mentoring",
+        "h1": "Mentoring",
+        "h2": [],
+        "modalTitle": "Phân công Mentee",
+        "desc": "Phân công Mentee Mentor Chỉ hiển thị nhân sự đã đăng ký làm Mentor. Mentee DEV8-038 — Phạm Lê Phương (Middle) Từ ngày Đến ngày (tùy chọn) Mục tiêu hướng dẫn Hủy Phân công",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Phân công",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Từ ngày"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Đến ngày (tùy chọn)"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "VD: Định hướng lên Senior Backend trong 6 tháng",
+          "value": "",
+          "label": "Mục tiêu hướng dẫn"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Mentor"
+         },
+         {
+          "placeholder": "",
+          "value": "DEV8-038 — Phạm Lê Phương (Middle)",
+          "label": "Mentee"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Mentor",
+         "Mentee",
+         "Từ ngày",
+         "Đến ngày (tùy chọn)",
+         "Mục tiêu hướng dẫn"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Phân công Mentor",
+        "shot": "screenshots/hrbp2/mentoring__tab-nhan-su-chua-co-mentor-10__modal-phan-cong-mentor.png"
+       }
+      ],
+      "skippedButtons": [
+       "Đăng ký Mentor"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Mentor (15)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/mentoring",
+      "h1": "Mentoring",
+      "h2": [],
+      "modalTitle": "Phân công Mentee",
+      "desc": "Phân công Mentee Mentor Chỉ hiển thị nhân sự đã đăng ký làm Mentor. Mentee Từ ngày Đến ngày (tùy chọn) Mục tiêu hướng dẫn Hủy Phân công",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "15/12/2026",
+        "label": "Từ ngày"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "",
+        "label": "Đến ngày (tùy chọn)"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "VD: Định hướng lên Senior Backend trong 6 tháng",
+        "value": "",
+        "label": "Mục tiêu hướng dẫn"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "",
+        "label": "Mentor"
+       },
+       {
+        "placeholder": "",
+        "value": "",
+        "label": "Mentee"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Mentor",
+       "Mentee",
+       "Từ ngày",
+       "Đến ngày (tùy chọn)",
+       "Mục tiêu hướng dẫn"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Phân công Mentee",
+      "shot": "screenshots/hrbp2/mentoring__modal-phan-cong-mentee.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     },
+     {
+      "url": "/mentoring",
+      "h1": "Mentoring",
+      "h2": [],
+      "modalTitle": "ĐA Nguyễn Đức Anh Quản lý dự án · Senior",
+      "desc": "ĐA Nguyễn Đức Anh Quản lý dự án · Senior Sửa hồ sơ Đã đầy slot Thông tin Mentee đang hướng dẫn (5) Lịch sử phân công Lĩnh vực hướng dẫn Quản trị dự án Trạng thái Đang hoạt động Số Mentee hiện tại 100% 5/5 Mentee Chuyên môn hướng dẫn Quản lý dự án",
+      "tabs": [
+       {
+        "text": "Thông tin",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Mentee đang hướng dẫn (5)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử phân công",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Sửa hồ sơ",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đã đầy slot",
+        "disabled": true,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Xem chi tiết",
+      "shot": "screenshots/hrbp2/mentoring__modal-xem-chi-tiet.png"
+     }
+    ],
+    "skippedButtons": [
+     "Đăng ký Mentor",
+     "Hành động cho Nguyễn Đức Anh",
+     "Hành động cho Hoàng Tuấn Kiệt",
+     "Hành động cho Huỳnh Quốc Huy",
+     "Hành động cho Đỗ Quỳnh Trang",
+     "Hành động cho Vũ Thành Công",
+     "Hành động cho Bùi Hải Đăng",
+     "Hành động cho Phan Tuấn Vũ",
+     "Hành động cho Ngô Thanh Tùng",
+     "Hành động cho Võ Đình Khôi",
+     "Hành động cho Đinh Bảo Linh",
+     "Hành động cho Phạm Yến Nhi",
+     "Hành động cho Đặng Ngọc Hà",
+     "Hành động cho Lý Gia Phúc",
+     "Hành động cho Trần Quốc Bảo",
+     "Hành động cho Mai Thùy Dương"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/mentoring",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals",
+   "slug": "goals",
+   "kind": "static",
+   "requested": "/goals",
+   "finalUrl": "/goals",
+   "redirected": false,
+   "state": {
+    "url": "/goals",
+    "h1": "Mục tiêu phát triển",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+    "tabs": [
+     {
+      "text": "Mục tiêu của tôi (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Mục tiêu được giao (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo mục tiêu",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+      "value": "",
+      "label": "Tìm theo tên mục tiêu, năng lực..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/goals.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Mục tiêu của tôi (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals",
+     "state": {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "an",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/goals__tab-muc-tieu-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-004 — Hồ Thảo Nguyên (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-004 — Hồ Thảo Nguyên (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/hrbp2/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Mục tiêu được giao (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals?tab=assigned",
+     "state": {
+      "url": "/goals?tab=assigned",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals?tab=assigned",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-004 — Hồ Thảo Nguyên (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-004 — Hồ Thảo Nguyên (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/hrbp2/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Mục tiêu của tôi (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+      "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-004 — Hồ Thảo Nguyên (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "",
+        "value": "",
+        "label": "Hoạt động thực hành"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Mô tả chi tiết"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Tiêu chí hoàn thành"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "15/12/2026",
+        "label": "Ngày bắt đầu"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "13/02/2027",
+        "label": "Hạn hoàn thành"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8-004 — Hồ Thảo Nguyên (Bản thân)",
+        "label": "Nhân sự sở hữu mục tiêu"
+       },
+       {
+        "placeholder": "",
+        "value": "Công nghệ / Framework / Công cụ",
+        "label": "Loại năng lực"
+       },
+       {
+        "placeholder": "Chọn gợi ý hoặc tự nhập",
+        "value": "",
+        "label": "Năng lực cần phát triển"
+       },
+       {
+        "placeholder": "",
+        "value": "2. Đang phát triển",
+        "label": "Mức hiện tại"
+       },
+       {
+        "placeholder": "",
+        "value": "3. Thành thạo",
+        "label": "Mức mục tiêu"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự sở hữu mục tiêu",
+       "Loại năng lực",
+       "Năng lực cần phát triển",
+       "Mức hiện tại",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Mô tả chi tiết",
+       "Tiêu chí hoàn thành",
+       "Ngày bắt đầu",
+       "Hạn hoàn thành"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Tạo mục tiêu",
+      "shot": "screenshots/hrbp2/goals__modal-tao-muc-tieu.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles",
+   "slug": "cycles",
+   "kind": "static",
+   "requested": "/cycles",
+   "error": "page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5271/cycles\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  },
+  {
+   "path": "/tasks",
+   "slug": "tasks",
+   "kind": "static",
+   "requested": "/tasks",
+   "finalUrl": "/tasks",
+   "redirected": false,
+   "state": {
+    "url": "/tasks",
+    "h1": "Nhiệm vụ đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại",
+    "tabs": [
+     {
+      "text": "Nhân sự cần đánh giá (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Tự đánh giá (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên nhân sự...",
+      "value": "",
+      "label": "Tìm theo tên nhân sự..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Q4",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/tasks.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Nhân sự cần đánh giá (0)",
+     "urlBefore": "/tasks?q=an",
+     "urlAfter": "/tasks?q=an",
+     "state": {
+      "url": "/tasks?q=an",
+      "h1": "Nhiệm vụ đánh giá",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại",
+      "tabs": [
+       {
+        "text": "Nhân sự cần đánh giá (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Tự đánh giá (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên nhân sự...",
+        "value": "an",
+        "label": "Tìm theo tên nhân sự..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Q4",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/tasks__tab-nhan-su-can-danh-gia-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "navigatedTo": "/tasks"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Tự đánh giá (0)",
+     "urlBefore": "/tasks?q=an",
+     "urlAfter": "/tasks?q=an&tab=self",
+     "state": {
+      "url": "/tasks?q=an&tab=self",
+      "h1": "Nhiệm vụ đánh giá",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ. Nhân sự cần đánh giá (0) Tự đánh giá (0) Năm 2026 Kỳ đánh giá Q4",
+      "tabs": [
+       {
+        "text": "Nhân sự cần đánh giá (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Tự đánh giá (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [],
+      "tables": [],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Q4",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/tasks__tab-tu-danh-gia-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [],
+     "modals": {
+      "opened": [],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Nhân sự cần đánh giá (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/results",
+   "slug": "my-results",
+   "kind": "static",
+   "requested": "/my/results",
+   "finalUrl": "/my/results",
+   "redirected": false,
+   "state": {
+    "url": "/my/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/my-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans",
+   "slug": "plans",
+   "kind": "static",
+   "requested": "/plans",
+   "finalUrl": "/plans",
+   "redirected": false,
+   "state": {
+    "url": "/plans",
+    "h1": "Kế hoạch phát triển cá nhân (IDP)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại",
+    "tabs": [
+     {
+      "text": "Kế hoạch của nhân sự (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Kế hoạch của tôi (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Bộ lọc nâng cao",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+      "value": "",
+      "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/plans.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Kế hoạch của nhân sự (0)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans",
+     "state": {
+      "url": "/plans",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "an",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/plans__tab-ke-hoach-cua-nhan-su-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": [
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kế hoạch của tôi (0)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans?tab=mine",
+     "state": {
+      "url": "/plans?tab=mine",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Kế hoạch của nhân sự (0) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/plans__tab-ke-hoach-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": [
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kế hoạch của nhân sự (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": [
+     "Bộ lọc nâng cao"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/history",
+   "slug": "my-history",
+   "kind": "static",
+   "requested": "/my/history",
+   "finalUrl": "/my/history",
+   "redirected": false,
+   "state": {
+    "url": "/my/history",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/my-history.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/reports",
+   "slug": "reports",
+   "kind": "static",
+   "requested": "/reports",
+   "finalUrl": "/reports",
+   "redirected": false,
+   "state": {
+    "url": "/reports",
+    "h1": "Báo cáo Nhân tài & Độ phủ Đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Báo cáo / Báo cáo nhân tài Báo cáo Nhân tài & Độ phủ Đánh giá Tổng hợp phân bổ 9-Box, độ phủ theo nguồn đánh giá và điểm trung bình theo cấp bậc. Kỳ đánh giá Chọn kỳ đánh giá Cấp bậc Tất cả Dự án Tất cả Đặt lại Chọn một kỳ đánh giá để xem báo cáo.",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "Chọn kỳ đánh giá",
+      "value": "",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-alert: Chọn một kỳ đánh giá để xem báo cáo."
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/reports.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/a88f4bd2-b972-4d07-b504-2431efc2427e",
+   "slug": "employees-ID__self",
+   "kind": "detail",
+   "requested": "/employees/a88f4bd2-b972-4d07-b504-2431efc2427e",
+   "finalUrl": "/employees/a88f4bd2-b972-4d07-b504-2431efc2427e",
+   "redirected": false,
+   "state": {
+    "url": "/employees/a88f4bd2-b972-4d07-b504-2431efc2427e",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/employees-ID__self.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "slug": "employees-ID__other",
+   "kind": "detail-xscope",
+   "requested": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "finalUrl": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "redirected": false,
+   "state": {
+    "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/employees-ID__other.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup",
+   "slug": "cycles-q4-setup",
+   "kind": "detail",
+   "requested": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup",
+   "finalUrl": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q4-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress",
+   "slug": "cycles-q4-progress",
+   "kind": "detail",
+   "requested": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress",
+   "finalUrl": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q4-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results",
+   "slug": "cycles-q4-results",
+   "kind": "detail",
+   "requested": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results",
+   "finalUrl": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q4-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box",
+   "slug": "cycles-q4-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box",
+   "finalUrl": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/7d1332ae-924e-4a88-80ba-fb8c22357426/nine-box",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q4-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "slug": "cycles-q3-setup",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q3-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "slug": "cycles-q3-progress",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q3-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "slug": "cycles-q3-results",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q3-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "slug": "cycles-q3-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+    "h1": "Ma trận nhân tài (9-Box)",
+    "h2": [
+     "Box 9 - Nhân tài xuất sắc",
+     "Phân bố nhân sự theo 9-Box",
+     "Biến động so với kỳ trước (DEV8 · Q2/2026 → DEV8 · Q3/2026)"
+    ],
+    "modalTitle": null,
+    "desc": "Danh sách kỳ Kỳ đánh giá / DEV8 · Q3/2026 / Ma trận 9-Box Ma trận nhân tài (9-Box) Phân loại nhân sự theo Hiệu suất (Performance) và Tiềm năng (Potential) để định hướng phát triển. Kỳ đánh giá DEV8 · Q3/2026 Dự án Tất cả Cấp bậc Tất cả Xuất báo cáo Tiềm năng (Potential) Cao Trung bình Thấp Box 7 Tiềm năng chưa khai thác 1 Box 8 Tiềm năng cao 4 Box ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Danh sách kỳ",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xuất báo cáo",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 7 Tiềm năng chưa khai thác 1",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 8 Tiềm năng cao 4",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 9 Nhân tài xuất sắc 4",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 4 Cần cải thiện hiệu suất 1",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 5 Nhân sự nòng cốt 27",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 6 Hiệu suất cao 2",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 1 Cần hỗ trợ đặc biệt 2",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 2 Cần định hướng 0",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 3 Chuyên gia ổn định 1",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem danh sách nhân viên",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Chưa đủ dữ liệu đánh giá (6)",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "DEV8 · Q3/2026",
+      "label": ""
+     },
+     {
+      "placeholder": "Tất cả",
+      "value": "",
+      "label": ""
+     },
+     {
+      "placeholder": "Tất cả",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/cycles"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": true,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q3-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+      "h1": "Ma trận nhân tài (9-Box)",
+      "h2": [
+       "Box 9 - Nhân tài xuất sắc",
+       "Phân bố nhân sự theo 9-Box",
+       "Biến động so với kỳ trước (DEV8 · Q2/2026 → DEV8 · Q3/2026)"
+      ],
+      "modalTitle": "Ô 9 — Ngôi sao kế cận (4 nhân sự)",
+      "desc": "Ô 9 — Ngôi sao kế cận (4 nhân sự) Gợi ý định hướng phát triển Định hướng lộ trình lãnh đạo hoặc chuyên gia cấp cao (không tự động thăng chức). ĐA DEV8-005 — Nguyễn Đức Anh (Senior) Hiệu suất: 3.80 · Tiềm năng: 4.10 Đã phê duyệt Xem chi tiết HĐ DEV8-012 — Bùi Hải Đăng (Lead) Hiệu suất: 3.98 · Tiềm năng: 4.00 Đã phê duyệt Xem chi tiết HA DEV8-022 — N",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-alert: Gợi ý định hướng phát triển Định hướng lộ trình lãnh đạo hoặc chuyên gia cấp cao (không tự động thăng chức)."
+      ],
+      "links": [
+       "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+       "/results/bd7f29e6-cacb-4bc4-b5ce-88766cb6d002/review",
+       "/results/d6bac51b-a469-46c2-b716-97073619b600/review",
+       "/results/bf82aa49-6005-47ce-8e1d-111384b0d8d7/review"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900,
+      "button": "Xem danh sách nhân viên",
+      "shot": "screenshots/hrbp2/cycles-q3-nine-box__modal-xem-danh-sach-nhan-vien.png"
+     }
+    ],
+    "skippedButtons": [
+     "Danh sách kỳ",
+     "Xuất báo cáo",
+     "Box 7 Tiềm năng chưa khai thác 1",
+     "Box 8 Tiềm năng cao 4",
+     "Box 9 Nhân tài xuất sắc 4",
+     "Box 4 Cần cải thiện hiệu suất 1",
+     "Box 5 Nhân sự nòng cốt 27",
+     "Box 6 Hiệu suất cao 2",
+     "Box 1 Cần hỗ trợ đặc biệt 2",
+     "Box 2 Cần định hướng 0",
+     "Box 3 Chuyên gia ổn định 1",
+     "Chưa đủ dữ liệu đánh giá (6)"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/cycles",
+    "to": "/cycles"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup",
+   "slug": "cycles-q2-setup",
+   "kind": "detail",
+   "requested": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup",
+   "finalUrl": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q2-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress",
+   "slug": "cycles-q2-progress",
+   "kind": "detail",
+   "requested": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress",
+   "finalUrl": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q2-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results",
+   "slug": "cycles-q2-results",
+   "kind": "detail",
+   "requested": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results",
+   "finalUrl": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q2-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box",
+   "slug": "cycles-q2-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box",
+   "finalUrl": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q2-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "url": "/cycles/4a486b13-859d-4671-97e1-c18f7b1273bc/nine-box",
+      "h1": "Ma trận nhân tài (9-Box)",
+      "h2": [
+       "Box 9 - Nhân tài xuất sắc",
+       "Phân bố nhân sự theo 9-Box",
+       "Biến động so với kỳ trước (DEV8 · Q1/2026 → DEV8 · Q2/2026)"
+      ],
+      "modalTitle": "Ô 9 — Ngôi sao kế cận (1 nhân sự)",
+      "desc": "Ô 9 — Ngôi sao kế cận (1 nhân sự) Gợi ý định hướng phát triển Định hướng lộ trình lãnh đạo hoặc chuyên gia cấp cao (không tự động thăng chức). HĐ DEV8-012 — Bùi Hải Đăng (Lead) Hiệu suất: 3.94 · Tiềm năng: 4.15 Đã phê duyệt Xem chi tiết",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-alert: Gợi ý định hướng phát triển Định hướng lộ trình lãnh đạo hoặc chuyên gia cấp cao (không tự động thăng chức)."
+      ],
+      "links": [
+       "/results/ad0421d2-1141-4679-ac41-727230a0fa86/review"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900,
+      "button": "Xem danh sách nhân viên",
+      "shot": "screenshots/hrbp2/cycles-q2-nine-box__modal-xem-danh-sach-nhan-vien.png"
+     }
+    ],
+    "skippedButtons": [
+     "Danh sách kỳ",
+     "Xuất báo cáo",
+     "Box 7 Tiềm năng chưa khai thác 1",
+     "Box 8 Tiềm năng cao 4",
+     "Box 9 Nhân tài xuất sắc 1",
+     "Box 4 Cần cải thiện hiệu suất 0",
+     "Box 5 Nhân sự nòng cốt 26",
+     "Box 6 Hiệu suất cao 5",
+     "Box 1 Cần hỗ trợ đặc biệt 2",
+     "Box 2 Cần định hướng 0",
+     "Box 3 Chuyên gia ổn định 1",
+     "Chưa đủ dữ liệu đánh giá (4)"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/cycles",
+    "to": "/cycles"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup",
+   "slug": "cycles-q1-setup",
+   "kind": "detail",
+   "requested": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup",
+   "finalUrl": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q1-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress",
+   "slug": "cycles-q1-progress",
+   "kind": "detail",
+   "requested": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress",
+   "finalUrl": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q1-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results",
+   "slug": "cycles-q1-results",
+   "kind": "detail",
+   "requested": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results",
+   "finalUrl": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q1-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box",
+   "slug": "cycles-q1-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box",
+   "finalUrl": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box",
+    "h1": "Ma trận nhân tài (9-Box)",
+    "h2": [
+     "Box 9 - Nhân tài xuất sắc",
+     "Phân bố nhân sự theo 9-Box",
+     "Biến động so với kỳ trước"
+    ],
+    "modalTitle": null,
+    "desc": "Danh sách kỳ Kỳ đánh giá / DEV8 · Q1/2026 / Ma trận 9-Box Ma trận nhân tài (9-Box) Phân loại nhân sự theo Hiệu suất (Performance) và Tiềm năng (Potential) để định hướng phát triển. Kỳ đánh giá DEV8 · Q1/2026 Dự án Tất cả Cấp bậc Tất cả Xuất báo cáo Tiềm năng (Potential) Cao Trung bình Thấp Box 7 Tiềm năng chưa khai thác 1 Box 8 Tiềm năng cao 3 Box ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Danh sách kỳ",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xuất báo cáo",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 7 Tiềm năng chưa khai thác 1",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 8 Tiềm năng cao 3",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 9 Nhân tài xuất sắc 1",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 4 Cần cải thiện hiệu suất 0",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 5 Nhân sự nòng cốt 21",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 6 Hiệu suất cao 6",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 1 Cần hỗ trợ đặc biệt 2",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 2 Cần định hướng 0",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Box 3 Chuyên gia ổn định 1",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem danh sách nhân viên",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Chưa đủ dữ liệu đánh giá (5)",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "DEV8 · Q1/2026",
+      "label": ""
+     },
+     {
+      "placeholder": "Tất cả",
+      "value": "",
+      "label": ""
+     },
+     {
+      "placeholder": "Tất cả",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "head-nine-empty: Chưa có kỳ đánh giá trước để so sánh."
+    ],
+    "links": [
+     "/cycles"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": true,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/cycles-q1-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "url": "/cycles/85c2e387-d83a-46f9-b1dd-54897b908acc/nine-box",
+      "h1": "Ma trận nhân tài (9-Box)",
+      "h2": [
+       "Box 9 - Nhân tài xuất sắc",
+       "Phân bố nhân sự theo 9-Box",
+       "Biến động so với kỳ trước"
+      ],
+      "modalTitle": "Ô 9 — Ngôi sao kế cận (1 nhân sự)",
+      "desc": "Ô 9 — Ngôi sao kế cận (1 nhân sự) Gợi ý định hướng phát triển Định hướng lộ trình lãnh đạo hoặc chuyên gia cấp cao (không tự động thăng chức). HĐ DEV8-012 — Bùi Hải Đăng (Lead) Hiệu suất: 3.99 · Tiềm năng: 3.90 Đã phê duyệt Xem chi tiết",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-alert: Gợi ý định hướng phát triển Định hướng lộ trình lãnh đạo hoặc chuyên gia cấp cao (không tự động thăng chức)."
+      ],
+      "links": [
+       "/results/faab9cc5-9d11-45e6-8948-20b28ef9b94c/review"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900,
+      "button": "Xem danh sách nhân viên",
+      "shot": "screenshots/hrbp2/cycles-q1-nine-box__modal-xem-danh-sach-nhan-vien.png"
+     }
+    ],
+    "skippedButtons": [
+     "Danh sách kỳ",
+     "Xuất báo cáo",
+     "Box 7 Tiềm năng chưa khai thác 1",
+     "Box 8 Tiềm năng cao 3",
+     "Box 9 Nhân tài xuất sắc 1",
+     "Box 4 Cần cải thiện hiệu suất 0",
+     "Box 5 Nhân sự nòng cốt 21",
+     "Box 6 Hiệu suất cao 6",
+     "Box 1 Cần hỗ trợ đặc biệt 2",
+     "Box 2 Cần định hướng 0",
+     "Box 3 Chuyên gia ổn định 1",
+     "Chưa đủ dữ liệu đánh giá (5)"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/cycles",
+    "to": "/cycles"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "slug": "projects-ID__own",
+   "kind": "detail",
+   "requested": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "finalUrl": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "redirected": false,
+   "state": {
+    "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+    "h1": "DEV8-BNK — Banking Gateway",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Danh sách dự án / Dự án / Banking Gateway DEV8-BNK — Banking Gateway Đang hoạt động Khách hàng Chuyển đổi đồng loạt Thay PM/TL Phân công nhân sự Tổng quan Phân bổ nhân sự Mã dự án DEV8-BNK Loại dự án Khách hàng Trạng thái Đang hoạt động PM hiện tại Phan Tuấn Vũ TL hiện tại Bùi Hải Đăng BU Head phụ trách Lê Hoàng Nam Đổi Head Thời gian 05/01/2026 → ",
+    "tabs": [
+     {
+      "text": "Tổng quan",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phân bổ nhân sự",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Danh sách dự án",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Chuyển đổi đồng loạt",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Thay PM/TL",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân công nhân sự",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đổi Head",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/projects"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/projects-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan",
+     "urlBefore": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "urlAfter": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "state": {
+      "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+      "h1": "DEV8-BNK — Banking Gateway",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Banking Gateway DEV8-BNK — Banking Gateway Đang hoạt động Khách hàng Chuyển đổi đồng loạt Thay PM/TL Phân công nhân sự Tổng quan Phân bổ nhân sự Mã dự án DEV8-BNK Loại dự án Khách hàng Trạng thái Đang hoạt động PM hiện tại Phan Tuấn Vũ TL hiện tại Bùi Hải Đăng BU Head phụ trách Lê Hoàng Nam Đổi Head Thời gian 05/01/2026 → ",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Chuyển đổi đồng loạt",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Thay PM/TL",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công nhân sự",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đổi Head",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/projects-ID__own__tab-tong-quan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [],
+        "modalTitle": "Chuyển đổi phân công đồng loạt (1 giao dịch)",
+        "desc": "Chuyển đổi phân công đồng loạt (1 giao dịch) Tất cả thao tác Kết thúc, Đổi vai trò/% và Thêm mới sẽ được kiểm tra và lưu trong cùng một giao dịch nguyên tử (VD: PM rời dự án + TL lên PM + Member lên TL). Ngày hiệu lực * Lý do chuyển đổi * Nhân sự Hiện tại (Trước) Hành động Sau thay đổi HĐ Bùi Hải Đăng Kiến trúc sư tích hợp Trưởng nhóm kỹ thuật (40%",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "+ Thêm nhân sự mới",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Xác nhận chuyển đổi",
+          "disabled": true,
+          "cls": "primary"
+         }
+        ],
+        "tables": [
+         {
+          "headers": [
+           "Nhân sự",
+           "Hiện tại (Trước)",
+           "Hành động",
+           "Sau thay đổi"
+          ],
+          "rowCount": 15,
+          "sample": [
+           "HĐ Bùi Hải Đăng Kiến trúc sư tích hợp | Trưởng nhóm kỹ thuật (40%) | Giữ nguyên | Giữ nguyên",
+           "BL Đinh Bảo Linh Kỹ sư dữ liệu | Thành viên (25%) | Giữ nguyên | Giữ nguyên"
+          ],
+          "sortable": 0
+         }
+        ],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": ""
+         },
+         {
+          "type": "text",
+          "placeholder": "VD: Bàn giao PM cũ, thăng cấp TL lên PM và Member lên TL",
+          "value": "",
+          "label": ""
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [],
+        "pagination": [],
+        "empties": [
+         "ant-alert: Tất cả thao tác Kết thúc, Đổi vai trò/% và Thêm mới sẽ được kiểm tra và lưu trong cùng một giao dịch nguyên tử (VD: PM rời dự án + TL lên PM + Member lên TL)."
+        ],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Chuyển đổi đồng loạt",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-tong-quan__modal-chuyen-doi-dong-loat.png"
+       },
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [],
+        "modalTitle": "Thay thế Quản lý dự án / Trưởng nhóm kỹ thuật",
+        "desc": "Thay thế Quản lý dự án / Trưởng nhóm kỹ thuật Vai trò cần thay Người đảm nhiệm mới Tỷ lệ phân bổ (%) % Ngày hiệu lực Lý do thay thế Hủy Xác nhận",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Increase Value",
+          "disabled": true,
+          "cls": ""
+         },
+         {
+          "text": "Decrease Value",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Xác nhận",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "100",
+          "label": "Tỷ lệ phân bổ (%)"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Ngày hiệu lực"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Lý do thay thế"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Vai trò cần thay"
+         },
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Người đảm nhiệm mới"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Vai trò cần thay",
+         "Người đảm nhiệm mới",
+         "Tỷ lệ phân bổ (%)",
+         "Ngày hiệu lực",
+         "Lý do thay thế"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Thay PM/TL",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-tong-quan__modal-thay-pm-tl.png"
+       },
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [],
+        "modalTitle": "Phân công nhân sự vào dự án",
+        "desc": "Phân công nhân sự vào dự án Nhân sự Chọn nhân sự Vai trò Tỷ lệ phân bổ (Allocation %, 1–100) % Từ ngày Đến ngày (tùy chọn) Hủy Phân công",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Increase Value",
+          "disabled": true,
+          "cls": ""
+         },
+         {
+          "text": "Decrease Value",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Phân công",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "100",
+          "label": "Tỷ lệ phân bổ (Allocation %, 1–100)"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Từ ngày"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Đến ngày (tùy chọn)"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "Chọn nhân sự",
+          "value": "",
+          "label": "Nhân sự"
+         },
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Vai trò"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự",
+         "Vai trò",
+         "Tỷ lệ phân bổ (Allocation %, 1–100)",
+         "Từ ngày",
+         "Đến ngày (tùy chọn)"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Phân công nhân sự",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-tong-quan__modal-phan-cong-nhan-su.png"
+       },
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [],
+        "modalTitle": "Đổi BU Head phụ trách dự án",
+        "desc": "Đổi BU Head phụ trách dự án BU Head phụ trách Ngày hiệu lực Lý do thay đổi Hủy Xác nhận",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Xác nhận",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày hiệu lực"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Lý do thay đổi"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "BU Head phụ trách"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "BU Head phụ trách",
+         "Ngày hiệu lực",
+         "Lý do thay đổi"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Đổi Head",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-tong-quan__modal-doi-head.png"
+       }
+      ],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phân bổ nhân sự",
+     "urlBefore": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "urlAfter": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+     "state": {
+      "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+      "h1": "DEV8-BNK — Banking Gateway",
+      "h2": [
+       "Danh sách & Lịch sử phân công (19)"
+      ],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Banking Gateway DEV8-BNK — Banking Gateway Đang hoạt động Khách hàng Chuyển đổi đồng loạt Thay PM/TL Phân công nhân sự Tổng quan Phân bổ nhân sự Danh sách & Lịch sử phân công (19) Nhân sự Vai trò Allocation Từ ngày Đến ngày Hiệu lực Thao tác HĐ Bùi Hải Đăng Kiến trúc sư tích hợp Trưởng nhóm kỹ thuật 40% 23/11/2026 Hiện tại",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Chuyển đổi đồng loạt",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Thay PM/TL",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Phân công nhân sự",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Bùi Hải Đăng",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Đinh Bảo Linh",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Võ Đình Khôi",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Phan Đức Long",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Nguyễn Hữu Tín",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Lê Thị Hương",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Trần Thu Giang",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Phan Tuấn Vũ",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Hồ Kim Chi",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Bùi Minh Đức",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Trương Xuân Vinh",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Đặng Gia Hân",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Nguyễn Tường Vi",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Huỳnh Quốc Huy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đổi vai trò/%",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hành động cho Cao Hồng Phúc",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực",
+         "Thao tác"
+        ],
+        "rowCount": 19,
+        "sample": [
+         "HĐ Bùi Hải Đăng Kiến trúc sư tích hợp | Trưởng nhóm kỹ thuật | 40% | 23/11/2026 | Hiện tại | Đang tham gia | Đổi vai trò/%",
+         "BL Đinh Bảo Linh Kỹ sư dữ liệu | Thành viên | 25% | 23/11/2026 | Hiện tại | Đang tham gia | Đổi vai trò/%"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects",
+       "/employees/58add148-7652-4d87-a865-c4335723775f",
+       "/employees/dcd460cb-a2a7-4c78-9d99-8f8eaa8eb099",
+       "/employees/d428989a-9fa4-4bd4-b556-ff2d63e1bac4",
+       "/employees/6b87b336-9db7-4c98-8894-825fed63fe69",
+       "/employees/30cc9f4c-4f92-423f-807c-6bdaa8c184bd",
+       "/employees/14a24d81-3940-4adb-8a26-7d192f234f5a",
+       "/employees/ebda0809-4036-4f72-9e4e-737f04def7cf",
+       "/employees/6f8395e7-975a-48a7-92ac-f2f1a686ba0e",
+       "/employees/7765d13f-c38a-4a4a-8e45-7398f3c72b1d",
+       "/employees/63de82ca-abf1-453e-a009-7e163f40aaee"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [
+         "Danh sách & Lịch sử phân công (19)"
+        ],
+        "modalTitle": "Chuyển đổi phân công đồng loạt (1 giao dịch)",
+        "desc": "Chuyển đổi phân công đồng loạt (1 giao dịch) Tất cả thao tác Kết thúc, Đổi vai trò/% và Thêm mới sẽ được kiểm tra và lưu trong cùng một giao dịch nguyên tử (VD: PM rời dự án + TL lên PM + Member lên TL). Ngày hiệu lực * Lý do chuyển đổi * Nhân sự Hiện tại (Trước) Hành động Sau thay đổi HĐ Bùi Hải Đăng Kiến trúc sư tích hợp Trưởng nhóm kỹ thuật (40%",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "+ Thêm nhân sự mới",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Xác nhận chuyển đổi",
+          "disabled": true,
+          "cls": "primary"
+         }
+        ],
+        "tables": [
+         {
+          "headers": [
+           "Nhân sự",
+           "Hiện tại (Trước)",
+           "Hành động",
+           "Sau thay đổi"
+          ],
+          "rowCount": 15,
+          "sample": [
+           "HĐ Bùi Hải Đăng Kiến trúc sư tích hợp | Trưởng nhóm kỹ thuật (40%) | Giữ nguyên | Giữ nguyên",
+           "BL Đinh Bảo Linh Kỹ sư dữ liệu | Thành viên (25%) | Giữ nguyên | Giữ nguyên"
+          ],
+          "sortable": 0
+         }
+        ],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": ""
+         },
+         {
+          "type": "text",
+          "placeholder": "VD: Bàn giao PM cũ, thăng cấp TL lên PM và Member lên TL",
+          "value": "",
+          "label": ""
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         },
+         {
+          "placeholder": "",
+          "value": "Giữ nguyên",
+          "label": ""
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [],
+        "pagination": [],
+        "empties": [
+         "ant-alert: Tất cả thao tác Kết thúc, Đổi vai trò/% và Thêm mới sẽ được kiểm tra và lưu trong cùng một giao dịch nguyên tử (VD: PM rời dự án + TL lên PM + Member lên TL)."
+        ],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Chuyển đổi đồng loạt",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-chuyen-doi-dong-loat.png"
+       },
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [
+         "Danh sách & Lịch sử phân công (19)"
+        ],
+        "modalTitle": "Thay thế Quản lý dự án / Trưởng nhóm kỹ thuật",
+        "desc": "Thay thế Quản lý dự án / Trưởng nhóm kỹ thuật Vai trò cần thay Người đảm nhiệm mới Tỷ lệ phân bổ (%) % Ngày hiệu lực Lý do thay thế Hủy Xác nhận",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Increase Value",
+          "disabled": true,
+          "cls": ""
+         },
+         {
+          "text": "Decrease Value",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Xác nhận",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "100",
+          "label": "Tỷ lệ phân bổ (%)"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Ngày hiệu lực"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Lý do thay thế"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Vai trò cần thay"
+         },
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Người đảm nhiệm mới"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Vai trò cần thay",
+         "Người đảm nhiệm mới",
+         "Tỷ lệ phân bổ (%)",
+         "Ngày hiệu lực",
+         "Lý do thay thế"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Thay PM/TL",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-thay-pm-tl.png"
+       },
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [
+         "Danh sách & Lịch sử phân công (19)"
+        ],
+        "modalTitle": "Phân công nhân sự vào dự án",
+        "desc": "Phân công nhân sự vào dự án Nhân sự Chọn nhân sự Vai trò Tỷ lệ phân bổ (Allocation %, 1–100) % Từ ngày Đến ngày (tùy chọn) Hủy Phân công",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Increase Value",
+          "disabled": true,
+          "cls": ""
+         },
+         {
+          "text": "Decrease Value",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Phân công",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "100",
+          "label": "Tỷ lệ phân bổ (Allocation %, 1–100)"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Từ ngày"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "",
+          "label": "Đến ngày (tùy chọn)"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "Chọn nhân sự",
+          "value": "",
+          "label": "Nhân sự"
+         },
+         {
+          "placeholder": "",
+          "value": "",
+          "label": "Vai trò"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự",
+         "Vai trò",
+         "Tỷ lệ phân bổ (Allocation %, 1–100)",
+         "Từ ngày",
+         "Đến ngày (tùy chọn)"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Phân công nhân sự",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-phan-cong-nhan-su.png"
+       },
+       {
+        "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+        "h1": "DEV8-BNK — Banking Gateway",
+        "h2": [
+         "Danh sách & Lịch sử phân công (19)"
+        ],
+        "modalTitle": "Đổi vai trò / Allocation — Bùi Hải Đăng",
+        "desc": "Đổi vai trò / Allocation — Bùi Hải Đăng Vai trò mới Trưởng nhóm kỹ thuật (TL) Tỷ lệ phân bổ mới (%) % Ngày hiệu lực Lý do thay đổi Hủy Lưu thay đổi",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Increase Value",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Decrease Value",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Lưu thay đổi",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "40",
+          "label": "Tỷ lệ phân bổ mới (%)"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày hiệu lực"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Lý do thay đổi"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "Trưởng nhóm kỹ thuật (TL)",
+          "label": "Vai trò mới"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Vai trò mới",
+         "Tỷ lệ phân bổ mới (%)",
+         "Ngày hiệu lực",
+         "Lý do thay đổi"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Đổi vai trò/%",
+        "shot": "screenshots/hrbp2/projects-ID__own__tab-phan-bo-nhan-su__modal-doi-vai-tro.png"
+       }
+      ],
+      "skippedButtons": [
+       "Danh sách dự án",
+       "Hành động cho Bùi Hải Đăng",
+       "Hành động cho Đinh Bảo Linh",
+       "Hành động cho Võ Đình Khôi",
+       "Hành động cho Phan Đức Long",
+       "Hành động cho Nguyễn Hữu Tín",
+       "Hành động cho Lê Thị Hương",
+       "Hành động cho Trần Thu Giang",
+       "Hành động cho Phan Tuấn Vũ",
+       "Hành động cho Hồ Kim Chi",
+       "Hành động cho Bùi Minh Đức",
+       "Hành động cho Trương Xuân Vinh",
+       "Hành động cho Đặng Gia Hân",
+       "Hành động cho Nguyễn Tường Vi",
+       "Hành động cho Huỳnh Quốc Huy",
+       "Hành động cho Cao Hồng Phúc"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan",
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "slug": "mentoring-ID__own",
+   "kind": "detail",
+   "requested": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "finalUrl": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/mentoring-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "slug": "goals-ID__own",
+   "kind": "detail",
+   "requested": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "finalUrl": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "redirected": false,
+   "state": {
+    "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "h1": "Code review & dẫn dắt buổi review kỹ thuật",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Mục tiêu phát triển / Mục tiêu phát triển / Code review & dẫn dắt buổi review kỹ thuật Code review & dẫn dắt buổi review kỹ thuật Đang thực hiện DEV8-022 — Nguyễn Hoài An Tổng quan Tiến độ & minh chứng Bản nháp Chờ xác nhận 3Đang thực hiện 4Chờ nghiệm thu 5Hoàn thành Năng lực cần phát triển Code review & dẫn dắt buổi review kỹ thuậtKỹ năng kỹ thuật",
+    "tabs": [
+     {
+      "text": "Tổng quan",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Tiến độ & minh chứng",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/goals"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/goals-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan",
+     "urlBefore": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+     "urlAfter": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+     "state": {
+      "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+      "h1": "Code review & dẫn dắt buổi review kỹ thuật",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Mục tiêu phát triển / Mục tiêu phát triển / Code review & dẫn dắt buổi review kỹ thuật Code review & dẫn dắt buổi review kỹ thuật Đang thực hiện DEV8-022 — Nguyễn Hoài An Tổng quan Tiến độ & minh chứng Bản nháp Chờ xác nhận 3Đang thực hiện 4Chờ nghiệm thu 5Hoàn thành Năng lực cần phát triển Code review & dẫn dắt buổi review kỹ thuậtKỹ năng kỹ thuật",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Tiến độ & minh chứng",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Mục tiêu phát triển",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/goals"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/goals-ID__own__tab-tong-quan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Mục tiêu phát triển"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Tiến độ & minh chứng",
+     "urlBefore": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+     "urlAfter": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+     "state": {
+      "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+      "h1": "Code review & dẫn dắt buổi review kỹ thuật",
+      "h2": [
+       "Lịch sử cập nhật tiến độ (3)",
+       "Minh chứng (0)"
+      ],
+      "modalTitle": null,
+      "desc": "Mục tiêu phát triển / Mục tiêu phát triển / Code review & dẫn dắt buổi review kỹ thuật Code review & dẫn dắt buổi review kỹ thuật Đang thực hiện DEV8-022 — Nguyễn Hoài An Tổng quan Tiến độ & minh chứng Lịch sử cập nhật tiến độ (3) 100% Nguyễn Hoài An 14/12/2026 03:00 done 70% Nguyễn Hoài An 14/12/2026 03:00 Đã tạo repo checklist 65% Nguyễn Hoài An ",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Tiến độ & minh chứng",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Mục tiêu phát triển",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-list-empty-text: Chưa có minh chứng."
+      ],
+      "links": [
+       "/",
+       "/goals"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/hrbp2/goals-ID__own__tab-tien-do-minh-chung.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Mục tiêu phát triển"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Mục tiêu phát triển"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "slug": "plans-ID__own",
+   "kind": "detail",
+   "requested": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "finalUrl": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "redirected": false,
+   "state": {
+    "url": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "h1": "Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động",
+    "h2": [
+     "Hạng mục phát triển & Mục tiêu liên kết (1)"
+    ],
+    "modalTitle": null,
+    "desc": "Danh sách IDP / Kế hoạch phát triển (IDP) / Q3 · Playwright – kiểm thử hồi quy tự động Kế hoạch phát triển: Q3 · Playwright – kiểm thử hồi quy tự động Chờ nhân viên xác nhận DEV8 · Q3/2026 · DEV8-027 — Võ Nhật Vy Nhân sự DEV8-027 — Võ Nhật Vy Mentor Lý Gia Phúc Kỳ đánh giá DEV8 · Q3/2026 Hạn hoàn thành 25/11/2026 Phân loại 9-Box Ô 5 — Nhân sự nòng ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Danh sách IDP",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Năng lực",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Tiêu chí hoàn thành",
+       "Hạn",
+       "Tiến độ",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Playwright – kiểm thử hồi quy tự động Công nghệ /  | Cơ bản → Đang phát triển | Thực hành kiểm thử hồi quy | Trong buổi bàn giao, trình bày cách thêm bộ dữ liệ | 25/11/2026 | Chưa sinh mục tiêu | — | "
+      ],
+      "sortable": 6
+     }
+    ],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/plans"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/plans-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách IDP"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "slug": "tasks-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "finalUrl": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/tasks-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "slug": "tasks-participant-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "finalUrl": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/tasks-participant-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+    ]
+   }
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "slug": "results-ID-review__pool",
+   "kind": "detail-xscope",
+   "requested": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "finalUrl": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "redirected": false,
+   "state": {
+    "url": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+    "h1": "Chi tiết kết quả đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Danh sách tổng hợp / Kỳ đánh giá / DEV8 · Q3/2026 / Nguyễn Đức Anh Chi tiết kết quả đánh giá DEV8 · Q3/2026 Đã phê duyệt",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Danh sách tổng hợp",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/cycles",
+     "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/results-ID-review__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách tổng hợp"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/khong-ton-tai",
+   "slug": "unknown-route-catchall",
+   "kind": "catchall",
+   "requested": "/khong-ton-tai",
+   "finalUrl": "/",
+   "redirected": true,
+   "state": {
+    "url": "/",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/hrbp2/unknown-route-catchall.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  }
+ ],
+ "apiProbes": [
+  {
+   "path": "/dashboard",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees?pageSize=5",
+   "status": 200,
+   "count": 60
+  },
+  {
+   "path": "/employees/directory?pageSize=5",
+   "status": 200,
+   "count": 60
+  },
+  {
+   "path": "/users?pageSize=5",
+   "status": 200,
+   "count": 60
+  },
+  {
+   "path": "/audit-logs?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles?pageSize=5",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/projects?pageSize=5",
+   "status": 200,
+   "count": 8
+  },
+  {
+   "path": "/goals?pageSize=5",
+   "status": 200,
+   "count": 22
+  },
+  {
+   "path": "/development-plans?pageSize=5",
+   "status": 200,
+   "count": 30
+  },
+  {
+   "path": "/mentor-assignments?pageSize=5",
+   "status": 200,
+   "count": 51
+  },
+  {
+   "path": "/mentor-assignments/my-mentees",
+   "status": 404,
+   "count": null
+  },
+  {
+   "path": "/mentors?pageSize=5",
+   "status": 200,
+   "count": 15
+  },
+  {
+   "path": "/mentors/coverage?withoutMentorOnly=true&page=1&pageSize=5",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/my-grouped",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/assessment-tasks/my-cycles",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/me/results",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/reports/talent",
+   "status": 404,
+   "count": "object"
+  },
+  {
+   "path": "/reports/development",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results?pageSize=5",
+   "status": 200,
+   "count": 48
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/preview",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "status": 200,
+   "count": 1
+  },
+  {
+   "path": "/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "status": 200,
+   "count": "object"
+  }
+ ],
+ "blockedWrites": [],
+ "stats": {
+  "routes": 38,
+  "tabs": 14,
+  "modals": 25,
+  "shots": 78
+ },
+ "notVisited": [
+  {
+   "route": "/cycles",
+   "reason": "page.goto: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5271/cycles\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  }
+ ],
+ "accountMenuShot": "screenshots/hrbp2/_account-menu.png",
+ "idsUsed": {
+  "own": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69"
+  },
+  "pool": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+   "result": "07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+  },
+  "cycles": [
+   "q4=7d1332ae-924e-4a88-80ba-fb8c22357426",
+   "q3=fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "q2=4a486b13-859d-4671-97e1-c18f7b1273bc",
+   "q1=85c2e387-d83a-46f9-b1dd-54897b908acc"
+  ]
+ },
+ "seconds": 637
+}

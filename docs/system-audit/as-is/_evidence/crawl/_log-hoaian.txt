@@ -1,0 +1,33 @@
+hoaian dashboard /  Xin chào, Nguyễn Hoài An tabs 0
+hoaian employees /employees FORBIDDEN  tabs 0
+hoaian accounts /accounts FORBIDDEN  tabs 0
+hoaian audit-logs /audit-logs FORBIDDEN  tabs 0
+hoaian projects /projects  Dự án của tôi tabs 0
+hoaian mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+hoaian goals /goals  Mục tiêu phát triển tabs 2
+hoaian cycles /cycles FORBIDDEN  tabs 0
+hoaian tasks /tasks  Nhiệm vụ đánh giá tabs 0
+hoaian my-results /my/results   tabs 0
+hoaian plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 0
+hoaian my-history /my/history   tabs 0
+hoaian reports /reports FORBIDDEN  tabs 0
+hoaian employees-ID__self /employees/22dd48de-8521-4e12-b09c-b3f0192775ec   tabs 0
+hoaian employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+hoaian cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+hoaian cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+hoaian cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+hoaian cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+hoaian projects-ID__own /projects/872211a6-fc38-4e5e-bad7-59208d71d39f  DEV8-ERP — ERP Portal tabs 2
+hoaian projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01 FORBIDDEN  tabs 0
+hoaian mentoring-ID__own /mentoring/c39425ff-e7c0-4995-922c-393f9abf2ec5   tabs 0
+hoaian mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 FORBIDDEN  tabs 0
+hoaian goals-ID__own /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+hoaian plans-ID__own /plans/c0241005-100d-495f-a66b-d14a0cf0ffa2   tabs 0
+hoaian plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+hoaian tasks-ID__own /tasks/d2666bc2-6480-4d4e-bf73-da2268cdb618   tabs 0
+hoaian tasks-participant-ID__own /tasks/participant/a8d616bd-787b-4bf5-9721-f8c19407149d  Đánh giá nhân sự — Nguyễn Hoài An (DEV8-022) tabs 1
+hoaian tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+hoaian tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+hoaian results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+hoaian unknown-route-catchall /   tabs 0
+hoaian DONE {"routes":32,"tabs":4,"modals":4,"shots":41} 231s

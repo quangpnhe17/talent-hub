@@ -1,0 +1,95 @@
+Snapshot 2026-12-15 09:23:21
+HEAD e7f4aae
+diff-sha1 f6f7e7ad3455
+ M backend/src/TalentHub.API/Controllers/AssessmentTasksController.cs
+ M backend/src/TalentHub.API/Controllers/MentoringController.cs
+ M backend/src/TalentHub.API/DTOs/AuthDtos.cs
+ M backend/src/TalentHub.API/DTOs/MentoringDtos.cs
+ M backend/src/TalentHub.API/Services/AuthService.cs
+ M backend/src/TalentHub.API/Services/CycleService.cs
+ M backend/src/TalentHub.API/Services/EmployeeService.cs
+ M backend/src/TalentHub.API/Services/MentorProfileService.cs
+ M backend/src/TalentHub.API/Services/MentoringService.cs
+ M backend/tests/IntegrationTests/AuthAndEmployeeTests.cs
+ M backend/tests/IntegrationTests/CycleAndTaskTests.cs
+ M backend/tests/IntegrationTests/ProjectAndMentoringTests.cs
+ M e2e/tests/full-role-sync.spec.ts
+ M e2e/tests/multi-role-golden.spec.ts
+ M frontend/src/app/App.tsx
+ M frontend/src/app/MainLayout.tsx
+ M frontend/src/app/workspaceAccess.ts
+ M frontend/src/app/workspaceTheme.ts
+ M frontend/src/features/accounts/AccountsPage.tsx
+ M frontend/src/features/audit/AuditLogsPage.tsx
+ M frontend/src/features/cycles/CycleSetupPage.tsx
+ M frontend/src/features/cycles/HeadCycles.tsx
+ M frontend/src/features/cycles/HrbpOverview.tsx
+ M frontend/src/features/cycles/HrbpProgress.tsx
+ M frontend/src/features/cycles/HrbpTasks.tsx
+ D frontend/src/features/cycles/head-cycles.css
+ M frontend/src/features/cycles/hrbp-overview.css
+ M frontend/src/features/cycles/hrbp-progress.css
+ M frontend/src/features/cycles/hrbp-tasks.css
+ M frontend/src/features/employees/EmployeeTrackingView.tsx
+ M frontend/src/features/employees/EmployeesPage.tsx
+ M frontend/src/features/employees/HeadEmployeeDirectory.tsx
+D  frontend/src/features/employees/head-employee-directory.css
+ M frontend/src/features/goals/GoalsPage.tsx
+ M frontend/src/features/idp/PlanDetailPage.tsx
+ M frontend/src/features/idp/PlansPage.tsx
+ M frontend/src/features/mentoring/MentoringDetailPage.tsx
+ M frontend/src/features/mentoring/MentoringPage.tsx
+ M frontend/src/features/mentoring/mentoring.css
+ M frontend/src/features/projects/HeadProjects.tsx
+ M frontend/src/features/projects/ProjectDetailPage.tsx
+ M frontend/src/features/projects/ProjectsPage.tsx
+ D frontend/src/features/projects/head-projects.css
+ M frontend/src/features/reports/HeadDevelopment.tsx
+ M frontend/src/features/reports/ReportsPage.tsx
+ M frontend/src/features/reports/head-development.css
+ M frontend/src/features/results/HeadCycleReview.tsx
+ M frontend/src/features/results/HrbpResults.tsx
+ M frontend/src/features/results/head-cycle-review.css
+ M frontend/src/features/results/hrbp-results.css
+ M frontend/src/features/tasks/MyTasksPage.tsx
+ M frontend/src/features/tasks/TaskFormPage.tsx
+ M frontend/src/index.css
+ M frontend/src/main.tsx
+ M frontend/src/shared/components/WorkspacePageHeader.tsx
+ M frontend/src/shared/components/WorkspaceTable.tsx
+ M frontend/src/shared/i18n/locales/vi.ts
+ M frontend/src/shared/types/api.ts
+?? docs/audit/UIUX_AUDIT_2026-12-15.md
+?? docs/screenshots/list-redesign/
+?? docs/system-audit/
+?? e2e/shoot-lists.mjs
+?? frontend/src/features/mentoring/MentoringHome.tsx
+?? frontend/src/features/mentoring/MyMentoringPage.tsx
+?? frontend/src/shared/components/PeriodSwitcher.tsx
+?? frontend/src/shared/list/
+?? frontend/src/shared/utils/period.ts
+
+mtime of frontend/backend files changed after the docs started (ls -l --time-style):
+09:15:10 frontend/src/app/App.tsx
+09:15:11 frontend/src/app/MainLayout.tsx
+09:15:10 frontend/src/app/workspaceAccess.ts
+09:15:22 frontend/src/features/accounts/AccountsPage.tsx
+08:58:27 frontend/src/features/cycles/HeadCycles.tsx
+08:50:55 frontend/src/features/cycles/HrbpTasks.tsx
+09:15:11 frontend/src/features/employees/EmployeesPage.tsx
+09:21:42 frontend/src/features/goals/GoalsPage.tsx
+09:06:42 frontend/src/features/idp/PlanDetailPage.tsx
+09:06:42 frontend/src/features/idp/PlansPage.tsx
+08:51:23 frontend/src/features/mentoring/mentoring.css
+09:15:40 frontend/src/features/mentoring/MentoringPage.tsx
+09:03:45 frontend/src/features/mentoring/MyMentoringPage.tsx
+08:51:29 frontend/src/features/projects/HeadProjects.tsx
+08:54:00 frontend/src/features/projects/ProjectDetailPage.tsx
+08:51:29 frontend/src/features/projects/ProjectsPage.tsx
+09:04:37 frontend/src/features/results/head-cycle-review.css
+09:02:30 frontend/src/features/results/HeadCycleReview.tsx
+09:10:28 frontend/src/features/tasks/MyTasksPage.tsx
+09:13:02 frontend/src/features/tasks/TaskFormPage.tsx
+09:19:39 frontend/src/index.css
+09:18:05 frontend/src/shared/list/cells.tsx
+09:14:52 backend/src/TalentHub.API/Services/EmployeeService.cs

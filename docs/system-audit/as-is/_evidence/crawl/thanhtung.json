@@ -1,0 +1,6061 @@
+{
+ "role": "thanhtung",
+ "user": {
+  "name": "Ngô Thanh Tùng",
+  "email": "thanhtung@dev8.example.test",
+  "title": "Kỹ sư Frontend",
+  "grade": "Lead",
+  "rolesMask": 1,
+  "caps": {
+   "isEmployee": true,
+   "isHrbp": false,
+   "isHead": false,
+   "isSysAdmin": false,
+   "isCurrentMentor": true,
+   "isCurrentPmOrTl": false,
+   "pendingTasksCount": 0,
+   "totalTasksCount": 21
+  }
+ },
+ "sidebar": {
+  "brandSub": "My Workspace",
+  "headerName": "Ngô Thanh Tùng",
+  "headerRole": "Nhân viên",
+  "tree": [
+   {
+    "type": "item",
+    "label": "Tổng quan",
+    "route": "/",
+    "badge": null,
+    "selected": true
+   },
+   {
+    "type": "group",
+    "label": "CÔNG VIỆC CÁ NHÂN",
+    "open": true,
+    "items": [
+     {
+      "label": "Nhiệm vụ đánh giá",
+      "route": "/tasks",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Mục tiêu phát triển",
+      "route": "/goals",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kế hoạch phát triển",
+      "route": "/plans",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Kết quả cá nhân",
+      "route": "/my/results",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "label": "PHỐI HỢP",
+    "open": true,
+    "items": [
+     {
+      "label": "Hướng dẫn (Mentoring)",
+      "route": "/mentoring",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "accountMenu": [
+  "Ngô Thanh Tùng Nhân viên thanhtung@dev8.example.test",
+  "Ngô Thanh Tùng Nhân viên thanhtung@dev8.example.test",
+  "Hồ sơ cá nhân",
+  "Đổi mật khẩu",
+  "English",
+  "Đăng xuất"
+ ],
+ "changePasswordModal": {
+  "url": "/",
+  "h1": "Xin chào, Ngô Thanh Tùng",
+  "h2": [
+   "Kết quả đánh giá gần nhất",
+   "Mục tiêu phát triển hiện tại (0)"
+  ],
+  "modalTitle": "Đổi mật khẩu",
+  "desc": "Đổi mật khẩu Mật khẩu hiện tại Mật khẩu mới Hủy Cập nhật",
+  "tabs": [],
+  "buttons": [
+   {
+    "text": "Close",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Hủy",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Cập nhật",
+    "disabled": false,
+    "cls": "primary"
+   }
+  ],
+  "tables": [],
+  "inputs": [
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu hiện tại"
+   },
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu mới"
+   }
+  ],
+  "selects": [],
+  "segmented": [],
+  "radios": [],
+  "formLabels": [
+   "Mật khẩu hiện tại",
+   "Mật khẩu mới"
+  ],
+  "pagination": [],
+  "empties": [],
+  "links": [],
+  "forbidden": false,
+  "pageScroll": false,
+  "contentScroll": false,
+  "scrollH": 900,
+  "shot": "screenshots/thanhtung/_modal-change-password.png"
+ },
+ "routes": [
+  {
+   "path": "/",
+   "slug": "dashboard",
+   "kind": "static",
+   "requested": "/",
+   "finalUrl": "/",
+   "redirected": false,
+   "state": {
+    "url": "/",
+    "h1": "Xin chào, Ngô Thanh Tùng",
+    "h2": [
+     "Kết quả đánh giá gần nhất",
+     "Mục tiêu phát triển hiện tại (0)"
+    ],
+    "modalTitle": null,
+    "desc": "Xin chào, Ngô Thanh Tùng Kỹ sư Frontend · Lead Mục tiêu phát triển Nhiệm vụ đánh giá Phiếu đánh giá chờ nộp 0 Đã hoàn thành tất cả Mục tiêu đang thực hiện 0 Đúng tiến độ Kế hoạch phát triển (IDP) 0 Kế hoạch đang hoạt động Kết quả gần nhất Ô 5 Nhân sự nòng cốt Kết quả đánh giá gần nhất Chi tiết DEV8 · Q3/2026 Ô 5 · Nhân sự nòng cốt Hiệu suất (Perfor",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Kế hoạch phát triển (0)",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem lịch sử các kỳ",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Bạn chưa có mục tiêu phát triển nào đang thực hiện.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Bạn chưa có mục tiêu phát triển nào đang thực hiện."
+    ],
+    "links": [
+     "/tasks",
+     "/goals",
+     "/plans",
+     "/my/results"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/dashboard.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Xem lịch sử các kỳ",
+      "navigatedTo": "/my/history"
+     }
+    ],
+    "skippedButtons": [
+     "Mục tiêu phát triển",
+     "Nhiệm vụ đánh giá",
+     "Kế hoạch phát triển (0)"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/tasks",
+    "to": "/tasks"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees",
+   "slug": "employees",
+   "kind": "static",
+   "requested": "/employees",
+   "finalUrl": "/employees",
+   "redirected": false,
+   "state": {
+    "url": "/employees",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/employees.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/accounts",
+   "slug": "accounts",
+   "kind": "static",
+   "requested": "/accounts",
+   "finalUrl": "/accounts",
+   "redirected": false,
+   "state": {
+    "url": "/accounts",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/accounts.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/audit-logs",
+   "slug": "audit-logs",
+   "kind": "static",
+   "requested": "/audit-logs",
+   "finalUrl": "/audit-logs",
+   "redirected": false,
+   "state": {
+    "url": "/audit-logs",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/audit-logs.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects",
+   "slug": "projects",
+   "kind": "static",
+   "requested": "/projects",
+   "finalUrl": "/projects",
+   "redirected": false,
+   "state": {
+    "url": "/projects",
+    "h1": "Dự án của tôi",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Dự án / Dự án của tôi Dự án của tôi Các dự án bạn đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL). Trạng thái Tất cả Loại dự án Tất cả Đặt lại Dự án Quản lý (PM) Trưởng nhóm (TL) Nhân sự Bắt đầu Kết thúc Trạng thái Thao tác Smart Learning Nội bộ Thiếu PM Thiếu TL 0 01/01/2026 25/09/2026 Đã hoàn thành Customer Support Platform ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Dự án",
+       "Quản lý (PM)",
+       "Trưởng nhóm (TL)",
+       "Nhân sự",
+       "Bắt đầu",
+       "Kết thúc",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 2,
+      "sample": [
+       "Smart Learning Nội bộ | Thiếu PM | Thiếu TL | 0 | 01/01/2026 | 25/09/2026 | Đã hoàn thành | ",
+       "Customer Support Platform Khách hàng | Trịnh Việt Khang | Đào Mạnh Duy | 8 | 02/02/2026 | — | Đang thực hiện | "
+      ],
+      "sortable": 7
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên dự án...",
+      "value": "",
+      "label": "Tìm theo tên dự án..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [],
+    "links": [
+     "/",
+     "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+     "/projects/3e259c12-8807-4988-9394-0234c4e7b3d6"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/projects.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "link-in-first-row",
+    "href": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+    "to": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring",
+   "slug": "mentoring",
+   "kind": "static",
+   "requested": "/mentoring",
+   "finalUrl": "/mentoring",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring",
+    "h1": "Hướng dẫn nhân sự",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Hướng dẫn nhân sự Đồng hành cùng nhân sự trong quá trình phát triển năng lực. Trạng thái Tất cả Năng lực Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên Mentee...",
+      "value": "",
+      "label": "Tìm theo tên Mentee..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/mentoring.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "404 GET /api/v1/mentor-assignments/my-mentees"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "404 GET /api/v1/mentor-assignments/my-mentees"
+    ]
+   }
+  },
+  {
+   "path": "/goals",
+   "slug": "goals",
+   "kind": "static",
+   "requested": "/goals",
+   "finalUrl": "/goals",
+   "redirected": false,
+   "state": {
+    "url": "/goals",
+    "h1": "Mục tiêu phát triển",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (3) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn",
+    "tabs": [
+     {
+      "text": "Mục tiêu của tôi (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Mục tiêu được giao (3)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo mục tiêu",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "#",
+       "Mục tiêu phát triển",
+       "Năng lực",
+       "Hạn hoàn thành",
+       "Tiến độ",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 0,
+      "sample": [],
+      "sortable": 5
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+      "value": "",
+      "label": "Tìm theo tên mục tiêu, năng lực..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [
+     "ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+     "th-state: Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+     "anticon: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/goals.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Mục tiêu của tôi (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals",
+     "state": {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (3) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (3)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "#",
+         "Mục tiêu phát triển",
+         "Năng lực",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "an",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [
+       "ant-table: # Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao tác Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+       "th-state: Bạn chưa có mục tiêu phát triển nào. Chọn \"Tạo mục tiêu\" để thiết lập mục tiêu đầu tiên.",
+       "anticon: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/goals__tab-muc-tieu-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-013 — Ngô Thanh Tùng (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-013 — Ngô Thanh Tùng (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/thanhtung/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Mục tiêu được giao (3)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals?tab=assigned",
+     "state": {
+      "url": "/goals?tab=assigned",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (3) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại # Nhân sự Mục tiêu phát triển Năng lực Hạn hoàn thành Tiến độ Trạng thái Thao",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (3)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "#",
+         "Nhân sự",
+         "Mục tiêu phát triển",
+         "Năng lực",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "1 | HN Đoàn Hữu Nghĩa | Thực hành màn hình duyệt chi Mục tiêu phát triển t | React + TypeScript – quản lý state biểu mẫu Công n | 25/08/2026 | 35% | Quá hạn | ",
+         "2 | NA Hà Ngọc Anh | Bổ sung ca lỗi cho danh sách ticket Mục tiêu phát  | React – xử lý trạng thái lỗi & loading Công nghệ / | 25/08/2026 | 0% | Quá hạn | "
+        ],
+        "sortable": 6
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/",
+       "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+       "/goals/c3b56171-498b-419d-a4ed-a594fec1e3ec",
+       "/goals/1e7c3e3e-b5ca-4e86-80b5-39cc1b865954"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/goals__tab-muc-tieu-duoc-giao-3.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals?tab=assigned",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-013 — Ngô Thanh Tùng (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-013 — Ngô Thanh Tùng (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/thanhtung/goals__tab-muc-tieu-duoc-giao-3__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Mục tiêu của tôi (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+      "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-013 — Ngô Thanh Tùng (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "",
+        "value": "",
+        "label": "Hoạt động thực hành"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Mô tả chi tiết"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Tiêu chí hoàn thành"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "15/12/2026",
+        "label": "Ngày bắt đầu"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "13/02/2027",
+        "label": "Hạn hoàn thành"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8-013 — Ngô Thanh Tùng (Bản thân)",
+        "label": "Nhân sự sở hữu mục tiêu"
+       },
+       {
+        "placeholder": "",
+        "value": "Công nghệ / Framework / Công cụ",
+        "label": "Loại năng lực"
+       },
+       {
+        "placeholder": "Chọn gợi ý hoặc tự nhập",
+        "value": "",
+        "label": "Năng lực cần phát triển"
+       },
+       {
+        "placeholder": "",
+        "value": "2. Đang phát triển",
+        "label": "Mức hiện tại"
+       },
+       {
+        "placeholder": "",
+        "value": "3. Thành thạo",
+        "label": "Mức mục tiêu"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự sở hữu mục tiêu",
+       "Loại năng lực",
+       "Năng lực cần phát triển",
+       "Mức hiện tại",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Mô tả chi tiết",
+       "Tiêu chí hoàn thành",
+       "Ngày bắt đầu",
+       "Hạn hoàn thành"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Tạo mục tiêu",
+      "shot": "screenshots/thanhtung/goals__modal-tao-muc-tieu.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles",
+   "slug": "cycles",
+   "kind": "static",
+   "requested": "/cycles",
+   "finalUrl": "/cycles",
+   "redirected": false,
+   "state": {
+    "url": "/cycles",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/cycles.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks",
+   "slug": "tasks",
+   "kind": "static",
+   "requested": "/tasks",
+   "finalUrl": "/tasks",
+   "redirected": false,
+   "state": {
+    "url": "/tasks",
+    "h1": "Nhiệm vụ đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại Nhân sự Vai trò đánh giá của bạn Dự án Tiến độ Trạng thái Thao tác MD Đào Mạnh Duy Senior Team Leader Sma",
+    "tabs": [
+     {
+      "text": "Nhân sự cần đánh giá (6)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Tự đánh giá (1)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem chi tiết",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Nhân sự",
+       "Vai trò đánh giá của bạn",
+       "Dự án",
+       "Tiến độ",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 6,
+      "sample": [
+       "MD Đào Mạnh Duy Senior | Team Leader | Smart Learning | 100% 1/1 phiếu đã nộp | Đã hoàn thành | ",
+       "HN Đoàn Hữu Nghĩa Junior | Mentor | — | 100% 1/1 phiếu đã nộp | Đã hoàn thành | "
+      ],
+      "sortable": 2
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên nhân sự...",
+      "value": "",
+      "label": "Tìm theo tên nhân sự..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Q3",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/tasks.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Nhân sự cần đánh giá (6)",
+     "urlBefore": "/tasks?q=an",
+     "urlAfter": "/tasks?q=an",
+     "state": {
+      "url": "/tasks?q=an",
+      "h1": "Nhiệm vụ đánh giá",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Vai trò đánh giá Tất cả Trạng thái Tất cả Đặt lại Nhân sự Vai trò đánh giá của bạn Dự án Tiến độ Trạng thái Thao tác NA Hà Ngọc Anh Junior Mentor — 100% 1/",
+      "tabs": [
+       {
+        "text": "Nhân sự cần đánh giá (6)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Tự đánh giá (1)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Xem chi tiết",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Vai trò đánh giá của bạn",
+         "Dự án",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "NA Hà Ngọc Anh Junior | Mentor | — | 100% 1/1 phiếu đã nộp | Đã hoàn thành | ",
+         "QH Đinh Quang Hòa Middle | Team Leader | Smart Learning | 100% 1/1 phiếu đã nộp | Đã hoàn thành | "
+        ],
+        "sortable": 2
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên nhân sự...",
+        "value": "an",
+        "label": "Tìm theo tên nhân sự..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Q3",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/tasks__tab-nhan-su-can-danh-gia-6.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "navigatedTo": "/tasks"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Tự đánh giá (1)",
+     "urlBefore": "/tasks?q=an",
+     "urlAfter": "/tasks?q=an&tab=self",
+     "state": {
+      "url": "/tasks?q=an&tab=self",
+      "h1": "Nhiệm vụ đánh giá",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Đánh giá / Nhiệm vụ đánh giá Nhiệm vụ đánh giá Kỳ Q3/2026 (Đã kết thúc) · Quan sát 01/07/2026 – 30/09/2026 · Hạn nộp 12/10/2026 Nhân sự cần đánh giá (6) Tự đánh giá (1) Năm 2026 Kỳ đánh giá Q3 Kỳ đánh giá Hạn nộp Đã nộp lúc Trạng thái Thao tác Q3/2026 12/10/2026 — Đã nộp Hiển thị 1 – 1 trên 1 phiếu Số dòng/trang 20 1",
+      "tabs": [
+       {
+        "text": "Nhân sự cần đánh giá (6)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Tự đánh giá (1)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Xem phiếu",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hạn nộp",
+         "Đã nộp lúc",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Q3/2026 | 12/10/2026 | — | Đã nộp | "
+        ],
+        "sortable": 0
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Q3",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/tasks__tab-tu-danh-gia-1.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [],
+     "modals": {
+      "opened": [],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Nhân sự cần đánh giá (6)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/tasks",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/results",
+   "slug": "my-results",
+   "kind": "static",
+   "requested": "/my/results",
+   "finalUrl": "/my/results",
+   "redirected": false,
+   "state": {
+    "url": "/my/results",
+    "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (3)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (6)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Dự án",
+       "Vai trò",
+       "Giai đoạn",
+       "Allocation",
+       "Ngày quy đổi",
+       "Độ phủ hợp lệ"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Smart Learning | Trưởng nhóm kỹ thuật | 01/07/2026 → 25/09/2026 (87d) | 100% | 87.00 | 100%"
+      ],
+      "sortable": 4
+     }
+    ],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": true,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/my-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Thông tin cơ bản Mã nhân viên DEV8-013 Họ và tên Ngô Thanh Tùng Email thanhtung@dev8.example.test Chức danh ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/3e259c12-8807-4988-9394-0234c4e7b3d6"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-results__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Giai đoạn",
+         "Allocation",
+         "Ngày quy đổi",
+         "Độ phủ hợp lệ"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Smart Learning | Trưởng nhóm kỹ thuật | 01/07/2026 → 25/09/2026 (87d) | 100% | 87.00 | 100%"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-results__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (3)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại 9-Box",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "DEV8 · Q3/2026 | 3.35 | 2.95 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q3 · luồng nhập liệu. Trong kỳ, đ",
+         "DEV8 · Q2/2026 | 2.90 | 3.00 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q2 · luồng nhập liệu. Trong kỳ, đ"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-results__tab-lich-su-nang-luc-3.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Ngô Thanh Tùng chưa có kế ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Ngô Thanh Tùng chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Ngô Thanh Tùng chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Ngô Thanh Tùng chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở mà",
+       "th-state: Ngô Thanh Tùng chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-results__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (6)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Cu",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 2,
+        "sample": [
+         "Customer Support Platform | Thành viên | 100% | 01/10/2026 | Hiện tại | Đang tham gia",
+         "Smart Learning | Trưởng nhóm kỹ thuật | 100% | 01/01/2026 | 25/09/2026 | Đã kết thúc"
+        ],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "Là Mentor của Phạm Đăng Khoa | 19/10/2026 | Hiện tại | Đối chiếu bộ dữ liệu kiểm thử với tiêu chí nghiệm  | Đang hiệu lực",
+         "Là Mentor của Hà Ngọc Anh | 01/01/2026 | Hiện tại | Chia nhỏ công việc UI và tự kiểm tra trạng thái lỗ | Đang hiệu lực"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/3e259c12-8807-4988-9394-0234c4e7b3d6",
+       "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-results__tab-du-an-mentoring-6.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kết quả đánh giá",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/my/results",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans",
+   "slug": "plans",
+   "kind": "static",
+   "requested": "/plans",
+   "finalUrl": "/plans",
+   "redirected": false,
+   "state": {
+    "url": "/plans",
+    "h1": "Kế hoạch phát triển cá nhân (IDP)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (4) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại Nhân sự Kế hoạch phát triển Tiến độ Hạn ho",
+    "tabs": [
+     {
+      "text": "Kế hoạch của nhân sự (4)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Kế hoạch của tôi (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo IDP từ kết quả đã công bố",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Bộ lọc nâng cao",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Nhân sự",
+       "Kế hoạch phát triển",
+       "Tiến độ",
+       "Hạn hoàn thành",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 4,
+      "sample": [
+       "NA Hà Ngọc Anh | Q3 · React – xử lý trạng thái lỗi & loading | 0% | 25/11/2026 | Chờ nhân viên xác nhận | ",
+       "NA Hà Ngọc Anh | Q2 · React – xử lý trạng thái lỗi & loading | 0% | 25/08/2026 | Đang thực hiện | "
+      ],
+      "sortable": 5
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+      "value": "",
+      "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [],
+    "links": [
+     "/",
+     "/plans/af0a7f64-59d2-4669-b965-7e9edc5562b1",
+     "/plans/5aebfd5e-62fe-4987-a3fe-42818533976c",
+     "/plans/fdadf0cf-b46a-404b-a6a4-6d8c0aee0630",
+     "/plans/55ff8ff9-7a88-4c71-99fe-735434eeacd9"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/plans.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Kế hoạch của nhân sự (4)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans",
+     "state": {
+      "url": "/plans",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (4) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại Nhân sự Kế hoạch phát triển Tiến độ Hạn ho",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (4)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo IDP từ kết quả đã công bố",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Kế hoạch phát triển",
+         "Tiến độ",
+         "Hạn hoàn thành",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "NA Hà Ngọc Anh | Q3 · React – xử lý trạng thái lỗi & loading | 0% | 25/11/2026 | Chờ nhân viên xác nhận | ",
+         "NA Hà Ngọc Anh | Q2 · React – xử lý trạng thái lỗi & loading | 0% | 25/08/2026 | Đang thực hiện | "
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "an",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [],
+      "links": [
+       "/",
+       "/plans/af0a7f64-59d2-4669-b965-7e9edc5562b1",
+       "/plans/5aebfd5e-62fe-4987-a3fe-42818533976c",
+       "/plans/fdadf0cf-b46a-404b-a6a4-6d8c0aee0630",
+       "/plans/55ff8ff9-7a88-4c71-99fe-735434eeacd9"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/plans__tab-ke-hoach-cua-nhan-su-4.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": [
+       "Tạo IDP từ kết quả đã công bố",
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kế hoạch của tôi (0)",
+     "urlBefore": "/plans",
+     "urlAfter": "/plans?tab=mine",
+     "state": {
+      "url": "/plans?tab=mine",
+      "h1": "Kế hoạch phát triển cá nhân (IDP)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Kế hoạch phát triển cá nhân (IDP) Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Tạo IDP từ kết quả đã công bố Kế hoạch của nhân sự (4) Kế hoạch của tôi (0) Năm 2026 Kỳ đánh giá Tất cả Trạng thái Tất cả Bộ lọc nâng cao Đặt lại Kế hoạch phát triển Mentor Tiến độ Hạn hoà",
+      "tabs": [
+       {
+        "text": "Kế hoạch của nhân sự (4)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch của tôi (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo IDP từ kết quả đã công bố",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Bộ lọc nâng cao",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch phát triển",
+         "Mentor",
+         "Tiến độ",
+         "Hạn hoàn thành",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       }
+      ],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo kế hoạch, nhân sự, Mentor...",
+        "value": "",
+        "label": "Tìm theo kế hoạch, nhân sự, Mentor..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "2026",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "20",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [
+       "1"
+      ],
+      "empties": [
+       "ant-table: Kế hoạch phát triển Mentor Tiến độ Hạn hoàn thành Trạng thái Thao tác Bạn chưa có kế hoạch phát triển cá nhân nào. Mentor sẽ lập IDP cho bạn sau khi kết quả đánh giá được công bố.",
+       "th-state: Bạn chưa có kế hoạch phát triển cá nhân nào. Mentor sẽ lập IDP cho bạn sau khi kết quả đánh giá được công bố.",
+       "anticon: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/plans__tab-ke-hoach-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": [
+       "Tạo IDP từ kết quả đã công bố",
+       "Bộ lọc nâng cao"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kế hoạch của nhân sự (4)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": [
+     "Tạo IDP từ kết quả đã công bố",
+     "Bộ lọc nâng cao"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/history",
+   "slug": "my-history",
+   "kind": "static",
+   "requested": "/my/history",
+   "finalUrl": "/my/history",
+   "redirected": false,
+   "state": {
+    "url": "/my/history",
+    "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (3)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (6)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Kỳ đánh giá",
+       "Hiệu suất",
+       "Tiềm năng",
+       "Phân loại 9-Box",
+       "Nhận xét tổng hợp"
+      ],
+      "rowCount": 3,
+      "sample": [
+       "DEV8 · Q3/2026 | 3.35 | 2.95 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q3 · luồng nhập liệu. Trong kỳ, đ",
+       "DEV8 · Q2/2026 | 2.90 | 3.00 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q2 · luồng nhập liệu. Trong kỳ, đ"
+      ],
+      "sortable": 5
+     }
+    ],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/my-history.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Thông tin cơ bản Mã nhân viên DEV8-013 Họ và tên Ngô Thanh Tùng Email thanhtung@dev8.example.test Chức danh ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/3e259c12-8807-4988-9394-0234c4e7b3d6"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-history__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Giai đoạn",
+         "Allocation",
+         "Ngày quy đổi",
+         "Độ phủ hợp lệ"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Smart Learning | Trưởng nhóm kỹ thuật | 01/07/2026 → 25/09/2026 (87d) | 100% | 87.00 | 100%"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-history__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (3)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại 9-Box",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "DEV8 · Q3/2026 | 3.35 | 2.95 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q3 · luồng nhập liệu. Trong kỳ, đ",
+         "DEV8 · Q2/2026 | 2.90 | 3.00 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q2 · luồng nhập liệu. Trong kỳ, đ"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-history__tab-lich-su-nang-luc-3.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Ngô Thanh Tùng chưa có kế ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Ngô Thanh Tùng chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Ngô Thanh Tùng chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Ngô Thanh Tùng chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở mà",
+       "th-state: Ngô Thanh Tùng chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-history__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (6)",
+     "urlBefore": "/my/history",
+     "urlAfter": "/my/history",
+     "state": {
+      "url": "/my/history",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Cu",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 2,
+        "sample": [
+         "Customer Support Platform | Thành viên | 100% | 01/10/2026 | Hiện tại | Đang tham gia",
+         "Smart Learning | Trưởng nhóm kỹ thuật | 100% | 01/01/2026 | 25/09/2026 | Đã kết thúc"
+        ],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "Là Mentor của Phạm Đăng Khoa | 19/10/2026 | Hiện tại | Đối chiếu bộ dữ liệu kiểm thử với tiêu chí nghiệm  | Đang hiệu lực",
+         "Là Mentor của Hà Ngọc Anh | 01/01/2026 | Hiện tại | Chia nhỏ công việc UI và tự kiểm tra trạng thái lỗ | Đang hiệu lực"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/3e259c12-8807-4988-9394-0234c4e7b3d6",
+       "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/my-history__tab-du-an-mentoring-6.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Lịch sử năng lực (3)",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/my/history",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/reports",
+   "slug": "reports",
+   "kind": "static",
+   "requested": "/reports",
+   "finalUrl": "/reports",
+   "redirected": false,
+   "state": {
+    "url": "/reports",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/reports.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+   "slug": "employees-ID__self",
+   "kind": "detail",
+   "requested": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+   "finalUrl": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+   "redirected": false,
+   "state": {
+    "url": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+    "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (3)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (6)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Dự án",
+       "Vai trò",
+       "Giai đoạn",
+       "Allocation",
+       "Ngày quy đổi",
+       "Độ phủ hợp lệ"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "Smart Learning | Trưởng nhóm kỹ thuật | 01/07/2026 → 25/09/2026 (87d) | 100% | 87.00 | 100%"
+      ],
+      "sortable": 4
+     }
+    ],
+    "inputs": [],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": true,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/employees-ID__self.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "urlAfter": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "state": {
+      "url": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Thông tin cơ bản Mã nhân viên DEV8-013 Họ và tên Ngô Thanh Tùng Email thanhtung@dev8.example.test Chức danh ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/3e259c12-8807-4988-9394-0234c4e7b3d6"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/employees-ID__self__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "urlAfter": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "state": {
+      "url": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kỳ đánh giá: DEV8 · Q3/2026 (01/07/2026 – 30/09/2026) Đã phê duyệt Kết quả tổng hợp Hiệu suất (Performance) ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Giai đoạn",
+         "Allocation",
+         "Ngày quy đổi",
+         "Độ phủ hợp lệ"
+        ],
+        "rowCount": 1,
+        "sample": [
+         "Smart Learning | Trưởng nhóm kỹ thuật | 01/07/2026 → 25/09/2026 (87d) | 100% | 87.00 | 100%"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8 · Q3/2026 (01/07/2026 – 30/09/2026)",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/employees-ID__self__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (3)",
+     "urlBefore": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "urlAfter": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "state": {
+      "url": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) DEV8 · Q1/2026 DEV8 · Q2/2026 DEV8 · Q3/2026 1 2 3 4 5 Hiệu suấtTiềm năng Kỳ đánh giá Hiệu suất Tiềm năng Ph",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại 9-Box",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 3,
+        "sample": [
+         "DEV8 · Q3/2026 | 3.35 | 2.95 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q3 · luồng nhập liệu. Trong kỳ, đ",
+         "DEV8 · Q2/2026 | 2.90 | 3.00 | Ô 5 · Nhân sự nòng cốt | Ngô Thanh Tùng · Q2 · luồng nhập liệu. Trong kỳ, đ"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/employees-ID__self__tab-lich-su-nang-luc-3.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "urlAfter": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "state": {
+      "url": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Ngô Thanh Tùng chưa có kế ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Ngô Thanh Tùng chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Ngô Thanh Tùng chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Ngô Thanh Tùng chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở mà",
+       "th-state: Ngô Thanh Tùng chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/employees-ID__self__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (6)",
+     "urlBefore": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "urlAfter": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+     "state": {
+      "url": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+      "h1": "TT Ngô Thanh Tùng (DEV8-013)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TT Ngô Thanh Tùng (DEV8-013) Kỹ sư Frontend · Lead Đang làm việc Phân bổ: 100% (1 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (3) Phát triển cá nhân (0) Dự án & Mentoring (6) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Cu",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (3)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (6)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 2,
+        "sample": [
+         "Customer Support Platform | Thành viên | 100% | 01/10/2026 | Hiện tại | Đang tham gia",
+         "Smart Learning | Trưởng nhóm kỹ thuật | 100% | 01/01/2026 | 25/09/2026 | Đã kết thúc"
+        ],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 4,
+        "sample": [
+         "Là Mentor của Phạm Đăng Khoa | 19/10/2026 | Hiện tại | Đối chiếu bộ dữ liệu kiểm thử với tiêu chí nghiệm  | Đang hiệu lực",
+         "Là Mentor của Hà Ngọc Anh | 01/01/2026 | Hiện tại | Chia nhỏ công việc UI và tự kiểm tra trạng thái lỗ | Đang hiệu lực"
+        ],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects/3e259c12-8807-4988-9394-0234c4e7b3d6",
+       "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/employees-ID__self__tab-du-an-mentoring-6.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kết quả đánh giá",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "slug": "employees-ID__other",
+   "kind": "detail-xscope",
+   "requested": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "finalUrl": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "redirected": false,
+   "state": {
+    "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/employees-ID__other.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/employees/77cfe37c-b044-47d7-b489-03cb715e79b4/tracking"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "slug": "cycles-q3-setup",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/cycles-q3-setup.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/employees/77cfe37c-b044-47d7-b489-03cb715e79b4/tracking"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "slug": "cycles-q3-progress",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/cycles-q3-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "slug": "cycles-q3-results",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/cycles-q3-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "slug": "cycles-q3-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/cycles-q3-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+   "slug": "projects-ID__own",
+   "kind": "detail",
+   "requested": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+   "finalUrl": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+   "redirected": false,
+   "state": {
+    "url": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+    "h1": "DEV8-LRN — Smart Learning",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Danh sách dự án / Dự án / Smart Learning DEV8-LRN — Smart Learning Đã đóng Nội bộ Tổng quan Phân bổ nhân sự Mã dự án DEV8-LRN Loại dự án Nội bộ Trạng thái Đã đóng PM hiện tại Chưa có TL hiện tại Chưa có BU Head phụ trách Chưa gán Thời gian 01/01/2026 → 25/09/2026 Mô tả Bàn giao nền tảng học nội bộ, đồng bộ điểm và chứng nhận.",
+    "tabs": [
+     {
+      "text": "Tổng quan",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Phân bổ nhân sự",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Danh sách dự án",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/projects"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/projects-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan",
+     "urlBefore": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+     "urlAfter": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+     "state": {
+      "url": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+      "h1": "DEV8-LRN — Smart Learning",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Smart Learning DEV8-LRN — Smart Learning Đã đóng Nội bộ Tổng quan Phân bổ nhân sự Mã dự án DEV8-LRN Loại dự án Nội bộ Trạng thái Đã đóng PM hiện tại Chưa có TL hiện tại Chưa có BU Head phụ trách Chưa gán Thời gian 01/01/2026 → 25/09/2026 Mô tả Bàn giao nền tảng học nội bộ, đồng bộ điểm và chứng nhận.",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/projects-ID__own__tab-tong-quan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phân bổ nhân sự",
+     "urlBefore": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+     "urlAfter": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+     "state": {
+      "url": "/projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+      "h1": "DEV8-LRN — Smart Learning",
+      "h2": [
+       "Danh sách & Lịch sử phân công (6)"
+      ],
+      "modalTitle": null,
+      "desc": "Danh sách dự án / Dự án / Smart Learning DEV8-LRN — Smart Learning Đã đóng Nội bộ Tổng quan Phân bổ nhân sự Danh sách & Lịch sử phân công (6) Nhân sự Vai trò Allocation Từ ngày Đến ngày Hiệu lực NH Đặng Ngọc Hà Quản lý dự án Quản lý dự án 100% 01/01/2026 25/09/2026 Đã kết thúc TT Ngô Thanh Tùng Kỹ sư Frontend Trưởng nhóm kỹ thuật 100% 01/01/2026 25",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phân bổ nhân sự",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Danh sách dự án",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Nhân sự",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 6,
+        "sample": [
+         "NH Đặng Ngọc Hà Quản lý dự án | Quản lý dự án | 100% | 01/01/2026 | 25/09/2026 | Đã kết thúc",
+         "TT Ngô Thanh Tùng Kỹ sư Frontend | Trưởng nhóm kỹ thuật | 100% | 01/01/2026 | 25/09/2026 | Đã kết thúc"
+        ],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/projects",
+       "/employees/43ef248b-d2d6-465c-bfe4-773843c44d8b"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/projects-ID__own__tab-phan-bo-nhan-su.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Danh sách dự án"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách dự án"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "slug": "projects-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "finalUrl": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "redirected": false,
+   "state": {
+    "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/projects-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+   "slug": "mentoring-ID__own",
+   "kind": "detail",
+   "requested": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+   "finalUrl": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+    "h1": "Phạm Đăng Khoa",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Phạm Đăng Khoa Phạm Đăng Khoa Người hướng dẫn: Ngô Thanh Tùng · 19/10/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Vị trí ·",
+    "tabs": [
+     {
+      "text": "Tổng quan năng lực",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kế hoạch & mục tiêu",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử hướng dẫn",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Quay lại",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/mentoring"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/mentoring-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan năng lực",
+     "urlBefore": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "urlAfter": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "state": {
+      "url": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+      "h1": "Phạm Đăng Khoa",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Phạm Đăng Khoa Phạm Đăng Khoa Người hướng dẫn: Ngô Thanh Tùng · 19/10/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Vị trí ·",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/mentoring-ID__own__tab-tong-quan-nang-luc.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "urlAfter": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "state": {
+      "url": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+      "h1": "Phạm Đăng Khoa",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Phạm Đăng Khoa Phạm Đăng Khoa Người hướng dẫn: Ngô Thanh Tùng · 19/10/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Kỳ đánh giá Hiệu suất Tiềm năng Phân loại Nhận xét tổng hợp Phạm Đăng Khoa chưa có kết quả đánh giá nào được công bố.",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kỳ đánh giá",
+         "Hiệu suất",
+         "Tiềm năng",
+         "Phân loại",
+         "Nhận xét tổng hợp"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kỳ đánh giá Hiệu suất Tiềm năng Phân loại Nhận xét tổng hợp Phạm Đăng Khoa chưa có kết quả đánh giá nào được công bố.",
+       "th-state: Phạm Đăng Khoa chưa có kết quả đánh giá nào được công bố.",
+       "anticon: "
+      ],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/mentoring-ID__own__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kế hoạch & mục tiêu",
+     "urlBefore": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "urlAfter": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "state": {
+      "url": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+      "h1": "Phạm Đăng Khoa",
+      "h2": [
+       "Kế hoạch phát triển (0)",
+       "Mục tiêu phát triển của Phạm Đăng Khoa (0)"
+      ],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Phạm Đăng Khoa Phạm Đăng Khoa Người hướng dẫn: Ngô Thanh Tùng · 19/10/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Kế hoạch phát triển (0) Kế hoạch phát triển Định hướng phát triển Hạn hoàn thành Trạng thái Thao tác Phạm Đăng Khoa chưa có kế hoạch phát triển.",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch phát triển",
+         "Định hướng phát triển",
+         "Hạn hoàn thành",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 4
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái",
+         "Thao tác"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch phát triển Định hướng phát triển Hạn hoàn thành Trạng thái Thao tác Phạm Đăng Khoa chưa có kế hoạch phát triển.",
+       "th-state: Phạm Đăng Khoa chưa có kế hoạch phát triển.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Thao tác Phạm Đăng Khoa chưa có mục tiêu phát triển.",
+       "th-state: Phạm Đăng Khoa chưa có mục tiêu phát triển."
+      ],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/mentoring-ID__own__tab-ke-hoach-muc-tieu.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử hướng dẫn",
+     "urlBefore": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "urlAfter": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+     "state": {
+      "url": "/mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+      "h1": "Phạm Đăng Khoa",
+      "h2": [
+       "Lịch sử phản hồi & Trao đổi (0)"
+      ],
+      "modalTitle": null,
+      "desc": "Quay lại / Phối hợp / Hướng dẫn (Mentoring) / Phạm Đăng Khoa Phạm Đăng Khoa Người hướng dẫn: Ngô Thanh Tùng · 19/10/2026 – hiện tại Tổng quan năng lực Kết quả đánh giá Kế hoạch & mục tiêu Lịch sử hướng dẫn Lịch sử phản hồi & Trao đổi (0) Liên kết mục tiêu (tùy chọn) Chọn mục tiêu liên quan Nội dung phản hồi 0 / 4000 Gửi phản hồi Chưa có phản hồi nà",
+      "tabs": [
+       {
+        "text": "Tổng quan năng lực",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kế hoạch & mục tiêu",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử hướng dẫn",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Quay lại",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Gửi phản hồi",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "textarea",
+        "placeholder": "Ghi nhận trao đổi, góp ý, định hướng cho mentee...",
+        "value": "",
+        "label": "Nội dung phản hồi"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "Chọn mục tiêu liên quan",
+        "value": "",
+        "label": "Liên kết mục tiêu (tùy chọn)"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Liên kết mục tiêu (tùy chọn)",
+       "Nội dung phản hồi"
+      ],
+      "pagination": [],
+      "empties": [
+       "ant-list-empty-text: Chưa có phản hồi nào."
+      ],
+      "links": [
+       "/",
+       "/mentoring"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/mentoring-ID__own__tab-lich-su-huong-dan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Quay lại",
+       "Gửi phản hồi"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan năng lực",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Quay lại"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "slug": "mentoring-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "finalUrl": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/mentoring-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+   "slug": "goals-ID__own",
+   "kind": "detail",
+   "requested": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+   "finalUrl": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+   "redirected": false,
+   "state": {
+    "url": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+    "h1": "React + TypeScript – quản lý state biểu mẫu",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Mục tiêu phát triển / Mục tiêu phát triển / React + TypeScript – quản lý state biểu mẫu React + TypeScript – quản lý state biểu mẫu Đang thực hiện Quá hạn DEV8-024 — Đoàn Hữu Nghĩa Hủy mục tiêu Tổng quan Tiến độ & minh chứng Phản hồi Bản nháp Chờ xác nhận 3Đang thực hiện 4Chờ nghiệm thu 5Hoàn thành Năng lực cần phát triển React + TypeScript – quản ",
+    "tabs": [
+     {
+      "text": "Tổng quan",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Tiến độ & minh chứng",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Phản hồi",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hủy mục tiêu",
+      "disabled": false,
+      "cls": "danger"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/goals"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/goals-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tổng quan",
+     "urlBefore": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+     "urlAfter": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+     "state": {
+      "url": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+      "h1": "React + TypeScript – quản lý state biểu mẫu",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Mục tiêu phát triển / Mục tiêu phát triển / React + TypeScript – quản lý state biểu mẫu React + TypeScript – quản lý state biểu mẫu Đang thực hiện Quá hạn DEV8-024 — Đoàn Hữu Nghĩa Hủy mục tiêu Tổng quan Tiến độ & minh chứng Phản hồi Bản nháp Chờ xác nhận 3Đang thực hiện 4Chờ nghiệm thu 5Hoàn thành Năng lực cần phát triển React + TypeScript – quản ",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Tiến độ & minh chứng",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phản hồi",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Mục tiêu phát triển",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy mục tiêu",
+        "disabled": false,
+        "cls": "danger"
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/goals"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/goals-ID__own__tab-tong-quan.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Mục tiêu phát triển",
+       "Hủy mục tiêu"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Tiến độ & minh chứng",
+     "urlBefore": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+     "urlAfter": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+     "state": {
+      "url": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+      "h1": "React + TypeScript – quản lý state biểu mẫu",
+      "h2": [
+       "Lịch sử cập nhật tiến độ (1)",
+       "Minh chứng (0)"
+      ],
+      "modalTitle": null,
+      "desc": "Mục tiêu phát triển / Mục tiêu phát triển / React + TypeScript – quản lý state biểu mẫu React + TypeScript – quản lý state biểu mẫu Đang thực hiện Quá hạn DEV8-024 — Đoàn Hữu Nghĩa Hủy mục tiêu Tổng quan Tiến độ & minh chứng Phản hồi Lịch sử cập nhật tiến độ (1) 35% Đoàn Hữu Nghĩa 08/08/2026 03:00 Đã thực hành phần màn hình duyệt chi trên staging. ",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Tiến độ & minh chứng",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phản hồi",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Mục tiêu phát triển",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy mục tiêu",
+        "disabled": false,
+        "cls": "danger"
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-list-empty-text: Chưa có minh chứng."
+      ],
+      "links": [
+       "/",
+       "/goals"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/goals-ID__own__tab-tien-do-minh-chung.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Mục tiêu phát triển",
+       "Hủy mục tiêu"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phản hồi",
+     "urlBefore": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+     "urlAfter": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+     "state": {
+      "url": "/goals/36e4bdea-93e2-413c-b536-7a3ffc836055",
+      "h1": "React + TypeScript – quản lý state biểu mẫu",
+      "h2": [
+       "Phản hồi liên quan (1)"
+      ],
+      "modalTitle": null,
+      "desc": "Mục tiêu phát triển / Mục tiêu phát triển / React + TypeScript – quản lý state biểu mẫu React + TypeScript – quản lý state biểu mẫu Đang thực hiện Quá hạn DEV8-024 — Đoàn Hữu Nghĩa Hủy mục tiêu Tổng quan Tiến độ & minh chứng Phản hồi Phản hồi liên quan (1) Ngô Thanh Tùng 08/08/2026 03:00 Đoàn Hữu Nghĩa · Q2. Ở buổi xem lại màn hình duyệt chi, đề ng",
+      "tabs": [
+       {
+        "text": "Tổng quan",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Tiến độ & minh chứng",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phản hồi",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Mục tiêu phát triển",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy mục tiêu",
+        "disabled": false,
+        "cls": "danger"
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/",
+       "/goals"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/thanhtung/goals-ID__own__tab-phan-hoi.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Mục tiêu phát triển",
+       "Hủy mục tiêu"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Tổng quan",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Mục tiêu phát triển",
+     "Hủy mục tiêu"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "slug": "goals-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "finalUrl": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "redirected": false,
+   "state": {
+    "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/goals-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/af0a7f64-59d2-4669-b965-7e9edc5562b1",
+   "slug": "plans-ID__own",
+   "kind": "detail",
+   "requested": "/plans/af0a7f64-59d2-4669-b965-7e9edc5562b1",
+   "finalUrl": "/plans/af0a7f64-59d2-4669-b965-7e9edc5562b1",
+   "redirected": false,
+   "state": {
+    "url": "/plans/af0a7f64-59d2-4669-b965-7e9edc5562b1",
+    "h1": "Kế hoạch phát triển: Q3 · React – xử lý trạng thái lỗi & loading",
+    "h2": [
+     "Hạng mục phát triển & Mục tiêu liên kết (1)"
+    ],
+    "modalTitle": null,
+    "desc": "Danh sách IDP / Kế hoạch phát triển (IDP) / Q3 · React – xử lý trạng thái lỗi & loading Kế hoạch phát triển: Q3 · React – xử lý trạng thái lỗi & loading Chờ nhân viên xác nhận DEV8 · Q3/2026 · Hà Ngọc Anh Nhân sự Hà Ngọc Anh Mentor Ngô Thanh Tùng Kỳ đánh giá DEV8 · Q3/2026 Hạn hoàn thành 25/11/2026 Phân loại 9-Box Ô 7 — Tiềm năng cần thử thách Trạn",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Danh sách IDP",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Năng lực",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Hạn",
+       "Tiến độ",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 1,
+      "sample": [
+       "React – xử lý trạng thái lỗi & loading Công nghệ / | Cơ bản → Đang phát triển | Bổ sung ca lỗi cho danh sách ticket | 25/11/2026 | Chưa sinh mục tiêu | — | "
+      ],
+      "sortable": 5
+     }
+    ],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/",
+     "/plans"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/plans-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Danh sách IDP"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/plans/af0a7f64-59d2-4669-b965-7e9edc5562b1",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "slug": "plans-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "finalUrl": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "redirected": false,
+   "state": {
+    "url": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/plans-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/0d9adb40-3778-4de3-b029-f29706284853",
+   "slug": "tasks-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/0d9adb40-3778-4de3-b029-f29706284853",
+   "finalUrl": "/tasks/0d9adb40-3778-4de3-b029-f29706284853",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/0d9adb40-3778-4de3-b029-f29706284853",
+    "h1": "Đánh giá nhân sự — Ngô Thanh Tùng (DEV8-013)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá / Nhiệm vụ đánh giá / Ngô Thanh Tùng (DEV8-013) Đánh giá nhân sự — Ngô Thanh Tùng (DEV8-013) DEV8 · Q3/2026 · Hạn nộp: 12/10/2026 · Đã nộp 1/1 phiếu Tự đánh giá Đã nộp Nguồn đánh giá Tự đánh giá Vai trò được đánh giá Chung (Toàn kỳ) Trạng thái Đã nộp Dự án — Giai đoạn quan sát 01/07/2026 → 30/09/2026 (92 ngày) Allocation / Ngày qu",
+    "tabs": [
+     {
+      "text": "Tự đánh giá Đã nộp",
+      "active": true,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "textarea",
+      "placeholder": "Tóm tắt kết quả đạt được, điểm mạnh, khó khăn và định hướng phát triển...",
+      "value": "Ngô Thanh Tùng · Q3. Phần tôi theo dõi trong kỳ là luồng nhập liệu. Tôi sẽ bổ sung kiểm tra bàn phím cho biểu mẫu chính.",
+      "label": ""
+     },
+     {
+      "type": "textarea",
+      "placeholder": "https://...",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-alert: Phiếu đã hoàn thành — không thể chỉnh sửa."
+    ],
+    "links": [
+     "/",
+     "/tasks"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/tasks-ID__own.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69"
+    ]
+   },
+   "tabStates": [
+    {
+     "tab": "Tự đánh giá Đã nộp",
+     "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content [role=tab]').filter"
+    }
+   ],
+   "defaultTab": "Tự đánh giá Đã nộp",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Nhiệm vụ đánh giá"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/714145ef-d841-4bf8-8d51-b32ed18490a6",
+   "slug": "tasks-participant-ID__own",
+   "kind": "detail",
+   "requested": "/tasks/participant/714145ef-d841-4bf8-8d51-b32ed18490a6",
+   "finalUrl": "/tasks/participant/714145ef-d841-4bf8-8d51-b32ed18490a6",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/714145ef-d841-4bf8-8d51-b32ed18490a6",
+    "h1": "Đánh giá nhân sự — Ngô Thanh Tùng (DEV8-013)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá / Nhiệm vụ đánh giá / Ngô Thanh Tùng (DEV8-013) Đánh giá nhân sự — Ngô Thanh Tùng (DEV8-013) DEV8 · Q3/2026 · Hạn nộp: 12/10/2026 · Đã nộp 1/1 phiếu Tự đánh giá Đã nộp Nguồn đánh giá Tự đánh giá Vai trò được đánh giá Chung (Toàn kỳ) Trạng thái Đã nộp Dự án — Giai đoạn quan sát 01/07/2026 → 30/09/2026 (92 ngày) Allocation / Ngày qu",
+    "tabs": [
+     {
+      "text": "Tự đánh giá Đã nộp",
+      "active": true,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "textarea",
+      "placeholder": "Tóm tắt kết quả đạt được, điểm mạnh, khó khăn và định hướng phát triển...",
+      "value": "Ngô Thanh Tùng · Q3. Phần tôi theo dõi trong kỳ là luồng nhập liệu. Tôi sẽ bổ sung kiểm tra bàn phím cho biểu mẫu chính.",
+      "label": ""
+     },
+     {
+      "type": "textarea",
+      "placeholder": "https://...",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-alert: Phiếu đã hoàn thành — không thể chỉnh sửa."
+    ],
+    "links": [
+     "/",
+     "/tasks"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/tasks-participant-ID__own.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Tự đánh giá Đã nộp",
+     "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content [role=tab]').filter"
+    }
+   ],
+   "defaultTab": "Tự đánh giá Đã nộp",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Nhiệm vụ đánh giá"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "slug": "tasks-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "finalUrl": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/tasks-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "slug": "tasks-participant-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "finalUrl": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/tasks-participant-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "slug": "results-ID-review__pool",
+   "kind": "detail-xscope",
+   "requested": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "finalUrl": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "redirected": false,
+   "state": {
+    "url": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/results-ID-review__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/khong-ton-tai",
+   "slug": "unknown-route-catchall",
+   "kind": "catchall",
+   "requested": "/khong-ton-tai",
+   "finalUrl": "/",
+   "redirected": true,
+   "state": {
+    "url": "/",
+    "h1": "Xin chào, Ngô Thanh Tùng",
+    "h2": [
+     "Kết quả đánh giá gần nhất",
+     "Mục tiêu phát triển hiện tại (0)"
+    ],
+    "modalTitle": null,
+    "desc": "Xin chào, Ngô Thanh Tùng Kỹ sư Frontend · Lead Mục tiêu phát triển Nhiệm vụ đánh giá Phiếu đánh giá chờ nộp 0 Đã hoàn thành tất cả Mục tiêu đang thực hiện 0 Đúng tiến độ Kế hoạch phát triển (IDP) 0 Kế hoạch đang hoạt động Kết quả gần nhất Ô 5 Nhân sự nòng cốt Kết quả đánh giá gần nhất Chi tiết DEV8 · Q3/2026 Ô 5 · Nhân sự nòng cốt Hiệu suất (Perfor",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Mục tiêu phát triển",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Nhiệm vụ đánh giá",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Kế hoạch phát triển (0)",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Xem lịch sử các kỳ",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Bạn chưa có mục tiêu phát triển nào đang thực hiện.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Bạn chưa có mục tiêu phát triển nào đang thực hiện."
+    ],
+    "links": [
+     "/tasks",
+     "/goals",
+     "/plans",
+     "/my/results"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/thanhtung/unknown-route-catchall.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  }
+ ],
+ "apiProbes": [
+  {
+   "path": "/dashboard",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/directory?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/users?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/audit-logs?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects?pageSize=5",
+   "status": 200,
+   "count": 2
+  },
+  {
+   "path": "/goals?pageSize=5",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/development-plans?pageSize=5",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/mentor-assignments?pageSize=5",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/mentor-assignments/my-mentees",
+   "status": 404,
+   "count": null
+  },
+  {
+   "path": "/mentors?pageSize=5",
+   "status": 200,
+   "count": 15
+  },
+  {
+   "path": "/mentors/coverage?withoutMentorOnly=true&page=1&pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/my-grouped",
+   "status": 200,
+   "count": 21
+  },
+  {
+   "path": "/assessment-tasks/my-cycles",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/me/results",
+   "status": 200,
+   "count": 3
+  },
+  {
+   "path": "/reports/talent",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/reports/development",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/preview",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "status": 403,
+   "count": "object"
+  }
+ ],
+ "blockedWrites": [],
+ "stats": {
+  "routes": 33,
+  "tabs": 30,
+  "modals": 4,
+  "shots": 68
+ },
+ "notVisited": [],
+ "accountMenuShot": "screenshots/thanhtung/_account-menu.png",
+ "idsUsed": {
+  "own": {
+   "project": "f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73",
+   "mentoring": "59f8ead4-a01d-4ebe-816d-1f2a50874fbf",
+   "goal": "36e4bdea-93e2-413c-b536-7a3ffc836055",
+   "plan": "af0a7f64-59d2-4669-b965-7e9edc5562b1",
+   "task": "0d9adb40-3778-4de3-b029-f29706284853",
+   "participant": "714145ef-d841-4bf8-8d51-b32ed18490a6"
+  },
+  "pool": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+   "result": "07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+  },
+  "cycles": [
+   "q4=7d1332ae-924e-4a88-80ba-fb8c22357426",
+   "q3=fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "q2=4a486b13-859d-4671-97e1-c18f7b1273bc",
+   "q1=85c2e387-d83a-46f9-b1dd-54897b908acc"
+  ]
+ },
+ "seconds": 211
+}

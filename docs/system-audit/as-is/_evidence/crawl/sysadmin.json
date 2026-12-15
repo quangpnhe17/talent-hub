@@ -1,0 +1,3850 @@
+{
+ "role": "sysadmin",
+ "user": {
+  "name": "Võ Thanh Bình",
+  "email": "sysadmin@dev8.example.test",
+  "title": "Quản trị hệ thống",
+  "grade": "Senior",
+  "rolesMask": 9,
+  "caps": {
+   "isEmployee": true,
+   "isHrbp": false,
+   "isHead": false,
+   "isSysAdmin": true,
+   "isCurrentMentor": false,
+   "isCurrentPmOrTl": false,
+   "pendingTasksCount": 0,
+   "totalTasksCount": 0
+  }
+ },
+ "sidebar": {
+  "brandSub": "System Admin",
+  "headerName": "Võ Thanh Bình",
+  "headerRole": "SysAdmin",
+  "tree": [
+   {
+    "type": "item",
+    "label": "Tổng quan",
+    "route": "/",
+    "badge": null,
+    "selected": true
+   },
+   {
+    "type": "group",
+    "label": "QUẢN TRỊ HỆ THỐNG",
+    "open": true,
+    "items": [
+     {
+      "label": "Tài khoản & Phân quyền",
+      "route": "/accounts",
+      "badge": null,
+      "selected": false
+     },
+     {
+      "label": "Nhật ký hệ thống",
+      "route": "/audit-logs",
+      "badge": null,
+      "selected": false
+     }
+    ]
+   }
+  ]
+ },
+ "accountMenu": [
+  "Võ Thanh Bình SysAdmin sysadmin@dev8.example.test",
+  "Võ Thanh Bình SysAdmin sysadmin@dev8.example.test",
+  "Hồ sơ cá nhân",
+  "Đổi mật khẩu",
+  "English",
+  "Đăng xuất"
+ ],
+ "changePasswordModal": {
+  "url": "/",
+  "h1": "Bảng điều khiển Quản trị hệ thống",
+  "h2": [
+   "Tài khoản & Phân quyền",
+   "Nhật ký hệ thống (Audit Logs)"
+  ],
+  "modalTitle": "Đổi mật khẩu",
+  "desc": "Đổi mật khẩu Mật khẩu hiện tại Mật khẩu mới Hủy Cập nhật",
+  "tabs": [],
+  "buttons": [
+   {
+    "text": "Close",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Hủy",
+    "disabled": false,
+    "cls": ""
+   },
+   {
+    "text": "Cập nhật",
+    "disabled": false,
+    "cls": "primary"
+   }
+  ],
+  "tables": [],
+  "inputs": [
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu hiện tại"
+   },
+   {
+    "type": "password",
+    "placeholder": "",
+    "value": "",
+    "label": "Mật khẩu mới"
+   }
+  ],
+  "selects": [],
+  "segmented": [],
+  "radios": [],
+  "formLabels": [
+   "Mật khẩu hiện tại",
+   "Mật khẩu mới"
+  ],
+  "pagination": [],
+  "empties": [],
+  "links": [],
+  "forbidden": false,
+  "pageScroll": false,
+  "contentScroll": false,
+  "scrollH": 900,
+  "shot": "screenshots/sysadmin/_modal-change-password.png"
+ },
+ "routes": [
+  {
+   "path": "/",
+   "slug": "dashboard",
+   "kind": "static",
+   "requested": "/",
+   "finalUrl": "/",
+   "redirected": false,
+   "state": {
+    "url": "/",
+    "h1": "Bảng điều khiển Quản trị hệ thống",
+    "h2": [
+     "Tài khoản & Phân quyền",
+     "Nhật ký hệ thống (Audit Logs)"
+    ],
+    "modalTitle": null,
+    "desc": "Bảng điều khiển Quản trị hệ thống Quản lý tài khoản, phân quyền vai trò và theo dõi nhật ký bảo mật. Nhật ký hệ thống Quản lý tài khoản Tổng tài khoản 60 Tài khoản trong hệ thống Đang hoạt động 58 Tài khoản được phép đăng nhập Chờ đổi mật khẩu 0 Tài khoản dùng mật khẩu tạm Thao tác kiểm toán 362 Trong 7 ngày gần nhất Tài khoản & Phân quyền Mở quản ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Nhật ký hệ thống",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Quản lý tài khoản",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/accounts",
+     "/audit-logs"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/dashboard.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Nhật ký hệ thống",
+     "Quản lý tài khoản"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/accounts",
+    "to": "/accounts"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees",
+   "slug": "employees",
+   "kind": "static",
+   "requested": "/employees",
+   "finalUrl": "/employees",
+   "redirected": false,
+   "state": {
+    "url": "/employees",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/employees.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/accounts",
+   "slug": "accounts",
+   "kind": "static",
+   "requested": "/accounts",
+   "finalUrl": "/accounts",
+   "redirected": false,
+   "state": {
+    "url": "/accounts",
+    "h1": "Quản lý Tài khoản & Phân quyền",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Quản trị hệ thống / Tài khoản & Phân quyền Quản lý Tài khoản & Phân quyền Cấp tài khoản đăng nhập, phân quyền vai trò và đặt lại mật khẩu tạm thời. Cấp tài khoản Vai trò Tất cả Trạng thái Tất cả Mật khẩu Tất cả Đặt lại Nhân sự Vai trò Trạng thái Mật khẩu Thao tác TB Võ Thanh Bình sysadmin@dev8.example.test Quản trị hệ thống Nhân viên Hoạt động — ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Cấp tài khoản",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Võ Thanh Bình",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Trần Quốc Bảo",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Lê Hoàng Nam",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Phạm Minh Châu",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Hồ Thảo Nguyên",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Nguyễn Đức Anh",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Đỗ Quỳnh Trang",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Phan Tuấn Vũ",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Đặng Ngọc Hà",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Trịnh Việt Khang",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Vũ Thành Công",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Hoàng Tuấn Kiệt",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Bùi Hải Đăng",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Ngô Thanh Tùng",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Mai Thùy Dương",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Lý Gia Phúc",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Võ Đình Khôi",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Đinh Bảo Linh",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Phân quyền",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Hành động cho Huỳnh Quốc Huy",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [
+     {
+      "headers": [
+       "Nhân sự",
+       "Vai trò",
+       "Trạng thái",
+       "Mật khẩu",
+       "Thao tác"
+      ],
+      "rowCount": 20,
+      "sample": [
+       "TB Võ Thanh Bình sysadmin@dev8.example.test | Quản trị hệ thống Nhân viên | Hoạt động | — | Phân quyền",
+       "QB Trần Quốc Bảo head1@dev8.example.test | Trưởng phòng ban Nhân viên | Hoạt động | — | Phân quyền"
+      ],
+      "sortable": 4
+     }
+    ],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo họ tên, email...",
+      "value": "",
+      "label": "Tìm theo họ tên, email..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "20",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1 2 3"
+    ],
+    "empties": [],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/accounts.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "url": "/accounts",
+      "h1": "Quản lý Tài khoản & Phân quyền",
+      "h2": [],
+      "modalTitle": "Cấp tài khoản đăng nhập",
+      "desc": "Cấp tài khoản đăng nhập Nhân sự Chọn nhân sự chưa có tài khoản Mật khẩu tạm thời (12-128 ký tự) Vai trò Nhân viên (Mặc định) Nhân sự (HRBP) Trưởng phòng ban (Head of Department) Quản trị hệ thống (SysAdmin) Hủy Tạo tài khoản",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo tài khoản",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "password",
+        "placeholder": "",
+        "value": "",
+        "label": "Mật khẩu tạm thời (12-128 ký tự)"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "1",
+        "label": "Vai trò"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "2",
+        "label": "Vai trò"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "4",
+        "label": "Vai trò"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "8",
+        "label": "Vai trò"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "Chọn nhân sự chưa có tài khoản",
+        "value": "",
+        "label": "Nhân sự"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự",
+       "Mật khẩu tạm thời (12-128 ký tự)",
+       "Vai trò"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Cấp tài khoản",
+      "shot": "screenshots/sysadmin/accounts__modal-cap-tai-khoan.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     },
+     {
+      "url": "/accounts",
+      "h1": "Quản lý Tài khoản & Phân quyền",
+      "h2": [],
+      "modalTitle": "Cập nhật vai trò — Võ Thanh Bình",
+      "desc": "Cập nhật vai trò — Võ Thanh Bình Vai trò hệ thống Nhân viên (Mặc định) Nhân sự (HRBP) Trưởng phòng ban (Head of Department) Quản trị hệ thống (SysAdmin) Hủy Lưu thay đổi",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Lưu thay đổi",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "1",
+        "label": "Vai trò hệ thống"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "2",
+        "label": "Vai trò hệ thống"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "4",
+        "label": "Vai trò hệ thống"
+       },
+       {
+        "type": "checkbox",
+        "placeholder": "",
+        "value": "8",
+        "label": "Vai trò hệ thống"
+       }
+      ],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Vai trò hệ thống"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Phân quyền",
+      "shot": "screenshots/sysadmin/accounts__modal-phan-quyen.png"
+     }
+    ],
+    "skippedButtons": [
+     "Hành động cho Võ Thanh Bình",
+     "Hành động cho Trần Quốc Bảo",
+     "Hành động cho Lê Hoàng Nam",
+     "Hành động cho Phạm Minh Châu",
+     "Hành động cho Hồ Thảo Nguyên",
+     "Hành động cho Nguyễn Đức Anh",
+     "Hành động cho Đỗ Quỳnh Trang",
+     "Hành động cho Phan Tuấn Vũ",
+     "Hành động cho Đặng Ngọc Hà",
+     "Hành động cho Trịnh Việt Khang",
+     "Hành động cho Vũ Thành Công",
+     "Hành động cho Hoàng Tuấn Kiệt",
+     "Hành động cho Bùi Hải Đăng",
+     "Hành động cho Ngô Thanh Tùng",
+     "Hành động cho Mai Thùy Dương",
+     "Hành động cho Lý Gia Phúc",
+     "Hành động cho Võ Đình Khôi",
+     "Hành động cho Đinh Bảo Linh",
+     "Hành động cho Huỳnh Quốc Huy",
+     "Hành động cho Phạm Yến Nhi"
+    ]
+   },
+   "clickThrough": {
+    "via": "click-first-row",
+    "href": null,
+    "to": "/accounts",
+    "modalOrDrawer": false
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/audit-logs",
+   "slug": "audit-logs",
+   "kind": "static",
+   "requested": "/audit-logs",
+   "finalUrl": "/audit-logs",
+   "redirected": false,
+   "state": {
+    "url": "/audit-logs",
+    "h1": "Nhật ký hệ thống",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Quản trị hệ thống / Nhật ký hệ thống Nhật ký hệ thống Theo dõi thao tác phân quyền, tài khoản và thay đổi nghiệp vụ quan trọng. Nhóm đối tượng Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo người thực hiện, lý do...",
+      "value": "",
+      "label": "Tìm theo người thực hiện, lý do..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/audit-logs.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects",
+   "slug": "projects",
+   "kind": "static",
+   "requested": "/projects",
+   "finalUrl": "/projects",
+   "redirected": false,
+   "state": {
+    "url": "/projects",
+    "h1": "Dự án của tôi",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Dự án / Dự án của tôi Dự án của tôi Các dự án bạn đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL). Trạng thái Tất cả Loại dự án Tất cả Đặt lại",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên dự án...",
+      "value": "",
+      "label": "Tìm theo tên dự án..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/projects.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring",
+   "slug": "mentoring",
+   "kind": "static",
+   "requested": "/mentoring",
+   "finalUrl": "/mentoring",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring",
+    "h1": "Hướng dẫn nhân sự",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phối hợp / Hướng dẫn (Mentoring) Hướng dẫn nhân sự Đồng hành cùng nhân sự trong quá trình phát triển năng lực. Bạn chưa được phân công hướng dẫn nhân sự nào và chưa có người hướng dẫn. HRBP sẽ phân công khi có nhu cầu.",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Bạn chưa được phân công hướng dẫn nhân sự nào và chưa có người hướng dẫn. HRBP sẽ phân công khi có nhu cầu.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Bạn chưa được phân công hướng dẫn nhân sự nào và chưa có người hướng dẫn. HRBP sẽ phân công khi có nhu cầu."
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/mentoring.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals",
+   "slug": "goals",
+   "kind": "static",
+   "requested": "/goals",
+   "finalUrl": "/goals",
+   "redirected": false,
+   "state": {
+    "url": "/goals",
+    "h1": "Mục tiêu phát triển",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+    "tabs": [
+     {
+      "text": "Mục tiêu của tôi (0)",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Mục tiêu được giao (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tạo mục tiêu",
+      "disabled": false,
+      "cls": "primary"
+     },
+     {
+      "text": "Đặt lại",
+      "disabled": true,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [
+     {
+      "type": "text",
+      "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+      "value": "",
+      "label": "Tìm theo tên mục tiêu, năng lực..."
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     },
+     {
+      "placeholder": "",
+      "value": "Tất cả",
+      "label": ""
+     }
+    ],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "th-state-loading: "
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/goals.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Mục tiêu của tôi (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals",
+     "state": {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "an",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/goals__tab-muc-tieu-cua-toi-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      "an"
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-000 — Võ Thanh Bình (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho ",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-000 — Võ Thanh Bình (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/sysadmin/goals__tab-muc-tieu-cua-toi-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "noModal": true,
+        "popoverOrDropdown": false,
+        "note": "không mở gì"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Mục tiêu được giao (0)",
+     "urlBefore": "/goals",
+     "urlAfter": "/goals?tab=assigned",
+     "state": {
+      "url": "/goals?tab=assigned",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "/ Phát triển năng lực / Mục tiêu phát triển Mục tiêu phát triển Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân. Tạo mục tiêu Mục tiêu của tôi (0) Mục tiêu được giao (0) Trạng thái Tất cả Loại năng lực Tất cả Mức mục tiêu Tất cả Chỉ quá hạn Đặt lại",
+      "tabs": [
+       {
+        "text": "Mục tiêu của tôi (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Mục tiêu được giao (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       },
+       {
+        "text": "Đặt lại",
+        "disabled": true,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "Tìm theo tên mục tiêu, năng lực...",
+        "value": "",
+        "label": "Tìm theo tên mục tiêu, năng lực..."
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       },
+       {
+        "placeholder": "",
+        "value": "Tất cả",
+        "label": ""
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "th-state-loading: "
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/goals__tab-muc-tieu-duoc-giao-0.png",
+     "logs": {
+      "consoleErrors": [
+       "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+      ],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "searchValueKept": [
+      ""
+     ],
+     "modals": {
+      "opened": [
+       {
+        "url": "/goals?tab=assigned",
+        "h1": "Mục tiêu phát triển",
+        "h2": [],
+        "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+        "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-000 — Võ Thanh Bình (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho ",
+        "tabs": [],
+        "buttons": [
+         {
+          "text": "Close",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Hủy",
+          "disabled": false,
+          "cls": ""
+         },
+         {
+          "text": "Tạo mục tiêu",
+          "disabled": false,
+          "cls": "primary"
+         }
+        ],
+        "tables": [],
+        "inputs": [
+         {
+          "type": "text",
+          "placeholder": "",
+          "value": "",
+          "label": "Hoạt động thực hành"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Mô tả chi tiết"
+         },
+         {
+          "type": "textarea",
+          "placeholder": "",
+          "value": "",
+          "label": "Tiêu chí hoàn thành"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "15/12/2026",
+          "label": "Ngày bắt đầu"
+         },
+         {
+          "type": "text",
+          "placeholder": "Chọn thời điểm",
+          "value": "13/02/2027",
+          "label": "Hạn hoàn thành"
+         }
+        ],
+        "selects": [
+         {
+          "placeholder": "",
+          "value": "DEV8-000 — Võ Thanh Bình (Bản thân)",
+          "label": "Nhân sự sở hữu mục tiêu"
+         },
+         {
+          "placeholder": "",
+          "value": "Công nghệ / Framework / Công cụ",
+          "label": "Loại năng lực"
+         },
+         {
+          "placeholder": "Chọn gợi ý hoặc tự nhập",
+          "value": "",
+          "label": "Năng lực cần phát triển"
+         },
+         {
+          "placeholder": "",
+          "value": "2. Đang phát triển",
+          "label": "Mức hiện tại"
+         },
+         {
+          "placeholder": "",
+          "value": "3. Thành thạo",
+          "label": "Mức mục tiêu"
+         }
+        ],
+        "segmented": [],
+        "radios": [],
+        "formLabels": [
+         "Nhân sự sở hữu mục tiêu",
+         "Loại năng lực",
+         "Năng lực cần phát triển",
+         "Mức hiện tại",
+         "Mức mục tiêu",
+         "Hoạt động thực hành",
+         "Mô tả chi tiết",
+         "Tiêu chí hoàn thành",
+         "Ngày bắt đầu",
+         "Hạn hoàn thành"
+        ],
+        "pagination": [],
+        "empties": [],
+        "links": [],
+        "forbidden": false,
+        "pageScroll": false,
+        "contentScroll": false,
+        "scrollH": 900,
+        "button": "Tạo mục tiêu",
+        "shot": "screenshots/sysadmin/goals__tab-muc-tieu-duoc-giao-0__modal-tao-muc-tieu.png"
+       },
+       {
+        "button": "Đặt lại",
+        "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+       }
+      ],
+      "skippedButtons": []
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Mục tiêu của tôi (0)",
+   "filterPersistProbe": "typed \"an\" in first search box on default tab; see searchValueKept per tab",
+   "modals": {
+    "opened": [
+     {
+      "url": "/goals",
+      "h1": "Mục tiêu phát triển",
+      "h2": [],
+      "modalTitle": "Tạo mục tiêu phát triển (Nháp)",
+      "desc": "Tạo mục tiêu phát triển (Nháp) Nhân sự sở hữu mục tiêu DEV8-000 — Võ Thanh Bình (Bản thân) Loại năng lực Công nghệ / Framework / Công cụ Thường cho Dev, Tester, DevOps Năng lực cần phát triển Chọn gợi ý hoặc tự nhập Mức hiện tại 2. Đang phát triển Mức mục tiêu 3. Thành thạo Hoạt động thực hành Cách để đạt năng lực trên, VD: tự viết bộ test E2E cho ",
+      "tabs": [],
+      "buttons": [
+       {
+        "text": "Close",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Hủy",
+        "disabled": false,
+        "cls": ""
+       },
+       {
+        "text": "Tạo mục tiêu",
+        "disabled": false,
+        "cls": "primary"
+       }
+      ],
+      "tables": [],
+      "inputs": [
+       {
+        "type": "text",
+        "placeholder": "",
+        "value": "",
+        "label": "Hoạt động thực hành"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Mô tả chi tiết"
+       },
+       {
+        "type": "textarea",
+        "placeholder": "",
+        "value": "",
+        "label": "Tiêu chí hoàn thành"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "15/12/2026",
+        "label": "Ngày bắt đầu"
+       },
+       {
+        "type": "text",
+        "placeholder": "Chọn thời điểm",
+        "value": "13/02/2027",
+        "label": "Hạn hoàn thành"
+       }
+      ],
+      "selects": [
+       {
+        "placeholder": "",
+        "value": "DEV8-000 — Võ Thanh Bình (Bản thân)",
+        "label": "Nhân sự sở hữu mục tiêu"
+       },
+       {
+        "placeholder": "",
+        "value": "Công nghệ / Framework / Công cụ",
+        "label": "Loại năng lực"
+       },
+       {
+        "placeholder": "Chọn gợi ý hoặc tự nhập",
+        "value": "",
+        "label": "Năng lực cần phát triển"
+       },
+       {
+        "placeholder": "",
+        "value": "2. Đang phát triển",
+        "label": "Mức hiện tại"
+       },
+       {
+        "placeholder": "",
+        "value": "3. Thành thạo",
+        "label": "Mức mục tiêu"
+       }
+      ],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [
+       "Nhân sự sở hữu mục tiêu",
+       "Loại năng lực",
+       "Năng lực cần phát triển",
+       "Mức hiện tại",
+       "Mức mục tiêu",
+       "Hoạt động thực hành",
+       "Mô tả chi tiết",
+       "Tiêu chí hoàn thành",
+       "Ngày bắt đầu",
+       "Hạn hoàn thành"
+      ],
+      "pagination": [],
+      "empties": [],
+      "links": [],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900,
+      "button": "Tạo mục tiêu",
+      "shot": "screenshots/sysadmin/goals__modal-tao-muc-tieu.png"
+     },
+     {
+      "button": "Đặt lại",
+      "error": "locator.click: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.th-workspace-content button, .th-workspa"
+     }
+    ],
+    "skippedButtons": []
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [
+     "Warning: [antd: compatible] antd v5 support React is 16 ~ 18. see https://u.ant.design/v5-for-19 for compatible."
+    ],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles",
+   "slug": "cycles",
+   "kind": "static",
+   "requested": "/cycles",
+   "finalUrl": "/cycles",
+   "redirected": false,
+   "state": {
+    "url": "/cycles",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/cycles.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks",
+   "slug": "tasks",
+   "kind": "static",
+   "requested": "/tasks",
+   "finalUrl": "/tasks",
+   "redirected": false,
+   "state": {
+    "url": "/tasks",
+    "h1": "Nhiệm vụ đánh giá",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Nhiệm vụ đánh giá Quản lý các phiếu đánh giá của bạn trong từng kỳ.",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/tasks.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/results",
+   "slug": "my-results",
+   "kind": "static",
+   "requested": "/my/results",
+   "finalUrl": "/my/results",
+   "redirected": false,
+   "state": {
+    "url": "/my/results",
+    "h1": "TB Võ Thanh Bình (DEV8-000)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này."
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/my-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Thông tin cơ bản Mã nhân viên DEV8-000 Họ và tên Võ Thanh Bình Email sysadmin@dev8.example.test Chức danh ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/my-results__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+       "ant-empty-image: Trống",
+       "ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/my-results__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (0)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Chưa có lịch sử kỳ đánh giá đã công bố.",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "css-dev-only-do-not-override-phxszh: Chưa có lịch sử kỳ đánh giá đã công bố.",
+       "ant-empty-image: Trống",
+       "ant-empty-description: Chưa có lịch sử kỳ đánh giá đã công bố."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/my-results__tab-lich-su-nang-luc-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Võ Thanh Bình chưa có kế",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Võ Thanh Bình chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Võ Thanh Bình chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Võ Thanh Bình chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn",
+       "th-state: Võ Thanh Bình chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/my-results__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (0)",
+     "urlBefore": "/my/results",
+     "urlAfter": "/my/results",
+     "state": {
+      "url": "/my/results",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Võ Thanh Bình chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/TL.",
+       "th-state: Võ Thanh Bình chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/TL.",
+       "anticon: ",
+       "ant-table: Quan hệ Từ ngày Đến ngày Lý do Trạng thái Võ Thanh Bình chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại màn Mentoring.",
+       "th-state: Võ Thanh Bình chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại màn Mentoring."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/my-results__tab-du-an-mentoring-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kết quả đánh giá",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans",
+   "slug": "plans",
+   "kind": "static",
+   "requested": "/plans",
+   "finalUrl": "/plans",
+   "redirected": false,
+   "state": {
+    "url": "/plans",
+    "h1": "Kế hoạch phát triển cá nhân (IDP)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Kế hoạch phát triển cá nhân (IDP) Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box. Năm 2026 Kỳ đánh giá Tất cả Q1 Q2 Q3 Q4 Trạng thái IDP Ô 9-Box Nhân sự Kế hoạch phát triển Ô 9-Box Hạn hoàn thành Trạng thái Thao tác Chưa có dữ liệu. Hiển thị 0 – 0 trên 0 mục 1",
+    "tabs": [],
+    "buttons": [],
+    "tables": [
+     {
+      "headers": [
+       "Nhân sự",
+       "Kế hoạch phát triển",
+       "Ô 9-Box",
+       "Hạn hoàn thành",
+       "Trạng thái",
+       "Thao tác"
+      ],
+      "rowCount": 0,
+      "sample": [],
+      "sortable": 5
+     }
+    ],
+    "inputs": [
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "radio",
+      "placeholder": "",
+      "value": "on",
+      "label": ""
+     },
+     {
+      "type": "search",
+      "placeholder": "Tìm tiêu đề IDP, nhân sự, Mentor...",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "selects": [
+     {
+      "placeholder": "",
+      "value": "2026",
+      "label": ""
+     },
+     {
+      "placeholder": "Trạng thái IDP",
+      "value": "",
+      "label": ""
+     },
+     {
+      "placeholder": "Ô 9-Box",
+      "value": "",
+      "label": ""
+     }
+    ],
+    "segmented": [
+     [
+      {
+       "text": "Tất cả",
+       "active": true
+      },
+      {
+       "text": "Q1",
+       "active": false
+      },
+      {
+       "text": "Q2",
+       "active": false
+      },
+      {
+       "text": "Q3",
+       "active": false
+      },
+      {
+       "text": "Q4",
+       "active": false
+      }
+     ]
+    ],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [
+     "1"
+    ],
+    "empties": [
+     "ant-table: Nhân sự Kế hoạch phát triển Ô 9-Box Hạn hoàn thành Trạng thái Thao tác Chưa có dữ liệu.",
+     "th-state: Chưa có dữ liệu.",
+     "anticon: "
+    ],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/plans.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/my/history",
+   "slug": "my-history",
+   "kind": "static",
+   "requested": "/my/history",
+   "finalUrl": "/my/history",
+   "redirected": false,
+   "state": {
+    "url": "/my/history",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/my-history.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/reports",
+   "slug": "reports",
+   "kind": "static",
+   "requested": "/reports",
+   "finalUrl": "/reports",
+   "redirected": false,
+   "state": {
+    "url": "/reports",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/reports.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "slug": "employees-ID__self",
+   "kind": "detail",
+   "requested": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "finalUrl": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+   "redirected": false,
+   "state": {
+    "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+    "h1": "TB Võ Thanh Bình (DEV8-000)",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+    "tabs": [
+     {
+      "text": "Thông tin nhân viên",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Kết quả đánh giá",
+      "active": true,
+      "disabled": false
+     },
+     {
+      "text": "Lịch sử năng lực (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Phát triển cá nhân (0)",
+      "active": false,
+      "disabled": false
+     },
+     {
+      "text": "Dự án & Mentoring (0)",
+      "active": false,
+      "disabled": false
+     }
+    ],
+    "buttons": [
+     {
+      "text": "Tổng quan",
+      "disabled": false,
+      "cls": ""
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+     "ant-empty-image: Trống",
+     "ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này."
+    ],
+    "links": [
+     "/"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/employees-ID__self.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [
+    {
+     "tab": "Thông tin nhân viên",
+     "urlBefore": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "urlAfter": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "state": {
+      "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Thông tin cơ bản Mã nhân viên DEV8-000 Họ và tên Võ Thanh Bình Email sysadmin@dev8.example.test Chức danh ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/employees-ID__self__tab-thong-tin-nhan-vien.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Kết quả đánh giá",
+     "urlBefore": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "urlAfter": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "state": {
+      "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "css-dev-only-do-not-override-phxszh: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này.",
+       "ant-empty-image: Trống",
+       "ant-empty-description: Chưa có kết quả đánh giá nào khả dụng cho nhân sự này."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/employees-ID__self__tab-ket-qua-danh-gia.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Lịch sử năng lực (0)",
+     "urlBefore": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "urlAfter": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "state": {
+      "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Chưa có lịch sử kỳ đánh giá đã công bố.",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "css-dev-only-do-not-override-phxszh: Chưa có lịch sử kỳ đánh giá đã công bố.",
+       "ant-empty-image: Trống",
+       "ant-empty-description: Chưa có lịch sử kỳ đánh giá đã công bố."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/employees-ID__self__tab-lich-su-nang-luc-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Phát triển cá nhân (0)",
+     "urlBefore": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "urlAfter": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "state": {
+      "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Kế hoạch phát triển (IDP) Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Võ Thanh Bình chưa có kế",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": true,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": false,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Kế hoạch",
+         "Kỳ đánh giá",
+         "Mentor",
+         "Tiến độ mục tiêu",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       },
+       {
+        "headers": [
+         "Năng lực cần phát triển",
+         "Hạn hoàn thành",
+         "Tiến độ",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 3
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Kế hoạch Kỳ đánh giá Mentor Tiến độ mục tiêu Trạng thái Võ Thanh Bình chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "th-state: Võ Thanh Bình chưa có kế hoạch phát triển (IDP) nào. IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại.",
+       "anticon: ",
+       "ant-table: Năng lực cần phát triển Hạn hoàn thành Tiến độ Trạng thái Võ Thanh Bình chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn",
+       "th-state: Võ Thanh Bình chưa có mục tiêu phát triển nào. Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": false,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/employees-ID__self__tab-phat-trien-ca-nhan-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    },
+    {
+     "tab": "Dự án & Mentoring (0)",
+     "urlBefore": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "urlAfter": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+     "state": {
+      "url": "/employees/77cfe37c-b044-47d7-b489-03cb715e79b4",
+      "h1": "TB Võ Thanh Bình (DEV8-000)",
+      "h2": [],
+      "modalTitle": null,
+      "desc": "Tổng quan / Tổng quan / Theo dõi năng lực cá nhân TB Võ Thanh Bình (DEV8-000) Quản trị hệ thống · Senior Đang làm việc Phân bổ: 0% (0 dự án) Thông tin nhân viên Kết quả đánh giá Lịch sử năng lực (0) Phát triển cá nhân (0) Dự án & Mentoring (0) Timeline Dự án, Vai trò & Tỷ lệ phân bổ (Allocation %) Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực ",
+      "tabs": [
+       {
+        "text": "Thông tin nhân viên",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Kết quả đánh giá",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Lịch sử năng lực (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Phát triển cá nhân (0)",
+        "active": false,
+        "disabled": false
+       },
+       {
+        "text": "Dự án & Mentoring (0)",
+        "active": true,
+        "disabled": false
+       }
+      ],
+      "buttons": [
+       {
+        "text": "Tổng quan",
+        "disabled": false,
+        "cls": ""
+       }
+      ],
+      "tables": [
+       {
+        "headers": [
+         "Dự án",
+         "Vai trò",
+         "Allocation",
+         "Từ ngày",
+         "Đến ngày",
+         "Hiệu lực"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 5
+       },
+       {
+        "headers": [
+         "Quan hệ",
+         "Từ ngày",
+         "Đến ngày",
+         "Lý do",
+         "Trạng thái"
+        ],
+        "rowCount": 0,
+        "sample": [],
+        "sortable": 4
+       }
+      ],
+      "inputs": [],
+      "selects": [],
+      "segmented": [],
+      "radios": [],
+      "formLabels": [],
+      "pagination": [],
+      "empties": [
+       "ant-table: Dự án Vai trò Allocation Từ ngày Đến ngày Hiệu lực Võ Thanh Bình chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/TL.",
+       "th-state: Võ Thanh Bình chưa được phân công vào dự án nào. Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/TL.",
+       "anticon: ",
+       "ant-table: Quan hệ Từ ngày Đến ngày Lý do Trạng thái Võ Thanh Bình chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại màn Mentoring.",
+       "th-state: Võ Thanh Bình chưa có quan hệ Mentoring nào (chưa có Mentor, cũng chưa là Mentor của ai). HRBP phân công tại màn Mentoring."
+      ],
+      "links": [
+       "/"
+      ],
+      "forbidden": false,
+      "pageScroll": false,
+      "contentScroll": true,
+      "scrollH": 900
+     },
+     "shot": "screenshots/sysadmin/employees-ID__self__tab-du-an-mentoring-0.png",
+     "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": []
+     },
+     "modals": {
+      "opened": [],
+      "skippedButtons": [
+       "Tổng quan"
+      ]
+     },
+     "subTabs": []
+    }
+   ],
+   "defaultTab": "Kết quả đánh giá",
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Tổng quan"
+    ]
+   },
+   "clickThrough": {
+    "via": "first-content-link",
+    "href": "/",
+    "to": "/"
+   },
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/employees/ae950125-0f4a-4c73-8160-8a0328f9298b",
+   "slug": "employees-ID__other",
+   "kind": "detail-xscope",
+   "requested": "/employees/ae950125-0f4a-4c73-8160-8a0328f9298b",
+   "finalUrl": "/employees/ae950125-0f4a-4c73-8160-8a0328f9298b",
+   "redirected": false,
+   "state": {
+    "url": "/employees/ae950125-0f4a-4c73-8160-8a0328f9298b",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/employees-ID__other.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/employees/ae950125-0f4a-4c73-8160-8a0328f9298b/tracking"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "slug": "cycles-q3-setup",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/cycles-q3-setup.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "slug": "cycles-q3-progress",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/cycles-q3-progress.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "slug": "cycles-q3-results",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/cycles-q3-results.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "slug": "cycles-q3-nine-box",
+   "kind": "detail",
+   "requested": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "finalUrl": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "redirected": false,
+   "state": {
+    "url": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/cycles-q3-nine-box.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "slug": "projects-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "finalUrl": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "redirected": false,
+   "state": {
+    "url": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/projects-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": [
+     "Về trang tổng quan"
+    ]
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "slug": "mentoring-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "finalUrl": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+   "redirected": false,
+   "state": {
+    "url": "/mentoring/99357695-a46c-4ae3-91d0-f7808d195389",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/mentoring-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "slug": "goals-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "finalUrl": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "redirected": false,
+   "state": {
+    "url": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/goals-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389",
+     "403 GET /api/v1/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "slug": "plans-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "finalUrl": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "redirected": false,
+   "state": {
+    "url": "/plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/plans-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "slug": "tasks-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "finalUrl": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/tasks-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+     "403 GET /api/v1/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "slug": "tasks-participant-ID__pool",
+   "kind": "detail-xscope",
+   "requested": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "finalUrl": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+   "redirected": false,
+   "state": {
+    "url": "/tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "",
+    "tabs": [],
+    "buttons": [],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/tasks-participant-ID__pool.png",
+   "logs": {
+    "consoleErrors": [
+     "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "pageErrors": [],
+    "apiErrors": [
+     "403 GET /api/v1/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+     "403 GET /api/v1/assessment-tasks/by-participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+    ]
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "modals": {
+    "opened": [],
+    "skippedButtons": []
+   },
+   "clickThrough": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "slug": "results-ID-review__pool",
+   "kind": "detail-xscope",
+   "requested": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "finalUrl": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+   "redirected": false,
+   "state": {
+    "url": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a/review",
+    "h1": "",
+    "h2": [],
+    "modalTitle": null,
+    "desc": "403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Về trang tổng quan",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [
+     "ant-result: 403 — Không có quyền truy cập Bạn không có quyền xem hoặc thực hiện thao tác trên màn hình này. Về trang tổng quan"
+    ],
+    "links": [],
+    "forbidden": true,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/results-ID-review__pool.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  },
+  {
+   "path": "/khong-ton-tai",
+   "slug": "unknown-route-catchall",
+   "kind": "catchall",
+   "requested": "/khong-ton-tai",
+   "finalUrl": "/",
+   "redirected": true,
+   "state": {
+    "url": "/",
+    "h1": "Bảng điều khiển Quản trị hệ thống",
+    "h2": [
+     "Tài khoản & Phân quyền",
+     "Nhật ký hệ thống (Audit Logs)"
+    ],
+    "modalTitle": null,
+    "desc": "Bảng điều khiển Quản trị hệ thống Quản lý tài khoản, phân quyền vai trò và theo dõi nhật ký bảo mật. Nhật ký hệ thống Quản lý tài khoản Tổng tài khoản 60 Tài khoản trong hệ thống Đang hoạt động 58 Tài khoản được phép đăng nhập Chờ đổi mật khẩu 0 Tài khoản dùng mật khẩu tạm Thao tác kiểm toán 378 Trong 7 ngày gần nhất Tài khoản & Phân quyền Mở quản ",
+    "tabs": [],
+    "buttons": [
+     {
+      "text": "Nhật ký hệ thống",
+      "disabled": false,
+      "cls": ""
+     },
+     {
+      "text": "Quản lý tài khoản",
+      "disabled": false,
+      "cls": "primary"
+     }
+    ],
+    "tables": [],
+    "inputs": [],
+    "selects": [],
+    "segmented": [],
+    "radios": [],
+    "formLabels": [],
+    "pagination": [],
+    "empties": [],
+    "links": [
+     "/accounts",
+     "/audit-logs"
+    ],
+    "forbidden": false,
+    "pageScroll": false,
+    "contentScroll": false,
+    "scrollH": 900
+   },
+   "shot": "screenshots/sysadmin/unknown-route-catchall.png",
+   "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   },
+   "tabStates": [],
+   "defaultTab": null,
+   "logsAfter": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "apiErrors": []
+   }
+  }
+ ],
+ "apiProbes": [
+  {
+   "path": "/dashboard",
+   "status": 200,
+   "count": "object"
+  },
+  {
+   "path": "/employees?pageSize=5",
+   "status": 200,
+   "count": 60
+  },
+  {
+   "path": "/employees/directory?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/users?pageSize=5",
+   "status": 200,
+   "count": 60
+  },
+  {
+   "path": "/audit-logs?pageSize=5",
+   "status": 200,
+   "count": 1247
+  },
+  {
+   "path": "/cycles?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects?pageSize=5",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/goals?pageSize=5",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/development-plans?pageSize=5",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/mentor-assignments?pageSize=5",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/mentor-assignments/my-mentees",
+   "status": 404,
+   "count": null
+  },
+  {
+   "path": "/mentors?pageSize=5",
+   "status": 200,
+   "count": 15
+  },
+  {
+   "path": "/mentors/coverage?withoutMentorOnly=true&page=1&pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/my-grouped",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/assessment-tasks/my-cycles",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "path": "/me/results",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "path": "/reports/talent",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/reports/development",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results?pageSize=5",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/preview",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/development-plans/6f94f307-2cca-4b8a-b619-393e54abab69",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/mentor-assignments/99357695-a46c-4ae3-91d0-f7808d195389",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/results/07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/assessment-tasks/d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "status": 403,
+   "count": "object"
+  },
+  {
+   "path": "/employees/ae950125-0f4a-4c73-8160-8a0328f9298b",
+   "status": 403,
+   "count": "object"
+  }
+ ],
+ "blockedWrites": [],
+ "stats": {
+  "routes": 27,
+  "tabs": 12,
+  "modals": 6,
+  "shots": 46
+ },
+ "notVisited": [],
+ "accountMenuShot": "screenshots/sysadmin/_account-menu.png",
+ "idsUsed": {
+  "own": {},
+  "pool": {
+   "project": "4d1f6cc9-3af5-414a-be02-c921bf6f3a01",
+   "mentoring": "99357695-a46c-4ae3-91d0-f7808d195389",
+   "goal": "7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e",
+   "plan": "6f94f307-2cca-4b8a-b619-393e54abab69",
+   "result": "07d296f5-a916-4689-830c-d7e2f600ff2a",
+   "task": "d5856b09-b59c-46ec-aa8b-d73392e00712",
+   "participant": "769b6cc8-32d2-45c4-bdff-3779d39d73a3"
+  },
+  "cycles": [
+   "q4=7d1332ae-924e-4a88-80ba-fb8c22357426",
+   "q3=fd3070ac-5674-48c4-8534-674dc8a94ea5",
+   "q2=4a486b13-859d-4671-97e1-c18f7b1273bc",
+   "q1=85c2e387-d83a-46f9-b1dd-54897b908acc"
+  ]
+ },
+ "seconds": 302
+}

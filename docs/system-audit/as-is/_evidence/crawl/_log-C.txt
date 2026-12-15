@@ -1,0 +1,168 @@
+thihuong dashboard /  Xin chào, Lê Thị Hương tabs 0
+thihuong employees /employees FORBIDDEN  tabs 0
+thihuong accounts /accounts FORBIDDEN  tabs 0
+thihuong audit-logs /audit-logs FORBIDDEN  tabs 0
+thihuong projects /projects  Dự án của tôi tabs 0
+thihuong mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+thihuong goals /goals  Mục tiêu phát triển tabs 2
+thihuong cycles /cycles FORBIDDEN  tabs 0
+thihuong tasks /tasks  Nhiệm vụ đánh giá tabs 0
+thihuong my-results /my/results   tabs 0
+thihuong plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 0
+thihuong my-history /my/history   tabs 0
+thihuong reports /reports FORBIDDEN  tabs 0
+thihuong employees-ID__self /employees/14a24d81-3940-4adb-8a26-7d192f234f5a   tabs 0
+thihuong employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+thihuong cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+thihuong cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+thihuong cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+thihuong cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+thihuong projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01  DEV8-BNK — Banking Gateway tabs 2
+thihuong mentoring-ID__own /mentoring/20f9438f-49ad-4286-ad4b-b9b1750071fd  Lê Thị Hương tabs 4
+thihuong mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 FORBIDDEN  tabs 0
+thihuong goals-ID__own /goals/59f37e0d-ce5c-4ec8-b9a4-b5e1b5ef6c7d  Nghiệp vụ đối soát ERP – Core Banking tabs 3
+thihuong goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e FORBIDDEN  tabs 0
+thihuong plans-ID__own /plans/aa0e2054-3465-457e-a9ad-790e234d99aa  Kế hoạch phát triển: Q3 · Nghiệp vụ đối soát ERP – Core Banking tabs 0
+thihuong plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+thihuong tasks-ID__own /tasks/11d1bcaa-02be-4301-a473-d4322ba49d37   tabs 0
+thihuong tasks-participant-ID__own /tasks/participant/627d9844-b0db-4c77-92ed-253c5c0f5ece  Đánh giá nhân sự — Lê Thị Hương (DEV8-023) tabs 1
+thihuong tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+thihuong tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+thihuong results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+thihuong unknown-route-catchall /  Xin chào, Lê Thị Hương tabs 0
+thihuong DONE {"routes":32,"tabs":11,"modals":3,"shots":47} 360s
+haidang dashboard /  Xin chào, Bùi Hải Đăng tabs 0
+haidang employees /employees FORBIDDEN  tabs 0
+haidang accounts /accounts FORBIDDEN  tabs 0
+haidang audit-logs /audit-logs FORBIDDEN  tabs 0
+haidang projects /projects  Dự án của tôi tabs 0
+haidang mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+haidang goals /goals  Mục tiêu phát triển tabs 2
+haidang cycles /cycles FORBIDDEN  tabs 0
+haidang tasks /tasks  Nhiệm vụ đánh giá tabs 0
+haidang my-results /my/results   tabs 0
+haidang plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+haidang my-history /my/history  HĐ Bùi Hải Đăng (DEV8-012) tabs 5
+haidang reports /reports FORBIDDEN  tabs 0
+haidang employees-ID__self /employees/58add148-7652-4d87-a865-c4335723775f   tabs 0
+haidang employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+haidang cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+haidang cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+haidang cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+haidang cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+haidang projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01  DEV8-BNK — Banking Gateway tabs 2
+haidang mentoring-ID__own /mentoring/28ae3465-6d91-40e2-b6d1-029a0560e7e3   tabs 0
+haidang mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+haidang goals-ID__own /goals/c8b40ee1-1579-4f57-8df0-3a882774f653   tabs 0
+haidang goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e FORBIDDEN  tabs 0
+haidang plans-ID__own /plans/e37664c1-72fc-475b-b871-672edd80e126  Kế hoạch phát triển: Q2 · Kafka + Outbox pattern cho tích hợp giao dịch tabs 0
+haidang plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+haidang tasks-ID__own /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+haidang tasks-participant-ID__own /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+haidang results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+haidang unknown-route-catchall /   tabs 0
+haidang DONE {"routes":30,"tabs":13,"modals":4,"shots":48} 377s
+giaphuc dashboard /  Xin chào, Lý Gia Phúc tabs 0
+giaphuc employees /employees FORBIDDEN  tabs 0
+giaphuc accounts /accounts FORBIDDEN  tabs 0
+giaphuc audit-logs /audit-logs FORBIDDEN  tabs 0
+giaphuc projects /projects  Dự án của tôi tabs 0
+giaphuc mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+giaphuc goals /goals  Mục tiêu phát triển tabs 2
+giaphuc cycles /cycles FORBIDDEN  tabs 0
+giaphuc tasks /tasks  Nhiệm vụ đánh giá tabs 2
+giaphuc my-results /my/results   tabs 0
+giaphuc plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+giaphuc my-history /my/history  GP Lý Gia Phúc (DEV8-015) tabs 5
+giaphuc reports /reports FORBIDDEN  tabs 0
+giaphuc employees-ID__self /employees/cac848a6-2145-405b-9279-5c91e87da519   tabs 0
+giaphuc employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4 FORBIDDEN  tabs 0
+giaphuc cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+giaphuc cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+giaphuc cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+giaphuc cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+giaphuc projects-ID__own /projects/9d938019-655e-465e-acb2-9867d14ddc45  DEV8-MFG — Manufacturing Dashboard tabs 2
+giaphuc projects-ID__pool undefined   tabs 0
+giaphuc mentoring-ID__own undefined   tabs 0
+giaphuc goals-ID__pool undefined   tabs 0
+giaphuc plans-ID__own undefined   tabs 0
+giaphuc tasks-ID__own /tasks/2476b9f3-b1c4-4797-a6fa-705ec7d0e47d   tabs 0
+giaphuc tasks-participant-ID__own /tasks/participant/cd1e4797-ea40-4bad-be1f-ef24f504846d   tabs 0
+giaphuc tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+giaphuc tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+giaphuc results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+giaphuc unknown-route-catchall /   tabs 0
+giaphuc DONE {"routes":26,"tabs":13,"modals":3,"shots":43} 390s
+haiyen FATAL locator.click: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Đăng nhập' })[22m
+[2m    - locator resolved to <button type="submit" class="ant-btn css-dev-only-do-not-override-phxszh ant-btn-primary ant-btn-color-primary ant-btn-variant-solid ant-btn-block pc-login-submit">…</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+
+huutin dashboard /  Xin chào, Nguyễn Hữu Tín tabs 0
+huutin employees /employees FORBIDDEN  tabs 0
+huutin accounts /accounts FORBIDDEN  tabs 0
+huutin audit-logs /audit-logs FORBIDDEN  tabs 0
+huutin projects /projects  Dự án của tôi tabs 0
+huutin mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+huutin goals /goals  Mục tiêu phát triển tabs 2
+huutin cycles /cycles FORBIDDEN  tabs 0
+huutin tasks /tasks  Nhiệm vụ đánh giá tabs 2
+huutin my-results /my/results   tabs 0
+huutin plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 0
+huutin my-history /my/history   tabs 0
+huutin reports /reports FORBIDDEN  tabs 0
+huutin employees-ID__self /employees/30cc9f4c-4f92-423f-807c-6bdaa8c184bd   tabs 0
+huutin employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+huutin cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+huutin cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+huutin cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+huutin cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+huutin projects-ID__own /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01  DEV8-BNK — Banking Gateway tabs 2
+huutin mentoring-ID__own /mentoring/7cfc389c-2740-430b-ba41-522f15524ce3  Nguyễn Hữu Tín tabs 4
+huutin mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389 FORBIDDEN  tabs 0
+huutin goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e FORBIDDEN  tabs 0
+huutin plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69 FORBIDDEN  tabs 0
+huutin tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712 FORBIDDEN  tabs 0
+huutin tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+huutin results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+huutin unknown-route-catchall /  Xin chào, Nguyễn Hữu Tín tabs 0
+huutin DONE {"routes":28,"tabs":10,"modals":4,"shots":43} 280s
+thanhtung dashboard /  Xin chào, Ngô Thanh Tùng tabs 0
+thanhtung employees /employees FORBIDDEN  tabs 0
+thanhtung accounts /accounts FORBIDDEN  tabs 0
+thanhtung audit-logs /audit-logs FORBIDDEN  tabs 0
+thanhtung projects /projects  Dự án của tôi tabs 0
+thanhtung mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+thanhtung goals /goals  Mục tiêu phát triển tabs 2
+thanhtung cycles /cycles FORBIDDEN  tabs 0
+thanhtung tasks /tasks  Nhiệm vụ đánh giá tabs 2
+thanhtung my-results /my/results   tabs 0
+thanhtung plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 2
+thanhtung my-history /my/history   tabs 0
+thanhtung reports /reports FORBIDDEN  tabs 0
+thanhtung employees-ID__self /employees/43ef248b-d2d6-465c-bfe4-773843c44d8b   tabs 0
+thanhtung employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+thanhtung cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+thanhtung cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+thanhtung cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+thanhtung cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+thanhtung projects-ID__own /projects/f6fd95c5-05e4-4e2c-bfb4-27ceb111ca73   tabs 0
+thanhtung projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+thanhtung mentoring-ID__own /mentoring/59f8ead4-a01d-4ebe-816d-1f2a50874fbf   tabs 0
+thanhtung mentoring-ID__pool /mentoring/99357695-a46c-4ae3-91d0-f7808d195389   tabs 0
+thanhtung goals-ID__own /goals/36e4bdea-93e2-413c-b536-7a3ffc836055   tabs 0
+thanhtung goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+thanhtung plans-ID__own /plans/af0a7f64-59d2-4669-b965-7e9edc5562b1  Kế hoạch phát triển: Q3 · React – xử lý trạng thái lỗi & loading tabs 0
+thanhtung plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+thanhtung tasks-ID__own /tasks/0d9adb40-3778-4de3-b029-f29706284853   tabs 0
+thanhtung tasks-participant-ID__own /tasks/participant/714145ef-d841-4bf8-8d51-b32ed18490a6   tabs 0
+thanhtung tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+thanhtung tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3   tabs 0
+thanhtung results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+thanhtung unknown-route-catchall /   tabs 0
+thanhtung DONE {"routes":33,"tabs":6,"modals":4,"shots":44} 412s

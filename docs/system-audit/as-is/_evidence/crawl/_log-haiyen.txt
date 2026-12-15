@@ -1,0 +1,29 @@
+haiyen dashboard /  Xin chào, Đỗ Hải Yến tabs 0
+haiyen employees /employees FORBIDDEN  tabs 0
+haiyen accounts /accounts FORBIDDEN  tabs 0
+haiyen audit-logs /audit-logs FORBIDDEN  tabs 0
+haiyen projects /projects  Dự án của tôi tabs 0
+haiyen mentoring /mentoring  Hướng dẫn nhân sự tabs 0
+haiyen goals /goals  Mục tiêu phát triển tabs 2
+haiyen cycles /cycles FORBIDDEN  tabs 0
+haiyen tasks /tasks  Nhiệm vụ đánh giá tabs 2
+haiyen my-results /my/results  HY Đỗ Hải Yến (DEV8-059) tabs 5
+haiyen plans /plans  Kế hoạch phát triển cá nhân (IDP) tabs 0
+haiyen my-history /my/history  HY Đỗ Hải Yến (DEV8-059) tabs 5
+haiyen reports /reports FORBIDDEN  tabs 0
+haiyen employees-ID__self /employees/88c44a30-4b98-4958-940c-bdd9e6b4bab6  HY Đỗ Hải Yến (DEV8-059) tabs 5
+haiyen employees-ID__other /employees/77cfe37c-b044-47d7-b489-03cb715e79b4   tabs 0
+haiyen cycles-q3-setup /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/setup FORBIDDEN  tabs 0
+haiyen cycles-q3-progress /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/progress FORBIDDEN  tabs 0
+haiyen cycles-q3-results /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/results FORBIDDEN  tabs 0
+haiyen cycles-q3-nine-box /cycles/fd3070ac-5674-48c4-8534-674dc8a94ea5/nine-box FORBIDDEN  tabs 0
+haiyen projects-ID__own /projects/1e2736ed-8701-4565-8d05-814d3f99e702  DEV8-DAT — Data Integration Hub tabs 2
+haiyen projects-ID__pool /projects/4d1f6cc9-3af5-414a-be02-c921bf6f3a01   tabs 0
+haiyen mentoring-ID__own /mentoring/99357695-a46c-4ae3-91d0-f7808d195389  Đỗ Hải Yến tabs 4
+haiyen goals-ID__pool /goals/7fc9b8ea-8ce8-4735-820e-aa92f3b2d88e   tabs 0
+haiyen plans-ID__pool /plans/6f94f307-2cca-4b8a-b619-393e54abab69   tabs 0
+haiyen tasks-ID__pool /tasks/d5856b09-b59c-46ec-aa8b-d73392e00712   tabs 0
+haiyen tasks-participant-ID__pool /tasks/participant/769b6cc8-32d2-45c4-bdff-3779d39d73a3 FORBIDDEN  tabs 0
+haiyen results-ID-review__pool /results/07d296f5-a916-4689-830c-d7e2f600ff2a/review FORBIDDEN  tabs 0
+haiyen unknown-route-catchall /  Xin chào, Đỗ Hải Yến tabs 0
+haiyen DONE {"routes":28,"tabs":25,"modals":4,"shots":58} 156s
