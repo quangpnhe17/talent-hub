@@ -1,0 +1,78 @@
+﻿mentor_code,employee_code,start_date,end_date_exclusive,end_reason,assignment_key,objective
+DEV8-001,DEV8-012,2026-01-01,,,MA-001-012-20260101,Đồng hành phát triển quản trị quyết định kiến trúc; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-005,DEV8-013,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-005-013-20260101,Phát triển kiến trúc react và typescript theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-005,DEV8-014,2026-01-01,,,MA-005-014-20260101,Đồng hành phát triển xây dựng chiến lược đảm bảo chất lượng; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-005,DEV8-023,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-005-023-20260101,Phát triển kiến thức nghiệp vụ erp và thanh toán theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-005,DEV8-034,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-005-034-20260101,Phát triển mô hình hóa quy trình nghiệp vụ theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-005,DEV8-049,2026-06-15,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-005-049-20260615,Phát triển mô hình hóa quy trình và yêu cầu theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-006,DEV8-015,2026-01-01,,,MA-006-015-20260101,Đồng hành phát triển ước lượng và phân công kỹ thuật; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-006,DEV8-016,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-006-016-20260101,Phát triển kubernetes và quản lý cấu hình theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-006,DEV8-035,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-006-035-20260101,Phát triển kiểm thử tích hợp ứng dụng theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-006,DEV8-050,2026-07-06,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-006-050-20260706,Phát triển thiết kế api và tích hợp giao diện theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-007,DEV8-017,2026-01-01,,,MA-007-017-20260101,Đồng hành phát triển dẫn dắt và giao quyền trong nhóm dữ liệu; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-007,DEV8-036,2026-01-01,,,MA-007-036-20260101,Đồng hành phát triển chia sẻ kiến thức và hướng dẫn đồng nghiệp; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-007,DEV8-051,2026-07-20,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-007-051-20260720,Phát triển thiết kế kiểm soát chất lượng dữ liệu theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-008,DEV8-037,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-008-037-20260101,Phát triển infrastructure as code theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-008,DEV8-052,2026-08-03,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-008-052-20260803,Phát triển nền tảng thiết kế kiểm thử theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-010,DEV8-021,2026-01-01,,,MA-010-021-20260101,Đồng hành phát triển thiết kế phân quyền và bảo mật api; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-010,DEV8-022,2026-01-01,,,MA-010-022-20260101,Đồng hành phát triển thiết kế api độc lập; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-010,DEV8-039,2026-01-01,,,MA-010-039-20260101,Đồng hành phát triển phân tích lỗi và gỡ lỗi có phương pháp; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-010,DEV8-054,2026-09-14,,,MA-010-054-20260914,Đồng hành phát triển lập trình hướng đối tượng và http; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-011,DEV8-007,2026-01-01,,,MA-011-007-20260101,Đồng hành phát triển ước lượng và quản lý bất định; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-011,DEV8-008,2026-01-01,,,MA-011-008-20260101,Đồng hành phát triển quản trị chất lượng và tiêu chí nghiệm thu; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-011,DEV8-009,2026-01-01,,,MA-011-009-20260101,Đồng hành phát triển quản trị cam kết dịch vụ; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-011,DEV8-020,2026-01-01,,,MA-011-020-20260101,Đồng hành phát triển phát triển thành viên qua phản hồi kỹ thuật; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-011,DEV8-040,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-011-040-20260101,Phát triển viết đặc tả yêu cầu rõ ràng theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-012,DEV8-010,2026-01-01,,,MA-012-010-20260101,Đồng hành phát triển thiết kế kiến trúc dịch vụ; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-012,DEV8-018,2026-01-01,,,MA-012-018-20260101,Đồng hành phát triển tối ưu truy vấn sql server; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-012,DEV8-041,2026-01-01,,,MA-012-041-20260101,Đồng hành phát triển thiết kế api hiệu năng cao; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-012,DEV8-056,2026-10-05,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-012-056-20261005,Phát triển phân tích yêu cầu và mô hình dữ liệu theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-013,DEV8-024,2026-01-01,,,MA-013-024-20260101,Đồng hành phát triển react và typescript; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-013,DEV8-033,2026-01-01,,,MA-013-033-20260101,Đồng hành phát triển react: quản lý trạng thái và lỗi; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-013,DEV8-057,2026-10-19,2026-10-20,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-013-057-20261019,Phát triển http và cơ sở dữ liệu quan hệ theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-014,DEV8-025,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-014-025-20260101,Phát triển nghiệp vụ ký số và ủy quyền theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-014,DEV8-043,2026-01-01,2026-07-01,Bàn giao lộ trình hoặc kết thúc đợt hướng dẫn.,MA-014-043-20260101,Phát triển tư duy kiểm thử và khả năng tự đánh giá chất lượng phần mềm.
+DEV8-015,DEV8-027,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-015-027-20260101,Phát triển playwright theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-015,DEV8-044,2026-01-01,2026-10-01,Bàn giao lộ trình hoặc kết thúc đợt hướng dẫn.,MA-015-044-20260101,Hoàn thiện nền tảng phát triển web và khả năng tự kiểm tra mã nguồn.
+DEV8-015,DEV8-059,2026-12-07,,,MA-015-059-20261207,Đồng hành phát triển html css và javascript; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-016,DEV8-028,2026-01-01,2026-08-15,Bàn giao lộ trình hoặc kết thúc đợt hướng dẫn.,MA-016-028-20260101,"Củng cố khả năng đọc log, giám sát dịch vụ và chẩn đoán lỗi vận hành trước khi chuyển sang chuyên môn dữ liệu."
+DEV8-016,DEV8-030,2026-01-01,,,MA-016-030-20260101,Đồng hành phát triển docker và kubernetes cơ bản; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-016,DEV8-045,2026-04-08,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-016-045-20260408,Phát triển javascript và typescript nền tảng theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-016,DEV8-055,2026-09-21,,,MA-016-055-20260921,Đồng hành phát triển linux và container; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-017,DEV8-028,2026-08-15,,,MA-017-028-20260815,Đồng hành phát triển rabbitmq và độ tin cậy thông điệp; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-017,DEV8-029,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-017-029-20260101,Phát triển nghiệp vụ hoàn tiền thanh toán theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-017,DEV8-046,2026-04-20,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-017-046-20260420,Phát triển cơ sở lập trình .net và http theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-018,DEV8-005,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-018-005-20260101,Phát triển quản lý rủi ro liên dự án theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-018,DEV8-019,2026-01-01,,,MA-018-019-20260101,Đồng hành phát triển phân tích và mô hình hóa yêu cầu phức tạp; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-018,DEV8-026,2026-01-01,,,MA-018-026-20260101,Đồng hành phát triển opentelemetry và quan sát dịch vụ; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-018,DEV8-032,2026-01-01,,,MA-018-032-20260101,Đồng hành phát triển điều phối xử lý sự cố; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-018,DEV8-047,2026-05-04,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-018-047-20260504,Phát triển ci/cd và quản lý cấu hình theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-019,DEV8-006,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-019-006-20260101,Phát triển quản lý nguồn lực đa dự án theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-019,DEV8-011,2026-01-01,,,MA-019-011-20260101,Đồng hành phát triển thiết kế api và hợp đồng dữ liệu; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-019,DEV8-031,2026-01-01,2026-10-15,Điều chỉnh chuyên môn hướng dẫn theo kế hoạch phát triển sau Q3.,MA-019-031-20260101,Phát triển thiết kế kiểm thử dựa trên yêu cầu theo định hướng nghề nghiệp; thống nhất phạm vi hướng dẫn phù hợp với chuyên môn Mentor.
+DEV8-001,DEV8-005,2026-10-15,,,MA-001-005-20261015,Đồng hành phát triển quản lý rủi ro liên dự án; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-001,DEV8-006,2026-10-15,,,MA-001-006-20261015,Đồng hành phát triển quản lý nguồn lực đa dự án; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-012,DEV8-013,2026-10-15,,,MA-012-013-20261015,Đồng hành phát triển kiến trúc react và typescript; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-012,DEV8-016,2026-10-15,,,MA-012-016-20261015,Đồng hành phát triển kubernetes và quản lý cấu hình; theo dõi mức Proficient đến Advanced qua đánh giá năng lực và minh chứng.
+DEV8-014,DEV8-023,2026-10-15,,,MA-014-023-20261015,Đồng hành phát triển kiến thức nghiệp vụ erp và thanh toán; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-019,DEV8-025,2026-10-15,,,MA-019-025-20261015,Đồng hành phát triển nghiệp vụ ký số và ủy quyền; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-036,DEV8-027,2026-10-15,,,MA-036-027-20261015,Đồng hành phát triển playwright; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-020,DEV8-029,2026-10-15,,,MA-020-029-20261015,Đồng hành phát triển nghiệp vụ hoàn tiền thanh toán; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-014,DEV8-031,2026-10-15,,,MA-014-031-20261015,Đồng hành phát triển thiết kế kiểm thử dựa trên yêu cầu; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-019,DEV8-034,2026-10-15,,,MA-019-034-20261015,Đồng hành phát triển mô hình hóa quy trình nghiệp vụ; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-020,DEV8-035,2026-10-15,,,MA-020-035-20261015,Đồng hành phát triển kiểm thử tích hợp ứng dụng; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-016,DEV8-037,2026-10-15,,,MA-016-037-20261015,Đồng hành phát triển infrastructure as code; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-013,DEV8-038,2026-11-09,,,MA-013-038-20261109,Đồng hành phát triển kiến trúc component có thể tái sử dụng; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-034,DEV8-040,2026-10-15,,,MA-034-040-20261015,Đồng hành phát triển viết đặc tả yêu cầu rõ ràng; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-036,DEV8-042,2026-11-12,,,MA-036-042-20261112,Đồng hành phát triển thiết kế ca kiểm thử; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-013,DEV8-045,2026-10-15,,,MA-013-045-20261015,Đồng hành phát triển javascript và typescript nền tảng; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-041,DEV8-046,2026-10-15,,,MA-041-046-20261015,Đồng hành phát triển cơ sở lập trình .net và http; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-016,DEV8-047,2026-10-15,,,MA-016-047-20261015,Đồng hành phát triển ci/cd và quản lý cấu hình; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-036,DEV8-048,2026-11-16,,,MA-036-048-20261116,Đồng hành phát triển kiểm thử dựa trên rủi ro; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-034,DEV8-049,2026-10-15,,,MA-034-049-20261015,Đồng hành phát triển mô hình hóa quy trình và yêu cầu; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-020,DEV8-050,2026-10-15,,,MA-020-050-20261015,Đồng hành phát triển thiết kế api và tích hợp giao diện; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-017,DEV8-051,2026-10-15,,,MA-017-051-20261015,Đồng hành phát triển thiết kế kiểm soát chất lượng dữ liệu; theo dõi mức Developing đến Proficient qua đánh giá năng lực và minh chứng.
+DEV8-036,DEV8-052,2026-10-15,,,MA-036-052-20261015,Đồng hành phát triển nền tảng thiết kế kiểm thử; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-013,DEV8-053,2026-11-19,,,MA-013-053-20261119,Đồng hành phát triển html css javascript nền tảng; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-034,DEV8-056,2026-10-15,,,MA-034-056-20261015,Đồng hành phát triển phân tích yêu cầu và mô hình dữ liệu; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.
+DEV8-041,DEV8-057,2026-10-20,,,MA-041-057-20261020,Đồng hành phát triển http và cơ sở dữ liệu quan hệ; theo dõi mức Basic đến Developing qua đánh giá năng lực và minh chứng.

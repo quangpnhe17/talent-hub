@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "employee_development": 60,
+    "mentor_profiles": 19,
+    "mentor_assignments": 77,
+    "idps": 63,
+    "idp_items": 121,
+    "goals": 119,
+    "progress_updates": 232,
+    "evidence": 86,
+    "mentor_feedback": 114
+  },
+  "goal_status": {
+    "Completed": 15,
+    "Cancelled": 1,
+    "InProgress": 98,
+    "PendingConfirmation": 3,
+    "PendingAcceptance": 2
+  },
+  "idp_status": {
+    "Completed": 10,
+    "Cancelled": 1,
+    "Active": 50,
+    "NeedsAttention": 1,
+    "Draft": 1
+  },
+  "overdue": 7,
+  "current_mentees": {
+    "DEV8-001": 3,
+    "DEV8-012": 5,
+    "DEV8-005": 1,
+    "DEV8-014": 2,
+    "DEV8-019": 3,
+    "DEV8-034": 3,
+    "DEV8-006": 1,
+    "DEV8-020": 3,
+    "DEV8-007": 2,
+    "DEV8-017": 2,
+    "DEV8-016": 4,
+    "DEV8-036": 4,
+    "DEV8-010": 4,
+    "DEV8-011": 4,
+    "DEV8-013": 5,
+    "DEV8-041": 2,
+    "DEV8-015": 1,
+    "DEV8-018": 3
+  },
+  "checks": [
+    "60 employees, 8 projects, 80 assignments, 4 cycles, 132 original results",
+    "52 current mentor assignments within capacity, no mentoring cycle",
+    "All employee references exist",
+    "Mentor intervals nonoverlapping and after hire",
+    "Every plan has items, and draft plans have no generated goals",
+    "Unique keys and valid references",
+    "Progress monotonic; accepted completed goals; no future events; mentor authors valid at event date",
+    "No duplicate active competence per employee",
+    "Original project allocation never exceeds 100% in reported intervals"
+  ]
+}

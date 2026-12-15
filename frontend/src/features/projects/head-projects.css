@@ -1,0 +1,71 @@
+.head-projects { color: var(--th-text); font-size: 16px; }
+.head-projects h1 { margin: 0; font-size: clamp(25px, 2vw, 34px); line-height: 1.15; font-weight: 800; }
+.head-projects h2 { margin: 0; font-size: clamp(19px, 1.5vw, 24px); font-weight: 800; line-height: 1.2; }
+.head-projects-header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.head-projects-header p { margin: 6px 0 0; }
+.head-projects-header .ant-btn { margin-top: 5px; }
+.head-projects > .ant-tabs .ant-tabs-nav { margin: 12px 0 26px; }
+.head-projects > .ant-tabs .ant-tabs-tab { padding: 11px 25px 14px; margin: 0; font-size: 16px; }
+.head-projects > .ant-tabs .ant-tabs-tab-active .ant-tabs-tab-btn { color: #0649dc; font-weight: 700; }
+.head-projects > .ant-tabs .ant-tabs-ink-bar { height: 4px !important; border-radius: 3px; background: var(--th-primary); }
+.head-projects-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; padding: 7px 11px 0; }
+.head-projects-filters label { display: flex; align-items: center; gap: 13px; white-space: nowrap; }
+.head-projects-filters .ant-select { flex: 1; min-width: 0; }
+.head-projects-filters .ant-select, .head-projects-filters .ant-input-affix-wrapper { height: 46px; font-size: 16px; }
+.head-projects-filters .ant-select-selector, .head-projects-filters .ant-input-affix-wrapper, .head-projects-footer .ant-select-selector { border-color: #d9e2f0; box-shadow: 0 1px 2px #142b5414; }
+.head-projects-filters .ant-select-arrow { color: #182740; }
+.head-projects-filters .ant-select-selection-item, .head-projects-filters .ant-input { font-size: 16px; color: var(--th-text); }
+.head-projects-filters .ant-input-prefix { margin-inline-end: 12px; color: #334968; font-size: 19px; }
+.head-projects-filters .ant-input::placeholder { color: #52647e; }
+
+.head-projects-card { min-width: 0; background: #fff; border: 1px solid #e5edf8; border-radius: 11px; box-shadow: 0 1px 3px #142b5415; }
+.head-projects-card > .ant-skeleton, .head-projects-card > .ant-alert { padding: 14px; }
+.head-projects-scroll { overflow-x: auto; border-radius: 9px; }
+.head-projects-table { width: 100%; border-collapse: collapse; min-width: 960px; }
+.head-projects-table thead { background: var(--th-table-heading); }
+.head-projects-table th, .head-projects-table td { padding: 7px 16px; text-align: left; }
+.head-projects-table th { height: 57px; white-space: nowrap; font-size: 15px; font-weight: 800; }
+.head-projects-table td { height: 74px; border-top: 1px solid #ebf0f8; }
+.head-projects-table tbody tr:hover { background: #f8faff; }
+.head-projects-table td:first-child, .head-projects-table th:first-child { text-align: center; width: 5%; }
+.head-projects-table td:last-child, .head-projects-table th:last-child { text-align: center; width: 10%; }
+.head-project-count { text-align: center !important; font-variant-numeric: tabular-nums; }
+.head-project-link { color: #054de6; font-weight: 700; }
+.head-project-person { display: inline-flex; align-items: center; gap: 11px; }
+.head-project-avatar { display: grid; place-items: center; flex-shrink: 0; width: 41px; height: 41px; border-radius: 50%; background: #dce8fd; color: #1649ab; font-size: 15px; font-style: normal; font-weight: 800; }
+.head-project-avatar[data-tone="1"] { background: #eadcf7; color: #60258f; }
+.head-project-avatar[data-tone="2"] { background: #e4ddfb; color: #4b2f9c; }
+.head-project-avatar[data-tone="3"] { background: #fce1df; color: #ad2525; }
+.head-project-status { display: inline-block; background: #dfedff; color: #1049c5; padding: 5px 12px; border-radius: 7px; white-space: nowrap; font-size: 14px; font-weight: 650; }
+.head-project-status[data-status="EndingSoon"], .head-project-status[data-status="scheduled"] { background: #fff1c9; color: #8f3a17; }
+.head-project-status[data-status="Closed"], .head-project-status[data-status="active"] { background: #dcf7e4; color: #185f32; }
+.head-project-status[data-status="ended"] { background: #ecf1f7; color: #475875; }
+.head-project-actions { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.head-project-actions a { display: inline-grid; place-items: center; width: 32px; height: 32px; color: #142440; font-size: 21px; }
+.head-project-actions a:hover { color: #0649dc; }
+.head-project-actions .ant-btn { font-size: 19px; }
+.head-projects-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: 27px 0 29px; border-bottom: 1px solid #e7edf7; }
+.head-projects-footer > div { display: flex; align-items: center; gap: 25px; }
+.head-projects-footer .ant-select { height: 42px; }
+.head-projects-footer .ant-pagination-item { border: none; min-width: 38px; height: 38px; line-height: 38px; font-size: 16px; }
+.head-projects-footer .ant-pagination-item-active, .head-projects-footer .ant-pagination-item-active:hover { background: var(--th-primary); }
+.head-projects-footer .ant-pagination-item-active a, .head-projects-footer .ant-pagination-item-active:hover a { color: #fff; }
+.head-projects-allocation { padding: 20px 9px 32px; }
+.head-projects-allocation header { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin: 0 0 27px; }
+.head-projects .ant-btn-primary, .head-project-primary { background: var(--th-primary); color: #fff; height: 46px; padding-inline: 18px; font-size: 15px; }
+.head-projects .ant-btn-primary:disabled { color: #566780; background: #e8edf6; }
+.head-project-primary { display: inline-flex; align-items: center; gap: 9px; border-radius: 8px; white-space: nowrap; }
+.head-project-primary:hover { color: #fff; background: #2468f8; }
+.head-projects-allocation .head-projects-table th { height: 49px; }
+.head-projects-allocation .head-projects-table td { height: 64px; }
+
+@media (max-width: 1050px) {
+  .head-projects-filters { gap: 10px; padding-inline: 0; }
+}
+@media (max-width: 720px) {
+  .head-projects-filters { grid-template-columns: minmax(0, 1fr); }
+  .head-projects-filters label { display: grid; grid-template-columns: 94px minmax(0, 1fr); }
+  .head-projects > .ant-tabs .ant-tabs-tab { padding-inline: 12px; }
+  .head-projects-header, .head-projects-allocation header { flex-wrap: wrap; }
+  .head-projects-footer > div { gap: 12px; flex-wrap: wrap; }
+}

@@ -1,0 +1,233 @@
+﻿goal_key,author_code,progress,created_at,note
+G-005-01-01,DEV8-005,33,2026-05-23T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản trị chuyển giao kỹ thuật; chưa nghiệm thu năng lực."
+G-005-01-01,DEV8-005,100,2026-07-08T14:45:00+07:00,Đã bảo vệ phương án với người hướng dẫn; phân định trách nhiệm kỹ thuật rõ ràng
+G-006-01-01,DEV8-006,33,2026-08-14T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản trị kỳ vọng và phụ thuộc nghiệp vụ; chưa nghiệm thu năng lực."
+G-006-01-01,DEV8-006,100,2026-09-18T14:45:00+07:00,Đã thống nhất được ưu tiên và xác định điểm cần quyết định
+G-021-01-01,DEV8-021,33,2026-06-09T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành review mã nguồn có hệ thống; chưa nghiệm thu năng lực."
+G-021-01-01,DEV8-021,100,2026-08-12T09:15:00+07:00,Đã phân biệt lỗi thiết kế và lỗi phong cách; giải thích được lý do góp ý
+G-022-01-01,DEV8-022,33,2026-05-18T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành .net và xunit kiểm thử tự động; chưa nghiệm thu năng lực."
+G-022-01-01,DEV8-022,100,2026-06-25T14:45:00+07:00,"Đã tự viết kiểm thử cho lỗi đầu vào, phân quyền và dữ liệu thiếu"
+G-022-02-01,DEV8-022,33,2026-08-17T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích yêu cầu kỹ thuật độc lập; chưa nghiệm thu năng lực."
+G-022-02-01,DEV8-022,100,2026-09-24T10:40:00+07:00,Đã biết hỏi lại quy tắc nghiệp vụ và tách yêu cầu phi chức năng
+G-025-01-01,DEV8-025,33,2026-05-24T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích trường hợp ngoại lệ; chưa nghiệm thu năng lực."
+G-025-01-01,DEV8-025,100,2026-07-09T09:15:00+07:00,Đã xác định đúng ngoại lệ nghiệp vụ và luồng phục hồi
+G-026-01-01,DEV8-026,33,2026-05-20T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích log có phương pháp; chưa nghiệm thu năng lực."
+G-026-01-01,DEV8-026,100,2026-06-24T14:20:00+07:00,Đã thu hẹp nguyên nhân bằng chứng cứ thay vì thử sửa ngẫu nhiên
+G-028-01-01,DEV8-028,33,2026-06-08T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành giám sát và phân tích lỗi vận hành; chưa nghiệm thu năng lực."
+G-028-01-01,DEV8-028,100,2026-08-12T09:15:00+07:00,Đã xác định được tình huống quá tải và lỗi cấu hình
+G-029-01-01,DEV8-029,33,2026-05-23T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quy trình thanh toán cơ bản; chưa nghiệm thu năng lực."
+G-029-01-01,DEV8-029,100,2026-07-02T10:40:00+07:00,Đã mô hình hóa được luồng thanh toán cơ bản
+G-033-01-01,DEV8-033,18,2026-06-06T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành tổ chức công việc học tập và tự kiểm tra; chưa nghiệm thu năng lực."
+G-033-01-01,DEV8-033,55,2026-08-05T10:40:00+07:00,"Tần suất học chưa ổn định, chỉ hoàn thành một bài với trợ giúp"
+G-045-01-01,DEV8-045,33,2026-05-23T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành hiểu quy trình phát triển phần mềm; chưa nghiệm thu năng lực."
+G-045-01-01,DEV8-045,100,2026-07-08T14:45:00+07:00,Đã nắm được quy trình phối hợp và cách ghi nhận lỗi
+G-005-02-01,DEV8-005,26,2026-11-11T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản lý rủi ro liên dự án; chưa nghiệm thu năng lực."
+G-005-02-01,DEV8-005,78,2026-12-06T14:20:00+07:00,Đã phân loại được rủi ro kỹ thuật và nghiệp vụ; còn thiếu cách lượng hóa tác động
+G-005-02-02,DEV8-005,17,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phát triển người kế nhiệm; chưa nghiệm thu năng lực."
+G-005-02-02,DEV8-005,52,2026-12-12T09:15:00+07:00,Đã trao đổi về cách giao quyền với PM kế nhiệm
+G-006-02-01,DEV8-006,22,2026-11-15T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản lý nguồn lực đa dự án; chưa nghiệm thu năng lực."
+G-006-02-01,DEV8-006,67,2026-12-14T14:20:00+07:00,Đã so sánh phương án chia sẻ nhân sự nhưng chưa xét rủi ro nghỉ đột xuất
+G-006-02-02,DEV8-006,14,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành đàm phán với các bên liên quan; chưa nghiệm thu năng lực."
+G-006-02-02,DEV8-006,43,2026-12-11T14:45:00+07:00,Đã luyện cách hỏi lại kỳ vọng của khách hàng
+G-007-01-01,DEV8-007,19,2026-11-15T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành ước lượng và quản lý bất định; chưa nghiệm thu năng lực."
+G-007-01-01,DEV8-007,58,2026-12-13T10:40:00+07:00,Đã biết dùng khoảng ước lượng thay vì một con số
+G-007-01-02,DEV8-007,11,2026-11-10T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành hiểu kiến trúc tích hợp hệ thống; chưa nghiệm thu năng lực."
+G-007-01-02,DEV8-007,34,2026-12-10T14:20:00+07:00,Đọc được luồng đồng bộ nhưng còn nhầm retry và phục hồi
+G-008-01-01,DEV8-008,23,2026-11-15T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản trị chất lượng và tiêu chí nghiệm thu; chưa nghiệm thu năng lực."
+G-008-01-01,DEV8-008,71,2026-12-12T09:15:00+07:00,Đã tách tiêu chí chức năng khỏi chất lượng vận hành
+G-009-01-01,DEV8-009,22,2026-11-15T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản trị cam kết dịch vụ; chưa nghiệm thu năng lực."
+G-009-01-01,DEV8-009,66,2026-12-11T14:45:00+07:00,Đã xác định được chỉ số thời gian phản hồi và thời gian xử lý
+G-009-01-02,DEV8-009,9,2026-11-10T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành lập kế hoạch năng lực đội ngũ; chưa nghiệm thu năng lực."
+G-009-01-02,DEV8-009,28,2026-12-08T09:15:00+07:00,Mới hoàn thành dự báo theo số người hiện có
+G-010-01-01,DEV8-010,24,2026-09-25T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế kiến trúc dịch vụ; chưa nghiệm thu năng lực."
+G-010-01-01,DEV8-010,73,2026-12-10T14:20:00+07:00,Đã trình bày đánh đổi giữa đơn khối và dịch vụ phân tán
+G-010-01-02,DEV8-010,18,2026-09-12T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành huấn luyện và phân quyền review kỹ thuật; chưa nghiệm thu năng lực."
+G-010-01-02,DEV8-010,54,2026-12-07T14:45:00+07:00,"Đã có rubric, đang kiểm tra mức thống nhất giữa người review"
+G-011-01-01,DEV8-011,20,2026-09-19T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế api và hợp đồng dữ liệu; chưa nghiệm thu năng lực."
+G-011-01-01,DEV8-011,61,2026-12-09T10:40:00+07:00,Đã xử lý được thay đổi tương thích ngược
+G-011-01-02,DEV8-011,25,2026-09-05T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành trình bày giải pháp kỹ thuật cho ba và pm; chưa nghiệm thu năng lực."
+G-011-01-02,DEV8-011,76,2026-12-06T14:20:00+07:00,Đã bỏ bớt thuật ngữ ở buổi trình bày thứ hai
+G-012-01-01,DEV8-012,33,2026-11-18T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản trị quyết định kiến trúc; chưa nghiệm thu năng lực."
+G-012-01-01,DEV8-012,100,2026-12-14T14:20:00+07:00,"Đã hoàn thiện quy tắc quản trị quyết định kiến trúc, gồm tiêu chí xin ý kiến và thời điểm rà soát. Đã gửi hồ sơ nghiệm thu, chờ Mentor xác nhận."
+G-012-01-02,DEV8-012,21,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phát triển đội ngũ kỹ thuật kế cận; chưa nghiệm thu năng lực."
+G-012-01-02,DEV8-012,63,2026-12-14T14:20:00+07:00,Đã phân biệt năng lực chuyên môn và năng lực dẫn dắt
+G-012-01-03,DEV8-012,12,2026-11-17T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiến thức kiến trúc aws theo chuẩn solutions architect professional; chưa nghiệm thu năng lực."
+G-012-01-03,DEV8-012,37,2026-12-11T14:45:00+07:00,"Đã ôn thiết kế đa tài khoản và phân quyền, còn yếu phần tối ưu chi phí"
+G-013-01-01,DEV8-013,26,2026-11-16T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiến trúc react và typescript; chưa nghiệm thu năng lực."
+G-013-01-01,DEV8-013,79,2026-12-07T14:45:00+07:00,Đã đánh giá ảnh hưởng của state toàn cục tới khả năng bảo trì
+G-013-01-02,DEV8-013,20,2026-11-15T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phát triển năng lực hướng dẫn kỹ thuật; chưa nghiệm thu năng lực."
+G-013-01-02,DEV8-013,62,2026-12-13T10:40:00+07:00,Đã tách nội dung Fresher và Junior
+G-014-01-01,DEV8-014,22,2026-11-16T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành xây dựng chiến lược đảm bảo chất lượng; chưa nghiệm thu năng lực."
+G-014-01-01,DEV8-014,68,2026-12-06T14:20:00+07:00,Đã xác định nhóm rủi ro ưu tiên theo ảnh hưởng người dùng
+G-014-01-02,DEV8-014,16,2026-11-15T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành dẫn dắt trao đổi chất lượng liên chức năng; chưa nghiệm thu năng lực."
+G-014-01-02,DEV8-014,47,2026-12-12T09:15:00+07:00,Đã biết đặt câu hỏi thay vì quy trách nhiệm lỗi
+G-015-01-01,DEV8-015,23,2026-09-23T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành ước lượng và phân công kỹ thuật; chưa nghiệm thu năng lực."
+G-015-01-01,DEV8-015,69,2026-12-14T14:20:00+07:00,Đã phân biệt công việc cần chuyên gia và công việc có thể đào tạo
+G-015-01-02,DEV8-015,15,2026-09-09T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế ứng dụng dễ bảo trì; chưa nghiệm thu năng lực."
+G-015-01-02,DEV8-015,45,2026-12-11T14:45:00+07:00,Đã nhận diện phụ thuộc vòng giữa các tầng
+G-016-01-01,DEV8-016,28,2026-11-11T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kubernetes và quản lý cấu hình; chưa nghiệm thu năng lực."
+G-016-01-01,DEV8-016,84,2026-12-13T10:40:00+07:00,Đã hoàn tất rollback; đang kiểm tra giới hạn bộ nhớ
+G-016-01-02,DEV8-016,18,2026-11-05T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế độ tin cậy dịch vụ; chưa nghiệm thu năng lực."
+G-016-01-02,DEV8-016,56,2026-12-10T14:20:00+07:00,Đã phân biệt tỷ lệ lỗi và độ trễ
+G-017-01-01,DEV8-017,19,2026-11-11T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành dẫn dắt và giao quyền trong nhóm dữ liệu; chưa nghiệm thu năng lực."
+G-017-01-01,DEV8-017,59,2026-12-12T09:15:00+07:00,Đã giao một phần review chất lượng dữ liệu cho thành viên
+G-017-01-02,DEV8-017,25,2026-11-06T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế pipeline dữ liệu tin cậy; chưa nghiệm thu năng lực."
+G-017-01-02,DEV8-017,75,2026-12-09T10:40:00+07:00,Đã xử lý tình huống dữ liệu trùng trong lab
+G-018-01-01,DEV8-018,33,2026-09-25T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành tối ưu truy vấn sql server; chưa nghiệm thu năng lực."
+G-018-01-01,DEV8-018,100,2026-12-14T14:20:00+07:00,"Đã so sánh chi phí đọc và thời gian chạy, kiểm tra tác động ghi"
+G-018-01-02,DEV8-018,21,2026-09-10T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế xử lý bất đồng bộ; chưa nghiệm thu năng lực."
+G-018-01-02,DEV8-018,64,2026-12-08T09:15:00+07:00,Đã thử các tình huống gửi trùng và hết thời gian
+G-019-01-01,DEV8-019,24,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích và mô hình hóa yêu cầu phức tạp; chưa nghiệm thu năng lực."
+G-019-01-01,DEV8-019,72,2026-12-10T14:20:00+07:00,Đã liên kết quy tắc nghiệp vụ với tiêu chí chấp nhận
+G-019-01-02,DEV8-019,29,2026-11-06T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành điều phối workshop nghiệp vụ; chưa nghiệm thu năng lực."
+G-019-01-02,DEV8-019,88,2026-12-07T14:45:00+07:00,Buổi thứ hai đã kiểm soát được thảo luận lan man
+G-020-01-01,DEV8-020,20,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phát triển thành viên qua phản hồi kỹ thuật; chưa nghiệm thu năng lực."
+G-020-01-01,DEV8-020,62,2026-12-09T10:40:00+07:00,Đã chuyển từ sửa hộ sang gợi ý cách tìm lỗi
+G-020-01-02,DEV8-020,17,2026-11-06T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế phân lớp ứng dụng; chưa nghiệm thu năng lực."
+G-020-01-02,DEV8-020,51,2026-12-06T14:20:00+07:00,Đã tách phụ thuộc nghiệp vụ khỏi tầng giao tiếp
+G-021-02-01,DEV8-021,27,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế phân quyền và bảo mật api; chưa nghiệm thu năng lực."
+G-021-02-01,DEV8-021,81,2026-12-08T09:15:00+07:00,Đã bao phủ kiểm thử quyền theo tài nguyên
+G-021-02-02,DEV8-021,19,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành điều phối review và giao quyền; chưa nghiệm thu năng lực."
+G-021-02-02,DEV8-021,57,2026-12-14T14:20:00+07:00,Đã điều phối được review có nhiều ý kiến
+G-022-03-01,DEV8-022,27,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế api độc lập; chưa nghiệm thu năng lực."
+G-022-03-01,DEV8-022,83,2026-12-07T14:45:00+07:00,Đã bảo vệ được thiết kế API và cách xử lý dữ liệu lỗi
+G-022-03-02,DEV8-022,22,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành trình bày và phản biện giải pháp kỹ thuật; chưa nghiệm thu năng lực."
+G-022-03-02,DEV8-022,68,2026-12-13T10:40:00+07:00,Đã giải thích được lý do chọn phương án đơn giản hơn
+G-022-03-03,DEV8-022,15,2026-11-10T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiến thức aws nền tảng theo cloud practitioner; chưa nghiệm thu năng lực."
+G-022-03-03,DEV8-022,46,2026-12-10T14:20:00+07:00,"Đã học IAM và lưu trữ, còn nhầm quyền theo tài nguyên"
+G-023-01-01,DEV8-023,24,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiến thức nghiệp vụ erp và thanh toán; chưa nghiệm thu năng lực."
+G-023-01-01,DEV8-023,74,2026-12-06T14:20:00+07:00,Đã phân biệt sai lệch dữ liệu với sai lệch thời điểm ghi nhận
+G-023-01-02,DEV8-023,16,2026-11-10T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế kiểm thử dựa trên rủi ro; chưa nghiệm thu năng lực."
+G-023-01-02,DEV8-023,48,2026-12-12T09:15:00+07:00,Đã phân loại nhóm lỗi có ảnh hưởng tới dữ liệu tài chính
+G-024-01-01,DEV8-024,24,2026-09-22T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành react và typescript; chưa nghiệm thu năng lực."
+G-024-01-01,DEV8-024,72,2026-12-14T14:20:00+07:00,Đã chuyển form sang kiểu dữ liệu rõ ràng
+G-025-02-01,DEV8-025,28,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành nghiệp vụ ký số và ủy quyền; chưa nghiệm thu năng lực."
+G-025-02-01,DEV8-025,86,2026-12-13T10:40:00+07:00,Đã mô hình hóa đầy đủ nhánh người ký vắng
+G-025-02-02,DEV8-025,33,2026-11-04T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành xây dựng tiêu chí chấp nhận có thể kiểm thử; chưa nghiệm thu năng lực."
+G-025-02-02,DEV8-025,100,2026-12-14T14:20:00+07:00,Đã rà soát trường hợp biên và thống nhất thuật ngữ với QA
+G-026-02-01,DEV8-026,33,2026-09-23T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành opentelemetry và quan sát dịch vụ; chưa nghiệm thu năng lực."
+G-026-02-01,DEV8-026,100,2026-12-14T14:20:00+07:00,Đã tìm được nguyên nhân lỗi bằng trace liên dịch vụ
+G-026-02-02,DEV8-026,18,2026-09-08T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế hệ thống chịu lỗi; chưa nghiệm thu năng lực."
+G-026-02-02,DEV8-026,56,2026-12-09T10:40:00+07:00,Đã thiết lập timeout phù hợp với chuỗi gọi
+G-027-01-01,DEV8-027,21,2026-11-08T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành playwright; chưa nghiệm thu năng lực."
+G-027-01-01,DEV8-027,65,2026-12-11T14:45:00+07:00,Đã xử lý được dữ liệu chuẩn bị trước khi chạy test
+G-027-01-02,DEV8-027,14,2026-11-02T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích lỗi giao diện; chưa nghiệm thu năng lực."
+G-027-01-02,DEV8-027,42,2026-12-08T09:15:00+07:00,Đã biết thu thập log mạng khi lỗi xảy ra
+G-028-02-01,DEV8-028,29,2026-11-10T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành rabbitmq và độ tin cậy thông điệp; chưa nghiệm thu năng lực."
+G-028-02-01,DEV8-028,88,2026-12-10T14:20:00+07:00,Đã kiểm chứng được tình huống gửi lại không tạo dữ liệu trùng
+G-028-02-02,DEV8-028,17,2026-11-04T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành chất lượng dữ liệu trong tích hợp; chưa nghiệm thu năng lực."
+G-028-02-02,DEV8-028,52,2026-12-07T14:45:00+07:00,Đã có danh sách lỗi schema thường gặp
+G-029-02-01,DEV8-029,33,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành nghiệp vụ hoàn tiền thanh toán; chưa nghiệm thu năng lực."
+G-029-02-01,DEV8-029,100,2026-12-14T14:20:00+07:00,Đã bảo vệ sơ đồ trạng thái trước Mentor và BA
+G-029-02-02,DEV8-029,15,2026-11-04T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích và giải quyết vấn đề độc lập; chưa nghiệm thu năng lực."
+G-029-02-02,DEV8-029,46,2026-12-06T14:20:00+07:00,"Đã khoanh vùng được lỗi ở tầng dữ liệu, còn cần trợ giúp khi nhiều dịch vụ liên quan"
+G-030-01-01,DEV8-030,25,2026-11-17T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành docker và kubernetes cơ bản; chưa nghiệm thu năng lực."
+G-030-01-01,DEV8-030,77,2026-12-08T09:15:00+07:00,"Đã tự xử lý lỗi biến môi trường, còn vướng lỗi mạng"
+G-030-01-02,DEV8-030,13,2026-11-16T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành chẩn đoán sự cố vận hành; chưa nghiệm thu năng lực."
+G-030-01-02,DEV8-030,39,2026-12-14T14:20:00+07:00,Đã lập được dòng thời gian từ log nhưng chưa loại trừ hết giả thuyết
+G-031-01-01,DEV8-031,20,2026-11-17T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế kiểm thử dựa trên yêu cầu; chưa nghiệm thu năng lực."
+G-031-01-01,DEV8-031,61,2026-12-07T14:45:00+07:00,Đã phát hiện điều kiện chấp nhận còn thiếu
+G-031-01-02,DEV8-031,18,2026-11-16T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiến thức nghiệp vụ chăm sóc khách hàng; chưa nghiệm thu năng lực."
+G-031-01-02,DEV8-031,54,2026-12-13T10:40:00+07:00,Đã phân biệt thời gian phản hồi với thời gian giải quyết
+G-032-01-01,DEV8-032,33,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành điều phối xử lý sự cố; chưa nghiệm thu năng lực."
+G-032-01-01,DEV8-032,100,2026-12-14T14:20:00+07:00,"Đã hoàn thành hai diễn tập điều phối sự cố và bản tổng kết nguyên nhân, gồm tiêu chí dừng phục hồi. Đã gửi hồ sơ nghiệm thu, chờ Mentor xác nhận."
+G-032-01-02,DEV8-032,24,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế dịch vụ có khả năng phục hồi; chưa nghiệm thu năng lực."
+G-032-01-02,DEV8-032,72,2026-12-12T09:15:00+07:00,Đã so sánh phương án phục hồi theo mức mất dữ liệu
+G-033-02-01,DEV8-033,20,2026-09-30T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành react: quản lý trạng thái và lỗi; chưa nghiệm thu năng lực."
+G-033-02-01,DEV8-033,62,2026-12-14T14:20:00+07:00,Đã xử lý luồng thành công; vẫn cần gợi ý ở trường hợp race condition
+G-033-02-02,DEV8-033,15,2026-09-18T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quản lý thời gian và trao đổi trở ngại; chưa nghiệm thu năng lực."
+G-033-02-02,DEV8-033,45,2026-12-11T14:45:00+07:00,Đã bắt đầu báo trở ngại sớm hơn nhưng chưa đều
+G-033-02-03,DEV8-033,10,2026-09-28T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kỹ năng tự học và lập kế hoạch học tập; chưa nghiệm thu năng lực."
+G-033-02-03,DEV8-033,31,2026-12-08T09:15:00+07:00,"Đã ghi nhật ký hai tuần, có một tuần bỏ dở"
+G-034-01-01,DEV8-034,25,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành mô hình hóa quy trình nghiệp vụ; chưa nghiệm thu năng lực."
+G-034-01-01,DEV8-034,76,2026-12-13T10:40:00+07:00,Đã tách được bước tự động và bước cần phê duyệt
+G-034-01-02,DEV8-034,19,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kỹ năng khai thác yêu cầu; chưa nghiệm thu năng lực."
+G-034-01-02,DEV8-034,58,2026-12-10T14:20:00+07:00,Đã tránh hỏi dẫn dắt ở buổi thứ hai
+G-035-01-01,DEV8-035,22,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiểm thử tích hợp ứng dụng; chưa nghiệm thu năng lực."
+G-035-01-01,DEV8-035,67,2026-12-12T09:15:00+07:00,Đã loại bỏ phụ thuộc thứ tự chạy test
+G-035-01-02,DEV8-035,13,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành tối ưu hiệu năng web; chưa nghiệm thu năng lực."
+G-035-01-02,DEV8-035,39,2026-12-09T10:40:00+07:00,Đã tìm được thành phần render nhiều lần
+G-036-01-01,DEV8-036,33,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiểm thử thăm dò nâng cao; chưa nghiệm thu năng lực."
+G-036-01-01,DEV8-036,100,2026-12-14T14:20:00+07:00,Đã tìm được lỗi biên và ghi nhận bằng chứng rõ ràng
+G-036-01-02,DEV8-036,16,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành chia sẻ kiến thức và hướng dẫn đồng nghiệp; chưa nghiệm thu năng lực."
+G-036-01-02,DEV8-036,47,2026-12-08T09:15:00+07:00,"Đã thực hiện buổi đầu, còn ngại phần hỏi đáp"
+G-036-01-03,DEV8-036,27,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiến thức kiểm thử theo istqb foundation; chưa nghiệm thu năng lực."
+G-036-01-03,DEV8-036,81,2026-12-14T14:20:00+07:00,"Đã đạt 82% đề đầu tiên, đang luyện phần quản lý kiểm thử"
+G-037-01-01,DEV8-037,26,2026-11-13T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành infrastructure as code; chưa nghiệm thu năng lực."
+G-037-01-01,DEV8-037,78,2026-12-10T14:20:00+07:00,Đã tái tạo môi trường từ cấu hình; còn thiếu kiểm tra drift
+G-037-01-02,DEV8-037,16,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành bảo mật chuỗi cung ứng phần mềm; chưa nghiệm thu năng lực."
+G-037-01-02,DEV8-037,49,2026-12-07T14:45:00+07:00,Đã nhận diện bí mật bị ghi trong log giả lập
+G-038-01-01,DEV8-038,8,2026-11-21T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiến trúc component có thể tái sử dụng; chưa nghiệm thu năng lực."
+G-038-01-01,DEV8-038,24,2026-12-09T10:40:00+07:00,Đã phân loại component chung và riêng
+G-038-01-02,DEV8-038,5,2026-11-18T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiểm thử giao diện tự động; chưa nghiệm thu năng lực."
+G-038-01-02,DEV8-038,12,2026-12-06T14:20:00+07:00,Mới hoàn thành thiết lập môi trường kiểm thử
+G-039-01-01,DEV8-039,15,2026-09-22T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích lỗi và gỡ lỗi có phương pháp; chưa nghiệm thu năng lực."
+G-039-01-01,DEV8-039,44,2026-12-08T09:15:00+07:00,Đã biết đọc stack trace nhưng còn đổi nhiều thứ cùng lúc
+G-039-01-02,DEV8-039,9,2026-09-11T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành lập trình backend và kiểm thử đơn vị; chưa nghiệm thu năng lực."
+G-039-01-02,DEV8-039,26,2026-12-14T14:20:00+07:00,Đã viết được kiểm thử luồng thành công
+G-040-01-01,DEV8-040,26,2026-11-06T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành viết đặc tả yêu cầu rõ ràng; chưa nghiệm thu năng lực."
+G-040-01-01,DEV8-040,79,2026-12-07T14:45:00+07:00,Đã giảm các mô tả mơ hồ về trạng thái
+G-040-01-02,DEV8-040,17,2026-11-04T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kỹ năng xác nhận và trình bày yêu cầu; chưa nghiệm thu năng lực."
+G-040-01-02,DEV8-040,53,2026-12-13T10:40:00+07:00,Đã diễn giải bằng ví dụ thay vì đọc tài liệu
+G-041-01-01,DEV8-041,23,2026-11-13T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế api hiệu năng cao; chưa nghiệm thu năng lực."
+G-041-01-01,DEV8-041,70,2026-12-06T14:20:00+07:00,Đã xác định ảnh hưởng của truy vấn N+1
+G-041-01-02,DEV8-041,12,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành hướng dẫn kỹ thuật cho kỹ sư mới; chưa nghiệm thu năng lực."
+G-041-01-02,DEV8-041,35,2026-12-12T09:15:00+07:00,Đã thử cách đặt câu hỏi gợi mở
+G-042-01-01,DEV8-042,11,2026-11-25T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế ca kiểm thử; chưa nghiệm thu năng lực."
+G-042-01-01,DEV8-042,32,2026-12-14T14:20:00+07:00,Đã nhận diện các trường hợp biên đơn giản
+G-042-01-02,DEV8-042,7,2026-11-21T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành trình bày và báo cáo lỗi; chưa nghiệm thu năng lực."
+G-042-01-02,DEV8-042,20,2026-12-11T14:45:00+07:00,"Đã cải thiện bước tái hiện, chưa thống nhất mức độ nghiêm trọng"
+G-045-02-01,DEV8-045,28,2026-11-08T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành javascript và typescript nền tảng; chưa nghiệm thu năng lực."
+G-045-02-01,DEV8-045,86,2026-12-11T14:45:00+07:00,Đã giải thích được promise và async/await
+G-045-02-02,DEV8-045,21,2026-11-02T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành gỡ lỗi giao diện và api; chưa nghiệm thu năng lực."
+G-045-02-02,DEV8-045,64,2026-12-08T09:15:00+07:00,Đã phân biệt lỗi HTTP và lỗi render
+G-045-02-03,DEV8-045,19,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành giao tiếp và chủ động hỏi khi gặp khó khăn; chưa nghiệm thu năng lực."
+G-045-02-03,DEV8-045,58,2026-12-14T14:20:00+07:00,Đã biết chuẩn bị ví dụ trước khi hỏi
+G-046-01-01,DEV8-046,13,2026-11-08T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành cơ sở lập trình .net và http; chưa nghiệm thu năng lực."
+G-046-01-01,DEV8-046,38,2026-12-10T14:20:00+07:00,"Đã hiểu GET/POST, còn nhầm PUT và PATCH"
+G-046-01-02,DEV8-046,6,2026-11-02T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiểm thử đơn vị và đọc lỗi; chưa nghiệm thu năng lực."
+G-046-01-02,DEV8-046,19,2026-12-07T14:45:00+07:00,Đã chạy test và đọc được lỗi assertion đơn giản
+G-047-01-01,DEV8-047,23,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành ci/cd và quản lý cấu hình; chưa nghiệm thu năng lực."
+G-047-01-01,DEV8-047,69,2026-12-09T10:40:00+07:00,Đã tách biến môi trường khỏi mã nguồn
+G-047-01-02,DEV8-047,16,2026-11-01T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành quan sát và phân tích sự cố; chưa nghiệm thu năng lực."
+G-047-01-02,DEV8-047,48,2026-12-06T14:20:00+07:00,"Đã xác định lỗi tài nguyên, còn thiếu liên hệ với log"
+G-048-01-01,DEV8-048,12,2026-11-25T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiểm thử dựa trên rủi ro; chưa nghiệm thu năng lực."
+G-048-01-01,DEV8-048,35,2026-12-08T09:15:00+07:00,Đã biết ưu tiên lỗi mất dữ liệu
+G-048-01-02,DEV8-048,9,2026-11-25T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kiểm thử api với postman; chưa nghiệm thu năng lực."
+G-048-01-02,DEV8-048,28,2026-12-14T14:20:00+07:00,"Đã thiết lập biến môi trường, chưa kiểm tra lỗi quyền"
+G-049-01-01,DEV8-049,22,2026-11-06T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành mô hình hóa quy trình và yêu cầu; chưa nghiệm thu năng lực."
+G-049-01-01,DEV8-049,66,2026-12-07T14:45:00+07:00,Đã phân biệt tác nhân và bước xử lý
+G-049-01-02,DEV8-049,14,2026-11-04T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành kỹ năng phỏng vấn nghiệp vụ; chưa nghiệm thu năng lực."
+G-049-01-02,DEV8-049,42,2026-12-13T10:40:00+07:00,"Đã đặt được câu hỏi mở, còn thiếu tóm tắt cuối buổi"
+G-049-01-03,DEV8-049,8,2026-11-08T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành tiếng nhật giao tiếp công việc cơ bản; chưa nghiệm thu năng lực."
+G-049-01-03,DEV8-049,25,2026-12-10T14:20:00+07:00,Đã học bảng chữ và cách giới thiệu bản thân; chưa đạt N5
+G-050-01-01,DEV8-050,21,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế api và tích hợp giao diện; chưa nghiệm thu năng lực."
+G-050-01-01,DEV8-050,63,2026-12-06T14:20:00+07:00,Đã xử lý lỗi validation ở cả hai tầng
+G-050-01-02,DEV8-050,12,2026-11-07T14:20:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành đọc và cải thiện mã nguồn; chưa nghiệm thu năng lực."
+G-050-01-02,DEV8-050,37,2026-12-12T09:15:00+07:00,Đã tách được hàm xử lý lớn
+G-051-01-01,DEV8-051,19,2026-11-13T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành thiết kế kiểm soát chất lượng dữ liệu; chưa nghiệm thu năng lực."
+G-051-01-01,DEV8-051,57,2026-12-14T14:20:00+07:00,Đã phát hiện được bản ghi trùng và thiếu trường bắt buộc
+G-051-01-02,DEV8-051,15,2026-11-08T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành sql và tối ưu xử lý dữ liệu; chưa nghiệm thu năng lực."
+G-051-01-02,DEV8-051,46,2026-12-11T14:45:00+07:00,Đã so sánh truy vấn có và không có chỉ mục
+G-052-01-01,DEV8-052,23,2026-11-13T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành nền tảng thiết kế kiểm thử; chưa nghiệm thu năng lực."
+G-052-01-01,DEV8-052,71,2026-12-13T10:40:00+07:00,Đã vận dụng bảng quyết định cho điều kiện đơn giản
+G-053-01-01,DEV8-053,10,2026-11-28T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành html css javascript nền tảng; chưa nghiệm thu năng lực."
+G-053-01-01,DEV8-053,29,2026-12-12T09:15:00+07:00,Đã hoàn thành bố cục cơ bản
+G-053-01-02,DEV8-053,5,2026-11-25T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành gỡ lỗi bằng công cụ trình duyệt; chưa nghiệm thu năng lực."
+G-053-01-02,DEV8-053,14,2026-12-09T10:40:00+07:00,"Đã biết xem console, chưa đọc network thành thạo"
+G-054-01-01,DEV8-054,17,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành lập trình hướng đối tượng và http; chưa nghiệm thu năng lực."
+G-054-01-01,DEV8-054,51,2026-12-11T14:45:00+07:00,Đã triển khai được API đọc dữ liệu
+G-054-01-02,DEV8-054,10,2026-11-08T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành git và kiểm thử cơ bản; chưa nghiệm thu năng lực."
+G-054-01-02,DEV8-054,31,2026-12-08T09:15:00+07:00,Đã biết tạo nhánh và giải quyết xung đột đơn giản
+G-055-01-01,DEV8-055,18,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành linux và container; chưa nghiệm thu năng lực."
+G-055-01-01,DEV8-055,54,2026-12-10T14:20:00+07:00,Đã xử lý quyền tệp và lỗi cổng bị chiếm
+G-055-01-02,DEV8-055,8,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành tự động hóa vận hành; chưa nghiệm thu năng lực."
+G-055-01-02,DEV8-055,24,2026-12-07T14:45:00+07:00,Đã viết script kiểm tra trạng thái dịch vụ
+G-056-01-01,DEV8-056,14,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành phân tích yêu cầu và mô hình dữ liệu; chưa nghiệm thu năng lực."
+G-056-01-01,DEV8-056,41,2026-12-09T10:40:00+07:00,Đã nhận diện thực thể chính nhưng còn thiếu quan hệ
+G-056-01-02,DEV8-056,7,2026-11-09T09:15:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành giao tiếp và xác nhận nhu cầu; chưa nghiệm thu năng lực."
+G-056-01-02,DEV8-056,22,2026-12-06T14:20:00+07:00,Đã chuẩn bị được bộ câu hỏi
+G-057-01-01,DEV8-057,9,2026-11-14T10:40:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành http và cơ sở dữ liệu quan hệ; chưa nghiệm thu năng lực."
+G-057-01-01,DEV8-057,27,2026-12-08T09:15:00+07:00,Đã biết truy vấn dữ liệu đơn giản
+G-057-01-02,DEV8-057,5,2026-11-12T14:45:00+07:00,"Đã thống nhất tiêu chí đạt và bắt đầu tự học, thực hành đọc mã nguồn và gỡ lỗi; chưa nghiệm thu năng lực."
+G-057-01-02,DEV8-057,13,2026-12-14T14:20:00+07:00,"Đã thiết lập debugger, còn cần hướng dẫn đặt breakpoint"

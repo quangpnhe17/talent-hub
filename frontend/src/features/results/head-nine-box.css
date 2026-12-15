@@ -1,0 +1,83 @@
+.head-nine {
+  color: #10192e;
+  font-size: 16px;
+}
+
+.head-nine h1 { margin: 0; font-size: clamp(25px, 2vw, 34px); line-height: 1.18; font-weight: 800; }
+.head-nine h2 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800; }
+.head-nine h3 { margin: 20px 0 8px; font-size: 17px; }
+.head-nine-intro { margin: 6px 0 22px; }
+.head-nine-filters { display: flex; gap: 14px 24px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.head-nine-filters label { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.head-nine-filters .ant-select { width: clamp(130px, 13vw, 250px); height: 46px; font-size: 16px; font-weight: 400; }
+.head-nine-filters .ant-select-selector { border-color: #d6deed; }
+.head-nine .head-nine-export { margin-left: auto; height: 46px; padding-inline: 20px; }
+.head-nine .head-nine-export, .head-nine-detail .ant-btn-default { color: #1450a5; border-color: #557fca; font-size: 16px; }
+.head-nine-top, .head-nine-bottom { display: grid; gap: 14px; }
+.head-nine-top { grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); }
+.head-nine-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+.head-nine-card { background: #fff; border: 1px solid #e0e7f4; border-radius: 15px; padding: 19px 21px; box-shadow: 0 1px 3px #142b5420; }
+.head-nine-matrix { padding: 22px 28px 14px 22px; }
+.head-nine-grid {
+  display: grid;
+  grid-template-columns: 48px 62px repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(112px, auto)) auto auto;
+  gap: 6px;
+  align-items: stretch;
+  text-align: center;
+}
+.head-nine-y-axis { grid-area: 1 / 1 / 4 / 2; writing-mode: vertical-rl; transform: rotate(180deg); border-left: 1px solid #68778e; position: relative; display: grid; place-items: center; font-weight: 600; }
+.head-nine-y-axis::after, .head-nine-x-axis::after { content: ''; position: absolute; width: 9px; height: 10px; background: #566781; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.head-nine-y-axis::after { bottom: 0; left: -5px; transform: rotate(90deg); }
+.head-nine-row-label { grid-column: 2; align-self: center; line-height: 1.15; }
+.head-nine-column-label { grid-row: 4; }
+.head-nine-x-axis { grid-area: 5 / 3 / 6 / 6; border-top: 1px solid #68778e; position: relative; padding-top: 5px; font-weight: 600; }
+.head-nine-x-axis::after { right: -3px; top: -5px; }
+.head-nine-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; border-radius: 10px; color: inherit; font: inherit; cursor: pointer; padding: 8px 6px; }
+.head-nine-cell strong { font-size: 18px; }
+.head-nine-cell b { font-size: 30px; line-height: 1.15; }
+.head-nine-cell[data-box="1"], .head-nine-cell[data-box="2"], .head-nine-cell[data-box="4"] { background: #fce7e6; }
+.head-nine-cell[data-box="3"], .head-nine-cell[data-box="5"], .head-nine-cell[data-box="7"] { background: #fcf3d6; }
+.head-nine-cell[data-box="6"] { background: #e7f8e9; }
+.head-nine-cell[data-box="8"] { background: #d9f6df; }
+.head-nine-cell[data-box="9"] { background: #afe8c0; }
+.head-nine-cell[aria-pressed="true"] { outline: 4px solid #147deb; outline-offset: -2px; }
+.head-nine-cell:focus-visible { box-shadow: 0 0 0 5px #9dc9ff; }
+.head-nine-detail > p { margin: 12px 0; }
+.head-nine-description { display: flex; align-items: center; gap: 16px; background: #ebf9ed; border-radius: 10px; padding: 12px 16px; }
+.head-nine-description .anticon { color: #149e50; font-size: 30px; }
+.head-nine-detail ul { margin: 0 0 26px; padding-left: 30px; }
+.head-nine-detail li { margin-bottom: 5px; }
+.head-nine-detail li::marker { color: #496b9b; }
+.head-nine-detail .ant-btn-default { min-height: 46px; font-weight: 700; }
+.head-nine-bottom h2 { padding-bottom: 13px; border-bottom: 1px solid #edf1f7; }
+.head-nine-distribution { display: flex; gap: clamp(16px, 3vw, 50px); align-items: center; justify-content: center; margin-top: 12px; }
+.head-nine-donut { display: grid; place-items: center; width: clamp(118px, 12vw, 194px); aspect-ratio: 1; flex-shrink: 0; border-radius: 50%; }
+.head-nine-donut div { width: 60%; aspect-ratio: 1; border-radius: 50%; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
+.head-nine-donut strong { font-size: 28px; }
+.head-nine-distribution ul { list-style: none; padding: 0; margin: 0; width: min(100%, 250px); }
+.head-nine-distribution li { display: grid; grid-template-columns: 13px 1fr 2ch 6ch; gap: 8px; align-items: center; line-height: 1.42; }
+.head-nine-distribution i { width: 13px; height: 13px; border-radius: 4px; }
+.head-nine-distribution li b, .head-nine-distribution li span:last-child { text-align: right; }
+.head-nine-movements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.5vw, 22px); margin-top: 17px; }
+.head-nine-movements > div { display: grid; justify-items: center; border: 1px solid #e9eef7; border-radius: 13px; padding: 12px 3px; box-shadow: 0 1px 3px #142b5412; text-align: center; }
+.head-nine-movements strong { display: flex; align-items: center; gap: 6px; font-size: 26px; margin-bottom: 5px; }
+.head-nine-movements i { display: grid; place-items: center; font-style: normal; font-size: 15px; background: #eff3f9; border-radius: 50%; width: 29px; height: 29px; }
+.head-nine-movements [data-tone="green"] strong { color: #166347; }
+.head-nine-movements [data-tone="green"] i { color: #149e50; background: #e6f9ea; }
+.head-nine-movements [data-tone="red"] strong { color: #9f2020; }
+.head-nine-movements [data-tone="red"] i { color: #bf2727; background: #fee8e8; }
+.head-nine-empty { color: var(--th-text-secondary); }
+
+@media (max-width: 1270px) {
+  .head-nine-top, .head-nine-bottom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .head-nine { font-size: 14px; }
+  .head-nine-card { padding: 14px 10px; }
+  .head-nine-grid { grid-template-columns: 20px 37px repeat(3, minmax(0, 1fr)); gap: 4px; grid-template-rows: repeat(3, minmax(98px, auto)) auto auto; }
+  .head-nine-cell { font-size: 12px; }
+  .head-nine-cell strong { font-size: 15px; }
+  .head-nine-cell b { font-size: 23px; }
+  .head-nine-filters .ant-select { width: 150px; }
+}

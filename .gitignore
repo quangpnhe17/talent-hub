@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+bin/
+obj/
+**/bin/
+**/obj/
+dist/
+**/dist/
+build/
+
+# Local storage & test artifacts
+storage/
+backend/src/TalentHub.API/storage/
+playwright-report/
+test-results/
+e2e/playwright-report/
+e2e/test-results/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.bak
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

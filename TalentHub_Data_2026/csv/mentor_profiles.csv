@@ -1,0 +1,20 @@
+﻿employee_code,domain,expertise,max_mentees,active,change_effective_date,source,registration_date
+DEV8-001,Leadership,"Lãnh đạo đơn vị, quản trị rủi ro và phát triển đội ngũ",3,True,,existing,
+DEV8-005,ProjectManagement,"Quản lý dự án, chuyển giao và điều phối nhóm",5,True,,existing,
+DEV8-006,ProjectManagement,"Quản lý nguồn lực, quản trị kỳ vọng và phụ thuộc",4,True,,existing,
+DEV8-007,ProjectManagement,"Quản lý dự án kỹ thuật, điều phối và giao tiếp",3,True,,existing,
+DEV8-008,ProjectManagement,Quản trị chất lượng bàn giao và stakeholder,3,True,,existing,
+DEV8-010,Technical,"Backend .NET, API, kiểm thử và review kỹ thuật",4,True,,existing,
+DEV8-011,Technical,"Fullstack, kiến trúc ứng dụng và phối hợp kỹ thuật",5,True,,existing,
+DEV8-012,Technical,"Kiến trúc tích hợp, hệ thống phân tán và lãnh đạo kỹ thuật",5,True,2026-10-15,existing,
+DEV8-013,Technical,"React, TypeScript, kiến trúc Frontend",5,True,2026-10-15,existing,
+DEV8-014,Quality,"Chiến lược kiểm thử, QA nghiệp vụ và chất lượng",3,True,,existing,
+DEV8-015,Technical,"Fullstack, kiểm thử tích hợp và nền tảng web",3,True,,existing,
+DEV8-016,Technical,"Linux, container, CI/CD và quan sát hệ thống",4,True,2026-10-15,existing,
+DEV8-017,Technical,"Pipeline dữ liệu, chất lượng dữ liệu và tích hợp",3,True,,existing,
+DEV8-018,Technical,"Backend, SQL Server, xử lý bất đồng bộ",5,True,,existing,
+DEV8-019,BusinessDomain,"Phân tích nghiệp vụ, mô hình hóa yêu cầu và workshop",3,True,,existing,
+DEV8-020,Technical,"Fullstack, thiết kế ứng dụng và coaching kỹ thuật",3,True,,new_demo,2026-10-15
+DEV8-034,BusinessDomain,"Phân tích yêu cầu, BPMN và hội nhập BA",3,True,,new_demo,2026-10-15
+DEV8-036,Quality,"Kiểm thử thăm dò, thiết kế kiểm thử và báo cáo lỗi",4,True,,new_demo,2026-10-15
+DEV8-041,Technical,"Backend, API và hướng dẫn lập trình nền tảng",3,True,,new_demo,2026-10-15
