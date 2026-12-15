@@ -48,6 +48,12 @@ public class ResultService
         if (!_currentUser.IsHrbp && !_currentUser.IsHead)
             throw AppException.Forbidden();
 
+        var me = _currentUser.EmployeeId;
+        var cycleStatus = await _uow.AssessmentCycles.AsNoTracking()
+            .Where(c => c.Id == cycleId)
+            .Select(c => (CycleStatus?)c.Status)
+            .FirstOrDefaultAsync(ct);
+
         var query = _uow.AssessmentResults.AsNoTracking()
             .Include(r => r.Participant).ThenInclude(p => p.Employee)
             .Include(r => r.Participant).ThenInclude(p => p.Cycle)
@@ -55,6 +61,11 @@ public class ResultService
             .Include(r => r.ApprovedBy)
             .Include(r => r.DevelopmentPlan)
             .Where(r => r.Participant.CycleId == cycleId);
+
+        // A1: trước khi công bố, kết quả của chính người xem không xuất hiện ở bất kỳ danh sách/bộ lọc nào
+        // (loại ở tầng truy vấn để các bộ lọc box/status không thể dùng để suy ra kết quả của mình).
+        if (cycleStatus is null || !ResultVisibility.IsPublished(cycleStatus.Value))
+            query = query.Where(r => r.Participant.EmployeeId != me);
 
         if (!string.IsNullOrWhiteSpace(grade))
         {
@@ -75,7 +86,11 @@ public class ResultService
             .Select(r => new { Result = r, HasCalibration = r.CalibrationLogs.Any() })
             .ToListAsync(ct);
 
-        return list.Select(r => MapSummary(r.Result) with { HasCalibration = r.HasCalibration }).ToList();
+        var viewerIsHead = _currentUser.IsHead;
+        return list.Select(r => ResultVisibility.Redact(
+            MapSummary(r.Result) with { HasCalibration = r.HasCalibration },
+            viewerIsHead,
+            r.Result.Participant.EmployeeId == me)).ToList();
     }
 
     public async Task<NineBoxDto> GetNineBoxAsync(Guid cycleId, Guid? projectId, string? grade, CancellationToken ct)
@@ -124,13 +139,18 @@ public class ResultService
             .FirstOrDefaultAsync(r => r.Id == resultId, ct)
             ?? throw AppException.NotFound("RESULT_NOT_FOUND", "Không tìm thấy kết quả đánh giá.");
 
+        // A1: không xem kết quả của chính mình trước khi công bố
+        if (res.Participant.EmployeeId == _currentUser.EmployeeId && !ResultVisibility.IsPublished(res.Participant.Cycle.Status))
+            throw AppException.Forbidden("RESULT_NOT_PUBLISHED", "Kết quả kỳ đánh giá chưa được công bố.");
+
         return BuildResultDetailDto(res, _currentUser.EmployeeId, _currentUser.IsHead, _currentUser.IsHrbp);
     }
 
     internal static ResultDetailDto BuildResultDetailDto(AssessmentResult res, Guid viewerEmployeeId, bool viewerIsHead, bool viewerIsHrbp)
     {
         var isOwn = res.Participant.EmployeeId == viewerEmployeeId;
-        var canViewPrivate = (viewerIsHead || viewerIsHrbp) && !isOwn;
+        // A2: chỉ Head (xem người khác) được xem chi tiết nội bộ; HRBP chỉ xem tổng hợp.
+        var canViewPrivate = ResultVisibility.CanViewPrivate(viewerIsHead, isOwn);
 
         var storedBreakdown = string.IsNullOrWhiteSpace(res.BreakdownJson)
             ? null
@@ -207,7 +227,7 @@ public class ResultService
             }
         }
 
-        var calibrations = (viewerIsHead || viewerIsHrbp)
+        var calibrations = canViewPrivate
             ? res.CalibrationLogs
                 .OrderByDescending(c => c.CreatedAt)
                 .Select(c => new CalibrationLogDto(
@@ -232,21 +252,12 @@ public class ResultService
             idpSuggestion = def.IdpSuggestion;
         }
 
-        var summaryDto = MapSummary(res) with { HasCalibration = res.CalibrationLogs.Count > 0 };
-        // Strict Backend DTO filtering: non-Head/non-HRBP viewers (Self/Mentor) never see individual source scores or raw scores before calibration
-        if (!viewerIsHead && !viewerIsHrbp)
-        {
-            summaryDto = summaryDto with
-            {
-                PmScore = null,
-                TlScore = null,
-                HeadScore = null,
-                MentorScore = null,
-                RawPerformance = null,
-                RawPotential = null,
-                RawBox = null
-            };
-        }
+        // Strict Backend DTO filtering: chỉ Head (xem người khác) thấy điểm từng nguồn và điểm thô;
+        // HRBP, chính chủ, Mentor chỉ thấy dữ liệu tổng hợp.
+        var summaryDto = ResultVisibility.Redact(
+            MapSummary(res) with { HasCalibration = res.CalibrationLogs.Count > 0 },
+            viewerIsHead,
+            isOwn);
 
         return new ResultDetailDto(
             summaryDto,
@@ -264,8 +275,16 @@ public class ResultService
 
     public async Task<IReadOnlyList<CalibrationLogDto>> GetCalibrationsAsync(Guid resultId, CancellationToken ct)
     {
-        if (!_currentUser.IsHrbp && !_currentUser.IsHead)
+        // Calibration là dữ liệu đánh giá nội bộ: chỉ Head, và không xem của chính mình.
+        if (!_currentUser.IsHead)
             throw AppException.Forbidden();
+
+        var ownerId = await _uow.AssessmentResults.AsNoTracking()
+            .Where(r => r.Id == resultId)
+            .Select(r => (Guid?)r.Participant.EmployeeId)
+            .FirstOrDefaultAsync(ct);
+        if (ownerId == _currentUser.EmployeeId)
+            throw AppException.Forbidden("RESULT_NOT_PUBLISHED", "Không thể xem lịch sử hiệu chỉnh kết quả của chính mình.");
 
         return await _uow.CalibrationLogs.AsNoTracking()
             .Include(c => c.Actor)

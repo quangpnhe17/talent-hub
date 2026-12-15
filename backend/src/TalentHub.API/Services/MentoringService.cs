@@ -120,6 +120,12 @@ public class MentoringService
         if (!_currentUser.IsHrbp && !_currentUser.IsHead && !isParticipant)
             throw AppException.Forbidden();
 
+        // D11: Mentor cũ (assignment đã kết thúc) chỉ được xem lịch sử thuộc thời gian mình phụ trách,
+        // không xem trạng thái hiện tại của mục tiêu/IDP/năng lực hay dữ liệu phát sinh sau khi kết thúc.
+        var assignmentActive = assignment.StartOn <= today && (assignment.EndExclusive == null || assignment.EndExclusive > today);
+        if (assignment.MentorId == empId && !assignmentActive && !_currentUser.IsHrbp && !_currentUser.IsHead)
+            return await BuildHistoricalViewAsync(assignment, today, ct);
+
         var goals = await _uow.DevelopmentGoals.AsNoTracking()
             .Where(g => g.EmployeeId == assignment.MenteeId)
             .OrderByDescending(g => g.CreatedAt)
@@ -180,6 +186,99 @@ public class MentoringService
             canViewFeedbacks,
             canWriteFeedback,
             overview, plans, results);
+    }
+
+    /// <summary>
+    /// Chế độ lịch sử cho Mentor cũ. Hệ thống không lưu snapshot trạng thái/tiến độ/năng lực theo thời điểm,
+    /// nên chỉ trả các sự kiện có dấu thời gian được lưu thật và nằm trong [StartOn, EndExclusive) của phân công.
+    /// </summary>
+    private async Task<MentorAssignmentDetailDto> BuildHistoricalViewAsync(MentorAssignment assignment, DateOnly today, CancellationToken ct)
+    {
+        var start = assignment.StartOn;
+        var endExclusive = assignment.EndExclusive ?? DateOnly.MaxValue;
+        bool InWindow(DateTime t)
+        {
+            var d = DateOnly.FromDateTime(t.AddHours(7)); // giờ Việt Nam
+            return d >= start && d < endExclusive;
+        }
+
+        var events = new List<MentoringHistoryEventDto>();
+
+        var goals = await _uow.DevelopmentGoals.AsNoTracking()
+            .Where(g => g.EmployeeId == assignment.MenteeId)
+            .Select(g => new { g.Id, g.Title, g.CreatedAt, g.SubmittedForAcceptanceAt, g.CompletedAt, g.CancelledAt })
+            .ToListAsync(ct);
+        foreach (var g in goals)
+        {
+            if (InWindow(g.CreatedAt)) events.Add(new("GoalCreated", g.CreatedAt, g.Title));
+            if (g.SubmittedForAcceptanceAt is { } s && InWindow(s)) events.Add(new("GoalSubmitted", s, g.Title));
+            if (g.CompletedAt is { } c && InWindow(c)) events.Add(new("GoalCompleted", c, g.Title));
+            if (g.CancelledAt is { } x && InWindow(x)) events.Add(new("GoalCancelled", x, g.Title));
+        }
+
+        var goalTitles = goals.ToDictionary(g => g.Id, g => g.Title);
+        var goalIds = goalTitles.Keys.ToList();
+        var updates = await _uow.GoalUpdates.AsNoTracking()
+            .Where(u => goalIds.Contains(u.GoalId))
+            .Select(u => new { u.GoalId, u.CreatedAt, u.Progress, u.Note })
+            .ToListAsync(ct);
+        foreach (var u in updates.Where(u => InWindow(u.CreatedAt)))
+            events.Add(new("GoalProgress", u.CreatedAt, goalTitles[u.GoalId],
+                string.IsNullOrWhiteSpace(u.Note) ? $"{u.Progress}%" : $"{u.Progress}% – {u.Note}"));
+
+        var plans = await _uow.DevelopmentPlans.AsNoTracking()
+            .Where(p => p.EmployeeId == assignment.MenteeId)
+            .Select(p => new { p.Title, p.CreatedAt, p.ActivatedAt, p.CompletedAt, p.CancelledAt })
+            .ToListAsync(ct);
+        foreach (var p in plans)
+        {
+            if (InWindow(p.CreatedAt)) events.Add(new("PlanCreated", p.CreatedAt, p.Title));
+            if (p.ActivatedAt is { } a && InWindow(a)) events.Add(new("PlanActivated", a, p.Title));
+            if (p.CompletedAt is { } c && InWindow(c)) events.Add(new("PlanCompleted", c, p.Title));
+            if (p.CancelledAt is { } x && InWindow(x)) events.Add(new("PlanCancelled", x, p.Title));
+        }
+
+        // Phản hồi thuộc chính phân công này (chỉ ghi được khi phân công còn hiệu lực nên luôn nằm trong cửa sổ).
+        var feedbacks = await _uow.Feedbacks.AsNoTracking()
+            .Include(f => f.Author)
+            .Include(f => f.Goal)
+            .Where(f => f.MentorAssignmentId == assignment.Id)
+            .OrderByDescending(f => f.CreatedAt)
+            .Select(f => new MentoringFeedbackBriefDto(
+                f.Id, f.GoalId, f.Goal != null ? f.Goal.Title : null,
+                f.AuthorId, f.Author.FullName, f.Content, f.CreatedAt))
+            .ToListAsync(ct);
+
+        // Kết quả đã đóng băng sau công bố: chỉ kỳ được công bố trong cửa sổ, không kèm điểm theo từng nguồn.
+        var published = await _uow.AssessmentResults.AsNoTracking()
+            .Where(r => r.Participant.EmployeeId == assignment.MenteeId
+                        && (r.Participant.Cycle.Status == CycleStatus.Published || r.Participant.Cycle.Status == CycleStatus.Closed)
+                        && r.Participant.Cycle.PublishedAt != null)
+            .OrderByDescending(r => r.Participant.Cycle.ObservationStart)
+            .Select(r => new
+            {
+                r.Id, r.Participant.Cycle.Name, r.Participant.Cycle.ObservationStart, r.Participant.Cycle.PublishedAt,
+                r.FinalPerformance, r.FinalPotential, r.FinalBox, r.Summary
+            })
+            .ToListAsync(ct);
+        var results = published.Where(r => InWindow(r.PublishedAt!.Value))
+            .Select(r => new MentoringResultBriefDto(
+                r.Id, r.Name, r.ObservationStart, r.FinalPerformance, r.FinalPotential, r.FinalBox,
+                r.FinalBox.HasValue && DefaultTemplates.BoxDefinitions.TryGetValue(r.FinalBox.Value, out var def) ? def.Name : null,
+                r.Summary)).ToList();
+
+        var mentee = assignment.Mentee;
+        return new MentorAssignmentDetailDto(
+            Map(assignment, today),
+            [],
+            feedbacks,
+            CanViewFeedbacks: true,
+            CanWriteFeedback: false,
+            Overview: new MenteeOverviewDto(mentee.Title, mentee.Grade, [], [], [], []),
+            Plans: [],
+            Results: results,
+            IsHistoricalView: true,
+            History: events.OrderByDescending(e => e.At).ToList());
     }
 
     public async Task<MentorAssignmentDto> CreateAsync(CreateMentorAssignmentRequest req, CancellationToken ct)

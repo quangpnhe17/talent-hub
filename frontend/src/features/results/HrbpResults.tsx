@@ -1,4 +1,4 @@
-import { ActionCell, DataTable, EmployeeCell, FilterBar, SearchField, SelectFilter, StatusBadge, type StatusTone } from '@/shared/list';
+import { ActionCell, DataTable, EmployeeCell, FilterBar, SearchField, SelectFilter, StatusBadge, type StatusTone, sortText, sortNumber } from '@/shared/list';
 import { useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
@@ -248,13 +248,13 @@ export default function HrbpResults({
           emptyHint='Thử đổi bộ lọc hoặc bấm "Đặt lại".'
           columns={[
             {
-              title: 'Nhân sự',
+              title: 'Nhân sự', sorter: sortText((r) => r.employeeName),
               dataIndex: 'employeeName',
               width: 240,
               render: (_, r) => <EmployeeCell name={r.employeeName} subtitle={r.title || undefined} />,
             },
             { title: 'Dự án', key: 'projects', width: 220, render: (_, r) => r.projects.join(', ') || '—' },
-            { title: 'Điểm hiệu suất', dataIndex: 'score', width: 130, align: 'center', render: (_, r) => <b className="th-num">{formatScore(r.score)}</b> },
+            { title: 'Điểm hiệu suất', sorter: sortNumber((r) => r.score), dataIndex: 'score', width: 130, align: 'center', render: (_, r) => <b className="th-num">{formatScore(r.score)}</b> },
             {
               title: 'Xếp loại',
               dataIndex: 'rank',

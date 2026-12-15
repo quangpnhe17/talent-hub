@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge, sortText, sortNumber, sortDate } from '@/shared/list';
 import { apiRequest } from '@/shared/api/http';
 import type {
   EmployeeDto,
@@ -319,7 +319,7 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
 
   const mentorColumns: ColumnsType<MentorProfileDto> = [
     {
-      title: 'Mentor',
+      title: 'Mentor', sorter: sortText((r) => r.employeeName),
       dataIndex: 'employeeName',
       width: 240,
       render: (_, r) => <EmployeeCell name={r.employeeName} subtitle={`${r.title} · ${r.grade}`} />,
@@ -327,7 +327,7 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
     { title: 'Lĩnh vực hướng dẫn', dataIndex: 'focusArea', width: 210, render: (a: string) => <FocusTag area={a} /> },
     { title: 'Chuyên môn', dataIndex: 'expertise', ellipsis: true },
     {
-      title: 'Số Mentee',
+      title: 'Số Mentee', sorter: sortNumber((r) => r.activeMenteeCount),
       dataIndex: 'activeMenteeCount',
       width: 110,
       align: 'center',
@@ -366,7 +366,7 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
   type UnassignedRow = (typeof unassignedSorted)[number];
   const unassignedColumns: ColumnsType<UnassignedRow> = [
     {
-      title: 'Nhân sự',
+      title: 'Nhân sự', sorter: sortText((r) => r.fullName),
       dataIndex: 'fullName',
       width: 280,
       render: (_, p) => <EmployeeCell name={p.fullName} />,
@@ -391,9 +391,9 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
   ];
 
   const historyColumns: ColumnsType<MentorAssignmentDto> = [
-    { title: 'Mentee', dataIndex: 'menteeName', width: 180, render: (_, h) => <EmployeeCell name={h.menteeName} /> },
-    { title: 'Từ ngày', dataIndex: 'startOn', width: 110, align: 'center', render: (v: string) => <DateCell value={v} /> },
-    { title: 'Đến ngày', dataIndex: 'endOn', width: 110, align: 'center', render: (v?: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
+    { title: 'Mentee', sorter: sortText((r) => r.menteeName), dataIndex: 'menteeName', width: 180, render: (_, h) => <EmployeeCell name={h.menteeName} /> },
+    { title: 'Từ ngày', sorter: sortDate((r) => r.startOn), dataIndex: 'startOn', width: 110, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    { title: 'Đến ngày', sorter: sortDate((r) => r.endOn), dataIndex: 'endOn', width: 110, align: 'center', render: (v?: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
     {
       title: 'Trạng thái',
       dataIndex: 'isActive',
@@ -423,8 +423,8 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
   ];
 
   const menteeColumns: ColumnsType<MentorMenteeBriefDto> = [
-    { title: 'Mentee', dataIndex: 'fullName', width: 220, render: (_, mt) => <EmployeeCell name={mt.fullName} /> },
-    { title: 'Từ ngày', dataIndex: 'startOn', width: 120, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    { title: 'Mentee', sorter: sortText((r) => r.fullName), dataIndex: 'fullName', width: 220, render: (_, mt) => <EmployeeCell name={mt.fullName} /> },
+    { title: 'Từ ngày', sorter: sortDate((r) => r.startOn), dataIndex: 'startOn', width: 120, align: 'center', render: (v: string) => <DateCell value={v} /> },
     {
       title: 'Thao tác',
       key: 'actions',

@@ -24,9 +24,10 @@ public class UsersController : ControllerBase
         [FromQuery] string? search,
         [FromQuery] int? page,
         [FromQuery] int? pageSize,
+        [FromQuery] string? sort,
         CancellationToken ct)
     {
-        return Ok(await _service.ListUsersAsync(search, page, pageSize, ct));
+        return Ok(await _service.ListUsersAsync(search, page, pageSize, ct, sort));
     }
 
     [HttpPatch("{id:guid}/roles")]

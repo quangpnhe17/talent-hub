@@ -1,19 +1,12 @@
 import { AimOutlined, CalendarOutlined, ClockCircleOutlined, FileSearchOutlined, RightOutlined, StarOutlined, TeamOutlined, UserDeleteOutlined, WarningOutlined } from '@ant-design/icons';
+import { RoleTag } from '@/shared/components/RoleTag';
 import { Empty, Progress, Select } from 'antd';
 import { Link } from 'react-router-dom';
 import CycleTrendChart from './CycleTrendChart';
-import type { AssessmentSource, DashboardDto } from '@/shared/types/api';
+import type { DashboardDto } from '@/shared/types/api';
 import './head-dashboard.css';
 
 const gradeColors = ['#57bce9', '#279bde', '#60c783', '#8f78d7', '#e5a954', '#5488d1', '#db85a7'];
-const sourceNames: Record<AssessmentSource, string> = {
-  PM: 'Project Manager',
-  TL: 'Team Leader',
-  Head: 'BU Head',
-  Mentor: 'Mentor',
-  Self: 'Self-assessment',
-};
-
 function percent(value: number, total: number) {
   return total ? Math.round(value / total * 100) : 0;
 }
@@ -118,7 +111,7 @@ export default function HeadDashboard({ data, onCycleChange }: {
               const value = percent(submitted, total);
               return (
                 <div className="head-dashboard-source" key={source}>
-                  <span>{sourceNames[source]}</span>
+                  <RoleTag kind="source" role={source} />
                   <Progress percent={value} showInfo={false} size={{ height: 15 }} strokeColor={{ from: '#477fe6', to: '#2865d1' }} strokeLinecap="butt" />
                   <b>{total ? `${value}%` : '—'}</b>
                 </div>

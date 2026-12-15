@@ -23,7 +23,7 @@ const labels = [
   'Thông tin chung',
   'Phạm vi đánh giá',
   'Tiêu chí & thang điểm',
-  'Mẫu phiếu đánh giá',
+  'Kiểm tra phân công đánh giá',
   'Xác nhận & kích hoạt',
 ];
 type Values = { name: string; observation: [Dayjs, Dayjs]; submissionStart: Dayjs; submissionEnd: Dayjs };

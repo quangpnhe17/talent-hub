@@ -142,3 +142,16 @@
     width: 100%;
   }
 }
+.ht-prog { display: flex; align-items: center; gap: 8px; }
+.ht-prog > span { min-width: 34px; }
+.ht-phead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--th-line); }
+.ht-phead > div { display: flex; flex-direction: column; line-height: 1.35; }
+.ht-phead small { color: var(--th-text-muted); font-size: var(--th-font-label); }
+.ht-pstat { min-width: 84px; padding: 4px 12px; border: 1px solid var(--th-line); border-radius: 6px; }
+.ht-pstat b { font-size: 18px; }
+.ht-pstat.ok { background: #e8f8ee; } .ht-pstat.ok b { color: #175d30; }
+.ht-pstat.bad { background: #fdf0f0; } .ht-pstat.bad b { color: #aa2630; }
+.ht-pprog { min-width: 220px; margin-left: auto; }
+.ht-prog { display: flex; align-items: center; gap: 8px; }
+.ht-prog .th-progress { min-width: 70px; flex: 1; }
+.ht-reason { display: block; color: var(--th-text-muted); font-size: 12px; margin-top: 2px; }

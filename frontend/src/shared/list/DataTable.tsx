@@ -18,33 +18,23 @@ export type PaginationConfig = {
 
 const DEFAULT_PAGE_SIZES = [10, 20, 50, 100];
 
-function getValueByPath(record: unknown, path: ColumnType<unknown>['dataIndex']): unknown {
-  if (record == null || path == null) return undefined;
-  const keys = Array.isArray(path) ? path : [path];
-  return keys.reduce<unknown>((acc, key) => (acc != null && typeof acc === 'object' ? (acc as Record<string, unknown>)[String(key)] : undefined), record);
-}
-
-function compareValues(a: unknown, b: unknown): number {
-  const aEmpty = a === null || a === undefined || a === '';
-  const bEmpty = b === null || b === undefined || b === '';
-  if (aEmpty && bEmpty) return 0;
-  if (aEmpty) return 1;
-  if (bEmpty) return -1;
-  if (typeof a === 'number' && typeof b === 'number') return a - b;
-  if (typeof a === 'boolean' && typeof b === 'boolean') return Number(a) - Number(b);
-  return String(a).localeCompare(String(b), 'vi', { numeric: true, sensitivity: 'base' });
-}
-
+/** Trạng thái sort phía server: field = key/dataIndex của cột, order mặc định của trang đặt ở nơi gọi. */
+export type ServerSort = { field?: string; order?: 'asc' | 'desc'; onChange: (field?: string, order?: 'asc' | 'desc') => void };
+const columnField = (c?: { key?: unknown; dataIndex?: unknown }) => String(c?.key ?? (Array.isArray(c?.dataIndex) ? c.dataIndex.join('.') : c?.dataIndex));
 const isActionColumn = (c: { key?: unknown; title?: unknown }) => c.key === 'actions' || c.title === 'Thao tác';
 
-/** Sorter mặc định cho cột có dataIndex; ghim cột đầu và cột thao tác khi bảng rộng. */
-function prepareColumns<Row extends object>(columns: ColumnsType<Row> | undefined, stickyFirst: boolean): ColumnsType<Row> | undefined {
+/** Ghim cột đầu + cột thao tác; áp trạng thái sort phía server cho cột `sorter: true`. Không tự bật sort cho cột nào. */
+function prepareColumns<Row extends object>(columns: ColumnsType<Row> | undefined, stickyFirst: boolean, sort?: ServerSort): ColumnsType<Row> | undefined {
   if (!columns) return undefined;
   const sortable = (cols: ColumnsType<Row>): ColumnsType<Row> => cols.map((col) => {
     if ('children' in col && Array.isArray(col.children)) return { ...col, children: sortable(col.children) };
     const leaf = col as ColumnType<Row>;
-    if (leaf.sorter !== undefined || leaf.dataIndex === undefined) return col;
-    return { ...leaf, sorter: (a: Row, b: Row) => compareValues(getValueByPath(a, leaf.dataIndex), getValueByPath(b, leaf.dataIndex)), showSorterTooltip: false };
+    if (leaf.sorter === undefined) return col;
+    const base = { ...leaf, showSorterTooltip: false };
+    if (leaf.sorter !== true) return base;
+    // sorter === true: sắp xếp phía server, trạng thái do trang quản lý qua prop `sort`.
+    const field = columnField(leaf);
+    return { ...base, sortOrder: sort?.field === field ? (sort.order === 'desc' ? 'descend' : 'ascend') : null } as ColumnType<Row>;
   });
   return sortable(columns).map((col, i, all) => {
     const leaf = col as ColumnType<Row>;
@@ -95,7 +85,8 @@ export function TablePagination({ page, pageSize, total, unit = 'mục', pageSiz
  * - Kẻ ngang/dọc mảnh, header xám xanh cố định khi cuộn nội bộ, cột đầu + cột thao tác được ghim.
  * - Phân trang: truyền `pagination={{ current, pageSize, total, onChange }}` cho phân trang phía server,
  *   bỏ trống để tự phân trang phía client (20 dòng/trang), `false` để tắt.
- * - Sắp xếp phía client cho mọi cột có `dataIndex` (cột truyền `sorter` riêng thì giữ nguyên).
+ * - Sắp xếp: mặc định TẮT. Chỉ cột khai báo `sorter` mới có biểu tượng sort (dùng helper ở `./sorters`).
+ *   Bảng phân trang server: khai báo `sorter: true` + truyền `sort` để sort toàn bộ tập dữ liệu ở backend.
  * - Có sẵn loading / empty / error.
  */
 export default function DataTable<Row extends object>({
@@ -110,6 +101,7 @@ export default function DataTable<Row extends object>({
   unit,
   showIndex,
   pagination,
+  sort,
   stickyFirst = true,
   className,
   scroll,
@@ -124,12 +116,13 @@ export default function DataTable<Row extends object>({
   emptyAction?: ReactNode;
   unit?: string;
   pagination?: false | PaginationConfig;
+  sort?: ServerSort;
   stickyFirst?: boolean;
   /** Thêm cột STT (#) đầu bảng, đánh số liên tục qua các trang. */
   showIndex?: boolean;
 }) {
   const inList = useInListLayout();
-  const baseCols = useMemo(() => prepareColumns(columns, stickyFirst), [columns, stickyFirst]);
+  const baseCols = useMemo(() => prepareColumns(columns, stickyFirst, sort), [columns, stickyFirst, sort]);
   const controlled = pagination !== false && pagination?.current !== undefined && pagination?.total !== undefined;
   const [localPage, setLocalPage] = useState(1);
   const [localSize, setLocalSize] = useState(pagination ? pagination.pageSize ?? 20 : 20);
@@ -165,6 +158,11 @@ export default function DataTable<Row extends object>({
           bordered
           size="small"
           {...props}
+          onChange={(pg, f, sorter, extra) => {
+            const one = Array.isArray(sorter) ? sorter[0] : sorter;
+            if (sort && extra.action === 'sort') sort.onChange(one?.order ? columnField(one.column) : undefined, one?.order ? (one.order === 'descend' ? 'desc' : 'asc') : undefined);
+            props.onChange?.(pg, f, sorter, extra);
+          }}
           loading={loading}
           dataSource={dataSource}
           columns={cols}

@@ -29,7 +29,8 @@ public class ProjectService
         int? pageSize,
         CancellationToken ct,
         ProjectType? type = null,
-        bool? endingSoon = null)
+        bool? endingSoon = null,
+        string? sort = null)
     {
         var (p, ps) = PaginationHelper.Normalize(page, pageSize);
         var today = _clock.TodayVn;
@@ -67,7 +68,19 @@ public class ProjectService
         }
 
         var total = await query.CountAsync(ct);
-        var items = await query.OrderBy(pr => pr.Code).Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
+        query = (sort ?? "code").Trim().ToLowerInvariant() switch
+        {
+            "code_desc" => query.OrderByDescending(pr => pr.Code),
+            "name" => query.OrderBy(pr => pr.Name).ThenBy(pr => pr.Code),
+            "name_desc" => query.OrderByDescending(pr => pr.Name).ThenBy(pr => pr.Code),
+            "starton" => query.OrderBy(pr => pr.StartOn).ThenBy(pr => pr.Code),
+            "starton_desc" => query.OrderByDescending(pr => pr.StartOn).ThenBy(pr => pr.Code),
+            // Dự án không có ngày kết thúc luôn xếp cuối.
+            "endon" => query.OrderBy(pr => pr.EndExclusive == null).ThenBy(pr => pr.EndExclusive).ThenBy(pr => pr.Code),
+            "endon_desc" => query.OrderBy(pr => pr.EndExclusive == null).ThenByDescending(pr => pr.EndExclusive).ThenBy(pr => pr.Code),
+            _ => query.OrderBy(pr => pr.Code)
+        };
+        var items = await query.Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
 
         return new PagedResult<ProjectDto>(items.Select(pr => MapProject(pr, today)).ToList(), p, ps, total);
     }

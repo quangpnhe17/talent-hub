@@ -30,7 +30,7 @@ public class CycleService
     }
 
     public async Task<PagedResult<CycleDto>> ListCyclesAsync(CycleStatus? status, int? page, int? pageSize,
-        CancellationToken ct, bool includeProgress = false)
+        CancellationToken ct, bool includeProgress = false, string? sort = null)
     {
         if (!_currentUser.IsHrbp && !_currentUser.IsHead)
             throw AppException.Forbidden();
@@ -40,7 +40,16 @@ public class CycleService
         if (status.HasValue) query = query.Where(c => c.Status == status.Value);
 
         var total = await query.CountAsync(ct);
-        var items = await query.OrderByDescending(c => c.ObservationStart).ThenBy(c => c.Id).Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
+        var ordered = (sort ?? "").Trim().ToLowerInvariant() switch
+        {
+            "name" => query.OrderBy(c => c.Name).ThenBy(c => c.Id),
+            "name_desc" => query.OrderByDescending(c => c.Name).ThenBy(c => c.Id),
+            "observationstart" => query.OrderBy(c => c.ObservationStart).ThenBy(c => c.Id),
+            "submissionstart" => query.OrderBy(c => c.SubmissionStart).ThenBy(c => c.Id),
+            "submissionstart_desc" => query.OrderByDescending(c => c.SubmissionStart).ThenBy(c => c.Id),
+            _ => query.OrderByDescending(c => c.ObservationStart).ThenBy(c => c.Id)
+        };
+        var items = await ordered.Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
         var cycles = items.Select(MapCycle).ToList();
         if (!includeProgress || cycles.Count == 0)
             return new(cycles, p, ps, total);
@@ -349,6 +358,10 @@ public class CycleService
         var participant = await _uow.CycleParticipants.Query().Include(p => p.Employee)
             .FirstOrDefaultAsync(p => p.Id == participantId && p.CycleId == cycleId, ct)
             ?? throw AppException.NotFound("PARTICIPANT_NOT_FOUND", "Không tìm thấy nhân sự trong kỳ.");
+
+        // Tự tham chiếu: HRBP không được tự loại trừ chính mình khỏi kỳ đánh giá (tránh tự quyết việc mình có được đánh giá hay không).
+        if (participant.EmployeeId == _currentUser.EmployeeId)
+            throw AppException.Forbidden("CANNOT_MODIFY_OWN_PARTICIPATION", "HRBP không được tự loại trừ chính mình khỏi kỳ đánh giá. Vui lòng nhờ HRBP khác thực hiện.");
 
         participant.EligibilityStatus = EligibilityStatus.Excluded;
         participant.Reason = req.Reason.Trim();
@@ -931,7 +944,8 @@ public class CycleService
                       && (task.Status == AssessmentTaskStatus.Pending || task.Status == AssessmentTaskStatus.Draft);
 
         var isOwnBeingEvaluated = task.Participant.EmployeeId == _currentUser.EmployeeId;
-        var canViewPrivate = isAssignedEvaluator || (_currentUser.IsHead && !isOwnBeingEvaluated);
+        // HRBP xem đầy đủ phiếu (theo yêu cầu nghiệp vụ), trừ phiếu đánh giá chính mình.
+        var canViewPrivate = isAssignedEvaluator || ((_currentUser.IsHead || _currentUser.IsHrbp) && !isOwnBeingEvaluated);
 
         TaskResponseDto? responseDto = null;
         if (canViewPrivate && task.Response is not null)
@@ -1103,6 +1117,10 @@ public class CycleService
         if (oldTask.Source == AssessmentSource.Self)
             throw AppException.Conflict("CANNOT_REPLACE_SELF_TASK", "Không thể thay thế người đánh giá của phiếu tự đánh giá.");
 
+        // Tự tham chiếu: HRBP không được chọn người đánh giá cho chính phiếu đánh giá của mình.
+        if (oldTask.Participant.EmployeeId == _currentUser.EmployeeId)
+            throw AppException.Forbidden("CANNOT_MODIFY_OWN_ASSESSMENT", "HRBP không được thay người đánh giá cho phiếu đánh giá của chính mình. Vui lòng nhờ HRBP khác thực hiện.");
+
         if (req.EvaluatorId == oldTask.Participant.EmployeeId)
             throw AppException.Validation("evaluatorId", "Nhân sự không thể tự đánh giá chính mình.");
 
@@ -1188,6 +1206,14 @@ public class CycleService
 
         if (task.Status != AssessmentTaskStatus.Pending && task.Status != AssessmentTaskStatus.Draft)
             throw AppException.Conflict("TASK_RESOLVED", "Chỉ có thể miễn trừ phiếu chưa hoàn thành.");
+
+        // Đồng nhất với Replace: không miễn trừ phiếu tự đánh giá.
+        if (task.Source == AssessmentSource.Self)
+            throw AppException.Conflict("CANNOT_WAIVE_SELF_TASK", "Không thể miễn trừ phiếu tự đánh giá.");
+
+        // Tự tham chiếu: HRBP không được miễn trừ phiếu đánh giá của chính mình.
+        if (task.Participant.EmployeeId == _currentUser.EmployeeId)
+            throw AppException.Forbidden("CANNOT_MODIFY_OWN_ASSESSMENT", "HRBP không được miễn trừ phiếu đánh giá của chính mình. Vui lòng nhờ HRBP khác thực hiện.");
 
         // TASK-10: Waived does NOT reduce expected denominator!
         task.Status = AssessmentTaskStatus.Waived;

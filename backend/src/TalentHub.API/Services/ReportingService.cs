@@ -59,7 +59,10 @@ public class ReportingService
             var ids = relevantCycles.Select(c => c.Id).ToArray();
             var scores = await _uow.AssessmentResults.AsNoTracking()
                 .Where(r => ids.Contains(r.Participant.CycleId) && r.FinalBox != null &&
-                    r.FinalPerformance != null && r.FinalPotential != null)
+                    r.FinalPerformance != null && r.FinalPotential != null &&
+                    // A3: trừ kết quả của chính người xem khi kỳ chưa công bố
+                    (r.Participant.EmployeeId != _currentUser.EmployeeId ||
+                     r.Participant.Cycle.Status == CycleStatus.Published || r.Participant.Cycle.Status == CycleStatus.Closed))
                 .Select(r => new { r.Participant.CycleId, r.Participant.EmployeeId,
                     Performance = r.FinalPerformance!.Value, Potential = r.FinalPotential!.Value })
                 .ToListAsync(ct);
@@ -268,7 +271,10 @@ public class ReportingService
                 latestPublishedCycleId = scoredCycle.Id;
                 latestPublishedCycleName = scoredCycle.Name;
                 var results = await _uow.AssessmentResults.AsNoTracking()
-                    .Where(r => r.Participant.CycleId == scoredCycle.Id)
+                    // A3: trừ kết quả của chính người xem khi kỳ chưa công bố (không suy ra điểm mình qua số liệu tổng hợp)
+                    .Where(r => r.Participant.CycleId == scoredCycle.Id &&
+                        (r.Participant.EmployeeId != me ||
+                         scoredCycle.Status == CycleStatus.Published || scoredCycle.Status == CycleStatus.Closed))
                     .Select(r => new { r.FinalBox, r.Status, IsInsuff = r.RawBox == null })
                     .ToListAsync(ct);
                 insufficientDataCount = results.Count(r => r.IsInsuff);
@@ -289,7 +295,9 @@ public class ReportingService
             // Trend across all cycles with scored results (oldest -> newest)
             var trendRows = await _uow.AssessmentResults.AsNoTracking()
                 .Include(r => r.Participant).ThenInclude(p => p.Cycle)
-                .Where(r => r.FinalPerformance != null && r.FinalPotential != null && r.Participant.Cycle.Status != CycleStatus.Cancelled)
+                .Where(r => r.FinalPerformance != null && r.FinalPotential != null && r.Participant.Cycle.Status != CycleStatus.Cancelled &&
+                    (r.Participant.EmployeeId != me ||
+                     r.Participant.Cycle.Status == CycleStatus.Published || r.Participant.Cycle.Status == CycleStatus.Closed))
                 .Select(r => new
                 {
                     r.Participant.CycleId,
@@ -365,7 +373,7 @@ public class ReportingService
             activeCycleEligibleParticipants);
     }
 
-    public async Task<PagedResult<AuditLogDto>> ListAuditLogsAsync(string? search, string? entityType, int? page, int? pageSize, CancellationToken ct)
+    public async Task<PagedResult<AuditLogDto>> ListAuditLogsAsync(string? search, string? entityType, int? page, int? pageSize, CancellationToken ct, string? sort = null)
     {
         if (!_currentUser.IsSysAdmin)
             throw AppException.Forbidden();
@@ -395,7 +403,10 @@ public class ReportingService
         }
 
         var total = await query.CountAsync(ct);
-        var logs = await query.OrderByDescending(a => a.CreatedAt).Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
+        var ordered = (sort ?? "").Trim().ToLowerInvariant() == "createdat"
+            ? query.OrderBy(a => a.CreatedAt)
+            : query.OrderByDescending(a => a.CreatedAt);
+        var logs = await ordered.Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
 
         var actorIds = logs.Where(l => l.ActorId.HasValue).Select(l => l.ActorId!.Value).Distinct().ToList();
         var actors = await _uow.Employees.AsNoTracking()
@@ -464,7 +475,11 @@ public class ReportingService
         var list = participants.ToList();
         var eligible = list.Where(p => p.EligibilityStatus == EligibilityStatus.Eligible).ToList();
         var excluded = list.Count(p => p.EligibilityStatus == EligibilityStatus.Excluded);
-        var results = eligible.Where(p => p.Result is not null).Select(p => p.Result!).ToList();
+        // A3: trước khi công bố, số liệu tổng hợp không gồm kết quả của chính người xem.
+        var hideOwn = !ResultVisibility.IsPublished(cycle.Status);
+        var me = _currentUser.EmployeeId;
+        bool Visible(CycleParticipant p) => !hideOwn || p.EmployeeId != me;
+        var results = eligible.Where(p => p.Result is not null && Visible(p)).Select(p => p.Result!).ToList();
 
         var sufficient = results.Where(r => r.RawBox.HasValue).ToList();
         var insufficient = results.Where(r => !r.RawBox.HasValue).ToList();
@@ -485,7 +500,7 @@ public class ReportingService
             .OrderBy(g => g.Key)
             .Select(g =>
             {
-                var gRes = g.Where(p => p.Result is not null).Select(p => p.Result!).ToList();
+                var gRes = g.Where(p => p.Result is not null && Visible(p)).Select(p => p.Result!).ToList();
                 var gSuff = gRes.Where(r => r.RawBox.HasValue).ToList();
                 return new GradeBreakdownItemDto(
                     g.Key,

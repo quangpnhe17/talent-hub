@@ -7,7 +7,7 @@ import CycleTrendChart from '@/features/dashboard/CycleTrendChart';
 import PlansPage from '@/features/idp/PlansPage';
 import MentoringPage from '@/features/mentoring/MentoringPage';
 import { apiRequest } from '@/shared/api/http';
-import { ActionCell, DataTable, EmployeeCell } from '@/shared/list';
+import { ActionCell, DataTable, EmployeeCell, sortText } from '@/shared/list';
 import type { DashboardDto } from '@/shared/types/api';
 import './head-development.css';
 
@@ -142,7 +142,7 @@ export default function HeadDevelopment({ report: TalentReport }: {
                     stickyFirst={false}
                     dataSource={data.attention}
                     columns={[
-                      { title: 'Nhân viên', dataIndex: 'name', render: (name: string, r, i) => <EmployeeCell name={name} subtitle={r.grade} to={`/employees/${r.employeeId}`} tone={i} /> },
+                      { title: 'Nhân viên', sorter: sortText((r) => r.name), dataIndex: 'name', render: (name: string, r, i) => <EmployeeCell name={name} subtitle={r.grade} to={`/employees/${r.employeeId}`} tone={i} /> },
                       { title: 'Vấn đề', dataIndex: 'reason', render: (reason: keyof typeof issues, r) => <>{issues[reason]}{reason === 'OverdueGoals' && ` (${r.count})`}</> },
                       {
                         title: 'Thao tác',

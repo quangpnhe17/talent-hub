@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { CheckOutlined, DownOutlined, ExportOutlined, UpOutlined } from '@ant-design/icons';
+import { RoleTag, roleCode } from '@/shared/components/RoleTag';
+import { CheckOutlined, ExportOutlined } from '@ant-design/icons';
 import { Alert, Button, Descriptions, Empty, Form, Input, InputNumber, Progress, Select, Skeleton, Space, Tabs, Tag, Tooltip } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from 'recharts';
 import { apiRequest, ApiError } from '@/shared/api/http';
-import type { EmployeeTrackingDto, EvaluatorTaskBreakdownDto, ResultDetailDto } from '@/shared/types/api';
+import TaskScoreModal from '@/shared/components/TaskScoreModal';
+import type { EmployeeTrackingDto, EvaluatorTaskBreakdownDto, ResultDetailDto, SegmentCalculationResultDto } from '@/shared/types/api';
 import { useAuth } from '@/app/AuthContext';
 import { workspaceAccess } from '@/app/workspaceAccess';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
@@ -13,7 +15,7 @@ import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import { DataTable, DateCell, ProgressCell, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, ProgressCell, StatusBadge, sortNumber, sortText, sortDate } from '@/shared/list';
 import PersonalNineBoxMatrix from '@/shared/components/PersonalNineBoxMatrix';
 import { formatDate, formatDateTime, formatPercent, formatScore } from '@/shared/utils/format';
 import {
@@ -22,8 +24,6 @@ import {
   getGoalStatusMeta,
   getPlanStatusMeta,
   getResultStatusMeta,
-  getRoleLabel,
-  getSourceMeta,
   getTaskStatusMeta,
 } from '@/shared/utils/labels';
 import { translateApiError } from '@/shared/i18n/I18nContext';
@@ -211,7 +211,7 @@ export default function EmployeeTrackingView({
                               {activeProjects.map((p) => (
                                 <Link key={p.id} to={`/projects/${p.projectId}`}>
                                   <Tag color="blue" style={{ marginInlineEnd: 0, cursor: 'pointer' }}>
-                                    {p.projectCode} — {p.projectName} ({getRoleLabel(p.role)} · {p.allocationPercent ?? 0}%)
+                                    {p.projectCode} — {p.projectName} ({roleCode('project', p.role)} · {p.allocationPercent ?? 0}%)
                                   </Tag>
                                 </Link>
                               ))}
@@ -377,8 +377,8 @@ export default function EmployeeTrackingView({
                       emptyMessage="Chưa có kỳ đánh giá đã công bố."
                       columns={[
                         { title: 'Kỳ đánh giá', dataIndex: 'cycleName', render: (v: string) => <strong>{v}</strong> },
-                        { title: 'Hiệu suất', dataIndex: 'finalPerformance', align: 'center', render: formatScore },
-                        { title: 'Tiềm năng', dataIndex: 'finalPotential', align: 'center', render: formatScore },
+                        { title: 'Hiệu suất', sorter: sortNumber((r) => r.finalPerformance), dataIndex: 'finalPerformance', align: 'center', render: formatScore },
+                        { title: 'Tiềm năng', sorter: sortNumber((r) => r.finalPotential), dataIndex: 'finalPotential', align: 'center', render: formatScore },
                         {
                           title: 'Phân loại 9-Box',
                           dataIndex: 'finalBox',
@@ -414,7 +414,7 @@ export default function EmployeeTrackingView({
                       emptyHint="IDP chỉ tạo được từ kết quả của kỳ đánh giá đã công bố, bởi Mentor hiện tại."
                       columns={[
                         {
-                          title: 'Kế hoạch',
+                          title: 'Kế hoạch', sorter: sortText((r) => r.title),
                           render: (_, p) => (
                             <Link to={`/plans/${p.id}`} style={{ color: '#0648d0', fontWeight: 600 }}>
                               {p.title}
@@ -423,7 +423,7 @@ export default function EmployeeTrackingView({
                         },
                         { title: 'Kỳ đánh giá', dataIndex: 'cycleName', render: (c) => c || '—' },
                         { title: 'Mentor', dataIndex: 'mentorName', render: (v) => v || '—' },
-                        { title: 'Tiến độ mục tiêu', width: 190, render: (_, p) => <ProgressCell percent={p.totalItems ? (p.completedItems / p.totalItems) * 100 : 0} /> },
+                        { title: 'Tiến độ mục tiêu', sorter: sortNumber((r) => (r.totalItems ? r.completedItems / r.totalItems : 0)), width: 190, render: (_, p) => <ProgressCell percent={p.totalItems ? (p.completedItems / p.totalItems) * 100 : 0} /> },
                         {
                           title: 'Trạng thái',
                           dataIndex: 'status',
@@ -448,7 +448,7 @@ export default function EmployeeTrackingView({
                       emptyHint={developmentPlans.length === 0 ? "Chưa có IDP nên cũng chưa sinh ra mục tiêu. Mentor hoặc chính nhân sự có thể tạo mục tiêu ở màn Mục tiêu phát triển." : "Có IDP nhưng chưa kích hoạt nên chưa sinh mục tiêu."}
                       columns={[
                         {
-                          title: 'Năng lực cần phát triển',
+                          title: 'Năng lực cần phát triển', sorter: sortText((r) => r.competency),
                           render: (_, g) => (
                             <>
                               <Link to={`/goals/${g.id}`} style={{ color: '#0648d0', fontWeight: 600 }}>
@@ -458,8 +458,8 @@ export default function EmployeeTrackingView({
                             </>
                           ),
                         },
-                        { title: 'Hạn hoàn thành', dataIndex: 'dueOn', align: 'center', width: 140, render: (v: string) => <DateCell value={v} /> },
-                        { title: 'Tiến độ', dataIndex: 'progress', width: 190, render: (v: number) => <ProgressCell percent={v} /> },
+                        { title: 'Hạn hoàn thành', sorter: sortDate((r) => r.dueOn), dataIndex: 'dueOn', align: 'center', width: 140, render: (v: string) => <DateCell value={v} /> },
+                        { title: 'Tiến độ', sorter: sortNumber((r) => r.progress), dataIndex: 'progress', width: 190, render: (v: number) => <ProgressCell percent={v} /> },
                         {
                           title: 'Trạng thái',
                           dataIndex: 'status',
@@ -495,7 +495,7 @@ export default function EmployeeTrackingView({
                       emptyHint="Nhân sự chưa có dự án nên sẽ không có phiếu đánh giá từ PM/TL."
                       columns={[
                         {
-                          title: 'Dự án',
+                          title: 'Dự án', sorter: sortText((r) => r.projectName),
                           render: (_, r) => (
                             <Link to={`/projects/${r.projectId}`} style={{ color: '#0648d0', fontWeight: 600 }}>
                               {r.projectName}
@@ -506,10 +506,10 @@ export default function EmployeeTrackingView({
                           title: 'Vai trò',
                           dataIndex: 'role',
                           align: 'center',
-                          render: (v: string) => <StatusBadge tone="blue">{getRoleLabel(v)}</StatusBadge>,
+                          render: (v: string) => <RoleTag kind="project" role={v} />,
                         },
                         {
-                          title: 'Allocation',
+                          title: 'Allocation', sorter: sortNumber((r) => r.allocationPercent),
                           dataIndex: 'allocationPercent',
                           align: 'center',
                           render: (v: number | null | undefined, r) =>
@@ -519,8 +519,8 @@ export default function EmployeeTrackingView({
                               <strong>{v}%</strong>
                             ),
                         },
-                        { title: 'Từ ngày', dataIndex: 'startOn', align: 'center', render: (v: string) => <DateCell value={v} /> },
-                        { title: 'Đến ngày', dataIndex: 'endOn', align: 'center', render: (v: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
+                        { title: 'Từ ngày', sorter: sortDate((r) => r.startOn), dataIndex: 'startOn', align: 'center', render: (v: string) => <DateCell value={v} /> },
+                        { title: 'Đến ngày', sorter: sortDate((r) => r.endOn), dataIndex: 'endOn', align: 'center', render: (v: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
                         {
                           title: 'Hiệu lực',
                           dataIndex: 'isActive',
@@ -558,8 +558,8 @@ export default function EmployeeTrackingView({
                               <StatusBadge tone="blue">Được hướng dẫn bởi {m.mentorName}</StatusBadge>
                             ),
                         },
-                        { title: 'Từ ngày', dataIndex: 'startOn', align: 'center', render: (v: string) => <DateCell value={v} /> },
-                        { title: 'Đến ngày', dataIndex: 'endOn', align: 'center', render: (v: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
+                        { title: 'Từ ngày', sorter: sortDate((r) => r.startOn), dataIndex: 'startOn', align: 'center', render: (v: string) => <DateCell value={v} /> },
+                        { title: 'Đến ngày', sorter: sortDate((r) => r.endOn), dataIndex: 'endOn', align: 'center', render: (v: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
                         { title: 'Lý do', dataIndex: 'reason', render: (v: string | null) => v || '—' },
                         {
                           title: 'Trạng thái',
@@ -596,6 +596,7 @@ function CycleResultSection({
   onRefreshed: () => void;
 }) {
   const { handleApiFormError, modal, message } = useWorkspaceFeedback();
+  const [viewTask, setViewTask] = useState<EvaluatorTaskBreakdownDto>();
   const queryClient = useQueryClient();
   const { result } = detail;
   const [calibration] = Form.useForm<CalibrationForm>();
@@ -640,7 +641,7 @@ function CycleResultSection({
           showIcon
           message="Nhận diện người đánh giá kiêm nhiều nguồn"
           description={detail.multiSourceEvaluators
-            .map((m) => `${m.evaluatorName} đánh giá đồng thời: ${m.sources.map((s) => getSourceMeta(s).label).join(' + ')}`)
+            .map((m) => `${m.evaluatorName} đánh giá đồng thời: ${m.sources.map((s) => roleCode('source', s)).join(' + ')}`)
             .join(' · ')}
         />
       )}
@@ -789,17 +790,17 @@ function CycleResultSection({
             dataSource={detail.segmentBreakdown}
             scroll={{ x: 760 }}
             columns={[
-              { title: 'Dự án', render: (_, s) => <strong>{s.projectName}</strong> },
-              { title: 'Vai trò', dataIndex: 'evaluateeRole', render: (r: string) => getRoleLabel(r) },
-              { title: 'Giai đoạn', render: (_, s) => `${formatDate(s.startOn)} → ${formatDate(s.endOn)} (${s.observedDays}d)` },
-              { title: 'Allocation', dataIndex: 'allocationPercent', align: 'center', render: (v: number) => `${v}%` },
-              { title: 'Ngày quy đổi', dataIndex: 'expectedEffortDays', align: 'center', render: (v: number) => v.toFixed(2) },
+              { title: 'Dự án', sorter: sortText((r) => r.projectName), render: (_, s) => <strong>{s.projectName}</strong> },
+              { title: 'Vai trò', dataIndex: 'evaluateeRole', render: (r: string) => <RoleTag kind="project" role={r} /> },
+              { title: 'Giai đoạn', sorter: sortDate((r) => r.startOn), render: (_, s) => `${formatDate(s.startOn)} → ${formatDate(s.endOn)} (${s.observedDays}d)` },
+              { title: 'Allocation', sorter: sortNumber((r) => r.allocationPercent), dataIndex: 'allocationPercent', align: 'center', render: (v: number) => `${v}%` },
+              { title: 'Ngày quy đổi', sorter: sortNumber((r) => r.expectedEffortDays), dataIndex: 'expectedEffortDays', align: 'center', render: (v: number) => v.toFixed(2) },
               ...(detail.canViewPrivateDetails
                 ? [
-                    { title: 'PM', dataIndex: 'pmScore', align: 'center' as const, render: formatScore },
-                    { title: 'TL', dataIndex: 'tlScore', align: 'center' as const, render: formatScore },
-                    { title: 'BU Head', dataIndex: 'headScore', align: 'center' as const, render: formatScore },
-                    { title: 'Điểm Segment', dataIndex: 'segmentPerformanceScore', align: 'center' as const, render: (v: number | null | undefined) => <strong>{formatScore(v)}</strong> },
+                    { title: 'PM', sorter: sortNumber((r: SegmentCalculationResultDto) => r.pmScore), dataIndex: 'pmScore', align: 'center' as const, render: formatScore },
+                    { title: 'TL', sorter: sortNumber((r: SegmentCalculationResultDto) => r.tlScore), dataIndex: 'tlScore', align: 'center' as const, render: formatScore },
+                    { title: 'BU Head', sorter: sortNumber((r: SegmentCalculationResultDto) => r.headScore), dataIndex: 'headScore', align: 'center' as const, render: formatScore },
+                    { title: 'Điểm Segment', sorter: sortNumber((r: SegmentCalculationResultDto) => r.segmentPerformanceScore), dataIndex: 'segmentPerformanceScore', align: 'center' as const, render: (v: number | null | undefined) => <strong>{formatScore(v)}</strong> },
                   ]
                 : []),
               {
@@ -821,13 +822,48 @@ function CycleResultSection({
           <h3 className="th-eval-card__title">
             <span>Chi tiết phiếu đánh giá theo từng nguồn ({detail.evaluatorBreakdown.length} phiếu)</span>
           </h3>
-          <div className="th-evaluator-cards">
-            {detail.evaluatorBreakdown.map((t) => (
-              <EvaluatorFormCard key={t.taskId} task={t} />
-            ))}
-          </div>
+          <DataTable<EvaluatorTaskBreakdownDto>
+            rowKey="taskId"
+            size="small"
+            pagination={false}
+            stickyFirst={false}
+            scroll={{ x: undefined }}
+            tableLayout="fixed"
+            dataSource={detail.evaluatorBreakdown}
+            columns={[
+              { title: 'Nguồn', key: 'source', width: '10%', render: (_, t) => <RoleTag kind="source" role={t.source} /> },
+              { title: 'Người đánh giá', sorter: sortText((r) => r.evaluatorName), key: 'evaluator', width: '22%', render: (_, t) => <>{t.evaluatorName}{t.isMultiSourceEvaluator && <Tag color="blue" style={{ marginInlineStart: 6 }}>Kiêm nhiều nguồn</Tag>}</> },
+              { title: 'Dự án', sorter: sortText((r) => r.projectName), key: 'project', width: '18%', render: (_, t) => t.projectName ? <>{t.projectName}{t.evaluateeRole ? <small style={{ display: 'block' }}><RoleTag kind="project" role={t.evaluateeRole} /></small> : null}</> : '—' },
+              { title: 'Giai đoạn', sorter: sortDate((r) => r.effectiveStartOn), key: 'period', width: '16%', render: (_, t) => t.effectiveStartOn && t.effectiveEndOn ? formatDate(t.effectiveStartOn) + ' – ' + formatDate(t.effectiveEndOn) : '—' },
+              { title: 'Phân bổ', sorter: sortNumber((r) => r.allocationPercent), key: 'alloc', width: '8%', align: 'center', render: (_, t) => (t.projectName ? (t.allocationPercent ?? 100) + '%' : '—') },
+              { title: 'Trạng thái', key: 'status', width: '12%', align: 'center', render: (_, t) => <StatusBadge tone={mapAntColorToTone(getTaskStatusMeta(t.status).color)}>{getTaskStatusMeta(t.status).label}</StatusBadge> },
+              { title: 'Điểm', sorter: sortNumber((r) => r.taskScore), key: 'score', width: '7%', align: 'center', render: (_, t) => formatScore(t.taskScore) },
+              { title: 'Thao tác', key: 'actions', fixed: false, width: '7%', render: (_, t) => <ActionCell name={t.evaluatorName} primary={{ key: 'view', label: 'Xem phiếu', onClick: () => setViewTask(t) }} /> },
+            ]}
+          />
         </div>
       )}
+
+      <TaskScoreModal
+        open={!!viewTask}
+        onClose={() => setViewTask(undefined)}
+        view={viewTask && {
+          sourceLabel: <RoleTag kind="source" role={viewTask.source} />,
+          evaluatorName: viewTask.evaluatorName,
+          evaluateeLabel: detail.result.employeeName + ' (' + detail.result.employeeCode + ')',
+          evaluateeGrade: detail.result.employeeGrade,
+          project: viewTask.projectName,
+          projectRole: viewTask.evaluateeRole ? <RoleTag kind="project" role={viewTask.evaluateeRole} /> : null,
+          allocationPercent: viewTask.projectName ? (viewTask.allocationPercent ?? 100) : null,
+          period: viewTask.effectiveStartOn && viewTask.effectiveEndOn ? formatDate(viewTask.effectiveStartOn) + ' – ' + formatDate(viewTask.effectiveEndOn) : '—',
+          statusLabel: getTaskStatusMeta(viewTask.status).label,
+          statusTone: mapAntColorToTone(getTaskStatusMeta(viewTask.status).color),
+          total: viewTask.taskScore,
+          comment: viewTask.comment,
+          evidenceLinks: viewTask.evidenceLinks,
+          criteria: (viewTask.criterionScores ?? []).map((c) => ({ key: c.criterionCode, label: c.criterionLabel, weight: c.weight, score: c.score, comment: c.comment })),
+        }}
+      />
 
       {/* Calibration Form */}
       {detail.canCalibrate && (
@@ -940,110 +976,5 @@ function CycleResultSection({
         </div>
       )}
     </Space>
-  );
-}
-
-function EvaluatorFormCard({ task }: { task: EvaluatorTaskBreakdownDto }) {
-  const [expanded, setExpanded] = useState(false);
-  const srcMeta = getSourceMeta(task.source);
-  const statusMeta = getTaskStatusMeta(task.status);
-  const criteria = task.criterionScores ?? [];
-
-  return (
-    <div className="th-evaluator-card">
-      <div className="th-evaluator-card__head">
-        <div className="th-evaluator-card__meta">
-          <Space size={6} wrap>
-            <Tag color={srcMeta.color} style={{ marginInlineEnd: 0, fontWeight: 600 }}>
-              {srcMeta.label}
-            </Tag>
-            <strong style={{ fontSize: 14.5, color: '#0f172a' }}>{task.evaluatorName}</strong>
-            {task.isMultiSourceEvaluator && (
-              <Tag color="blue" style={{ marginInlineEnd: 0 }}>
-                Kiêm nhiều nguồn
-              </Tag>
-            )}
-            <Tag color={statusMeta.color} style={{ marginInlineEnd: 0 }}>
-              {statusMeta.label}
-            </Tag>
-          </Space>
-          <div className="th-evaluator-card__sub">
-            {task.projectName ? (
-              <>
-                <strong>{task.projectName}</strong>
-                {task.evaluateeRole ? ` (${getRoleLabel(task.evaluateeRole)})` : ''} ·{' '}
-              </>
-            ) : null}
-            {task.effectiveStartOn && task.effectiveEndOn
-              ? `${formatDate(task.effectiveStartOn)} → ${formatDate(task.effectiveEndOn)} · `
-              : ''}
-            {task.observedDays} ngày{task.projectName ? ` · Phân bổ ${task.allocationPercent ?? 100}%` : ''}
-          </div>
-        </div>
-
-        {task.taskScore != null && (
-          <div className="th-evaluator-card__score">
-            <span>{formatScore(task.taskScore)}</span>
-            <small>/ 5.0</small>
-          </div>
-        )}
-      </div>
-
-      {task.comment ? (
-        <div className="th-evaluator-card__comment">{task.comment}</div>
-      ) : (
-        <div style={{ fontSize: 12.5, color: '#94a3b8', fontStyle: 'italic' }}>Không có nhận xét chung.</div>
-      )}
-
-      {task.evidenceLinks && task.evidenceLinks.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: 12.5 }}>
-          <span style={{ color: '#64748b', fontWeight: 500 }}>Minh chứng:</span>
-          {task.evidenceLinks.map((lnk, idx) => (
-            <a key={idx} href={lnk} target="_blank" rel="noreferrer">
-              Liên kết {idx + 1}
-            </a>
-          ))}
-        </div>
-      )}
-
-      {criteria.length > 0 && (
-        <div>
-          <Button
-            size="small"
-            type="link"
-            style={{ padding: 0 }}
-            icon={expanded ? <UpOutlined /> : <DownOutlined />}
-            onClick={() => setExpanded((v) => !v)}
-          >
-            {expanded ? 'Thu gọn chi tiết tiêu chí' : `Xem điểm chi tiết từng tiêu chí (${criteria.length} tiêu chí)`}
-          </Button>
-          {expanded && (
-            <div className="th-criterion-list" style={{ marginTop: 8 }}>
-              {criteria.map((c) => (
-                <div key={c.criterionCode} className="th-criterion-row">
-                  <div>
-                    <span className="th-criterion-row__label">{c.criterionLabel}</span>
-                    {c.weight > 0 && (
-                      <span className="th-criterion-row__weight">({Math.round(c.weight * 100)}%)</span>
-                    )}
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Progress
-                      percent={Math.round((c.score / 5) * 100)}
-                      size="small"
-                      showInfo={false}
-                      strokeColor={c.score >= 4 ? '#16a34a' : c.score >= 3 ? '#2563eb' : '#f59e0b'}
-                      style={{ margin: 0, flex: 1 }}
-                    />
-                    <strong style={{ minWidth: 28, textAlign: 'right' }}>{c.score}/5</strong>
-                  </div>
-                  <div className="th-criterion-row__comment">{c.comment || '—'}</div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
   );
 }

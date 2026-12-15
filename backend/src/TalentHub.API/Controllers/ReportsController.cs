@@ -53,9 +53,10 @@ public class ReportsController : ControllerBase
         [FromQuery] string? entityType,
         [FromQuery] int? page,
         [FromQuery] int? pageSize,
+        [FromQuery] string? sort,
         CancellationToken ct)
     {
-        return Ok(await _service.ListAuditLogsAsync(search, entityType, page, pageSize, ct));
+        return Ok(await _service.ListAuditLogsAsync(search, entityType, page, pageSize, ct, sort));
     }
 }
 

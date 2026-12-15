@@ -124,7 +124,7 @@
 }
 
 .hr-cycle .hc-track > div.done:not(:last-child)::after {
-  background: linear-gradient(90deg, #16a34a, var(--th-primary));
+  background: #16a34a;
 }
 
 .hr-cycle .hc-track b {
@@ -159,12 +159,23 @@
   color: var(--th-text);
 }
 
-.hr-cycle .hc-track span {
+.hr-cycle .hc-track > div > span {
   font-size: 12.5px;
   color: var(--th-text-muted);
 }
 
-.hr-cycle .hc-track > div.current span {
+.hr-cycle .hc-track > div.done > span {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.hr-cycle .hc-track > div.done b .anticon {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hr-cycle .hc-track > div.current > span {
   color: var(--th-primary);
   font-weight: 600;
 }

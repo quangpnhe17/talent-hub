@@ -25,9 +25,10 @@ public class CyclesController : ControllerBase
         [FromQuery] int? page,
         [FromQuery] int? pageSize,
         [FromQuery] bool? includeProgress,
+        [FromQuery] string? sort,
         CancellationToken ct)
     {
-        return Ok(await _service.ListCyclesAsync(status, page, pageSize, ct, includeProgress == true));
+        return Ok(await _service.ListCyclesAsync(status, page, pageSize, ct, includeProgress == true, sort));
     }
 
     [HttpGet("{id:guid}")]

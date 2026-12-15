@@ -8,7 +8,7 @@ import { formatScore } from '@/shared/utils/format';
 import { EMPLOYEE_STATUS_META, GRADE_OPTIONS } from '@/shared/utils/labels';
 import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
-import { ActionCell, DataTable, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge, useServerSort } from '@/shared/list';
 
 export type DirectoryRow = Pick<EmployeeDto, 'id' | 'code' | 'fullName' | 'grade' | 'status'> & {
   projects: string[];
@@ -61,12 +61,14 @@ export default function HeadEmployeeDirectory({
   const status = listState.status as EmployeeStatus | '';
   const page = Math.max(1, Number(listState.page) || 1);
   const pageSize = Number(listState.pageSize) || (canManage ? 20 : 10);
+  const { sort, param: sortParam } = useServerSort(() => setListState({ page: '1' }));
 
   const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
   if (search.trim()) params.set('search', search.trim());
   if (projectId) params.set('projectId', projectId);
   if (grade) params.set('grade', grade);
   if (status) params.set('status', status);
+  if (sortParam) params.set('sort', sortParam);
   const query = params.toString();
   const directory = useQuery({
     queryKey: ['employees', 'head-directory', query],
@@ -94,6 +96,7 @@ export default function HeadEmployeeDirectory({
       </FilterBar>
       {projects.isError && <Alert type="warning" message="Không thể tải bộ lọc dự án." action={<Button onClick={() => projects.refetch()}>Thử lại</Button>} />}
       <DataTable<DirectoryRow>
+        sort={sort}
         rowKey="id"
         showIndex
         unit="nhân sự"
@@ -106,12 +109,12 @@ export default function HeadEmployeeDirectory({
         pagination={{ current: page, pageSize, total, pageSizeOptions: [10, 20, 50, 100], onChange: (p, s) => setListState({ page: String(p), pageSize: String(s) }) }}
         columns={[
           {
-            title: 'Nhân sự',
+            title: 'Nhân sự', sorter: true,
             dataIndex: 'fullName',
             width: 220,
             render: (_: unknown, r: DirectoryRow) => <EmployeeCell name={r.fullName} subtitle={r.grade} to={`/employees/${r.id}`} />,
           },
-          ...(canManage ? [{ title: 'Mã NV', dataIndex: 'code', width: 96 }] : []),
+          ...(canManage ? [{ title: 'Mã NV', sorter: true, dataIndex: 'code', width: 96 }] : []),
           {
             title: 'Dự án',
             dataIndex: 'projects',

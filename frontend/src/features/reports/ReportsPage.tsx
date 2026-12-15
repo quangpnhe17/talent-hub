@@ -1,4 +1,4 @@
-import { DataTable, FilterBar, FilterField, PageHeader, SelectFilter } from '@/shared/list';
+import { DataTable, FilterBar, FilterField, PageHeader, SelectFilter, sortNumber } from '@/shared/list';
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspaceMetricCard from '@/shared/components/WorkspaceMetricCard';
 import { useState } from 'react';
@@ -162,11 +162,11 @@ function TalentReport({ selectedCycleId, embedded = false }: { selectedCycleId?:
               dataSource={report.gradeBreakdown}
               columns={[
                 { title: 'Cấp bậc', dataIndex: 'grade', width: 160 },
-                { title: 'Tổng tham gia', dataIndex: 'total', align: 'center' },
-                { title: 'Đủ dữ liệu', dataIndex: 'sufficient', align: 'center' },
-                { title: 'Thiếu dữ liệu', dataIndex: 'insufficient', align: 'center' },
-                { title: 'TB Hiệu suất', dataIndex: 'avgPerformance', align: 'center', render: formatScore },
-                { title: 'TB Tiềm năng', dataIndex: 'avgPotential', align: 'center', render: formatScore },
+                { title: 'Tổng tham gia', sorter: sortNumber((r) => r.total), dataIndex: 'total', align: 'center' },
+                { title: 'Đủ dữ liệu', sorter: sortNumber((r) => r.sufficient), dataIndex: 'sufficient', align: 'center' },
+                { title: 'Thiếu dữ liệu', sorter: sortNumber((r) => r.insufficient), dataIndex: 'insufficient', align: 'center' },
+                { title: 'TB Hiệu suất', sorter: sortNumber((r) => r.avgPerformance), dataIndex: 'avgPerformance', align: 'center', render: formatScore },
+                { title: 'TB Tiềm năng', sorter: sortNumber((r) => r.avgPotential), dataIndex: 'avgPotential', align: 'center', render: formatScore },
               ]}
             />
           </section>

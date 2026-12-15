@@ -1,5 +1,6 @@
 export { default as DataTable, TablePagination } from './DataTable';
-export type { PaginationConfig } from './DataTable';
+export { sortDate, sortNumber, sortText, useServerSort } from './sorters';
+export type { PaginationConfig, ServerSort } from './DataTable';
 export { default as ListLayout, PageTabs } from './ListLayout';
 export { FilterBar, FilterField, SearchField, SelectFilter, ToggleFilter } from './FilterBar';
 export { StatusBadge, ProgressCell, DateCell, EmployeeCell, ActionCell } from './cells';

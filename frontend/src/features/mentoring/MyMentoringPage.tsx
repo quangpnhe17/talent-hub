@@ -6,7 +6,7 @@ import { useAuth } from '@/app/AuthContext';
 import { apiRequest } from '@/shared/api/http';
 import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
 import { mapAntColorToTone, type PillTone } from '@/shared/components/WorkspaceStatusPill';
-import { ActionCell, DataTable, DateCell, EmployeeCell, EmptyState, ErrorState, FilterBar, ListLayout, LoadingState, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, EmployeeCell, EmptyState, ErrorState, FilterBar, ListLayout, LoadingState, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge, sortText, sortNumber, sortDate } from '@/shared/list';
 import type {
   MentorAssignmentDetailDto,
   MentorAssignmentDto,
@@ -83,11 +83,11 @@ function MyMentees() {
   }, [rows, q, status, competency]);
 
   const columns: ColumnsType<MyMenteeRowDto> = [
-    { title: 'Mentee', dataIndex: 'fullName', width: 260, render: (_, r) => <EmployeeCell name={r.fullName} subtitle={`${r.title} · ${r.grade}`} /> },
+    { title: 'Mentee', sorter: sortText((r) => r.fullName), dataIndex: 'fullName', width: 260, render: (_, r) => <EmployeeCell name={r.fullName} subtitle={`${r.title} · ${r.grade}`} /> },
     { title: 'Định hướng phát triển', dataIndex: 'careerDirection', render: (v?: string | null) => v || <span className="th-muted">Chưa có</span> },
-    { title: 'Số mục tiêu', dataIndex: 'goalCount', width: 110, align: 'center', render: (n: number) => <span className="th-num">{n}</span> },
+    { title: 'Số mục tiêu', sorter: sortNumber((r) => r.goalCount), dataIndex: 'goalCount', width: 110, align: 'center', render: (n: number) => <span className="th-num">{n}</span> },
     {
-      title: 'Tiến độ hoàn thành',
+      title: 'Tiến độ hoàn thành', sorter: sortNumber((r) => (r.goalCount ? r.completedGoalCount / r.goalCount : 0)),
       dataIndex: 'completedGoalCount',
       width: 200,
       render: (_, r) => (r.goalCount === 0 ? <span className="th-muted">—</span> : <ProgressCell percent={(r.completedGoalCount * 100) / r.goalCount} overdue={r.overdueGoalCount > 0} />),
@@ -189,9 +189,9 @@ function MyMentor() {
           dataSource={d?.goals ?? []}
           emptyMessage="Bạn chưa có mục tiêu phát triển nào."
           columns={[
-            { title: 'Năng lực cần phát triển', dataIndex: 'competency', width: 280, render: (_, g) => g.competency || g.title },
-            { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
-            { title: 'Tiến độ', dataIndex: 'progress', width: 170, render: (p: number, g) => <ProgressCell percent={p} overdue={g.isOverdue && g.status !== 'Completed'} /> },
+            { title: 'Năng lực cần phát triển', sorter: sortText((r) => r.competency), dataIndex: 'competency', width: 280, render: (_, g) => g.competency || g.title },
+            { title: 'Hạn hoàn thành', sorter: sortDate((r) => r.dueOn), dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
+            { title: 'Tiến độ', sorter: sortNumber((r) => r.progress), dataIndex: 'progress', width: 170, render: (p: number, g) => <ProgressCell percent={p} overdue={g.isOverdue && g.status !== 'Completed'} /> },
             {
               title: 'Trạng thái',
               dataIndex: 'status',

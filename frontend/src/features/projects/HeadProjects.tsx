@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { RoleTag, roleCode } from '@/shared/components/RoleTag';
 import { PlusOutlined } from '@ant-design/icons';
 import { Alert, Button, Modal, Select, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
@@ -8,7 +9,7 @@ import { apiRequest } from '@/shared/api/http';
 import { translateApiError } from '@/shared/i18n/I18nContext';
 import type { PagedResult, ProjectAssignmentDto, ProjectDetailDto, ProjectDto, ProjectRole, ProjectType } from '@/shared/types/api';
 import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, FilterField, ListLayout, PageHeader, PageTabs, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, FilterField, ListLayout, PageHeader, PageTabs, SearchField, SelectFilter, StatusBadge, useServerSort, sortText, sortDate } from '@/shared/list';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
 import { assignmentState, assignmentStates, projectRoles, projectTypeOptions, projectTypes } from './projectLabels';
 
@@ -17,7 +18,7 @@ const stages = [
   all, { value: 'Active', label: 'Đang thực hiện' }, { value: 'EndingSoon', label: 'Sắp kết thúc' }, { value: 'Closed', label: 'Đã hoàn thành' },
 ];
 const allocationStates = [all, ...Object.entries(assignmentStates).map(([value, { label }]) => ({ value, label }))];
-const roleOptions = [all, ...Object.entries(projectRoles).map(([value, label]) => ({ value, label }))];
+const roleOptions = [all, ...Object.keys(projectRoles).map((value) => ({ value, label: roleCode('project', value) }))];
 
 async function loadProjectOptions() {
   const load = (page: number) => apiRequest<PagedResult<ProjectDto>>(`/projects?page=${page}&pageSize=100`);
@@ -44,6 +45,7 @@ export default function WorkspaceProjects({ canManage, showTechnicalLead, onCrea
   const type = listState.type as ProjectType | '';
   const page = Math.max(1, Number(listState.page) || 1);
   const pageSize = Number(listState.pageSize) || 10;
+  const { sort, param: sortParam } = useServerSort(() => setListState({ page: '1' }));
   const [role, setRole] = useState<ProjectRole | ''>('');
   const [allocationStatus, setAllocationStatus] = useState('');
   const [editType, setEditType] = useState<{ project: ProjectDto; type: ProjectType }>();
@@ -53,6 +55,7 @@ export default function WorkspaceProjects({ canManage, showTechnicalLead, onCrea
   if (status) filters.set('status', status === 'Closed' ? 'Closed' : 'Active');
   if (status && status !== 'Closed') filters.set('endingSoon', String(status === 'EndingSoon'));
   if (type) filters.set('type', type);
+  if (sortParam) filters.set('sort', sortParam);
   const query = filters.toString();
   const list = useQuery({
     queryKey: ['projects', 'head-list', query],
@@ -96,7 +99,7 @@ export default function WorkspaceProjects({ canManage, showTechnicalLead, onCrea
 
   const projectColumns: ColumnsType<ProjectDto> = [
     {
-      title: 'Dự án',
+      title: 'Dự án', sorter: true,
       dataIndex: 'name',
       width: 200,
       render: (_: unknown, r) => (
@@ -108,14 +111,13 @@ export default function WorkspaceProjects({ canManage, showTechnicalLead, onCrea
     },
     { title: 'Quản lý (PM)', dataIndex: 'currentPmName', width: 145, render: (v?: string | null) => v ? <EmployeeCell name={v} avatar={false} /> : <span className="th-cell-sub">Chưa phân công</span> },
     ...(showTechnicalLead ? [{ title: 'Trưởng nhóm (TL)', dataIndex: 'currentTlName', width: 145, render: (v?: string | null) => v ? <EmployeeCell name={v} avatar={false} /> : <span className="th-cell-sub">Chưa phân công</span> }] : []),
-    { title: 'Bắt đầu', dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
-    { title: 'Kết thúc', dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => v ? <DateCell value={v} /> : <span className="th-cell-sub">—</span> },
+    { title: 'Bắt đầu', sorter: true, dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    { title: 'Kết thúc', sorter: true, dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => v ? <DateCell value={v} /> : <span className="th-cell-sub">—</span> },
     {
       title: 'Nhân sự',
       key: 'members',
       width: 85,
       align: 'center',
-      sorter: (x: ProjectDto, y: ProjectDto) => memberCount(x) - memberCount(y),
       render: (_: unknown, r) => <span className="th-num" title={r.status === 'Closed' ? 'Tổng số người từng được phân công' : 'Số người đang tham gia'}>{memberCount(r)}</span>,
     },
     {
@@ -123,7 +125,6 @@ export default function WorkspaceProjects({ canManage, showTechnicalLead, onCrea
       key: 'status',
       width: 135,
       align: 'center',
-      sorter: (x: ProjectDto, y: ProjectDto) => stageOf(x).localeCompare(stageOf(y)),
       render: (_: unknown, r) => { const stage = stageOf(r); return <StatusBadge tone={stageTone[stage]}>{stages.find(({ value }) => value === stage)?.label}</StatusBadge>; },
     },
     {
@@ -148,21 +149,20 @@ export default function WorkspaceProjects({ canManage, showTechnicalLead, onCrea
 
   const allocationColumns: ColumnsType<ProjectAssignmentDto> = [
     {
-      title: 'Nhân sự',
+      title: 'Nhân sự', sorter: sortText((r) => r.employeeName),
       dataIndex: 'employeeName',
       width: 230,
       render: (_: unknown, r) => <EmployeeCell name={r.employeeName} subtitle={r.employeeTitle} to={`/employees/${r.employeeId}`} />,
     },
-    { title: 'Vai trò trong dự án', dataIndex: 'role', width: 190, render: (v: ProjectRole) => projectRoles[v] },
-    { title: 'Bắt đầu', dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
-    { title: 'Kết thúc', dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => v ? <DateCell value={v} /> : <span className="th-cell-sub">—</span> },
+    { title: 'Vai trò trong dự án', dataIndex: 'role', width: 190, render: (v: ProjectRole) => <RoleTag kind="project" role={v} /> },
+    { title: 'Bắt đầu', sorter: sortDate((r) => r.startOn), dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    { title: 'Kết thúc', sorter: sortDate((r) => r.endOn), dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => v ? <DateCell value={v} /> : <span className="th-cell-sub">—</span> },
     { title: 'Phân công bởi', dataIndex: 'assignedByName', width: 145, render: (v?: string | null) => v ?? '—' },
     {
       title: 'Trạng thái',
       key: 'status',
       width: 140,
       align: 'center',
-      sorter: (x: ProjectAssignmentDto, y: ProjectAssignmentDto) => assignmentState(x).localeCompare(assignmentState(y)),
       render: (_: unknown, r) => { const st = assignmentState(r); return <StatusBadge tone={mapAntColorToTone(assignmentStates[st].color)}>{assignmentStates[st].label}</StatusBadge>; },
     },
     {
@@ -215,6 +215,7 @@ export default function WorkspaceProjects({ canManage, showTechnicalLead, onCrea
             <SelectFilter label="Loại dự án" options={projectTypeOptions} value={type} onChange={(v) => setListState({ type: v, page: '1' })} />
           </FilterBar>
           <DataTable<ProjectDto>
+            sort={sort}
             rowKey="id"
             unit="dự án"
             loading={list.isPending}

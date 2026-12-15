@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { RoleTag } from '@/shared/components/RoleTag';
 import {
   Button,
   Empty,
@@ -26,7 +27,6 @@ import HrbpDashboard from './HrbpDashboard';
 import { useAuth } from '@/app/AuthContext';
 import { formatDate, formatScore } from '@/shared/utils/format';
 import {
-  ASSESSMENT_SOURCE_META,
   getBoxShortName,
   getGoalStatusMeta,
 } from '@/shared/utils/labels';
@@ -310,13 +310,10 @@ export default function DashboardPage() {
           </div>
           <ul className="th-action-list">
             {data.upcomingTasks.map((t) => {
-              const src = ASSESSMENT_SOURCE_META[t.source];
               return (
                 <li key={t.taskId}>
                   <Link to={`/tasks/${t.taskId}`}>
-                    <WorkspaceStatusPill tone={mapAntColorToTone(src?.color)}>
-                      {src?.label ?? t.source}
-                    </WorkspaceStatusPill>
+                    <RoleTag kind="source" role={t.source} />
                     <div style={{ minWidth: 0, flex: 1 }}>
                       <strong style={{ display: 'block', fontSize: 15 }}>{t.employeeName}</strong>
                       <span style={{ fontSize: 13, color: '#64748b' }}>

@@ -66,6 +66,9 @@ public record MentoringResultBriefDto(
     string? BoxName,
     string? Summary);
 
+/// <summary>Sự kiện lịch sử có dấu thời gian lưu thật (D11): dùng cho Mentor đã kết thúc phân công.</summary>
+public record MentoringHistoryEventDto(string Type, DateTime At, string Label, string? Detail = null);
+
 public record MentorAssignmentDetailDto(
     MentorAssignmentDto Assignment,
     IReadOnlyList<MentoringGoalBriefDto> Goals,
@@ -74,7 +77,9 @@ public record MentorAssignmentDetailDto(
     bool CanWriteFeedback,
     MenteeOverviewDto? Overview = null,
     IReadOnlyList<MentoringPlanBriefDto>? Plans = null,
-    IReadOnlyList<MentoringResultBriefDto>? Results = null);
+    IReadOnlyList<MentoringResultBriefDto>? Results = null,
+    bool IsHistoricalView = false,
+    IReadOnlyList<MentoringHistoryEventDto>? History = null);
 
 /// <summary>Một dòng "Nhân sự tôi hướng dẫn": mỗi nhân sự đúng một dòng.</summary>
 public record MyMenteeRowDto(

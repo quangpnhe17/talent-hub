@@ -1,4 +1,4 @@
-import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge, ToggleFilter } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge, ToggleFilter, sortText, sortDate, sortNumber } from '@/shared/list';
 import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useMemo, useState } from 'react';
@@ -222,9 +222,9 @@ export default function GoalsPage() {
         emptyMessage={isAssignedTab ? 'Chưa có mục tiêu nào được giao cho nhân sự bạn phụ trách.' : 'Bạn chưa có mục tiêu phát triển nào.'}
         emptyHint={isAssignedTab ? undefined : 'Chọn "Tạo mục tiêu" để thiết lập mục tiêu đầu tiên.'}
         columns={[
-          ...(isAssignedTab ? [{ title: 'Nhân sự', dataIndex: 'employeeName', width: 200, render: (_: unknown, r: GoalDto) => <EmployeeCell name={r.employeeName} /> }] : []),
+          ...(isAssignedTab ? [{ title: 'Nhân sự', sorter: sortText((r: GoalDto) => r.employeeName), dataIndex: 'employeeName', width: 200, render: (_: unknown, r: GoalDto) => <EmployeeCell name={r.employeeName} /> }] : []),
           {
-            title: 'Mục tiêu phát triển',
+            title: 'Mục tiêu phát triển', sorter: sortText((r) => r.title),
             dataIndex: 'title',
             width: 300,
             render: (_: unknown, r: GoalDto) => (
@@ -245,8 +245,8 @@ export default function GoalsPage() {
               </>
             ),
           },
-          { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
-          { title: 'Tiến độ', dataIndex: 'progress', width: 170, render: (p: number, r: GoalDto) => <ProgressCell percent={p} overdue={r.isOverdue && r.status !== 'Completed'} /> },
+          { title: 'Hạn hoàn thành', sorter: sortDate((r) => r.dueOn), dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
+          { title: 'Tiến độ', sorter: sortNumber((r) => r.progress), dataIndex: 'progress', width: 170, render: (p: number, r: GoalDto) => <ProgressCell percent={p} overdue={r.isOverdue && r.status !== 'Completed'} /> },
           {
             title: 'Trạng thái',
             dataIndex: 'status',

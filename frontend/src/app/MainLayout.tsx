@@ -1,3 +1,4 @@
+import { roleCode } from '@/shared/components/RoleTag';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useEffect, useMemo, useState } from 'react';
 import { Badge, Button, Drawer, Form, Grid, Input, Layout, Menu, Modal, Space, Tooltip } from 'antd';
@@ -79,7 +80,6 @@ export default function MainLayout() {
           icon: <TeamOutlined />,
           children: [
             { key: '/employees', icon: <TeamOutlined />, label: t('NAV.EMPLOYEES') },
-            ...(caps.isHrbp && !caps.isHead ? [{ key: '/accounts', icon: <UserSwitchOutlined />, label: 'Tài khoản' }] : []),
             { key: '/projects', icon: <ProjectOutlined />, label: t('NAV.PROJECTS') },
             { key: '/mentoring', icon: <SolutionOutlined />, label: t('NAV.MENTORING') },
           ],
@@ -290,7 +290,7 @@ export default function MainLayout() {
         <WorkspaceHeader
           name={user?.fullName ?? ''}
           email={user?.email}
-          role={caps.isHead ? 'BU Head' : caps.isHrbp ? 'HRBP' : audit ? 'SysAdmin' : 'Nhân viên'}
+          role={roleCode('system', caps.isHead ? 'head' : caps.isHrbp ? 'hrbp' : audit ? 'sysadmin' : 'employee')}
           mobile={mobile}
           openNavigation={() => setMenuOpen(true)}
           menu={accountMenu}

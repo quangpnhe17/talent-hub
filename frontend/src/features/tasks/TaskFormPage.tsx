@@ -1,6 +1,7 @@
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
+import { RoleTag, roleCode, roleInfo } from '@/shared/components/RoleTag';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
+import WorkspaceStatusPill from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useEffect, useState } from 'react';
 import {
@@ -20,7 +21,7 @@ import { useParams } from 'react-router-dom';
 import { apiRequest } from '@/shared/api/http';
 import type { AssessmentTaskDetailDto, ParticipantTasksBundleDto } from '@/shared/types/api';
 import { formatDate } from '@/shared/utils/format';
-import { getRoleLabel, getSourceMeta, getTaskStatusMeta } from '@/shared/utils/labels';
+import { getTaskStatusMeta } from '@/shared/utils/labels';
 
 export default function TaskFormPage() {
   const { id, participantId } = useParams<{ id?: string; participantId?: string }>();
@@ -116,7 +117,7 @@ function TaskFormContent({
         : task.source === 'Mentor'
         ? 'Potential'
         : 'Performance';
-    const roleText = task.evaluateeRole ? ` · ${getRoleLabel(task.evaluateeRole)}` : '';
+    const roleText = task.evaluateeRole ? ` · ${roleCode('project', task.evaluateeRole)}` : '';
     const projText = task.projectName ? ` · ${task.projectName}` : '';
     const allocText = task.projectName && task.allocationPercent ? ` (${task.allocationPercent}%)` : '';
     const statusMeta = getTaskStatusMeta(task.status);
@@ -125,7 +126,7 @@ function TaskFormContent({
       key: task.id,
       label: (
         <Space size={6}>
-          <span title={`${getSourceMeta(task.source).label}${projText}${roleText}${allocText}`}>
+          <span title={`${roleInfo('source', task.source).full}${projText}${roleText}${allocText}`}>
             <strong>{axisTag}</strong>
             {task.projectName ? ` · ${task.projectName}` : roleText}
           </span>
@@ -201,7 +202,6 @@ function SingleTaskPanel({
   const qc = useQueryClient();
   const { task, template, canEdit, canViewPrivateResponse } = detail;
   const isSelf = task.source === 'Self';
-  const sourceMeta = getSourceMeta(task.source);
   const taskStatusMeta = getTaskStatusMeta(task.status);
 
   const [scores, setScores] = useState<Record<string, { score: number; comment: string }>>(() => {
@@ -267,10 +267,10 @@ function SingleTaskPanel({
     <Space direction="vertical" style={{ width: '100%' }} size={16}>
       <Descriptions bordered size="small" column={{ xs: 1, sm: 2, md: 3 }}>
         <Descriptions.Item label="Nguồn đánh giá">
-          <WorkspaceStatusPill tone={mapAntColorToTone(sourceMeta.color)}>{sourceMeta.label}</WorkspaceStatusPill>
+          <RoleTag kind="source" role={task.source} />
         </Descriptions.Item>
         <Descriptions.Item label="Vai trò được đánh giá">
-          {task.evaluateeRole ? getRoleLabel(task.evaluateeRole) : 'Chung (Toàn kỳ)'}
+          {task.evaluateeRole ? <RoleTag kind="project" role={task.evaluateeRole} /> : 'Chung (Toàn kỳ)'}
         </Descriptions.Item>
         <Descriptions.Item label="Trạng thái">
           <Tag color={taskStatusMeta.color} style={{ margin: 0 }}>{taskStatusMeta.label}</Tag>

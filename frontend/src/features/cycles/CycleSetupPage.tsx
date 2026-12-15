@@ -1,9 +1,10 @@
 import HrbpSetup from './HrbpSetup';
+import { RoleTag, roleCode } from '@/shared/components/RoleTag';
+import AssignmentReview, { type AssignmentTicket } from './AssignmentReview';
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspaceMetricCard from '@/shared/components/WorkspaceMetricCard';
-import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
-import { ActionCell, DataTable, DateCell, EmployeeCell, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, EmployeeCell, StatusBadge, sortText } from '@/shared/list';
 import { useState } from 'react';
 import { Alert, Button, Descriptions, Form, Input, InputNumber, Modal, Select, Skeleton, Space, Tabs, Typography } from 'antd';
 import {
@@ -20,13 +21,13 @@ import { apiRequest } from '@/shared/api/http';
 import type {
   CycleDetailDto,
   CyclePreviewDto,
+  CycleProgressDto,
   EmployeeDto,
   PagedResult,
   ParticipantDto,
   TemplateDto,
 } from '@/shared/types/api';
 import { formatDate } from '@/shared/utils/format';
-import { getRoleLabel, getSourceMeta } from '@/shared/utils/labels';
 import { useAuth } from '@/app/AuthContext';
 
 export default function CycleSetupPage() {
@@ -56,6 +57,12 @@ export default function CycleSetupPage() {
     queryKey: ['cycle-preview', id],
     queryFn: () => apiRequest<CyclePreviewDto>(`/cycles/${id}/preview`),
     enabled: Boolean(id),
+  });
+
+  const { data: progress } = useQuery({
+    queryKey: ['cycle-progress', id],
+    queryFn: () => apiRequest<CycleProgressDto>(`/cycles/${id}/progress`),
+    enabled: Boolean(id) && data !== undefined && data.cycle.status !== 'Draft',
   });
 
   const { data: employees } = useQuery({
@@ -157,6 +164,21 @@ export default function CycleSetupPage() {
   const canEditParticipants = isHrbp && isDraft;
   const existingEmpSet = new Set(participants.map((p) => p.employeeId));
   const availableEmployees = (employees?.items ?? []).filter((e) => !existingEmpSet.has(e.id));
+  const assignmentTickets: AssignmentTicket[] = isDraft
+    ? (preview?.tasks ?? []).map((t) => ({ ...t, days: t.effectiveEffortDays ?? t.observedDays }))
+    : (progress?.tasks ?? [])
+        .filter((t) => t.status !== 'Superseded')
+        .map((t) => ({
+          employeeId: t.employeeId,
+          source: t.source,
+          evaluateeRole: t.evaluateeRole,
+          evaluatorName: t.evaluatorName,
+          projectName: t.projectName,
+          startOn: t.effectiveStartOn,
+          endOn: t.effectiveEndOn,
+          allocationPercent: t.allocationPercent,
+          days: t.effectiveEffortDays ?? t.observedDays,
+        }));
   const tables = (
     <section className="th-panel">
       <Tabs
@@ -175,7 +197,7 @@ export default function CycleSetupPage() {
                 emptyMessage="Chưa có nhân sự nào tham gia kỳ này."
                 columns={[
                   {
-                    title: 'Nhân sự',
+                    title: 'Nhân sự', sorter: sortText((r) => r.employeeName),
                     dataIndex: 'employeeName',
                     width: 240,
                     render: (_: unknown, r: ParticipantDto) => <EmployeeCell name={r.employeeName} subtitle={r.employeeGrade} />,
@@ -219,43 +241,19 @@ export default function CycleSetupPage() {
           },
           {
             key: 'preview-tasks',
-            label: `Xem trước phiếu (${preview?.tasks.length ?? 0})`,
+            label: 'Kiểm tra phân công đánh giá',
             children: (
-              <DataTable<CyclePreviewDto['tasks'][number]>
-                rowKey={(r) => `${r.employeeId}-${r.source}-${r.evaluateeRole ?? ''}-${r.evaluatorId}-${r.startOn}-${r.projectName ?? ''}-${r.allocationPercent ?? 100}`}
-                size="small"
-                unit="phiếu"
-                dataSource={preview?.tasks ?? []}
-                emptyMessage="Chưa có phiếu đánh giá nào được sinh ra."
-                columns={[
-                  { title: 'Nhân sự', dataIndex: 'employeeName', width: 200, render: (_: unknown, r) => <EmployeeCell name={r.employeeName} /> },
-                  {
-                    title: 'Nguồn đánh giá',
-                    dataIndex: 'source',
-                    width: 175,
-                    render: (s: string) => (
-                      <StatusBadge tone={mapAntColorToTone(getSourceMeta(s).color)}>{getSourceMeta(s).label}</StatusBadge>
-                    ),
-                  },
-                  {
-                    title: 'Vai trò được đánh giá',
-                    dataIndex: 'evaluateeRole',
-                    width: 150,
-                    render: (role: string | null | undefined) => (role ? getRoleLabel(role) : 'Chung'),
-                  },
-                  { title: 'Người đánh giá', dataIndex: 'evaluatorName' },
-                  { title: 'Dự án', dataIndex: 'projectName', render: (v) => v || '—' },
-                  { title: 'Giai đoạn', key: 'range', align: 'center', width: 200, render: (_, r) => <span style={{ whiteSpace: 'nowrap' }}><DateCell value={r.startOn} /> → <DateCell value={r.endOn} /></span> },
-                  {
-                    title: 'Allocation / Quy đổi',
-                    width: 140,
-                    align: 'center',
-                    render: (_, r) =>
-                      r.projectName
-                        ? `${r.allocationPercent ?? 100}% (${(r.effectiveEffortDays ?? r.observedDays).toFixed(1)}d)`
-                        : `${r.observedDays}d`,
-                  },
-                ]}
+              <AssignmentReview
+                readOnly={!isDraft}
+                employees={participants
+                  .filter((p) => p.eligibilityStatus === 'Eligible')
+                  .map((p) => ({
+                    employeeId: p.employeeId,
+                    name: p.employeeName,
+                    subtitle: p.employeeCode + ' · ' + p.employeeGrade,
+                    warning: isDraft ? preview?.participants.find((x) => x.participantId === p.id)?.warningNote : undefined,
+                  }))}
+                tickets={assignmentTickets}
               />
             ),
           },
@@ -271,8 +269,8 @@ export default function CycleSetupPage() {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                       <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>
-                        Biểu mẫu {getSourceMeta(t.source).label}
-                        {t.targetRole ? ` → ${getRoleLabel(t.targetRole)}` : ''} (v{t.version})
+                        Biểu mẫu <RoleTag kind="source" role={t.source} />
+                        {t.targetRole ? <> → <RoleTag kind="project" role={t.targetRole} /></> : ''} (v{t.version})
                       </h3>
                       {canEditParticipants && t.source !== 'Self' && (
                         <Button
@@ -478,7 +476,7 @@ export default function CycleSetupPage() {
       </Modal>
 
       <Modal
-        title={`Chỉnh sửa biểu mẫu ${editTemplate ? getSourceMeta(editTemplate.source).label : ''}${editTemplate?.targetRole ? ` → ${getRoleLabel(editTemplate.targetRole)}` : ''}`}
+        title={`Chỉnh sửa biểu mẫu ${editTemplate ? roleCode('source', editTemplate.source) : ''}${editTemplate?.targetRole ? ` → ${roleCode('project', editTemplate.targetRole)}` : ''}`}
         open={Boolean(editTemplate)}
         width={820}
         onCancel={() => setEditTemplate(null)}

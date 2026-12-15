@@ -1,4 +1,4 @@
-import { DataTable, EmployeeCell, FilterBar, SearchField, SelectFilter, StatusBadge, type StatusTone } from '@/shared/list';
+import { DataTable, EmployeeCell, FilterBar, SearchField, SelectFilter, StatusBadge, type StatusTone, sortText, sortNumber } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useState, type ReactNode } from 'react';
 import {
@@ -307,13 +307,13 @@ export default function HeadCycleReview({
                   }]
                 : []),
               {
-                title: 'Nhân sự',
+                title: 'Nhân sự', sorter: sortText((r) => r.employeeName),
                 dataIndex: 'employeeName',
                 width: 190,
                 render: (_: unknown, row: ResultSummaryDto, index: number) => <EmployeeCell name={row.employeeName} subtitle={row.employeeGrade} tone={index % 4} />,
               },
-              { title: 'Perf.', dataIndex: 'finalPerformance', width: 76, align: 'center', render: (v: number | null) => <span className="th-num">{formatScore(v)}</span> },
-              { title: 'Pot.', dataIndex: 'finalPotential', width: 72, align: 'center', render: (v: number | null) => <span className="th-num">{formatScore(v)}</span> },
+              { title: 'Perf.', sorter: sortNumber((r) => r.finalPerformance), dataIndex: 'finalPerformance', width: 76, align: 'center', render: (v: number | null) => <span className="th-num">{formatScore(v)}</span> },
+              { title: 'Pot.', sorter: sortNumber((r) => r.finalPotential), dataIndex: 'finalPotential', width: 72, align: 'center', render: (v: number | null) => <span className="th-num">{formatScore(v)}</span> },
               {
                 title: 'Box',
                 dataIndex: 'finalBox',

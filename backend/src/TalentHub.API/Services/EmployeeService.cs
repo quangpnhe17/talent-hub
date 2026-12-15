@@ -92,12 +92,12 @@ public class EmployeeService
 
     public async Task<PagedResult<HeadEmployeeRowDto>> ListHeadDirectoryAsync(
         string? search, EmployeeStatus? status, string? grade, Guid? projectId,
-        int? page, int? pageSize, CancellationToken ct)
+        int? page, int? pageSize, CancellationToken ct, string? sort = null)
     {
         if (!_currentUser.IsHead && !_currentUser.IsHrbp && !_currentUser.IsSysAdmin)
             throw AppException.Forbidden();
 
-        var employees = await ListAsync(search, status, grade, "code", page, pageSize, ct, projectId);
+        var employees = await ListAsync(search, status, grade, sort, page, pageSize, ct, projectId);
         if (employees.Items.Count == 0)
             return new([], employees.Page, employees.PageSize, employees.Total);
 
@@ -116,8 +116,10 @@ public class EmployeeService
             .Select(m => new { m.MenteeId, m.Mentor.FullName })
             .ToListAsync(ct)).ToLookup(m => m.MenteeId, m => m.FullName);
 
+        // D2: SysAdmin thuần (không kiêm HRBP/Head) không xem điểm/9-Box của nhân sự.
+        var showScores = _currentUser.IsHrbp || _currentUser.IsHead;
         var results = (await _uow.AssessmentResults.AsNoTracking()
-            .Where(r => ids.Contains(r.Participant.EmployeeId) &&
+            .Where(r => showScores && ids.Contains(r.Participant.EmployeeId) &&
                 (r.Participant.Cycle.Status == CycleStatus.Published || r.Participant.Cycle.Status == CycleStatus.Closed))
             .OrderByDescending(r => r.Participant.Cycle.ObservationStart).ThenByDescending(r => r.Participant.Cycle.PublishedAt)
             .ThenBy(r => r.Id)
@@ -145,13 +147,17 @@ public class EmployeeService
     {
         var today = _clock.TodayVn;
         var canAccess = _currentUser.IsHrbp || _currentUser.IsHead || _currentUser.IsSysAdmin || _currentUser.EmployeeId == id;
-        if (!canAccess)
+        // D2: SysAdmin chỉ xem hồ sơ hành chính, không xem kết quả đánh giá của người khác với tư cách quản trị viên.
+        var canSeeResults = _currentUser.IsHrbp || _currentUser.IsHead || _currentUser.EmployeeId == id;
+        if (!canAccess || !canSeeResults)
         {
-            // Current mentor can view mentee profile
-            canAccess = await _uow.MentorAssignments.Query().AnyAsync(
+            // Current mentor can view mentee profile (và kết quả đã công bố của Mentee)
+            var isCurrentMentor = await _uow.MentorAssignments.Query().AnyAsync(
                 m => m.MentorId == _currentUser.EmployeeId
                      && m.MenteeId == id
                      && m.StartOn <= today && (m.EndExclusive == null || m.EndExclusive > today), ct);
+            canAccess |= isCurrentMentor;
+            canSeeResults |= isCurrentMentor;
         }
 
         if (!canAccess)
@@ -175,11 +181,11 @@ public class EmployeeService
             .OrderByDescending(m => m.StartOn)
             .ToListAsync(ct);
 
-        // Published results: only visible to Head, HRBP, or self (and current mentor for IDP context)
+        // Published results: only visible to Head, HRBP, self or current mentor (SysAdmin thuần: không có kết quả)
         var results = await _uow.AssessmentResults.AsNoTracking()
             .Include(r => r.Participant)
             .ThenInclude(p => p.Cycle)
-            .Where(r => r.Participant.EmployeeId == id
+            .Where(r => canSeeResults && r.Participant.EmployeeId == id
                         && (r.Participant.Cycle.Status == CycleStatus.Published || r.Participant.Cycle.Status == CycleStatus.Closed))
             .OrderByDescending(r => r.Participant.Cycle.ObservationStart)
             .Select(r => new EmployeeResultSummaryDto(
@@ -574,9 +580,10 @@ public class EmployeeService
         return MapEmployee(emp);
     }
 
-    public async Task<PagedResult<UserAccountDto>> ListUsersAsync(string? search, int? page, int? pageSize, CancellationToken ct)
+    public async Task<PagedResult<UserAccountDto>> ListUsersAsync(string? search, int? page, int? pageSize, CancellationToken ct, string? sort = null)
     {
-        if (!_currentUser.IsSysAdmin && !_currentUser.IsHrbp && !_currentUser.IsHead)
+        // D4: danh sách tài khoản chỉ dành cho SysAdmin (HRBP/Head chỉ xem trạng thái tài khoản trong hồ sơ nhân sự)
+        if (!_currentUser.IsSysAdmin)
             throw AppException.Forbidden();
 
         var (p, ps) = PaginationHelper.Normalize(page, pageSize);
@@ -592,7 +599,14 @@ public class EmployeeService
         }
 
         var total = await query.CountAsync(ct);
-        var items = await query.OrderBy(u => u.Employee.Code).Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
+        query = (sort ?? "code").Trim().ToLowerInvariant() switch
+        {
+            "code_desc" => query.OrderByDescending(u => u.Employee.Code),
+            "fullname" => query.OrderBy(u => u.Employee.FullName).ThenBy(u => u.Employee.Code),
+            "fullname_desc" => query.OrderByDescending(u => u.Employee.FullName).ThenBy(u => u.Employee.Code),
+            _ => query.OrderBy(u => u.Employee.Code)
+        };
+        var items = await query.Skip((p - 1) * ps).Take(ps).ToListAsync(ct);
 
         return new PagedResult<UserAccountDto>(items.Select(MapUser).ToList(), p, ps, total);
     }

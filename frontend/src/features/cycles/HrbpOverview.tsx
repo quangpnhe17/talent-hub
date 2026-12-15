@@ -1,4 +1,5 @@
 import HrbpCycleHeader from './HrbpCycleHeader';
+import { RoleTag } from '@/shared/components/RoleTag';
 import type { ReactNode } from 'react';
 import { Button, Typography } from 'antd';
 import { ActionCell, DataTable } from '@/shared/list';
@@ -10,7 +11,7 @@ import { formatDate } from '@/shared/utils/format';
 import { CYCLE_STATUS_META } from '@/shared/utils/labels';
 import './hrbp-overview.css';
 
-const sources = { PM: 'Project Manager', TL: 'Team Leader', Mentor: 'Mentor', Self: 'Tự đánh giá' };
+const sources = { PM: 1, TL: 1, Mentor: 1, Self: 1 };
 const stages = ['Chuẩn bị', 'Thu thập đánh giá', 'Rà soát', 'Phê duyệt', 'Công bố'];
 const colors = ['#086df5', '#669ce7', '#ffc444', '#91acef'];
 
@@ -130,13 +131,13 @@ export default function HrbpOverview({
                   </div>
                 </div>
                 <div>
-                  {Object.entries(sources).map(([key, label], i) => {
+                  {Object.keys(sources).map((key, i) => {
                     const total = active.filter((t) => t.source === key).length;
                     const count = submitted.filter((t) => t.source === key).length;
                     return (
                       <div className="hc-item" key={key}>
                         <i style={{ background: colors[i] }} />
-                        {label}
+                        <RoleTag kind="source" role={key} />
                         <span>
                           {count} / {total} {total > 0 && '(' + Math.round((count * 100) / total) + '%)'}
                         </span>

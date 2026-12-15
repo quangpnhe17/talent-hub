@@ -1,14 +1,14 @@
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
+import { RoleTag, roleCode } from '@/shared/components/RoleTag';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
 import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import { ActionCell, DataTable, EmployeeCell, DateCell, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, EmployeeCell, DateCell, StatusBadge, sortDate, sortText, sortNumber } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useState } from 'react';
 import {
   Alert,
   Button,
   DatePicker,
-  Descriptions,
   Form,
   Input,
   InputNumber,
@@ -25,7 +25,7 @@ import dayjs from 'dayjs';
 import { apiRequest } from '@/shared/api/http';
 import type { EmployeeAllocationSummaryDto, EmployeeDto, PagedResult, ProjectAssignmentDto, ProjectDetailDto, ProjectRole } from '@/shared/types/api';
 import { formatDate } from '@/shared/utils/format';
-import { PROJECT_ROLE_META } from '@/shared/utils/labels';
+import ProjectOverviewTab from './ProjectOverviewTab';
 import { useAuth } from '@/app/AuthContext';
 import { workspaceAccess } from '@/app/workspaceAccess';
 import { assignmentState, assignmentStates, projectTypes } from './projectLabels';
@@ -40,6 +40,7 @@ export default function ProjectDetailPage() {
     (user.employeeId === employeeId || workspaceAccess.people(user.capabilities));
   const qc = useQueryClient();
 
+  const [tab, setTab] = useState(params.get('from') === 'allocations' ? 'assignments' : 'overview');
   const [addOpen, setAddOpen] = useState(false);
   const [addForm] = Form.useForm();
 
@@ -290,34 +291,43 @@ export default function ProjectDetailPage() {
   }));
 
   const overviewContent = (
+    <ProjectOverviewTab
+      project={project}
+      assignments={assignments}
+      canManage={Boolean(canManage)}
+      canReadEmployee={canReadEmployee}
+      onChangeHead={() => setHeadOpen(true)}
+      onViewAll={() => setTab('assignments')}
+    />
+  );
+
+  const historyEvents = [
+    ...assignments.flatMap((x) => [
+      { key: x.id + 's', on: x.startOn, who: x.employeeName, what: 'Bắt đầu tham gia với vai trò ' + roleCode('project', x.role) + (x.allocationPercent != null ? ' (' + x.allocationPercent + '%)' : ''), note: x.assignedByName ? 'Bởi ' + x.assignedByName : '' },
+      ...(x.endOn ? [{ key: x.id + 'e', on: x.endOn, who: x.employeeName, what: 'Kết thúc vai trò ' + roleCode('project', x.role), note: x.endReason ?? '' }] : []),
+    ]),
+    ...(data.headAssignments ?? []).flatMap((h) => [
+      { key: h.id + 's', on: h.startOn, who: h.headEmployeeName, what: 'Được gán BU Head phụ trách', note: '' },
+      ...(h.endOn ? [{ key: h.id + 'e', on: h.endOn, who: h.headEmployeeName, what: 'Kết thúc vai trò BU Head', note: h.endReason ?? '' }] : []),
+    ]),
+  ].sort((x, y) => y.on.localeCompare(x.on));
+  const historyContent = (
     <section className="th-panel">
-      <Descriptions bordered size="small" column={{ xs: 1, sm: 2, md: 3 }}>
-        <Descriptions.Item label="Mã dự án"><strong>{project.code}</strong></Descriptions.Item>
-        <Descriptions.Item label="Loại dự án">{projectTypes[project.type ?? 'Unclassified']}</Descriptions.Item>
-        <Descriptions.Item label="Trạng thái">
-          <WorkspaceStatusPill tone={project.status === 'Active' ? 'blue' : 'green'}>
-            {project.status === 'Active' ? 'Đang hoạt động' : 'Đã đóng'}
-          </WorkspaceStatusPill>
-        </Descriptions.Item>
-        <Descriptions.Item label="PM hiện tại">{project.currentPmName || 'Chưa có'}</Descriptions.Item>
-        <Descriptions.Item label="TL hiện tại">{project.currentTlName || 'Chưa có'}</Descriptions.Item>
-        <Descriptions.Item label="BU Head phụ trách">
-          <Space size={8}>
-            <span>{project.currentHeadName || 'Chưa gán'}</span>
-            {canManage && (
-              <Button type="link" size="small" style={{ padding: 0 }} onClick={() => setHeadOpen(true)}>
-                {project.hasActiveHead ? 'Đổi Head' : 'Gán Head'}
-              </Button>
-            )}
-          </Space>
-        </Descriptions.Item>
-        <Descriptions.Item label="Thời gian" span={3}>
-          {formatDate(project.startOn)} → {project.endOn ? formatDate(project.endOn) : 'Hiện tại'}
-        </Descriptions.Item>
-        <Descriptions.Item label="Mô tả" span={3}>
-          {project.description || '—'}
-        </Descriptions.Item>
-      </Descriptions>
+      <div className="th-panel-header"><h2>Lịch sử thay đổi ({historyEvents.length})</h2></div>
+      <DataTable
+        rowKey="key"
+        unit="thay đổi"
+        dataSource={historyEvents}
+        emptyMessage="Dự án chưa có thay đổi nào."
+        tableLayout="fixed"
+        scroll={{ x: undefined }}
+        columns={[
+          { title: 'Ngày hiệu lực', sorter: sortDate((r) => r.on), key: 'on', width: '16%', render: (_: unknown, e) => <DateCell value={e.on} /> },
+          { title: 'Nhân sự', dataIndex: 'who', width: '22%' },
+          { title: 'Thay đổi', dataIndex: 'what', width: '40%' },
+          { title: 'Ghi chú', dataIndex: 'note', width: '22%', render: (v: string) => v || '—' },
+        ]}
+      />
     </section>
   );
 
@@ -331,37 +341,39 @@ export default function ProjectDetailPage() {
         unit="phân công"
         dataSource={assignments}
         emptyMessage="Dự án chưa có phân công nào."
+        tableLayout="fixed"
+        scroll={{ x: undefined }}
         columns={[
           {
-            title: 'Nhân sự',
+            title: 'Nhân sự', sorter: sortText((r) => r.employeeName), width: '24%',
             dataIndex: 'employeeName',
-            width: 210,
+           
             render: (_: unknown, r: ProjectAssignmentDto) => (
               <EmployeeCell name={r.employeeName} subtitle={r.employeeTitle} to={canReadEmployee(r.employeeId) ? `/employees/${r.employeeId}` : undefined} />
             ),
           },
           {
-            title: 'Vai trò',
+            title: 'Vai trò', width: '16%',
             dataIndex: 'role',
-            width: 170,
+           
             render: (role: ProjectRole) => (
-              <StatusBadge tone={mapAntColorToTone(PROJECT_ROLE_META[role]?.color)}>{PROJECT_ROLE_META[role]?.label ?? role}</StatusBadge>
+              <RoleTag kind="project" role={role} />
             ),
           },
           {
-            title: 'Allocation',
+            title: 'Allocation', sorter: sortNumber((r) => r.allocationPercent), width: '12%',
             dataIndex: 'allocationPercent',
-            width: 120,
+           
             align: 'center',
             render: (v: number | null | undefined, r: ProjectAssignmentDto) =>
               r.needsAllocationReview || v == null ? <StatusBadge tone="amber">Cần xác nhận</StatusBadge> : <span className="th-num"><strong>{v}%</strong></span>,
           },
-          { title: 'Từ ngày', dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
-          { title: 'Đến ngày', dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => (v ? <DateCell value={v} /> : <span className="th-cell-sub">Hiện tại</span>) },
+          { title: 'Từ ngày', sorter: sortDate((r) => r.startOn), width: '11%', dataIndex: 'startOn', align: 'center', render: (v: string) => <DateCell value={v} /> },
+          { title: 'Đến ngày', sorter: sortDate((r) => r.endOn), width: '11%', dataIndex: 'endOn', align: 'center', render: (v?: string | null) => (v ? <DateCell value={v} /> : <span className="th-cell-sub">Hiện tại</span>) },
           {
-            title: 'Hiệu lực',
+            title: 'Hiệu lực', width: '13%',
             key: 'state',
-            width: 130,
+           
             align: 'center',
             render: (_: unknown, row: ProjectAssignmentDto) => {
               const state = assignmentStates[assignmentState(row)];
@@ -371,7 +383,9 @@ export default function ProjectDetailPage() {
           ...(canManage ? [{
             title: 'Thao tác',
             key: 'actions',
-            width: 170,
+            fixed: false as const,
+            width: '13%',
+           
             render: (_: unknown, record: ProjectAssignmentDto) =>
               !record.endOn ? (
                 <ActionCell
@@ -500,9 +514,10 @@ export default function ProjectDetailPage() {
         />
       )}
 
-      <Tabs defaultActiveKey={fromAllocations ? 'assignments' : 'overview'} items={[
+      <Tabs activeKey={tab} onChange={setTab} items={[
         { key: 'overview', label: 'Tổng quan', children: overviewContent },
         { key: 'assignments', label: 'Phân bổ nhân sự', children: assignmentsContent },
+        { key: 'history', label: 'Lịch sử thay đổi', children: historyContent },
       ]} />
 
       <Modal
@@ -529,9 +544,9 @@ export default function ProjectDetailPage() {
           <Form.Item name="role" label="Vai trò" rules={[{ required: true, message: 'Chọn vai trò.' }]}>
             <Select
               options={[
-                { value: 'PM', label: 'Quản lý dự án (PM)' },
-                { value: 'TL', label: 'Trưởng nhóm kỹ thuật (TL)' },
-                { value: 'Member', label: 'Thành viên dự án' },
+                { value: 'PM', label: <RoleTag kind="project" role="PM" /> },
+                { value: 'TL', label: <RoleTag kind="project" role="TL" /> },
+                { value: 'Member', label: <RoleTag kind="project" role="Member" /> },
               ]}
             />
           </Form.Item>
@@ -592,9 +607,9 @@ export default function ProjectDetailPage() {
           <Form.Item name="newRole" label="Vai trò mới" rules={[{ required: true }]}>
             <Select
               options={[
-                { value: 'PM', label: 'Quản lý dự án (PM)' },
-                { value: 'TL', label: 'Trưởng nhóm kỹ thuật (TL)' },
-                { value: 'Member', label: 'Thành viên dự án' },
+                { value: 'PM', label: <RoleTag kind="project" role="PM" /> },
+                { value: 'TL', label: <RoleTag kind="project" role="TL" /> },
+                { value: 'Member', label: <RoleTag kind="project" role="Member" /> },
               ]}
             />
           </Form.Item>
@@ -710,7 +725,7 @@ export default function ProjectDetailPage() {
               { title: 'Nhân sự', render: (_, a) => <EmployeeCell name={a.employeeName} subtitle={a.employeeTitle} /> },
               {
                 title: 'Hiện tại (Trước)',
-                render: (_, a) => `${PROJECT_ROLE_META[a.role]?.label ?? a.role} (${a.allocationPercent ?? 100}%)`,
+                render: (_, a) => <span><RoleTag kind="project" role={a.role} /> <span className="th-num">{a.allocationPercent ?? 100}%</span></span>,
               },
               {
                 title: 'Hành động',
@@ -856,7 +871,7 @@ export default function ProjectDetailPage() {
                   dataSource={summary.conflictAssignments}
                   columns={[
                     { title: 'Dự án', render: (_, c) => <div className="th-emp-text"><span className="th-emp-name">{c.projectName}</span><small>{c.projectCode}</small></div> },
-                    { title: 'Vai trò', dataIndex: 'role', render: (r: ProjectRole) => PROJECT_ROLE_META[r]?.label ?? r },
+                    { title: 'Vai trò', dataIndex: 'role', render: (r: ProjectRole) => <RoleTag kind="project" role={r} /> },
                     { title: 'Thời gian', render: (_, c) => `${formatDate(c.startOn)} → ${c.endOn ? formatDate(c.endOn) : 'Hiện tại'}` },
                     {
                       title: 'Allocation (%)',

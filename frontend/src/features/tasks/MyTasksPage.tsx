@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { TaskFormModal } from './TaskFormPage';
 import { apiRequest } from '@/shared/api/http';
-import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, FilterField, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, FilterField, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge, sortText, sortDate } from '@/shared/list';
 import type {
   AssessmentSource,
   AssessmentTaskDto,
@@ -155,7 +155,7 @@ export default function MyTasksPage() {
         : 'Không có nhân sự phù hợp bộ lọc.';
 
   const peopleColumns: ColumnsType<PersonRow> = [
-    { title: 'Nhân sự', dataIndex: 'employeeName', width: 240, render: (_, r) => <EmployeeCell name={r.employeeName} subtitle={r.employeeGrade} /> },
+    { title: 'Nhân sự', sorter: sortText((r) => r.employeeName), dataIndex: 'employeeName', width: 240, render: (_, r) => <EmployeeCell name={r.employeeName} subtitle={r.employeeGrade} /> },
     {
       title: 'Vai trò đánh giá của bạn',
       key: 'sources',
@@ -217,8 +217,8 @@ export default function MyTasksPage() {
   type SelfRow = { task: AssessmentTaskDto; participantId: string };
   const selfColumns: ColumnsType<SelfRow> = [
     { title: 'Kỳ đánh giá', key: 'period', width: 160, render: () => periodLabel(year, quarter) },
-    { title: 'Hạn nộp', key: 'submissionEnd', width: 140, align: 'center', render: (_, r) => <DateCell value={r.task.submissionEnd} /> },
-    { title: 'Đã nộp lúc', key: 'submittedAt', width: 140, align: 'center', render: (_, r) => <DateCell value={r.task.submittedAt} /> },
+    { title: 'Hạn nộp', sorter: sortDate((r) => r.task.submissionEnd), key: 'submissionEnd', width: 140, align: 'center', render: (_, r) => <DateCell value={r.task.submissionEnd} /> },
+    { title: 'Đã nộp lúc', sorter: sortDate((r) => r.task.submittedAt), key: 'submittedAt', width: 140, align: 'center', render: (_, r) => <DateCell value={r.task.submittedAt} /> },
     {
       title: 'Trạng thái',
       key: 'status',

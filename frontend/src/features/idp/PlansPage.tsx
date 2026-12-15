@@ -1,6 +1,6 @@
 import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
-import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge, sortText, sortDate } from '@/shared/list';
 import type { ColumnsType } from 'antd/es/table';
 import { useMemo, useState } from 'react';
 import {
@@ -151,12 +151,12 @@ export default function PlansPage({ embedded = false }: { embedded?: boolean }) 
   const pureMentorTeamView = showPerson && Boolean(caps?.isCurrentMentor && !caps.isHrbp && !caps.isHead);
   const columns: ColumnsType<DevelopmentPlanDto> = [
     ...(showPerson
-      ? [{ title: 'Nhân sự', dataIndex: 'employeeName', width: 200, render: (_: unknown, r: DevelopmentPlanDto) => <EmployeeCell name={r.employeeName} to={`/plans/${r.id}`} /> }]
+      ? [{ title: 'Nhân sự', sorter: sortText((r: DevelopmentPlanDto) => r.employeeName), dataIndex: 'employeeName', width: 200, render: (_: unknown, r: DevelopmentPlanDto) => <EmployeeCell name={r.employeeName} to={`/plans/${r.id}`} /> }]
       : []),
-    { title: 'Kế hoạch phát triển', dataIndex: 'title', width: 240 },
-    ...(pureMentorTeamView ? [] : [{ title: 'Mentor', dataIndex: 'mentorName', width: 160 }]),
+    { title: 'Kế hoạch phát triển', sorter: sortText((r) => r.title), dataIndex: 'title', width: 240 },
+    ...(pureMentorTeamView ? [] : [{ title: 'Mentor', sorter: sortText((r: DevelopmentPlanDto) => r.mentorName), dataIndex: 'mentorName', width: 160 }]),
     { title: 'Tiến độ', key: 'progress', width: 160, sorter: (a, b) => avgProgress(a) - avgProgress(b), render: (_: unknown, r: DevelopmentPlanDto) => <ProgressCell percent={avgProgress(r)} /> },
-    { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    { title: 'Hạn hoàn thành', sorter: sortDate((r) => r.dueOn), dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
     {
       title: 'Trạng thái',
       dataIndex: 'status',

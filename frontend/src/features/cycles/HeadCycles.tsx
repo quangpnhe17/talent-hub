@@ -8,7 +8,7 @@ import type { CycleDto, CycleStatus, PagedResult } from '@/shared/types/api';
 import { CYCLE_STATUS_META } from '@/shared/utils/labels';
 import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
-import { ActionCell, DataTable, DateCell, FilterBar, ListLayout, PageHeader, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, FilterBar, ListLayout, PageHeader, ProgressCell, SearchField, SelectFilter, StatusBadge, useServerSort } from '@/shared/list';
 
 const stage: Record<CycleStatus, number> = {
   Draft: 0,
@@ -42,12 +42,13 @@ export default function WorkspaceCycles({
   const status = (listState.status || undefined) as CycleStatus | undefined;
   const page = Math.max(1, Number(listState.page) || 1);
   const pageSize = Number(listState.pageSize) || 10;
+  const { sort, param: sortParam } = useServerSort(() => setListState({ page: '1' }), { field: 'observationStart', order: 'desc' });
 
   const list = useQuery({
-    queryKey: ['cycles', 'workspace', page, pageSize, status],
+    queryKey: ['cycles', 'workspace', page, pageSize, status, sortParam],
     queryFn: () =>
       apiRequest<PagedResult<CycleDto>>(
-        `/cycles?page=${page}&pageSize=${pageSize}&includeProgress=true${status ? `&status=${status}` : ''}`,
+        `/cycles?page=${page}&pageSize=${pageSize}&includeProgress=true${status ? `&status=${status}` : ''}${sortParam ? `&sort=${sortParam}` : ''}`,
       ),
   });
 
@@ -87,6 +88,7 @@ export default function WorkspaceCycles({
       </FilterBar>
 
       <DataTable<CycleDto>
+        sort={sort}
         rowKey="id"
         unit="kỳ đánh giá"
         loading={list.isPending}
@@ -104,13 +106,13 @@ export default function WorkspaceCycles({
         }}
         columns={[
           {
-            title: 'Kỳ đánh giá',
+            title: 'Kỳ đánh giá', sorter: true,
             dataIndex: 'name',
             width: 190,
             render: (name: string, cycle) => <Link to={detailPath(cycle)} className="th-emp-name">{name}</Link>,
           },
-          { title: 'Kỳ quan sát', width: 175, align: 'center', sorter: (a, b) => a.observationStart.localeCompare(b.observationStart), render: (_, c) => <DateRange from={c.observationStart} to={c.observationEnd} /> },
-          { title: 'Thời gian nộp phiếu', width: 175, align: 'center', sorter: (a, b) => a.submissionStart.localeCompare(b.submissionStart), render: (_, c) => <DateRange from={c.submissionStart} to={c.submissionEnd} /> },
+          { title: 'Kỳ quan sát', key: 'observationStart', width: 175, align: 'center', sorter: true, render: (_, c) => <DateRange from={c.observationStart} to={c.observationEnd} /> },
+          { title: 'Thời gian nộp phiếu', key: 'submissionStart', width: 175, align: 'center', sorter: true, render: (_, c) => <DateRange from={c.submissionStart} to={c.submissionEnd} /> },
           {
             title: 'Trạng thái',
             dataIndex: 'status',
@@ -124,7 +126,6 @@ export default function WorkspaceCycles({
           {
             title: 'Tiến độ nộp phiếu',
             width: 150,
-            sorter: (a, b) => percent(a.submittedRequiredTasks ?? 0, a.requiredTasks ?? 0) - percent(b.submittedRequiredTasks ?? 0, b.requiredTasks ?? 0),
             render: (_, cycle) => (cycle.requiredTasks == null ? '—' : <ProgressCell percent={percent(cycle.submittedRequiredTasks ?? 0, cycle.requiredTasks)} />),
           },
           { title: 'Nhân sự', dataIndex: 'eligibleCount', width: 105, align: 'center', render: (count: number) => <span className="th-num">{count}</span> },

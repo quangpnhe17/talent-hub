@@ -1,4 +1,5 @@
-import { DataTable, EmployeeCell, FilterBar, PageTabs, ProgressCell, SearchField, SelectFilter } from '@/shared/list';
+import { DataTable, EmployeeCell, FilterBar, PageTabs, ProgressCell, SearchField, SelectFilter, sortNumber, sortText } from '@/shared/list';
+import { RoleTag } from '@/shared/components/RoleTag';
 import { useState } from 'react';
 import { Button, Progress } from 'antd';
 import {
@@ -157,7 +158,7 @@ export default function HrbpProgress({
                 return (
                   <div className="hp-role" key={key}>
                     {roleIcons[key]}
-                    {roles[key]}
+                    <RoleTag kind="source" role={key} />
                     <Progress percent={value} showInfo={false} strokeColor="#066aff" size={{ height: 13 }} />
                     <b>
                       {submitted} / {tasks.length} ({value}%)
@@ -222,13 +223,13 @@ export default function HrbpProgress({
               }
               columns={[
                 {
-                  title: people ? 'Nhân sự' : 'Dự án',
+                  title: people ? 'Nhân sự' : 'Dự án', sorter: sortText((r) => r.name),
                   dataIndex: 'name',
                   width: 260,
                   render: (_, r) => (people ? <EmployeeCell name={r.name} subtitle={r.grade} /> : r.name),
                 },
-                { title: 'Tổng phiếu', dataIndex: 'total', align: 'center', width: 110 },
-                { title: 'Đã hoàn thành', dataIndex: 'done', align: 'center', width: 130 },
+                { title: 'Tổng phiếu', sorter: sortNumber((r) => r.total), dataIndex: 'total', align: 'center', width: 110 },
+                { title: 'Đã hoàn thành', sorter: sortNumber((r) => r.done), dataIndex: 'done', align: 'center', width: 130 },
                 { title: 'Chưa hoàn thành', key: 'pending', align: 'center', width: 140, sorter: (a, b) => a.total - a.done - (b.total - b.done), render: (_, r) => r.total - r.done },
                 {
                   title: 'Tiến độ',

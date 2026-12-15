@@ -284,10 +284,21 @@ public class AuthService
         var isMentee = await _uow.MentorAssignments.Query().AnyAsync(
             m => m.MenteeId == empId && m.StartOn <= today && (m.EndExclusive == null || m.EndExclusive > today), ct);
 
-        var isPmOrTl = await _uow.ProjectAssignments.Query().AnyAsync(
-            p => p.EmployeeId == empId
+        var currentLeadRoles = await _uow.ProjectAssignments.Query()
+            .Where(p => p.EmployeeId == empId
                  && (p.Role == ProjectRole.PM || p.Role == ProjectRole.TL)
-                 && p.StartOn <= today && (p.EndExclusive == null || p.EndExclusive > today), ct);
+                 && p.StartOn <= today && (p.EndExclusive == null || p.EndExclusive > today))
+            .Select(p => p.Role)
+            .Distinct()
+            .ToListAsync(ct);
+        var isPm = currentLeadRoles.Contains(ProjectRole.PM);
+        var isTl = currentLeadRoles.Contains(ProjectRole.TL);
+        var isPmOrTl = isPm || isTl;
+
+        // Cờ quan hệ nghiệp vụ độc lập (mỗi menu có điều kiện riêng, kể cả quan hệ đã kết thúc).
+        var hasProjectHistory = await _uow.ProjectAssignments.Query().AnyAsync(p => p.EmployeeId == empId, ct);
+        var hasMentorHistory = await _uow.MentorAssignments.Query().AnyAsync(m => m.MentorId == empId, ct);
+        var hasMenteeHistory = await _uow.MentorAssignments.Query().AnyAsync(m => m.MenteeId == empId, ct);
 
         var pendingTasks = await _uow.AssessmentTasks.Query().CountAsync(
             t => t.EvaluatorId == empId
@@ -297,16 +308,36 @@ public class AuthService
         var totalTasks = await _uow.AssessmentTasks.Query().CountAsync(
             t => t.EvaluatorId == empId && t.Status != AssessmentTaskStatus.Superseded, ct);
 
+        // "SysAdmin thuần": chỉ có cờ SysAdmin và không có quan hệ nghiệp vụ cá nhân nào.
+        // Không dùng bit Employee (luôn bật theo ràng buộc DB CK_Users_RolesMask).
+        var isHrbp = user.HasRole(RolesMask.HRBP);
+        var isHead = user.HasRole(RolesMask.BUHead);
+        var hasPersonalWorkspace = true;
+        if (user.HasRole(RolesMask.SysAdmin) && !isHrbp && !isHead
+            && !hasProjectHistory && !hasMentorHistory && !hasMenteeHistory && totalTasks == 0)
+        {
+            hasPersonalWorkspace =
+                await _uow.CycleParticipants.Query().AnyAsync(p => p.EmployeeId == empId, ct)
+                || await _uow.DevelopmentGoals.Query().AnyAsync(g => g.EmployeeId == empId, ct)
+                || await _uow.DevelopmentPlans.Query().AnyAsync(p => p.EmployeeId == empId, ct);
+        }
+
         var caps = new UserCapabilitiesDto(
             IsEmployee: user.HasRole(RolesMask.Employee),
-            IsHrbp: user.HasRole(RolesMask.HRBP),
-            IsHead: user.HasRole(RolesMask.BUHead),
+            IsHrbp: isHrbp,
+            IsHead: isHead,
             IsSysAdmin: user.HasRole(RolesMask.SysAdmin),
             IsCurrentMentor: isMentor,
             IsCurrentPmOrTl: isPmOrTl,
             PendingTasksCount: pendingTasks,
             TotalTasksCount: totalTasks,
-            IsCurrentMentee: isMentee);
+            IsCurrentMentee: isMentee,
+            IsCurrentPm: isPm,
+            IsCurrentTl: isTl,
+            HasProjectHistory: hasProjectHistory,
+            HasMentorHistory: hasMentorHistory,
+            HasMenteeHistory: hasMenteeHistory,
+            HasPersonalWorkspace: hasPersonalWorkspace);
 
         return new AuthUserDto(
             user.Id,

@@ -140,6 +140,7 @@ export default function CycleProgressPage() {
           canManage={canManageTasks}
           key={cycle.id}
           data={data}
+          busy={Boolean(replaceTarget || waiveTarget)}
           onReplace={setReplaceTarget}
           onWaive={setWaiveTarget}
         />

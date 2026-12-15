@@ -1,5 +1,5 @@
 import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import { DataTable, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { DataTable, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge, useServerSort } from '@/shared/list';
 import { useMemo, useState } from 'react';
 import { Typography } from 'antd';
 import { useQuery } from '@tanstack/react-query';
@@ -50,13 +50,15 @@ export default function AuditLogsPage() {
   const entityType = listState.entityType || undefined;
   const page = Math.max(1, Number(listState.page) || 1);
   const [pageSize, setPageSize] = useState(20);
+  const { sort, param: sortParam } = useServerSort(() => setListState({ page: '1' }), { field: 'createdAt', order: 'desc' });
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['audit-logs', { search, entityType, page, pageSize }],
+    queryKey: ['audit-logs', { search, entityType, page, pageSize, sortParam }],
     queryFn: () => {
       const qs = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
       if (search.trim()) qs.set('search', search.trim());
       if (entityType) qs.set('entityType', entityType);
+      if (sortParam) qs.set('sort', sortParam);
       return apiRequest<PagedResult<AuditLogDto>>(`/audit-logs?${qs.toString()}`);
     },
   });
@@ -81,6 +83,7 @@ export default function AuditLogsPage() {
       </FilterBar>
 
       <DataTable<AuditLogDto>
+        sort={sort}
         rowKey="id"
         unit="bản ghi"
         loading={isLoading}
@@ -97,7 +100,7 @@ export default function AuditLogsPage() {
           pageSizeOptions: [10, 20, 50, 100],
         }}
         columns={[
-          { title: 'Thời gian', dataIndex: 'createdAt', width: 160, align: 'center', render: (v: string) => <span className="th-num">{formatDateTime(v)}</span> },
+          { title: 'Thời gian', sorter: true, dataIndex: 'createdAt', width: 160, align: 'center', render: (v: string) => <span className="th-num">{formatDateTime(v)}</span> },
           { title: 'Người thực hiện', dataIndex: 'actorName', width: 220, render: (name?: string | null) => name ? name.replace(/^[A-Z0-9]+(-[A-Z0-9]+)*\s+[—-]\s+/, '') : <Typography.Text type="secondary">Hệ thống</Typography.Text> },
           {
             title: 'Hành động',

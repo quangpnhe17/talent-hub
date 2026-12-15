@@ -14,7 +14,13 @@ public record UserCapabilitiesDto(
     bool IsCurrentPmOrTl,
     int PendingTasksCount,
     int TotalTasksCount = 0,
-    bool IsCurrentMentee = false);
+    bool IsCurrentMentee = false,
+    bool IsCurrentPm = false,
+    bool IsCurrentTl = false,
+    bool HasProjectHistory = false,
+    bool HasMentorHistory = false,
+    bool HasMenteeHistory = false,
+    bool HasPersonalWorkspace = true);
 
 public record AuthUserDto(
     Guid UserId,

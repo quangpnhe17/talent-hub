@@ -1,12 +1,13 @@
-import { ActionCell, DataTable, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge, useServerSort } from '@/shared/list';
+import { RoleTag, RoleTagGroup, roleCode } from '@/shared/components/RoleTag';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useMemo, useState } from 'react';
-import { Button, Checkbox, Form, Input, Modal, Select, Space } from 'antd';
+import { Button, Checkbox, Form, Input, Modal, Select } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/shared/api/http';
 import type { EmployeeDto, PagedResult, UserAccountDto } from '@/shared/types/api';
-import { formatRolesMask } from '@/shared/utils/format';
+const maskKeys = (mask: number) => [(mask & 8) === 8 && 'sysadmin', (mask & 4) === 4 && 'head', (mask & 2) === 2 && 'hrbp', (mask & 1) === 1 && 'employee'].filter(Boolean) as string[];
 import { useAuth } from '@/app/AuthContext';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
 
@@ -36,15 +37,17 @@ export default function AccountsPage() {
   const [activeFilter, setActiveFilter] = useState<'active' | 'locked' | undefined>();
   const [pwdFilter, setPwdFilter] = useState<'mustChange' | 'ok' | undefined>();
   const hasClientFilter = roleFilter !== undefined || activeFilter !== undefined || pwdFilter !== undefined;
+  const { sort, param: sortParam } = useServerSort(() => setListState({ page: '1' }));
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['users', { search, page, pageSize, hasClientFilter }],
+    queryKey: ['users', { search, page, pageSize, hasClientFilter, sortParam }],
     queryFn: () => {
       const qs = new URLSearchParams({
         page: hasClientFilter ? '1' : String(page),
         pageSize: hasClientFilter ? '100' : String(pageSize),
       });
       if (search.trim()) qs.set('search', search.trim());
+      if (sortParam) qs.set('sort', sortParam);
       return apiRequest<PagedResult<UserAccountDto>>(`/users?${qs.toString()}`);
     },
   });
@@ -161,10 +164,10 @@ export default function AccountsPage() {
           value={roleFilter === undefined ? '' : String(roleFilter)}
           onChange={(v) => { setRoleFilter(v ? Number(v) : undefined); setListState({ page: '1' }); }}
           options={[
-            { value: '1', label: 'Nhân viên' },
-            { value: '2', label: 'HRBP' },
-            { value: '4', label: 'BU Head' },
-            { value: '8', label: 'Quản trị hệ thống' },
+            { value: '1', label: roleCode('system', 'employee') },
+            { value: '2', label: roleCode('system', 'hrbp') },
+            { value: '4', label: roleCode('system', 'head') },
+            { value: '8', label: roleCode('system', 'sysadmin') },
           ]}
         />
         <SelectFilter
@@ -189,6 +192,7 @@ export default function AccountsPage() {
       </FilterBar>
 
       <DataTable<UserAccountDto>
+        sort={sort}
         rowKey="id"
         unit="tài khoản"
         loading={isLoading}
@@ -206,7 +210,7 @@ export default function AccountsPage() {
         }}
         columns={[
           {
-            title: 'Nhân sự',
+            title: 'Nhân sự', sorter: true,
             dataIndex: 'fullName',
             width: 280,
             render: (name: string, r, idx) => <EmployeeCell name={name} subtitle={r.email} tone={idx % 5} />,
@@ -216,11 +220,7 @@ export default function AccountsPage() {
             dataIndex: 'rolesMask',
             width: 280,
             render: (mask: number) => (
-              <Space size={6} wrap>
-                {formatRolesMask(mask).map((r) => (
-                  <StatusBadge key={r} tone={r === 'Quản trị hệ thống' ? 'purple' : r === 'Trưởng phòng ban' ? 'blue' : r === 'Nhân sự (HRBP)' ? 'green' : 'neutral'}>{r}</StatusBadge>
-                ))}
-              </Space>
+              <RoleTagGroup kind="system" roles={maskKeys(mask)} />
             ),
           },
           {
@@ -285,10 +285,10 @@ export default function AccountsPage() {
           <Form.Item name="roles" label="Vai trò">
             <Checkbox.Group
               options={[
-                { label: 'Nhân viên (Mặc định)', value: 1, disabled: true },
-                { label: 'Nhân sự (HRBP)', value: 2 },
-                { label: 'Trưởng phòng ban (Head of Department)', value: 4, disabled: !canManageRoles },
-                { label: 'Quản trị hệ thống (SysAdmin)', value: 8, disabled: !isSysAdmin },
+                { label: <span><RoleTag kind="system" role="employee" /> mặc định</span>, value: 1, disabled: true },
+                { label: <RoleTag kind="system" role="hrbp" />, value: 2 },
+                { label: <RoleTag kind="system" role="head" />, value: 4, disabled: !canManageRoles },
+                { label: <RoleTag kind="system" role="sysadmin" />, value: 8, disabled: !isSysAdmin },
               ]}
             />
           </Form.Item>
@@ -308,10 +308,10 @@ export default function AccountsPage() {
           <Form.Item name="roles" label="Vai trò hệ thống">
             <Checkbox.Group
               options={[
-                { label: 'Nhân viên (Mặc định)', value: 1, disabled: true },
-                { label: 'Nhân sự (HRBP)', value: 2 },
-                { label: 'Trưởng phòng ban (Head of Department)', value: 4 },
-                { label: 'Quản trị hệ thống (SysAdmin)', value: 8, disabled: !isSysAdmin },
+                { label: <span><RoleTag kind="system" role="employee" /> mặc định</span>, value: 1, disabled: true },
+                { label: <RoleTag kind="system" role="hrbp" />, value: 2 },
+                { label: <RoleTag kind="system" role="head" />, value: 4 },
+                { label: <RoleTag kind="system" role="sysadmin" />, value: 8, disabled: !isSysAdmin },
               ]}
             />
           </Form.Item>

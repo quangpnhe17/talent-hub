@@ -1,7 +1,7 @@
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
 import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import { ActionCell, DataTable, DateCell, ProgressCell, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, ProgressCell, StatusBadge, sortText, sortDate, sortNumber } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useState } from 'react';
 import {
@@ -182,7 +182,7 @@ export default function PlanDetailPage() {
           emptyMessage="Kế hoạch chưa có hạng mục phát triển năng lực nào."
           columns={[
             {
-              title: 'Năng lực',
+              title: 'Năng lực', sorter: sortText((r) => r.competency),
               dataIndex: 'competency',
               width: 220,
               render: (_, r) => (
@@ -193,10 +193,10 @@ export default function PlanDetailPage() {
               ),
             },
             { title: 'Mức mục tiêu', key: 'level', width: 170, render: (_, r) => competencyLevelText(r.currentLevel, r.targetLevel) },
-            { title: 'Hoạt động thực hành', dataIndex: 'title' },
-            { title: 'Hạn', dataIndex: 'dueOn', width: 110, align: 'center', render: (v: string) => <DateCell value={v} /> },
+            { title: 'Hoạt động thực hành', sorter: sortText((r) => r.title), dataIndex: 'title' },
+            { title: 'Hạn', sorter: sortDate((r) => r.dueOn), dataIndex: 'dueOn', width: 110, align: 'center', render: (v: string) => <DateCell value={v} /> },
             {
-              title: 'Tiến độ',
+              title: 'Tiến độ', sorter: sortNumber((r) => r.linkedGoalProgress),
               dataIndex: 'linkedGoalProgress',
               width: 150,
               render: (p: number | null | undefined, r) =>

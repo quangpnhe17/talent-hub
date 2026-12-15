@@ -40,9 +40,10 @@ public class EmployeesController : ControllerBase
         [FromQuery] Guid? projectId,
         [FromQuery] int? page,
         [FromQuery] int? pageSize,
+        [FromQuery] string? sort,
         CancellationToken ct)
     {
-        return Ok(await _service.ListHeadDirectoryAsync(search, status, grade, projectId, page, pageSize, ct));
+        return Ok(await _service.ListHeadDirectoryAsync(search, status, grade, projectId, page, pageSize, ct, sort));
     }
 
     [HttpGet("{id:guid}")]

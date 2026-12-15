@@ -27,9 +27,10 @@ public class ProjectsController : ControllerBase
         [FromQuery] int? pageSize,
         [FromQuery] ProjectType? type,
         [FromQuery] bool? endingSoon,
+        [FromQuery] string? sort,
         CancellationToken ct)
     {
-        return Ok(await _service.ListAsync(search, status, page, pageSize, ct, type, endingSoon));
+        return Ok(await _service.ListAsync(search, status, page, pageSize, ct, type, endingSoon, sort));
     }
 
     [HttpGet("projects/{id:guid}")]

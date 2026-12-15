@@ -1,4 +1,4 @@
-import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge, useServerSort } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useMemo, useState } from 'react';
 import {
@@ -32,6 +32,7 @@ export default function ProjectsPage() {
   const statusFilter = (listState.status || undefined) as ProjectStatus | undefined;
   const page = Math.max(1, Number(listState.page) || 1);
   const pageSize = Number(listState.pageSize) || 20;
+  const { sort, param: sortParam } = useServerSort(() => setListState({ page: '1' }));
 
   const [typeFilter, setTypeFilter] = useState<ProjectType | undefined>();
   const [createOpen, setCreateOpen] = useState(false);
@@ -41,12 +42,13 @@ export default function ProjectsPage() {
   const [closeForm] = Form.useForm();
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['projects', { search, statusFilter, page, pageSize }],
+    queryKey: ['projects', { search, statusFilter, page, pageSize, sortParam }],
     enabled: !useWorkspace,
     queryFn: () => {
       const qs = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
       if (search.trim()) qs.set('search', search.trim());
       if (statusFilter) qs.set('status', statusFilter);
+      if (sortParam) qs.set('sort', sortParam);
       return apiRequest<PagedResult<ProjectDto>>(`/projects?${qs.toString()}`);
     },
   });
@@ -123,6 +125,7 @@ export default function ProjectsPage() {
       </FilterBar>
 
       <DataTable<ProjectDto>
+        sort={sort}
         rowKey="id"
         unit="dự án"
         loading={isLoading}
@@ -134,7 +137,7 @@ export default function ProjectsPage() {
         pagination={{ current: page, pageSize, total: data?.total ?? 0, onChange: (p, s) => setListState({ page: String(p), pageSize: String(s) }), pageSizeOptions: [10, 20, 50, 100] }}
         columns={[
           {
-            title: 'Dự án',
+            title: 'Dự án', sorter: true,
             dataIndex: 'name',
             width: 210,
             render: (_: unknown, r: ProjectDto) => (
@@ -157,8 +160,8 @@ export default function ProjectsPage() {
             render: (v: string | null | undefined) => v ? <EmployeeCell name={v} avatar={false} /> : <StatusBadge tone="amber">Thiếu TL</StatusBadge>,
           },
           { title: 'Nhân sự', dataIndex: 'activeMemberCount', width: 85, align: 'center', render: (v: number) => <span className="th-num">{v}</span> },
-          { title: 'Bắt đầu', dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
-          { title: 'Kết thúc', dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => v ? <DateCell value={v} /> : <span className="th-cell-sub">—</span> },
+          { title: 'Bắt đầu', sorter: true, dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
+          { title: 'Kết thúc', sorter: true, dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => v ? <DateCell value={v} /> : <span className="th-cell-sub">—</span> },
           {
             title: 'Trạng thái',
             dataIndex: 'status',
