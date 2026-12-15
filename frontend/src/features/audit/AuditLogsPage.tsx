@@ -1,9 +1,7 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import { useMemo } from 'react';
-import { Input, Select, Typography } from 'antd';
-import { SearchOutlined } from '@ant-design/icons';
+import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
+import { DataTable, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import { useMemo, useState } from 'react';
+import { Typography } from 'antd';
 import { useQuery } from '@tanstack/react-query';
 import { apiRequest } from '@/shared/api/http';
 import type { AuditLogDto, PagedResult } from '@/shared/types/api';
@@ -11,6 +9,7 @@ import { formatDateTime } from '@/shared/utils/format';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
 
 const ACTION_LABELS: Record<string, { label: string; color: string }> = {
+  AUTH_LOGIN: { label: 'Đăng nhập', color: 'default' },
   USER_CREATE: { label: 'Cấp tài khoản', color: 'green' },
   USER_ROLES_UPDATE: { label: 'Cập nhật phân quyền', color: 'purple' },
   USER_RESET_PASSWORD: { label: 'Đặt lại mật khẩu', color: 'orange' },
@@ -50,11 +49,12 @@ export default function AuditLogsPage() {
   const search = listState.search;
   const entityType = listState.entityType || undefined;
   const page = Math.max(1, Number(listState.page) || 1);
+  const [pageSize, setPageSize] = useState(20);
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['audit-logs', { search, entityType, page }],
+    queryKey: ['audit-logs', { search, entityType, page, pageSize }],
     queryFn: () => {
-      const qs = new URLSearchParams({ page: String(page), pageSize: '20' });
+      const qs = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
       if (search.trim()) qs.set('search', search.trim());
       if (entityType) qs.set('entityType', entityType);
       return apiRequest<PagedResult<AuditLogDto>>(`/audit-logs?${qs.toString()}`);
@@ -62,82 +62,57 @@ export default function AuditLogsPage() {
   });
 
   return (
-    <div className="th-list-page">
-      <WorkspacePageHeader
+    <ListLayout>
+      <PageHeader
+        breadcrumbs={[{ label: 'Quản trị hệ thống' }, { label: 'Nhật ký hệ thống' }]}
         title="Nhật ký hệ thống"
-        subtitle="Theo dõi toàn bộ thao tác phân quyền, tài khoản và thay đổi nghiệp vụ quan trọng."
+        subtitle="Theo dõi thao tác phân quyền, tài khoản và thay đổi nghiệp vụ quan trọng."
       />
 
-      <div className="th-filter-bar">
-        <Input
-          placeholder="Tìm theo người thực hiện, lý do..."
-          prefix={<SearchOutlined />}
-          value={search}
-          onChange={(e) => setListState({ search: e.target.value, page: '1' })}
-          style={{ width: 320 }}
-          allowClear
-        />
-        <Select
-          allowClear
-          placeholder="Nhóm đối tượng"
+      <FilterBar onReset={() => setListState({ search: '', entityType: '', page: '1' })} dirty={Boolean(search || entityType)}>
+        <SearchField value={search} onChange={(v) => setListState({ search: v, page: '1' })} placeholder="Tìm theo người thực hiện, lý do..." />
+        <SelectFilter
+          label="Nhóm đối tượng"
+          width={220}
           value={entityType}
-          onChange={(v) => setListState({ entityType: v ?? '', page: '1' })}
-          style={{ width: 220 }}
+          onChange={(v) => setListState({ entityType: v, page: '1' })}
           options={Object.entries(ENTITY_LABELS).map(([value, label]) => ({ value, label }))}
         />
-      </div>
+      </FilterBar>
 
-      <section className="th-panel th-table-surface">
-        <WorkspaceTable<AuditLogDto>
-          rowKey="id"
-          size="small"
-          loading={isLoading}
-          error={error}
-          retry={() => refetch()}
-          dataSource={data?.items ?? []}
-          pagination={{
-            current: page,
-            pageSize: 20,
-            total: data?.total ?? 0,
-            onChange: (p) => setListState({ page: String(p) }),
-            showTotal: (t) => `Tổng ${t} bản ghi`,
-          }}
-          columns={[
-            {
-              title: 'Thời gian',
-              dataIndex: 'createdAt',
-              width: 160,
-              render: (v: string) => <span className="th-num">{formatDateTime(v)}</span>,
+      <DataTable<AuditLogDto>
+        rowKey="id"
+        unit="bản ghi"
+        loading={isLoading}
+        error={error}
+        retry={() => refetch()}
+        dataSource={data?.items ?? []}
+        emptyMessage="Không có bản ghi nhật ký nào phù hợp."
+        emptyHint="Thử đổi từ khóa hoặc nhóm đối tượng."
+        pagination={{
+          current: page,
+          pageSize,
+          total: data?.total ?? 0,
+          onChange: (p, s) => { setPageSize(s); setListState({ page: String(s !== pageSize ? 1 : p) }); },
+          pageSizeOptions: [10, 20, 50, 100],
+        }}
+        columns={[
+          { title: 'Thời gian', dataIndex: 'createdAt', width: 160, align: 'center', render: (v: string) => <span className="th-num">{formatDateTime(v)}</span> },
+          { title: 'Người thực hiện', dataIndex: 'actorName', width: 220, render: (name?: string | null) => name ? name.replace(/^[A-Z0-9]+(-[A-Z0-9]+)*\s+[—-]\s+/, '') : <Typography.Text type="secondary">Hệ thống</Typography.Text> },
+          {
+            title: 'Hành động',
+            dataIndex: 'action',
+            width: 230,
+            align: 'center',
+            render: (action: string) => {
+              const meta = ACTION_LABELS[action];
+              return <StatusBadge tone={mapAntColorToTone(meta?.color)}>{meta?.label ?? action}</StatusBadge>;
             },
-            {
-              title: 'Người thực hiện',
-              dataIndex: 'actorName',
-              width: 210,
-              render: (name?: string | null) => name ? <strong>{name}</strong> : <Typography.Text type="secondary">Hệ thống</Typography.Text>,
-            },
-            {
-              title: 'Hành động',
-              dataIndex: 'action',
-              width: 220,
-              render: (action: string) => {
-                const meta = ACTION_LABELS[action];
-                return <WorkspaceStatusPill tone={mapAntColorToTone(meta?.color)}>{meta?.label ?? action}</WorkspaceStatusPill>;
-              },
-            },
-            {
-              title: 'Phân hệ',
-              dataIndex: 'entityType',
-              width: 180,
-              render: (et: string) => ENTITY_LABELS[et] ?? et,
-            },
-            {
-              title: 'Ghi chú / Lý do',
-              dataIndex: 'reason',
-              render: (r?: string | null) => r || <Typography.Text type="secondary">—</Typography.Text>,
-            },
-          ]}
-        />
-      </section>
-    </div>
+          },
+          { title: 'Đối tượng', dataIndex: 'entityType', width: 190, render: (et: string) => ENTITY_LABELS[et] ?? et },
+          { title: 'Lý do / Ghi chú', dataIndex: 'reason', width: 320, render: (r?: string | null) => r || <Typography.Text type="secondary">—</Typography.Text> },
+        ]}
+      />
+    </ListLayout>
   );
 }

@@ -2,8 +2,7 @@
   container-type: inline-size;
   color: var(--th-text);
 }
-.ht-stats,
-.ht-filters {
+.ht-stats {
   display: grid;
   gap: 12px;
   align-items: center;
@@ -85,79 +84,24 @@
   padding: 11px;
   border-radius: 10px;
 }
-.ht-metric.total .anticon,
-.ht-role.PM {
+.ht-metric.total .anticon {
   background: #e9f2ff;
   color: #075bff;
 }
-.ht-metric.done .anticon,
-.ht-status.done {
+.ht-metric.done .anticon {
   background: #e1f9e9;
   color: #087733;
 }
-.ht-metric.pending .anticon,
-.ht-status.pending,
-.ht-role.Mentor {
+.ht-metric.pending .anticon {
   background: #fff5da;
   color: #a65a00;
 }
-.ht-metric.late .anticon,
-.ht-status.late {
+.ht-metric.late .anticon {
   background: #ffeaed;
   color: #cc1212;
 }
 .ht-metric.late strong {
   color: #d00;
-}
-.ht-filters {
-  grid-template-columns: 1.8fr repeat(3, 1fr) auto;
-  gap: 18px;
-  align-items: end;
-  margin: 14px 0 20px;
-}
-.ht-filters label {
-  display: block;
-  font-weight: 550;
-  margin-bottom: 5px;
-}
-.ht-filters .ant-select {
-  width: 100%;
-}
-.ht-filters > div {
-  min-width: 0;
-}
-.ht-filters button:not(:disabled) {
-  border-color: #075bff;
-  color: #075bff;
-}
-.hr-tasks .ant-table-wrapper .ant-table-thead > tr > th {
-  background: #f0f4fc;
-  color: var(--th-text);
-}
-.hr-tasks .ant-table-wrapper .ant-table-tbody > tr > td {
-  padding: 6px 8px;
-  color: var(--th-text);
-}
-.ht-role,
-.ht-status {
-  display: inline-block;
-  border-radius: 8px;
-  background: #eef2f8;
-  padding: 3px 10px;
-  font-size: 13px;
-  font-weight: 550;
-}
-.ht-role {
-  margin-right: 10px;
-  min-width: 40px;
-  text-align: center;
-}
-.ht-role.TL {
-  background: #ebe8ff;
-  color: #4230c7;
-}
-.hr-tasks .ant-pagination-total-text {
-  margin-right: auto;
 }
 @container (max-width:1230px) {
   .ht-stats {
@@ -175,24 +119,16 @@
     margin-top: 0;
     font-size: 21px;
   }
-  .ht-filters {
-    gap: 9px;
-  }
 }
 @container (max-width:880px) {
-  .ht-stats,
-  .ht-filters {
+  .ht-stats {
     grid-template-columns: 1fr 1fr;
   }
-  .ht-summary,
-  .ht-filters > span {
+  .ht-summary {
     grid-column: 1/-1;
   }
 }
 @container (max-width:485px) {
-  .ht-filters {
-    grid-template-columns: 1fr;
-  }
   .ht-stats .ht-summary {
     flex-direction: column;
     gap: 8px;

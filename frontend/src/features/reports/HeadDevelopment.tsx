@@ -2,12 +2,12 @@ import { useState, type ComponentType } from 'react';
 import { AimOutlined, ArrowDownOutlined, ArrowUpOutlined, CalendarOutlined, CheckSquareOutlined, ClockCircleOutlined, TeamOutlined } from '@ant-design/icons';
 import { Alert, Button, Empty, Progress, Select, Skeleton, Tabs } from 'antd';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import CycleTrendChart from '@/features/dashboard/CycleTrendChart';
 import PlansPage from '@/features/idp/PlansPage';
 import MentoringPage from '@/features/mentoring/MentoringPage';
 import { apiRequest } from '@/shared/api/http';
-import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
+import { ActionCell, DataTable, EmployeeCell } from '@/shared/list';
 import type { DashboardDto } from '@/shared/types/api';
 import './head-development.css';
 
@@ -136,22 +136,28 @@ export default function HeadDevelopment({ report: TalentReport }: {
               <section className="head-development-card head-development-attention">
                 <h2>Top nhân sự cần quan tâm</h2>
                 {data.attention.length ? (
-                  <div className="head-development-table">
-                    <table>
-                      <thead><tr>{['Nhân viên', 'Cấp bậc', 'Vấn đề', 'Hành động'].map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-                      <tbody>{data.attention.map(({ employeeId, name, grade, reason, count, goalId }, index) => (
-                        <tr key={employeeId}>
-                          <td><Link to={`/employees/${employeeId}`}><WorkspaceAvatar name={name} tone={index} /><strong>{name}</strong></Link></td>
-                          <td>{grade}</td>
-                          <td>{issues[reason]}{reason === 'OverdueGoals' && ` (${count})`}</td>
-                          <td>{reason === 'MissingPlan' ? <Button onClick={() => setTab('idp')}>Xem IDP</Button> :
-                            reason === 'MissingMentor' ? <Button onClick={() => setTab('mentoring')}>Mentoring</Button> :
-                              goalId ? <Link className="head-development-action" to={`/goals/${goalId}`}>Xem mục tiêu</Link> :
-                                <Link className="head-development-action" to={`/employees/${employeeId}`}>Xem hồ sơ</Link>}</td>
-                        </tr>
-                      ))}</tbody>
-                    </table>
-                  </div>
+                  <DataTable<Overview['attention'][number]>
+                    rowKey="employeeId"
+                    pagination={false}
+                    stickyFirst={false}
+                    dataSource={data.attention}
+                    columns={[
+                      { title: 'Nhân viên', dataIndex: 'name', render: (name: string, r, i) => <EmployeeCell name={name} subtitle={r.grade} to={`/employees/${r.employeeId}`} tone={i} /> },
+                      { title: 'Vấn đề', dataIndex: 'reason', render: (reason: keyof typeof issues, r) => <>{issues[reason]}{reason === 'OverdueGoals' && ` (${r.count})`}</> },
+                      {
+                        title: 'Thao tác',
+                        key: 'actions',
+                        width: 130,
+                        render: (_: unknown, r) => r.reason === 'MissingPlan'
+                          ? <ActionCell name={r.name} primary={{ key: 'idp', label: 'Xem IDP', onClick: () => setTab('idp') }} />
+                          : r.reason === 'MissingMentor'
+                            ? <ActionCell name={r.name} primary={{ key: 'mentor', label: 'Mentoring', onClick: () => setTab('mentoring') }} />
+                            : r.goalId
+                              ? <ActionCell name={r.name} primary={{ key: 'goal', label: 'Xem mục tiêu', to: `/goals/${r.goalId}` }} />
+                              : <ActionCell name={r.name} primary={{ key: 'emp', label: 'Xem hồ sơ', to: `/employees/${r.employeeId}` }} />,
+                      },
+                    ]}
+                  />
                 ) : <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có nhân sự cần quan tâm" />}
               </section>
             </div>

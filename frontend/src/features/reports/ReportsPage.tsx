@@ -1,6 +1,5 @@
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
+import { DataTable, FilterBar, FilterField, PageHeader, SelectFilter } from '@/shared/list';
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
 import WorkspaceMetricCard from '@/shared/components/WorkspaceMetricCard';
 import { useState } from 'react';
 import { Alert, Select, Skeleton } from 'antd';
@@ -59,39 +58,28 @@ function TalentReport({ selectedCycleId, embedded = false }: { selectedCycleId?:
   return (
     <div>
       {!embedded && (
-        <WorkspacePageHeader
+        <PageHeader
+          breadcrumbs={[{ label: 'Báo cáo' }, { label: 'Báo cáo nhân tài' }]}
           title="Báo cáo Nhân tài & Độ phủ Đánh giá"
           subtitle="Tổng hợp phân bổ 9-Box, độ phủ theo nguồn đánh giá và điểm trung bình theo cấp bậc."
         />
       )}
 
-      <div className="th-filter-bar">
+      <FilterBar onReset={() => { setGrade(undefined); setProjectId(undefined); }} dirty={Boolean(grade || projectId)}>
         {!embedded && (
-          <Select
-            placeholder="Chọn kỳ đánh giá"
-            style={{ width: 280 }}
-            value={cycleId}
-            onChange={setCycleId}
-            options={(cycles?.items ?? []).map((c) => ({ value: c.id, label: `${c.name} — ${getCycleStatusMeta(c.status).label}` }))}
-          />
+          <FilterField label="Kỳ đánh giá">
+            <Select
+              placeholder="Chọn kỳ đánh giá"
+              style={{ width: 280 }}
+              value={cycleId}
+              onChange={setCycleId}
+              options={(cycles?.items ?? []).map((c) => ({ value: c.id, label: `${c.name} — ${getCycleStatusMeta(c.status).label}` }))}
+            />
+          </FilterField>
         )}
-        <Select
-          placeholder="Cấp bậc"
-          allowClear
-          style={{ width: 170 }}
-          value={grade}
-          onChange={setGrade}
-          options={GRADE_OPTIONS}
-        />
-        <Select
-          placeholder="Dự án"
-          allowClear
-          style={{ width: 240 }}
-          value={projectId}
-          onChange={setProjectId}
-          options={(projects?.items ?? []).map((p) => ({ value: p.id, label: `${p.code} — ${p.name}` }))}
-        />
-      </div>
+        <SelectFilter label="Cấp bậc" value={grade} onChange={(v) => setGrade(v || undefined)} options={GRADE_OPTIONS} />
+        <SelectFilter label="Dự án" width={260} value={projectId} onChange={(v) => setProjectId(v || undefined)} options={(projects?.items ?? []).map((p) => ({ value: p.id, label: `${p.code} — ${p.name}` }))} />
+      </FilterBar>
 
       {isLoading ? (
         <Skeleton active paragraph={{ rows: 10 }} />
@@ -167,13 +155,13 @@ function TalentReport({ selectedCycleId, embedded = false }: { selectedCycleId?:
             <div className="th-panel-header">
               <h2>Tổng hợp theo Cấp bậc</h2>
             </div>
-            <WorkspaceTable
+            <DataTable
               rowKey="grade"
-              size="small"
               pagination={false}
+              emptyMessage="Chưa có dữ liệu cấp bậc cho kỳ này."
               dataSource={report.gradeBreakdown}
               columns={[
-                { title: 'Cấp bậc', dataIndex: 'grade', render: (g: string) => <strong>{g}</strong> },
+                { title: 'Cấp bậc', dataIndex: 'grade', width: 160 },
                 { title: 'Tổng tham gia', dataIndex: 'total', align: 'center' },
                 { title: 'Đủ dữ liệu', dataIndex: 'sufficient', align: 'center' },
                 { title: 'Thiếu dữ liệu', dataIndex: 'insufficient', align: 'center' },

@@ -1,6 +1,7 @@
 import HrbpCycleHeader from './HrbpCycleHeader';
 import type { ReactNode } from 'react';
 import { Button, Typography } from 'antd';
+import { ActionCell, DataTable } from '@/shared/list';
 import { CalendarOutlined, TeamOutlined, FileTextOutlined, BellOutlined, CheckOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, ResponsiveContainer, LabelList } from 'recharts';
@@ -184,32 +185,18 @@ export default function HrbpOverview({
             <div className="hc-row hc-work">
               <section>
                 <h2>Công việc cần xử lý</h2>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Nội dung</th>
-                      <th>Số lượng</th>
-                      <th>Hành động</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {todo.map((item, i) => (
-                      <tr key={item.name}>
-                        <td>{i + 1}</td>
-                        <td>{item.name}</td>
-                        <td>
-                          <b>{item.count}</b>
-                        </td>
-                        <td>
-                          <Button type="link" onClick={item.click}>
-                            {item.action}
-                          </Button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <DataTable<(typeof todo)[number]>
+                  rowKey="name"
+                  pagination={false}
+                  stickyFirst={false}
+                  dataSource={todo}
+                  emptyMessage="Không có công việc nào cần xử lý."
+                  columns={[
+                    { title: 'Nội dung', dataIndex: 'name' },
+                    { title: 'Số lượng', dataIndex: 'count', width: 110, align: 'center', render: (v: number) => <b className="th-num">{v}</b> },
+                    { title: 'Thao tác', key: 'actions', width: 140, render: (_, item) => <ActionCell name={item.name} primary={{ key: 'go', label: item.action, onClick: item.click }} /> },
+                  ]}
+                />
               </section>
               <section className="hc-note">
                 <h2>

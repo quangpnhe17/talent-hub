@@ -1,6 +1,5 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge, ToggleFilter } from '@/shared/list';
+import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useMemo, useState } from 'react';
 import {
@@ -9,22 +8,16 @@ import {
   Form,
   Input,
   Modal,
-  Progress,
   Select,
   Space,
-  Switch,
 } from 'antd';
-import { EyeOutlined, PlusOutlined } from '@ant-design/icons';
+import { PlusOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
 import CompetencyFields, { COMPETENCY_FIELD_DEFAULTS } from '@/shared/components/CompetencyFields';
-import CompetencyCell from '@/shared/components/CompetencyCell';
 import { COMPETENCY_TYPE_META, defaultCompetencyType } from '@/shared/utils/competency';
-import WorkspaceActionIcon from '@/shared/components/WorkspaceActionIcon';
 import dayjs from 'dayjs';
 import { apiRequest } from '@/shared/api/http';
 import type { GoalDto, GoalStatus, MentorAssignmentDto, PagedResult } from '@/shared/types/api';
-import { formatDate } from '@/shared/utils/format';
 import { useAuth } from '@/app/AuthContext';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
 
@@ -42,10 +35,11 @@ export default function GoalsPage() {
   const { user } = useAuth();
   const qc = useQueryClient();
 
-  const defaults = useMemo(() => ({ status: '', overdue: 'false', page: '1' }), []);
+  const defaults = useMemo(() => ({ status: '', overdue: 'false', page: '1', tab: 'mine' }), []);
   const [listState, setListState] = useListQueryState('/goals', defaults);
   const statusFilter = (listState.status || undefined) as GoalStatus | undefined;
   const overdueOnly = listState.overdue === 'true';
+  const tab = listState.tab === 'assigned' ? 'assigned' : 'mine';
   const page = Math.max(1, Number(listState.page) || 1);
 
   const [createOpen, setCreateOpen] = useState(false);
@@ -69,9 +63,13 @@ export default function GoalsPage() {
     },
   });
 
+  const allGoals = useMemo(() => data?.items ?? [], [data?.items]);
+  const mineCount = allGoals.filter((g) => g.employeeId === user?.employeeId).length;
+  const assignedCount = allGoals.length - mineCount;
   const filteredGoals = useMemo(() => {
     const q = searchText.trim().toLowerCase();
-    return (data?.items ?? []).filter((g) => {
+    return allGoals.filter((g) => {
+      if ((g.employeeId === user?.employeeId) !== (tab === 'mine')) return false;
       if (q) {
         const hit =
           (g.competency || '').toLowerCase().includes(q) ||
@@ -84,7 +82,7 @@ export default function GoalsPage() {
       if (targetLevelFilter && g.targetLevel !== targetLevelFilter) return false;
       return true;
     });
-  }, [data?.items, searchText, compTypeFilter, targetLevelFilter]);
+  }, [allGoals, searchText, compTypeFilter, targetLevelFilter, tab, user?.employeeId]);
 
   const { data: myMentoring } = useQuery({
     queryKey: ['my-mentoring-active', user?.employeeId],
@@ -140,11 +138,21 @@ export default function GoalsPage() {
     })),
   ];
 
+  const isAssignedTab = tab === 'assigned';
+  const filterDirty = Boolean(searchText || compTypeFilter || targetLevelFilter || statusFilter || overdueOnly);
+  const resetFilters = () => {
+    setSearchText('');
+    setCompTypeFilter(undefined);
+    setTargetLevelFilter(undefined);
+    setListState({ status: '', overdue: 'false', page: '1' });
+  };
+
   return (
-    <div className="th-list-page">
-      <WorkspacePageHeader
+    <ListLayout>
+      <PageHeader
+        breadcrumbs={[{ label: 'Phát triển năng lực' }, { label: 'Mục tiêu phát triển' }]}
         title="Mục tiêu phát triển"
-        subtitle="Thiết lập, cập nhật tiến độ và nghiệm thu các mục tiêu phát triển cá nhân."
+        subtitle="Thiết lập, cập nhật tiến độ và theo dõi các mục tiêu phát triển cá nhân."
         actions={
           <Button
             type="primary"
@@ -165,36 +173,34 @@ export default function GoalsPage() {
         }
       />
 
-      <div className="th-filter-bar">
-        <Input.Search
-          allowClear
-          placeholder="Tìm năng lực, hoạt động, nhân sự..."
-          style={{ width: 260 }}
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-        />
-        <Select
-          placeholder="Trạng thái"
-          allowClear
-          style={{ width: 170 }}
+      <PageTabs
+        activeKey={tab}
+        onChange={(k) => setListState({ tab: k, page: '1' })}
+        items={[
+          { key: 'mine', label: 'Mục tiêu của tôi', count: mineCount },
+          { key: 'assigned', label: 'Mục tiêu được giao', count: assignedCount },
+        ]}
+      />
+
+      <FilterBar onReset={resetFilters} dirty={filterDirty}>
+        <SearchField value={searchText} onChange={setSearchText} placeholder="Tìm theo tên mục tiêu, năng lực..." />
+        <SelectFilter
+          label="Trạng thái"
           value={statusFilter}
-          onChange={(v) => setListState({ status: v ?? '', page: '1' })}
+          onChange={(v) => setListState({ status: v, page: '1' })}
           options={Object.entries(STATUS_META).map(([k, v]) => ({ value: k, label: v.label }))}
         />
-        <Select
-          placeholder="Loại năng lực"
-          allowClear
-          style={{ width: 180 }}
+        <SelectFilter
+          label="Loại năng lực"
+          width={200}
           value={compTypeFilter}
-          onChange={(v) => setCompTypeFilter(v)}
+          onChange={(v) => setCompTypeFilter(v || undefined)}
           options={Object.entries(COMPETENCY_TYPE_META).map(([k, v]) => ({ value: k, label: v.label }))}
         />
-        <Select
-          placeholder="Mức mục tiêu"
-          allowClear
-          style={{ width: 155 }}
+        <SelectFilter
+          label="Mức mục tiêu"
           value={targetLevelFilter}
-          onChange={(v) => setTargetLevelFilter(v)}
+          onChange={(v) => setTargetLevelFilter(v || undefined)}
           options={[
             { value: 'Developing', label: 'Đang phát triển' },
             { value: 'Proficient', label: 'Thành thạo' },
@@ -202,64 +208,59 @@ export default function GoalsPage() {
             { value: 'Expert', label: 'Chuyên gia' },
           ]}
         />
-        <Space>
-          <Switch checked={overdueOnly} onChange={(c) => setListState({ overdue: c ? 'true' : 'false', page: '1' })} />
-          <span style={{ fontWeight: 500 }}>Chỉ quá hạn</span>
-        </Space>
-      </div>
+        <ToggleFilter label="Chỉ quá hạn" checked={overdueOnly} onChange={(c) => setListState({ overdue: c ? 'true' : 'false', page: '1' })} />
+      </FilterBar>
 
-      <section className="th-panel th-table-surface">
-        <WorkspaceTable<GoalDto>
-          rowKey="id"
-          size="small"
-          loading={isLoading}
-          error={error}
-          retry={() => refetch()}
-          dataSource={filteredGoals}
-          scroll={{ x: 900 }}
-          pagination={
-            hasClientFilter
-              ? { pageSize: 20, showTotal: (t) => `Tổng ${t} mục tiêu` }
-              : { current: page, pageSize: 20, total: data?.total ?? 0, onChange: (p) => setListState({ page: String(p) }) }
-          }
-          columns={[
-            {
-              title: "Năng lực cần phát triển",
-              width: 340,
-              render: (_, r) => (
-                <Link to={`/goals/${r.id}`} style={{ color: "inherit" }}>
-                  <CompetencyCell type={r.competencyType} name={r.competency} current={r.currentLevel} target={r.targetLevel} activity={r.title} />
-                </Link>
-              ),
-            },
-            { title: 'Nhân sự', render: (_, r) => `${r.employeeCode} — ${r.employeeName}` },
-            { title: 'Người tạo', dataIndex: 'createdByName' },
-            { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 125, render: formatDate },
-            {
-              title: 'Tiến độ',
-              dataIndex: 'progress',
-              width: 150,
-              render: (p: number) => <Progress percent={p} size="small" strokeColor="#0754f7" />,
-            },
-            {
-              title: 'Trạng thái',
-              dataIndex: 'status',
-              width: 185,
-              render: (s: GoalStatus, r) => (
-                <Space size={6}>
-                  <WorkspaceStatusPill tone={mapAntColorToTone(STATUS_META[s]?.color)}>{STATUS_META[s]?.label || s}</WorkspaceStatusPill>
-                  {r.isOverdue && <WorkspaceStatusPill tone="red">Quá hạn</WorkspaceStatusPill>}
-                </Space>
-              ),
-            },
-            {
-              title: 'Thao tác',
-              width: 95,
-              render: (_, r) => <WorkspaceActionIcon title="Chi tiết" icon={<EyeOutlined />} to={`/goals/${r.id}`} />,
-            },
-          ]}
-        />
-      </section>
+      <DataTable<GoalDto>
+        rowKey="id"
+        showIndex
+        unit="mục tiêu"
+        loading={isLoading}
+        error={error}
+        retry={() => refetch()}
+        dataSource={filteredGoals}
+        emptyMessage={isAssignedTab ? 'Chưa có mục tiêu nào được giao cho nhân sự bạn phụ trách.' : 'Bạn chưa có mục tiêu phát triển nào.'}
+        emptyHint={isAssignedTab ? undefined : 'Chọn "Tạo mục tiêu" để thiết lập mục tiêu đầu tiên.'}
+        columns={[
+          ...(isAssignedTab ? [{ title: 'Nhân sự', dataIndex: 'employeeName', width: 200, render: (_: unknown, r: GoalDto) => <EmployeeCell name={r.employeeName} /> }] : []),
+          {
+            title: 'Mục tiêu phát triển',
+            dataIndex: 'title',
+            width: 300,
+            render: (_: unknown, r: GoalDto) => (
+              <div className="th-goal-title">
+                <b>{r.title}</b>
+                <small>{r.description}</small>
+              </div>
+            ),
+          },
+          {
+            title: 'Năng lực',
+            dataIndex: 'competency',
+            width: 230,
+            render: (_: unknown, r: GoalDto) => (
+              <>
+                {r.competency}
+                <span className="th-cell-sub">{COMPETENCY_TYPE_META[r.competencyType]?.label}</span>
+              </>
+            ),
+          },
+          { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
+          { title: 'Tiến độ', dataIndex: 'progress', width: 170, render: (p: number, r: GoalDto) => <ProgressCell percent={p} overdue={r.isOverdue && r.status !== 'Completed'} /> },
+          {
+            title: 'Trạng thái',
+            dataIndex: 'status',
+            width: 190,
+            align: 'center',
+            render: (s: GoalStatus, r: GoalDto) => (
+              <StatusBadge tone={r.isOverdue && s !== 'Completed' ? 'red' : mapAntColorToTone(STATUS_META[s]?.color)}>
+                {r.isOverdue && s !== 'Completed' ? 'Quá hạn' : STATUS_META[s]?.label || s}
+              </StatusBadge>
+            ),
+          },
+          { title: 'Thao tác', key: 'actions', width: 120, render: (_: unknown, r: GoalDto) => <ActionCell name={r.title} primary={{ key: 'view', label: 'Xem chi tiết', to: `/goals/${r.id}` }} /> },
+        ]}
+      />
 
       <Modal
         title="Tạo mục tiêu phát triển (Nháp)"
@@ -300,6 +301,6 @@ export default function GoalsPage() {
           </Space>
         </Form>
       </Modal>
-    </div>
+    </ListLayout>
   );
 }

@@ -263,25 +263,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.hr-cycle table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.hr-cycle th,
-.hr-cycle td {
-  padding: 9px 10px;
-  text-align: left;
-  border-bottom: 1px solid #e9eef6;
-}
-
-.hr-cycle th {
-  background: #eef2f7;
-  font-weight: 700;
-  color: var(--th-text);
-}
-
 @media (max-width: 1180px) {
   .hr-cycle .hc-row,
   .hr-cycle .hc-row.hc-stats,

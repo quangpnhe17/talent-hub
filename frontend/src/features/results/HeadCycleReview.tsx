@@ -1,25 +1,20 @@
+import { DataTable, EmployeeCell, FilterBar, SearchField, SelectFilter, StatusBadge, type StatusTone } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useState, type ReactNode } from 'react';
 import {
   ArrowLeftOutlined,
   CalendarOutlined,
   DownloadOutlined,
-  FilterOutlined,
   MoreOutlined,
-  SearchOutlined,
 } from '@ant-design/icons';
 import {
-  Alert,
   Breadcrumb,
   Button,
   Checkbox,
   Empty,
-  Input,
   Modal,
-  Pagination,
   Popover,
   Select,
-  Skeleton,
   Tabs,
   Tooltip,
   message,
@@ -31,7 +26,6 @@ import type { CycleDto, DashboardDto, ResultSummaryDto } from '@/shared/types/ap
 import { formatScore } from '@/shared/utils/format';
 import { GRADE_OPTIONS } from '@/shared/utils/labels';
 import HeadReviewDetail from './HeadReviewDetail';
-import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
 import { canApprove, refreshReview, reviewTab } from './headReviewUtils';
 import './head-cycle-review.css';
 
@@ -58,6 +52,13 @@ function resultLabel(result: ResultSummaryDto) {
   if (result.isInsufficientData) return 'Thiếu dữ liệu';
   if (result.hasCalibration) return 'Đã hiệu chỉnh';
   return result.status === 'Reviewed' ? 'Đã rà soát' : 'Cần rà soát';
+}
+
+function resultTone(result: ResultSummaryDto): StatusTone {
+  if (result.status === 'Approved') return 'green';
+  if (result.isInsufficientData) return 'red';
+  if (result.hasCalibration || result.status === 'Reviewed') return 'blue';
+  return 'amber';
 }
 
 function exportRows(rows: ResultSummaryDto[]) {
@@ -242,142 +243,94 @@ export default function HeadCycleReview({
       />
       <div className="head-review-grid">
         <section className="head-review-card head-review-list" aria-label="Danh sách kết quả">
-          <div className="head-review-search">
-            <Input
-              aria-label="Tìm theo tên, mã nhân viên"
-              placeholder="Tìm theo tên, mã NV..."
-              prefix={<SearchOutlined />}
-              allowClear
+          <FilterBar>
+            <SearchField
               value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-                setPage(1);
-                setCheckedIds([]);
-              }}
+              onChange={(v) => { setSearch(v); setPage(1); setCheckedIds([]); }}
+              placeholder="Tìm theo tên, mã NV..."
             />
-            <Popover
-              trigger="click"
-              placement="bottomRight"
-              content={
-                <Select
-                  aria-label="Lọc theo cấp bậc"
-                  placeholder="Tất cả cấp bậc"
-                  allowClear
-                  value={grade}
-                  options={GRADE_OPTIONS}
-                  onChange={(value) => {
-                    setGrade(value);
-                    setPage(1);
-                    setCheckedIds([]);
-                  }}
-                  style={{ minWidth: 180 }}
-                />
-              }
-            >
-              <Button
-                aria-label="Lọc theo cấp bậc"
-                icon={<FilterOutlined />}
-                type={grade ? 'primary' : 'default'}
-              />
-            </Popover>
-          </div>
-          {failed ? (
-            <Alert
-              type="error"
-              message="Không thể tải danh sách kết quả."
-              action={<Button onClick={onRetry}>Thử lại</Button>}
+            <SelectFilter
+              label="Cấp bậc"
+              width={140}
+              value={grade}
+              options={GRADE_OPTIONS}
+              onChange={(value) => { setGrade(value || undefined); setPage(1); setCheckedIds([]); }}
             />
-          ) : loading ? (
-            <Skeleton active />
-          ) : (
-            <div className="head-review-table">
-              <table>
-                <thead>
-                  <tr>
-                    {canReview && (
-                      <th>
+          </FilterBar>
+          <DataTable<ResultSummaryDto>
+            rowKey="id"
+            unit="kết quả"
+            loading={loading}
+            error={failed ? new Error('load') : undefined}
+            retry={onRetry}
+            dataSource={visible}
+            stickyFirst={false}
+            emptyMessage="Không có kết quả phù hợp"
+            emptyHint={search || grade ? 'Thử đổi từ khóa hoặc bấm "Đặt lại".' : 'Danh mục này chưa có nhân sự nào.'}
+            rowClassName={(row) => (focused?.id === row.id ? 'head-review-row-focused' : '')}
+            onRow={(row) => ({ onClick: () => setFocusedId(row.id), style: { cursor: 'pointer' } })}
+            pagination={{
+              current: currentPage,
+              pageSize,
+              total: filtered.length,
+              pageSizeOptions: [10, 20, 50, 100],
+              onChange: (p, size) => {
+                if (size !== pageSize) { setPageSize(size); setPage(1); } else setPage(p);
+              },
+            }}
+            columns={[
+              ...(canReview
+                ? [{
+                    title: (
+                      <Checkbox
+                        aria-label="Chọn tất cả trên trang"
+                        disabled={!visible.length || bulk.isPending}
+                        indeterminate={selectedVisible.length > 0 && selectedVisible.length < visible.length}
+                        checked={visible.length > 0 && selectedVisible.length === visible.length}
+                        onChange={(event) => setChecked(visible.map((r) => r.id), event.target.checked)}
+                      />
+                    ),
+                    key: 'select',
+                    width: 48,
+                    align: 'center' as const,
+                    sorter: false,
+                    render: (_: unknown, row: ResultSummaryDto) => (
+                      <span onClick={(e) => e.stopPropagation()}>
                         <Checkbox
-                          aria-label="Chọn tất cả trên trang"
-                          disabled={!visible.length || bulk.isPending}
-                          indeterminate={selectedVisible.length > 0 && selectedVisible.length < visible.length}
-                          checked={visible.length > 0 && selectedVisible.length === visible.length}
-                          onChange={(event) =>
-                            setChecked(
-                              visible.map((r) => r.id),
-                              event.target.checked,
-                            )
-                          }
+                          checked={checkedIds.includes(row.id)}
+                          disabled={bulk.isPending}
+                          aria-label={`Chọn ${row.employeeName}`}
+                          onChange={(event) => setChecked([row.id], event.target.checked)}
                         />
-                      </th>
-                    )}
-                    {['Nhân viên', 'Cấp bậc', 'Perf.', 'Pot.', 'Box', 'Trạng thái'].map((label) => (
-                      <th scope="col" key={label}>
-                        {label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {visible.map((row, index) => (
-                    <tr key={row.id} data-focused={focused?.id === row.id} onClick={() => setFocusedId(row.id)}>
-                      {canReview && (
-                        <td>
-                          <Checkbox
-                            checked={checkedIds.includes(row.id)}
-                            disabled={bulk.isPending}
-                            aria-label={`Chọn ${row.employeeName}`}
-                            onChange={(event) => setChecked([row.id], event.target.checked)}
-                          />
-                        </td>
-                      )}
-                      <td>
-                        <button type="button" className="head-review-name" onClick={() => setFocusedId(row.id)}>
-                          <WorkspaceAvatar
-                            className="head-review-avatar"
-                            name={row.employeeName}
-                            tone={index % 4}
-                          />
-                          <span>
-                            <strong>{row.employeeName}</strong>
-                            <small>{row.employeeCode}</small>
-                          </span>
-                        </button>
-                      </td>
-                      <td>{row.employeeGrade}</td>
-                      <td>{formatScore(row.finalPerformance)}</td>
-                      <td>{formatScore(row.finalPotential)}</td>
-                      <td>
-                        {row.finalBox == null ? (
-                          '—'
-                        ) : (
-                          <span className="head-review-box" data-box={row.finalBox}>
-                            {row.finalBox}
-                          </span>
-                        )}
-                      </td>
-                      <td>
-                        <span
-                          className="head-review-status"
-                          data-status={row.status}
-                          data-calibrated={row.hasCalibration}
-                          data-insufficient={row.isInsufficientData}
-                        >
-                          {resultLabel(row)}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                  {!visible.length && (
-                    <tr>
-                      <td colSpan={canReview ? 7 : 6}>
-                        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Không có kết quả phù hợp" />
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          )}
+                      </span>
+                    ),
+                  }]
+                : []),
+              {
+                title: 'Nhân sự',
+                dataIndex: 'employeeName',
+                width: 190,
+                render: (_: unknown, row: ResultSummaryDto, index: number) => <EmployeeCell name={row.employeeName} subtitle={row.employeeGrade} tone={index % 4} />,
+              },
+              { title: 'Perf.', dataIndex: 'finalPerformance', width: 76, align: 'center', render: (v: number | null) => <span className="th-num">{formatScore(v)}</span> },
+              { title: 'Pot.', dataIndex: 'finalPotential', width: 72, align: 'center', render: (v: number | null) => <span className="th-num">{formatScore(v)}</span> },
+              {
+                title: 'Box',
+                dataIndex: 'finalBox',
+                width: 68,
+                align: 'center',
+                render: (v: number | null) => (v == null ? '—' : <span className="head-review-box" data-box={v}>{v}</span>),
+              },
+              {
+                title: 'Trạng thái',
+                key: 'status',
+                width: 130,
+                align: 'center',
+                sorter: false,
+                render: (_: unknown, row: ResultSummaryDto) => <StatusBadge tone={resultTone(row)}>{resultLabel(row)}</StatusBadge>,
+              },
+            ]}
+          />
           <footer className="head-review-list-footer">
             {canReview && (
               <>
@@ -419,24 +372,6 @@ export default function HeadCycleReview({
             >
               Xuất danh sách
             </Button>
-            <Pagination
-              size="small"
-              current={currentPage}
-              pageSize={pageSize}
-              total={filtered.length}
-              showSizeChanger={false}
-              onChange={setPage}
-            />
-            <Select
-              aria-label="Số kết quả mỗi trang"
-              size="small"
-              value={pageSize}
-              options={[10, 20, 50].map((value) => ({ value, label: `${value} / trang` }))}
-              onChange={(value) => {
-                setPageSize(value);
-                setPage(1);
-              }}
-            />
           </footer>
         </section>
         <section className="head-review-card head-review-detail" aria-label="Chi tiết rà soát">

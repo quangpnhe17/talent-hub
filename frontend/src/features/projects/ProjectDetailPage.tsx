@@ -1,8 +1,7 @@
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
 import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
+import { ActionCell, DataTable, EmployeeCell, DateCell, StatusBadge } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useState } from 'react';
 import {
@@ -19,10 +18,9 @@ import {
   Space,
   Tabs,
 } from 'antd';
-import { PlusOutlined, StopOutlined, SwapOutlined } from '@ant-design/icons';
-import WorkspaceActionIcon from '@/shared/components/WorkspaceActionIcon';
+import { PlusOutlined, SwapOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import dayjs from 'dayjs';
 import { apiRequest } from '@/shared/api/http';
 import type { EmployeeAllocationSummaryDto, EmployeeDto, PagedResult, ProjectAssignmentDto, ProjectDetailDto, ProjectRole } from '@/shared/types/api';
@@ -328,92 +326,78 @@ export default function ProjectDetailPage() {
       <div className="th-panel-header">
         <h2>Danh sách &amp; Lịch sử phân công ({assignments.length})</h2>
       </div>
-      <WorkspaceTable<ProjectAssignmentDto>
+      <DataTable<ProjectAssignmentDto>
         rowKey="id"
-        size="small"
-        pagination={false}
-        scroll={{ x: 980 }}
+        unit="phân công"
         dataSource={assignments}
+        emptyMessage="Dự án chưa có phân công nào."
         columns={[
-          { title: 'Mã NV', dataIndex: 'employeeCode', width: 100, render: (v: string) => <strong>{v}</strong> },
           {
-            title: 'Họ tên',
+            title: 'Nhân sự',
             dataIndex: 'employeeName',
-            render: (text, r, idx) => {
-              const inner = (
-                <>
-                  <WorkspaceAvatar className="th-avatar-circle" name={text} tone={idx % 5} />
-                  {text}
-                </>
-              );
-              return canReadEmployee(r.employeeId)
-                ? <Link to={`/employees/${r.employeeId}`} className="th-person-cell">{inner}</Link>
-                : <span className="th-person-cell-plain">{inner}</span>;
-            },
+            width: 210,
+            render: (_: unknown, r: ProjectAssignmentDto) => (
+              <EmployeeCell name={r.employeeName} subtitle={r.employeeTitle} to={canReadEmployee(r.employeeId) ? `/employees/${r.employeeId}` : undefined} />
+            ),
           },
-          { title: 'Chức danh', dataIndex: 'employeeTitle' },
           {
             title: 'Vai trò',
             dataIndex: 'role',
-            width: 165,
+            width: 170,
             render: (role: ProjectRole) => (
-              <WorkspaceStatusPill tone={mapAntColorToTone(PROJECT_ROLE_META[role]?.color)}>
-                {PROJECT_ROLE_META[role]?.label ?? role}
-              </WorkspaceStatusPill>
+              <StatusBadge tone={mapAntColorToTone(PROJECT_ROLE_META[role]?.color)}>{PROJECT_ROLE_META[role]?.label ?? role}</StatusBadge>
             ),
           },
           {
             title: 'Allocation',
             dataIndex: 'allocationPercent',
-            width: 110,
+            width: 120,
             align: 'center',
             render: (v: number | null | undefined, r: ProjectAssignmentDto) =>
-              r.needsAllocationReview || v == null ? (
-                <WorkspaceStatusPill tone="amber">Cần xác nhận</WorkspaceStatusPill>
-              ) : (
-                <strong>{v}%</strong>
-              ),
+              r.needsAllocationReview || v == null ? <StatusBadge tone="amber">Cần xác nhận</StatusBadge> : <span className="th-num"><strong>{v}%</strong></span>,
           },
-          { title: 'Từ ngày', dataIndex: 'startOn', width: 110, render: formatDate },
-          { title: 'Đến ngày', dataIndex: 'endOn', width: 110, render: (v) => (v ? formatDate(v) : 'Hiện tại') },
+          { title: 'Từ ngày', dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
+          { title: 'Đến ngày', dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => (v ? <DateCell value={v} /> : <span className="th-cell-sub">Hiện tại</span>) },
           {
             title: 'Hiệu lực',
-            dataIndex: 'isActive',
-            width: 125,
-            render: (_, row) => {
+            key: 'state',
+            width: 130,
+            align: 'center',
+            render: (_: unknown, row: ProjectAssignmentDto) => {
               const state = assignmentStates[assignmentState(row)];
-              return <WorkspaceStatusPill tone={mapAntColorToTone(state.color)}>{state.label}</WorkspaceStatusPill>;
+              return <span title={row.endReason ? `Lý do kết thúc: ${row.endReason}` : undefined}><StatusBadge tone={mapAntColorToTone(state.color)}>{state.label}</StatusBadge></span>;
             },
           },
-          { title: 'Ghi chú kết thúc', dataIndex: 'endReason', ellipsis: true },
           ...(canManage ? [{
             title: 'Thao tác',
-            width: 90,
+            key: 'actions',
+            width: 170,
             render: (_: unknown, record: ProjectAssignmentDto) =>
               !record.endOn ? (
-                <Space size={0}>
-                  <WorkspaceActionIcon
-                    title="Đổi vai trò/%"
-                    icon={<SwapOutlined />}
-                    onClick={() => {
+                <ActionCell
+                  name={record.employeeName}
+                  primary={{
+                    key: 'change',
+                    label: 'Đổi vai trò/%',
+                    onClick: () => {
                       setChangeTarget(record);
                       changeForm.setFieldsValue({
                         newRole: record.role,
                         newAllocationPercent: record.allocationPercent ?? 100,
                         effectiveOn: dayjs(),
                       });
-                    }}
-                  />
-                  <WorkspaceActionIcon
-                    title="Kết thúc phân công"
-                    icon={<StopOutlined />}
-                    danger
-                    onClick={() => {
+                    },
+                  }}
+                  more={[{
+                    key: 'end',
+                    label: 'Kết thúc phân công',
+                    danger: true,
+                    onClick: () => {
                       setEndTarget(record);
                       endForm.setFieldsValue({ endOn: dayjs() });
-                    }}
-                  />
-                </Space>
+                    },
+                  }]}
+                />
               ) : null,
           }] : []),
         ]}
@@ -717,14 +701,13 @@ export default function ProjectDetailPage() {
             </div>
           </div>
 
-          <WorkspaceTable<ProjectAssignmentDto>
+          <DataTable<ProjectAssignmentDto>
             rowKey="id"
-            size="small"
             pagination={false}
-            scroll={{ x: 760 }}
+            stickyFirst={false}
             dataSource={assignments.filter((a) => !a.endOn)}
             columns={[
-              { title: 'Nhân sự', render: (_, a) => <strong>{a.employeeCode} — {a.employeeName}</strong> },
+              { title: 'Nhân sự', render: (_, a) => <EmployeeCell name={a.employeeName} subtitle={a.employeeTitle} /> },
               {
                 title: 'Hiện tại (Trước)',
                 render: (_, a) => `${PROJECT_ROLE_META[a.role]?.label ?? a.role} (${a.allocationPercent ?? 100}%)`,
@@ -866,13 +849,13 @@ export default function ProjectDetailPage() {
                     Tổng xung đột nhập: {totalEntered}%
                   </WorkspaceStatusPill>
                 </div>
-                <WorkspaceTable<ProjectAssignmentDto>
+                <DataTable<ProjectAssignmentDto>
                   rowKey="id"
-                  size="small"
                   pagination={false}
+                  stickyFirst={false}
                   dataSource={summary.conflictAssignments}
                   columns={[
-                    { title: 'Dự án', render: (_, c) => `${c.projectCode} — ${c.projectName}` },
+                    { title: 'Dự án', render: (_, c) => <div className="th-emp-text"><span className="th-emp-name">{c.projectName}</span><small>{c.projectCode}</small></div> },
                     { title: 'Vai trò', dataIndex: 'role', render: (r: ProjectRole) => PROJECT_ROLE_META[r]?.label ?? r },
                     { title: 'Thời gian', render: (_, c) => `${formatDate(c.startOn)} → ${c.endOn ? formatDate(c.endOn) : 'Hiện tại'}` },
                     {

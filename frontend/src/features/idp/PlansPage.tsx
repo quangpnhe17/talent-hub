@@ -1,7 +1,7 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
+import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
+import type { ColumnsType } from 'antd/es/table';
 import { useMemo, useState } from 'react';
 import {
   Button,
@@ -11,64 +11,49 @@ import {
   Input,
   Modal,
   Select,
-  Space,
   Typography,
 } from 'antd';
-import { EyeOutlined, MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
 import CompetencyFields, { COMPETENCY_FIELD_DEFAULTS } from '@/shared/components/CompetencyFields';
-import WorkspaceActionIcon from '@/shared/components/WorkspaceActionIcon';
 import dayjs from 'dayjs';
 import { apiRequest } from '@/shared/api/http';
-import type { DevelopmentPlanDto, DevelopmentPlanStatus, EligibleIdpResultDto, PagedResult } from '@/shared/types/api';
-import { formatDate } from '@/shared/utils/format';
+import type { DevelopmentPlanDto, EligibleIdpResultDto, PagedResult } from '@/shared/types/api';
+import { getPlanStatusMeta, PLAN_STATUS_META } from '@/shared/utils/labels';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
-
-const PLAN_STATUS_META: Record<DevelopmentPlanStatus, { label: string; color: string }> = {
-  Draft: { label: 'Nháp (Chờ NV xác nhận)', color: 'orange' },
-  Active: { label: 'Đang thực hiện', color: 'blue' },
-  NeedsAttention: { label: 'Cần chú ý (Có mục tiêu hủy)', color: 'red' },
-  Completed: { label: 'Hoàn thành', color: 'green' },
-  Cancelled: { label: 'Đã hủy', color: 'default' },
-};
+import { useAuth } from '@/app/AuthContext';
+import { inPeriod, periodOf } from '@/shared/utils/period';
 
 export default function PlansPage({ embedded = false }: { embedded?: boolean }) {
   const { message, handleApiFormError } = useWorkspaceFeedback();
   const qc = useQueryClient();
-  const defaults = useMemo(() => ({ status: '', page: '1' }), []);
+  const { user } = useAuth();
+  const caps = user?.capabilities;
+  const managesOthers = Boolean(caps?.isCurrentMentor || caps?.isHrbp || caps?.isHead);
+  const defaults = useMemo(() => ({ status: '', year: '', quarter: '0', tab: '' }), []);
   const [listState, setListState] = useListQueryState('/plans', defaults, { syncUrl: !embedded });
-  const statusFilter = (listState.status || undefined) as DevelopmentPlanStatus | undefined;
-  const page = Math.max(1, Number(listState.page) || 1);
+  const statusFilter = listState.status || undefined;
+  const tab: 'mine' | 'team' = listState.tab === 'mine' || listState.tab === 'team' ? listState.tab : managesOthers ? 'team' : 'mine';
   const [createOpen, setCreateOpen] = useState(false);
   const [form] = Form.useForm();
 
   const [searchText, setSearchText] = useState('');
-  const [cycleFilter, setCycleFilter] = useState<string | undefined>();
-  const [boxFilter, setBoxFilter] = useState<string | undefined>();
-  const hasClientFilter = Boolean(searchText.trim() || cycleFilter || boxFilter);
+  const currentYear = dayjs().year();
+  const year = Number(listState.year) || currentYear;
+  const quarter = Number(listState.quarter) || 0;
+  const [boxFilter, setBoxFilter] = useState('');
 
+  // Bộ lọc kỳ/tab/tìm kiếm áp dụng phía client trên toàn bộ kế hoạch (tối đa 100 bản ghi).
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['plans', { statusFilter, page, hasClientFilter }],
+    queryKey: ['plans', { statusFilter }],
     queryFn: () => {
-      const qs = new URLSearchParams({
-        page: hasClientFilter ? '1' : String(page),
-        pageSize: hasClientFilter ? '100' : '20',
-      });
+      const qs = new URLSearchParams({ page: '1', pageSize: '100' });
       if (statusFilter) qs.set('status', statusFilter);
       return apiRequest<PagedResult<DevelopmentPlanDto>>(`/development-plans?${qs.toString()}`);
     },
   });
 
-  const cycleOptions = useMemo(() => {
-    const names = Array.from(new Set((data?.items ?? []).map((p) => p.cycleName).filter(Boolean) as string[])).sort();
-    return [
-      ...names.map((n) => ({ value: n, label: n })),
-      { value: '__NONE__', label: 'Chưa gắn kỳ' },
-    ];
-  }, [data?.items]);
-
-  const filteredPlans = useMemo(() => {
+  const periodPlans = useMemo(() => {
     const q = searchText.trim().toLowerCase();
     return (data?.items ?? []).filter((p) => {
       if (q) {
@@ -79,13 +64,23 @@ export default function PlansPage({ embedded = false }: { embedded?: boolean }) 
           p.mentorName.toLowerCase().includes(q);
         if (!hit) return false;
       }
-      if (cycleFilter === '__NONE__' && p.cycleName) return false;
-      if (cycleFilter && cycleFilter !== '__NONE__' && p.cycleName !== cycleFilter) return false;
+      if (!inPeriod(periodOf(p.cycleName, p.dueOn), year, quarter)) return false;
       if (boxFilter === '__NONE__' && p.finalBox != null) return false;
       if (boxFilter && boxFilter !== '__NONE__' && String(p.finalBox) !== boxFilter) return false;
       return true;
     });
-  }, [data?.items, searchText, cycleFilter, boxFilter]);
+  }, [data?.items, searchText, year, quarter, boxFilter]);
+
+  const isMine = (p: DevelopmentPlanDto) => p.employeeId === user?.employeeId;
+  const mineCount = periodPlans.filter(isMine).length;
+  const teamCount = periodPlans.length - mineCount;
+  const showTabs = !embedded && managesOthers;
+  const filteredPlans = useMemo(
+    () => (embedded ? periodPlans : periodPlans.filter((p) => isMine(p) === (tab === 'mine'))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [periodPlans, embedded, tab, user?.employeeId],
+  );
+  const showPerson = embedded || tab === 'team';
 
   const { data: eligibleResults } = useQuery({
     queryKey: ['idp-eligible-results'],
@@ -141,105 +136,125 @@ export default function PlansPage({ embedded = false }: { embedded?: boolean }) 
     </Button>
   );
 
-  return (
-    <div className={embedded ? undefined : 'th-list-page'}>
-      {!embedded && (
-        <WorkspacePageHeader
-          title="Kế hoạch phát triển cá nhân (IDP)"
-          subtitle="Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box."
-          actions={createButton}
+  const filterDirty = Boolean(searchText || statusFilter || quarter || listState.year || boxFilter);
+  const resetFilters = () => {
+    setSearchText('');
+    setBoxFilter('');
+    setListState({ status: '', year: '', quarter: '0' });
+  };
+
+  const avgProgress = (p: DevelopmentPlanDto) => {
+    const vals = p.items.map((i) => i.linkedGoalProgress ?? 0);
+    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+  };
+
+  const pureMentorTeamView = showPerson && Boolean(caps?.isCurrentMentor && !caps.isHrbp && !caps.isHead);
+  const columns: ColumnsType<DevelopmentPlanDto> = [
+    ...(showPerson
+      ? [{ title: 'Nhân sự', dataIndex: 'employeeName', width: 200, render: (_: unknown, r: DevelopmentPlanDto) => <EmployeeCell name={r.employeeName} to={`/plans/${r.id}`} /> }]
+      : []),
+    { title: 'Kế hoạch phát triển', dataIndex: 'title', width: 240 },
+    ...(pureMentorTeamView ? [] : [{ title: 'Mentor', dataIndex: 'mentorName', width: 160 }]),
+    { title: 'Tiến độ', key: 'progress', width: 160, sorter: (a, b) => avgProgress(a) - avgProgress(b), render: (_: unknown, r: DevelopmentPlanDto) => <ProgressCell percent={avgProgress(r)} /> },
+    { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    {
+      title: 'Trạng thái',
+      dataIndex: 'status',
+      width: 190,
+      align: 'center',
+      render: (st: string) => <StatusBadge tone={mapAntColorToTone(getPlanStatusMeta(st).color)}>{getPlanStatusMeta(st).label}</StatusBadge>,
+    },
+    { title: 'Thao tác', key: 'actions', width: 130, render: (_: unknown, r: DevelopmentPlanDto) => <ActionCell name={r.title} primary={{ key: 'view', label: 'Xem chi tiết', to: `/plans/${r.id}` }} /> },
+  ];
+
+  const emptyMessage = showPerson ? 'Chưa có kế hoạch phát triển nào của nhân sự bạn phụ trách.' : 'Bạn chưa có kế hoạch phát triển cá nhân nào.';
+  const emptyHint = showPerson ? undefined : 'Mentor sẽ lập IDP cho bạn sau khi kết quả đánh giá được công bố.';
+
+  const list = (
+    <>
+      {showTabs && (
+        <PageTabs
+          activeKey={tab}
+          onChange={(k) => setListState({ tab: k })}
+          items={[
+            { key: 'team', label: 'Kế hoạch của nhân sự', count: teamCount },
+            { key: 'mine', label: 'Kế hoạch của tôi', count: mineCount },
+          ]}
         />
       )}
 
-      <div className="th-filter-bar" style={{ justifyContent: 'space-between' }}>
-        <Space wrap>
-          <Input.Search
-            allowClear
-            placeholder="Tìm tiêu đề IDP, nhân sự, Mentor..."
-            style={{ width: 260 }}
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-          />
-          <Select
-            placeholder="Trạng thái IDP"
-            allowClear
-            style={{ width: 190 }}
-            value={statusFilter}
-            onChange={(v) => setListState({ status: v ?? '', page: '1' })}
-            options={Object.entries(PLAN_STATUS_META).map(([k, v]) => ({ value: k, label: v.label }))}
-          />
-          <Select
-            placeholder="Kỳ đánh giá"
-            allowClear
-            style={{ width: 170 }}
-            value={cycleFilter}
-            onChange={(v) => setCycleFilter(v)}
-            options={cycleOptions}
-          />
-          <Select
-            placeholder="Ô 9-Box"
-            allowClear
-            style={{ width: 135 }}
+      <FilterBar
+        onReset={resetFilters}
+        dirty={filterDirty}
+        advanced={
+          <SelectFilter
+            label="Ô 9-Box"
             value={boxFilter}
-            onChange={(v) => setBoxFilter(v)}
+            onChange={setBoxFilter}
             options={[
               ...Array.from({ length: 9 }, (_, i) => ({ value: String(i + 1), label: `Ô ${i + 1}` })),
               { value: '__NONE__', label: 'Chưa có ô' },
             ]}
           />
-        </Space>
-        {embedded && createButton}
-      </div>
-
-      <section className={`th-panel ${embedded ? 'th-embedded-table' : 'th-table-surface'}`}>
-        <WorkspaceTable<DevelopmentPlanDto>
-          rowKey="id"
-          size="small"
-          loading={isLoading}
-          error={error}
-          retry={() => refetch()}
-          dataSource={filteredPlans}
-          scroll={{ x: 920 }}
-          pagination={
-            hasClientFilter
-              ? { pageSize: 20, showTotal: (t) => `Tổng ${t} kế hoạch` }
-              : { current: page, pageSize: 20, total: data?.total ?? 0, onChange: (p) => setListState({ page: String(p) }) }
-          }
-          columns={[
-            {
-              title: 'Tiêu đề IDP',
-              dataIndex: 'title',
-              render: (t, r) => <Link to={`/plans/${r.id}`} style={{ color: '#0648d0', fontWeight: 600 }}>{t}</Link>,
-            },
-            { title: 'Kỳ đánh giá', dataIndex: 'cycleName', render: (c) => c || '—' },
-            { title: 'Nhân sự', render: (_, r) => `${r.employeeCode} — ${r.employeeName}` },
-            { title: 'Mentor', dataIndex: 'mentorName' },
-            {
-              title: 'Ô 9-Box',
-              dataIndex: 'finalBox',
-              width: 95,
-              align: 'center',
-              render: (b) => (b ? <WorkspaceStatusPill tone={b >= 8 ? 'green' : b <= 2 || b === 4 ? 'red' : 'amber'}>Ô {b}</WorkspaceStatusPill> : '—'),
-            },
-            { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 125, render: formatDate },
-            {
-              title: 'Trạng thái',
-              dataIndex: 'status',
-              width: 205,
-              render: (s: DevelopmentPlanStatus) => (
-                <WorkspaceStatusPill tone={mapAntColorToTone(PLAN_STATUS_META[s]?.color)}>
-                  {PLAN_STATUS_META[s]?.label || s}
-                </WorkspaceStatusPill>
-              ),
-            },
-            {
-              title: 'Thao tác',
-              width: 95,
-              render: (_, r) => <WorkspaceActionIcon title="Chi tiết" icon={<EyeOutlined />} to={`/plans/${r.id}`} />,
-            },
-          ]}
+        }
+      >
+        <SearchField value={searchText} onChange={setSearchText} placeholder="Tìm theo kế hoạch, nhân sự, Mentor..." />
+        <SelectFilter
+          label="Năm"
+          width={120}
+          allLabel={String(currentYear)}
+          value={listState.year}
+          onChange={(v) => setListState({ year: v })}
+          options={[currentYear + 1, currentYear - 1].map((y) => ({ value: String(y), label: String(y) }))}
         />
-      </section>
+        <SelectFilter
+          label="Kỳ đánh giá"
+          width={140}
+          value={quarter ? String(quarter) : ''}
+          onChange={(v) => setListState({ quarter: v || '0' })}
+          options={[1, 2, 3, 4].map((q) => ({ value: String(q), label: `Q${q}` }))}
+        />
+        <SelectFilter
+          label="Trạng thái"
+          width={210}
+          value={statusFilter}
+          onChange={(v) => setListState({ status: v })}
+          options={Object.entries(PLAN_STATUS_META).map(([k, v]) => ({ value: k, label: v.label }))}
+        />
+      </FilterBar>
+
+      <DataTable<DevelopmentPlanDto>
+        rowKey="id"
+        unit="kế hoạch"
+        loading={isLoading}
+        error={error}
+        retry={() => refetch()}
+        dataSource={filteredPlans}
+        columns={columns}
+        emptyMessage={emptyMessage}
+        emptyHint={emptyHint}
+      />
+    </>
+  );
+
+  return (
+    <>
+      {embedded ? (
+        <>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 12 }}>{createButton}</div>
+          {list}
+        </>
+      ) : (
+        <ListLayout>
+          <PageHeader
+            breadcrumbs={[{ label: 'Phát triển năng lực' }, { label: 'Kế hoạch phát triển cá nhân (IDP)' }]}
+            title="Kế hoạch phát triển cá nhân (IDP)"
+            subtitle="Theo dõi lộ trình phát triển năng lực gắn với kết quả đánh giá 9-Box."
+            actions={createButton || undefined}
+          />
+          {list}
+        </ListLayout>
+      )}
 
       <Modal
         title="Tạo kế hoạch phát triển (IDP)"
@@ -256,7 +271,7 @@ export default function PlansPage({ embedded = false }: { embedded?: boolean }) 
             <Select
               options={(eligibleResults ?? []).map((r) => ({
                 value: r.resultId,
-                label: `${r.employeeCode} — ${r.employeeName} (${r.cycleName}${r.finalBox ? ` · Ô ${r.finalBox}` : ' · Thiếu DL'})`,
+                label: `${r.employeeName} (${r.cycleName}${r.finalBox ? ` · Ô ${r.finalBox}` : ' · Thiếu DL'})`,
               }))}
             />
           </Form.Item>
@@ -292,6 +307,6 @@ export default function PlansPage({ embedded = false }: { embedded?: boolean }) 
           </Form.List>
         </Form>
       </Modal>
-    </div>
+    </>
   );
 }

@@ -1,9 +1,9 @@
 import HrbpSetup from './HrbpSetup';
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspaceMetricCard from '@/shared/components/WorkspaceMetricCard';
-import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
+import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
+import { ActionCell, DataTable, DateCell, EmployeeCell, StatusBadge } from '@/shared/list';
 import { useState } from 'react';
 import { Alert, Button, Descriptions, Form, Input, InputNumber, Modal, Select, Skeleton, Space, Tabs, Typography } from 'antd';
 import {
@@ -16,8 +16,6 @@ import {
 } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { DeleteOutlined } from '@ant-design/icons';
-import WorkspaceActionIcon from '@/shared/components/WorkspaceActionIcon';
 import { apiRequest } from '@/shared/api/http';
 import type {
   CycleDetailDto,
@@ -169,57 +167,48 @@ export default function CycleSetupPage() {
             key: 'participants',
             label: `Nhân sự tham gia (${participants.length})`,
             children: (
-              <WorkspaceTable<ParticipantDto>
+              <DataTable<ParticipantDto>
                 rowKey="id"
-                size="small"
+                unit="nhân sự"
                 pagination={false}
                 dataSource={participants}
+                emptyMessage="Chưa có nhân sự nào tham gia kỳ này."
                 columns={[
                   {
-                    title: 'Mã NV',
-                    dataIndex: 'employeeCode',
-                    width: 100,
-                    render: (v: string) => <strong>{v}</strong>,
+                    title: 'Nhân sự',
+                    dataIndex: 'employeeName',
+                    width: 240,
+                    render: (_: unknown, r: ParticipantDto) => <EmployeeCell name={r.employeeName} subtitle={r.employeeGrade} />,
                   },
-                  { title: 'Họ tên', dataIndex: 'employeeName' },
-                  { title: 'Cấp bậc', dataIndex: 'employeeGrade', width: 95 },
                   {
                     title: 'Điều kiện',
                     dataIndex: 'eligibilityStatus',
-                    width: 125,
-                    render: (s) => (
-                      <WorkspaceStatusPill tone={s === 'Eligible' ? 'green' : 'neutral'}>
-                        {s === 'Eligible' ? 'Đủ ĐK' : 'Loại trừ'}
-                      </WorkspaceStatusPill>
-                    ),
+                    width: 130,
+                    align: 'center',
+                    render: (s: string) => <StatusBadge tone={s === 'Eligible' ? 'green' : 'neutral'}>{s === 'Eligible' ? 'Đủ ĐK' : 'Loại trừ'}</StatusBadge>,
                   },
                   {
                     title: 'Cảnh báo nguồn / Lý do',
-                    render: (_, r) => {
+                    key: 'note',
+                    render: (_: unknown, r: ParticipantDto) => {
                       const prev = preview?.participants.find((x) => x.participantId === r.id);
                       if (r.reason) return <Typography.Text type="secondary">{r.reason}</Typography.Text>;
-                      if (prev?.hasMissingSourceWarning)
-                        return <WorkspaceStatusPill tone="amber">{prev.warningNote}</WorkspaceStatusPill>;
-                      return <WorkspaceStatusPill tone="green">Đủ nguồn đánh giá</WorkspaceStatusPill>;
+                      if (prev?.hasMissingSourceWarning) return <StatusBadge tone="amber">{prev.warningNote}</StatusBadge>;
+                      return <StatusBadge tone="green">Đủ nguồn đánh giá</StatusBadge>;
                     },
                   },
                   ...(canEditParticipants
                     ? [
                         {
                           title: 'Thao tác',
-                          width: 90,
+                          key: 'actions',
+                          width: 150,
                           render: (_: unknown, r: ParticipantDto) => (
-                            <Space size={0}>
-                              {r.eligibilityStatus === 'Eligible' && (
-                                <WorkspaceActionIcon title="Loại trừ khỏi kỳ" icon={<StopOutlined />} onClick={() => setExcludeTarget(r)} />
-                              )}
-                              <WorkspaceActionIcon
-                                title="Xóa khỏi danh sách"
-                                icon={<DeleteOutlined />}
-                                danger
-                                onClick={() => removeMutation.mutate(r.id)}
-                              />
-                            </Space>
+                            <ActionCell
+                              name={r.employeeName}
+                              primary={r.eligibilityStatus === 'Eligible' ? { key: 'exclude', label: 'Loại trừ', onClick: () => setExcludeTarget(r) } : undefined}
+                              more={[{ key: 'remove', label: 'Xóa khỏi danh sách', danger: true, onClick: () => removeMutation.mutate(r.id) }]}
+                            />
                           ),
                         },
                       ]
@@ -232,21 +221,20 @@ export default function CycleSetupPage() {
             key: 'preview-tasks',
             label: `Xem trước phiếu (${preview?.tasks.length ?? 0})`,
             children: (
-              <WorkspaceTable
+              <DataTable<CyclePreviewDto['tasks'][number]>
                 rowKey={(r) => `${r.employeeId}-${r.source}-${r.evaluateeRole ?? ''}-${r.evaluatorId}-${r.startOn}-${r.projectName ?? ''}-${r.allocationPercent ?? 100}`}
                 size="small"
-                pagination={{ pageSize: 20 }}
+                unit="phiếu"
                 dataSource={preview?.tasks ?? []}
+                emptyMessage="Chưa có phiếu đánh giá nào được sinh ra."
                 columns={[
-                  { title: 'Nhân sự', dataIndex: 'employeeName' },
+                  { title: 'Nhân sự', dataIndex: 'employeeName', width: 200, render: (_: unknown, r) => <EmployeeCell name={r.employeeName} /> },
                   {
                     title: 'Nguồn đánh giá',
                     dataIndex: 'source',
                     width: 175,
                     render: (s: string) => (
-                      <WorkspaceStatusPill tone={mapAntColorToTone(getSourceMeta(s).color)}>
-                        {getSourceMeta(s).label}
-                      </WorkspaceStatusPill>
+                      <StatusBadge tone={mapAntColorToTone(getSourceMeta(s).color)}>{getSourceMeta(s).label}</StatusBadge>
                     ),
                   },
                   {
@@ -257,7 +245,7 @@ export default function CycleSetupPage() {
                   },
                   { title: 'Người đánh giá', dataIndex: 'evaluatorName' },
                   { title: 'Dự án', dataIndex: 'projectName', render: (v) => v || '—' },
-                  { title: 'Giai đoạn', render: (_, r) => `${formatDate(r.startOn)} → ${formatDate(r.endOn)}` },
+                  { title: 'Giai đoạn', key: 'range', align: 'center', width: 200, render: (_, r) => <span style={{ whiteSpace: 'nowrap' }}><DateCell value={r.startOn} /> → <DateCell value={r.endOn} /></span> },
                   {
                     title: 'Allocation / Quy đổi',
                     width: 140,
@@ -309,10 +297,10 @@ export default function CycleSetupPage() {
                     {t.criteria.length === 0 ? (
                       <Typography.Text type="secondary">Tự đánh giá dạng tự luận (trọng số 0).</Typography.Text>
                     ) : (
-                      <WorkspaceTable
+                      <DataTable<TemplateDto['criteria'][number]>
                         rowKey="id"
-                        size="small"
                         pagination={false}
+                        stickyFirst={false}
                         dataSource={t.criteria}
                         columns={[
                           { title: 'Tiêu chí', dataIndex: 'label' },

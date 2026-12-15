@@ -1,7 +1,4 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceStatusPill from '@/shared/components/WorkspaceStatusPill';
-import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useMemo, useState } from 'react';
 import {
@@ -11,18 +8,15 @@ import {
   Modal,
   Select,
 } from 'antd';
-import { EyeOutlined, SearchOutlined } from '@ant-design/icons';
-import WorkspaceActionIcon from '@/shared/components/WorkspaceActionIcon';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import dayjs from 'dayjs';
 import { apiRequest } from '@/shared/api/http';
 import type { PagedResult, ProjectDto, ProjectStatus, ProjectType } from '@/shared/types/api';
-import { formatDate } from '@/shared/utils/format';
 import { useAuth } from '@/app/AuthContext';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
 import WorkspaceProjects from './HeadProjects';
-import { projectTypeOptions } from './projectLabels';
+import { projectTypeOptions, projectTypes } from './projectLabels';
 
 export default function ProjectsPage() {
   const { message, handleApiFormError } = useWorkspaceFeedback();
@@ -32,11 +26,12 @@ export default function ProjectsPage() {
   const useWorkspace = isHead || isHrbp;
   const qc = useQueryClient();
 
-  const listDefaults = useMemo(() => ({ search: '', status: '', page: '1' }), []);
+  const listDefaults = useMemo(() => ({ search: '', status: '', page: '1', pageSize: '20' }), []);
   const [listState, setListState] = useListQueryState('/projects', listDefaults, { syncUrl: !useWorkspace });
   const search = listState.search;
   const statusFilter = (listState.status || undefined) as ProjectStatus | undefined;
   const page = Math.max(1, Number(listState.page) || 1);
+  const pageSize = Number(listState.pageSize) || 20;
 
   const [typeFilter, setTypeFilter] = useState<ProjectType | undefined>();
   const [createOpen, setCreateOpen] = useState(false);
@@ -46,10 +41,10 @@ export default function ProjectsPage() {
   const [closeForm] = Form.useForm();
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['projects', { search, statusFilter, page }],
+    queryKey: ['projects', { search, statusFilter, page, pageSize }],
     enabled: !useWorkspace,
     queryFn: () => {
-      const qs = new URLSearchParams({ page: String(page), pageSize: '20' });
+      const qs = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
       if (search.trim()) qs.set('search', search.trim());
       if (statusFilter) qs.set('status', statusFilter);
       return apiRequest<PagedResult<ProjectDto>>(`/projects?${qs.toString()}`);
@@ -99,103 +94,82 @@ export default function ProjectsPage() {
     onError: (err) => handleApiFormError(err, closeForm),
   });
 
+  const resetFilters = () => { setTypeFilter(undefined); setListState({ search: '', status: '', page: '1' }); };
+
   return (
-    <div>
+    <>
       {useWorkspace ? <WorkspaceProjects canManage={isHrbp} showTechnicalLead={!isHead} onCreate={() => setCreateOpen(true)} onClose={(project) => {
         setCloseTarget(project);
         closeForm.setFieldsValue({ endOn: dayjs() });
-      }} /> : <div className="th-list-page">
-      <WorkspacePageHeader
+      }} /> : <ListLayout>
+      <PageHeader
+        breadcrumbs={[{ label: 'Dự án' }, { label: 'Dự án của tôi' }]}
         title="Dự án của tôi"
-        subtitle="Theo dõi các dự án bạn đang đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL)."
+        subtitle="Các dự án bạn đảm nhiệm vai trò Quản lý dự án (PM) hoặc Trưởng nhóm kỹ thuật (TL)."
       />
 
-      <div className="th-filter-bar">
-        <Input
-          placeholder="Tìm mã hoặc tên dự án..."
-          prefix={<SearchOutlined />}
-          value={search}
-          onChange={(e) => setListState({ search: e.target.value, page: '1' })}
-          style={{ width: 280 }}
-          allowClear
-        />
-        <Select
-          placeholder="Trạng thái"
-          allowClear
-          style={{ width: 170 }}
+      <FilterBar onReset={resetFilters} dirty={Boolean(search || statusFilter || typeFilter)}>
+        <SearchField value={search} onChange={(v) => setListState({ search: v, page: '1' })} placeholder="Tìm theo tên dự án..." />
+        <SelectFilter
+          label="Trạng thái"
           value={statusFilter}
-          onChange={(v) => setListState({ status: v ?? '', page: '1' })}
+          onChange={(v) => setListState({ status: v, page: '1' })}
           options={[
             { value: 'Active', label: 'Đang hoạt động' },
             { value: 'Closed', label: 'Đã đóng' },
           ]}
         />
-        <Select
-          placeholder="Loại dự án"
-          allowClear
-          style={{ width: 170 }}
-          value={typeFilter}
-          onChange={(v) => setTypeFilter(v)}
-          options={projectTypeOptions}
-        />
-      </div>
+        <SelectFilter label="Loại dự án" value={typeFilter} onChange={(v) => setTypeFilter((v || undefined) as ProjectType | undefined)} options={projectTypeOptions} />
+      </FilterBar>
 
-      <section className="th-panel th-table-surface">
-        <WorkspaceTable<ProjectDto>
-          rowKey="id"
-          size="small"
-          loading={isLoading}
-          error={error}
-          retry={() => refetch()}
-          dataSource={(data?.items ?? []).filter((p) => !typeFilter || p.type === typeFilter)}
-          scroll={{ x: 900 }}
-          pagination={{ current: page, pageSize: 20, total: data?.total ?? 0, onChange: (p) => setListState({ page: String(p) }) }}
-          columns={[
-            { title: 'Mã DA', dataIndex: 'code', width: 110, render: (v: string) => <strong>{v}</strong> },
-            {
-              title: 'Tên dự án',
-              dataIndex: 'name',
-              render: (text, record) => <Link to={`/projects/${record.id}`} style={{ color: '#0648d0', fontWeight: 600 }}>{text}</Link>,
-            },
-            {
-              title: 'Quản lý dự án (PM)',
-              dataIndex: 'currentPmName',
-              render: (v, _, idx) => v ? (
-                <span className="th-person-cell-plain">
-                  <WorkspaceAvatar className="th-avatar-circle" name={v} tone={idx % 5} />
-                  {v}
-                </span>
-              ) : <WorkspaceStatusPill tone="amber">Thiếu PM</WorkspaceStatusPill>,
-            },
-            {
-              title: 'Trưởng nhóm (TL)',
-              dataIndex: 'currentTlName',
-              render: (v) => v || <WorkspaceStatusPill tone="amber">Thiếu TL</WorkspaceStatusPill>,
-            },
-            { title: 'Thành viên', dataIndex: 'activeMemberCount', width: 100, align: 'center' },
-            { title: 'Thời gian', width: 190, render: (_, r) => `${formatDate(r.startOn)} – ${r.endOn ? formatDate(r.endOn) : 'Đang mở'}` },
-            {
-              title: 'Trạng thái',
-              dataIndex: 'status',
-              width: 135,
-              render: (s: ProjectStatus) => (
-                <WorkspaceStatusPill tone={s === 'Active' ? 'blue' : 'green'}>
-                  {s === 'Active' ? 'Đang thực hiện' : 'Đã hoàn thành'}
-                </WorkspaceStatusPill>
-              ),
-            },
-            {
-              title: 'Thao tác',
-              width: 90,
-              align: 'center',
-              render: (_, record) => (
-                <WorkspaceActionIcon title="Chi tiết" icon={<EyeOutlined />} to={`/projects/${record.id}`} />
-              ),
-            },
-          ]}
-        />
-      </section>
-      </div>}
+      <DataTable<ProjectDto>
+        rowKey="id"
+        unit="dự án"
+        loading={isLoading}
+        error={error}
+        retry={() => refetch()}
+        dataSource={(data?.items ?? []).filter((p) => !typeFilter || p.type === typeFilter)}
+        emptyMessage="Bạn chưa phụ trách dự án nào."
+        emptyHint="Dự án hiển thị tại đây khi bạn được phân công làm PM hoặc TL."
+        pagination={{ current: page, pageSize, total: data?.total ?? 0, onChange: (p, s) => setListState({ page: String(p), pageSize: String(s) }), pageSizeOptions: [10, 20, 50, 100] }}
+        columns={[
+          {
+            title: 'Dự án',
+            dataIndex: 'name',
+            width: 210,
+            render: (_: unknown, r: ProjectDto) => (
+              <div className="th-emp-text">
+                <Link to={`/projects/${r.id}`} className="th-emp-name">{r.name}</Link>
+                <small>{projectTypes[r.type ?? 'Unclassified']}</small>
+              </div>
+            ),
+          },
+          {
+            title: 'Quản lý (PM)',
+            dataIndex: 'currentPmName',
+            width: 145,
+            render: (v: string | null | undefined) => v ? <EmployeeCell name={v} avatar={false} /> : <StatusBadge tone="amber">Thiếu PM</StatusBadge>,
+          },
+          {
+            title: 'Trưởng nhóm (TL)',
+            dataIndex: 'currentTlName',
+            width: 145,
+            render: (v: string | null | undefined) => v ? <EmployeeCell name={v} avatar={false} /> : <StatusBadge tone="amber">Thiếu TL</StatusBadge>,
+          },
+          { title: 'Nhân sự', dataIndex: 'activeMemberCount', width: 85, align: 'center', render: (v: number) => <span className="th-num">{v}</span> },
+          { title: 'Bắt đầu', dataIndex: 'startOn', width: 112, align: 'center', render: (v: string) => <DateCell value={v} /> },
+          { title: 'Kết thúc', dataIndex: 'endOn', width: 112, align: 'center', render: (v?: string | null) => v ? <DateCell value={v} /> : <span className="th-cell-sub">—</span> },
+          {
+            title: 'Trạng thái',
+            dataIndex: 'status',
+            width: 135,
+            align: 'center',
+            render: (s: ProjectStatus) => <StatusBadge tone={s === 'Active' ? 'blue' : 'green'}>{s === 'Active' ? 'Đang thực hiện' : 'Đã hoàn thành'}</StatusBadge>,
+          },
+          { title: 'Thao tác', key: 'actions', width: 140, render: (_: unknown, r: ProjectDto) => <ActionCell name={r.name} primary={{ key: 'view', label: 'Xem chi tiết', to: `/projects/${r.id}` }} /> },
+        ]}
+      />
+      </ListLayout>}
 
       <Modal
         title="Tạo dự án mới"
@@ -244,6 +218,6 @@ export default function ProjectsPage() {
           </Form.Item>
         </Form>
       </Modal>
-    </div>
+    </>
   );
 }

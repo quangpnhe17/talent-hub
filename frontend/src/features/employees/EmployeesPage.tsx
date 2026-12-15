@@ -14,7 +14,7 @@ export default function EmployeesPage() {
   const { message, modal, handleApiFormError } = useWorkspaceFeedback();
   const { user } = useAuth();
   const { t } = useI18n();
-  const isHrbp = Boolean(user?.capabilities.isHrbp);
+  const isSysAdmin = Boolean(user?.capabilities.isSysAdmin);
   const qc = useQueryClient();
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -133,9 +133,9 @@ export default function EmployeesPage() {
   };
 
   return (
-    <div>
+    <>
       <HeadEmployeeDirectory
-        canManage={isHrbp}
+        canManage={isSysAdmin}
         onCreate={openCreate}
         onEdit={openEdit}
         onToggleStatus={confirmToggleStatus}
@@ -210,6 +210,6 @@ export default function EmployeesPage() {
           </Form.Item>
         </Form>
       </Modal>
-    </div>
+    </>
   );
 }

@@ -1,12 +1,8 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
-import WorkspaceStatusPill from '@/shared/components/WorkspaceStatusPill';
+import { ActionCell, DataTable, EmployeeCell, FilterBar, ListLayout, PageHeader, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useMemo, useState } from 'react';
 import { Button, Checkbox, Form, Input, Modal, Select, Space } from 'antd';
-import { KeyOutlined, PlusOutlined, SafetyCertificateOutlined, SearchOutlined } from '@ant-design/icons';
-import WorkspaceActionIcon from '@/shared/components/WorkspaceActionIcon';
+import { PlusOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from '@/shared/api/http';
 import type { EmployeeDto, PagedResult, UserAccountDto } from '@/shared/types/api';
@@ -17,15 +13,15 @@ import { useListQueryState } from '@/shared/hooks/useListQueryState';
 export default function AccountsPage() {
   const { message, handleApiFormError } = useWorkspaceFeedback();
   const { user } = useAuth();
-  const isHead = Boolean(user?.capabilities.isHead);
   const isSysAdmin = Boolean(user?.capabilities.isSysAdmin);
-  const canManageRoles = isSysAdmin || isHead;
+  const canManageRoles = isSysAdmin;
   const qc = useQueryClient();
 
   const defaults = useMemo(() => ({ search: '', page: '1' }), []);
   const [listState, setListState] = useListQueryState('/accounts', defaults);
   const search = listState.search;
   const page = Math.max(1, Number(listState.page) || 1);
+  const [pageSize, setPageSize] = useState(20);
 
   const [createOpen, setCreateOpen] = useState(false);
   const [createForm] = Form.useForm();
@@ -42,11 +38,11 @@ export default function AccountsPage() {
   const hasClientFilter = roleFilter !== undefined || activeFilter !== undefined || pwdFilter !== undefined;
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['users', { search, page, hasClientFilter }],
+    queryKey: ['users', { search, page, pageSize, hasClientFilter }],
     queryFn: () => {
       const qs = new URLSearchParams({
         page: hasClientFilter ? '1' : String(page),
-        pageSize: hasClientFilter ? '100' : '20',
+        pageSize: hasClientFilter ? '100' : String(pageSize),
       });
       if (search.trim()) qs.set('search', search.trim());
       return apiRequest<PagedResult<UserAccountDto>>(`/users?${qs.toString()}`);
@@ -125,171 +121,135 @@ export default function AccountsPage() {
 
   const employeesWithoutAccount = (employeesData?.items ?? []).filter((e) => !e.hasAccount);
 
+  const openRoles = (record: UserAccountDto) => {
+    setRolesTarget(record);
+    const bits: number[] = [1];
+    if ((record.rolesMask & 2) === 2) bits.push(2);
+    if ((record.rolesMask & 4) === 4) bits.push(4);
+    if ((record.rolesMask & 8) === 8) bits.push(8);
+    rolesForm.setFieldsValue({ roles: bits });
+  };
+  const openReset = (record: UserAccountDto) => {
+    setResetTarget(record);
+    resetForm.resetFields();
+  };
+  const filterDirty = Boolean(search || hasClientFilter);
+  const resetFilters = () => {
+    setRoleFilter(undefined);
+    setActiveFilter(undefined);
+    setPwdFilter(undefined);
+    setListState({ search: '', page: '1' });
+  };
+
   return (
-    <div className="th-list-page">
-      <WorkspacePageHeader
+    <ListLayout>
+      <PageHeader
+        breadcrumbs={[{ label: 'Quản trị hệ thống' }, { label: 'Tài khoản & Phân quyền' }]}
         title="Quản lý Tài khoản & Phân quyền"
-        subtitle="Cấp tài khoản đăng nhập, phân quyền vai trò hệ thống và đặt lại mật khẩu tạm thời."
-        actions={
+        subtitle="Cấp tài khoản đăng nhập, phân quyền vai trò và đặt lại mật khẩu tạm thời."
+        actions={isSysAdmin && (
           <Button type="primary" icon={<PlusOutlined />} onClick={() => setCreateOpen(true)}>
             Cấp tài khoản
           </Button>
-        }
+        )}
       />
 
-      <div className="th-filter-bar">
-        <Input
-          placeholder="Tìm theo mã, họ tên, email..."
-          prefix={<SearchOutlined />}
-          value={search}
-          onChange={(e) => setListState({ search: e.target.value, page: '1' })}
-          style={{ width: 280 }}
-          allowClear
-        />
-        <Select
-          placeholder="Vai trò"
-          allowClear
-          style={{ width: 160 }}
-          value={roleFilter}
-          onChange={(v) => { setRoleFilter(v); setListState({ page: '1' }); }}
+      <FilterBar onReset={resetFilters} dirty={filterDirty}>
+        <SearchField value={search} onChange={(v) => setListState({ search: v, page: '1' })} placeholder="Tìm theo họ tên, email..." />
+        <SelectFilter
+          label="Vai trò"
+          value={roleFilter === undefined ? '' : String(roleFilter)}
+          onChange={(v) => { setRoleFilter(v ? Number(v) : undefined); setListState({ page: '1' }); }}
           options={[
-            { value: 1, label: 'Nhân viên' },
-            { value: 2, label: 'HRBP' },
-            { value: 4, label: 'BU Head' },
-            { value: 8, label: 'Quản trị hệ thống' },
+            { value: '1', label: 'Nhân viên' },
+            { value: '2', label: 'HRBP' },
+            { value: '4', label: 'BU Head' },
+            { value: '8', label: 'Quản trị hệ thống' },
           ]}
         />
-        <Select
-          placeholder="Trạng thái"
-          allowClear
-          style={{ width: 160 }}
+        <SelectFilter
+          label="Trạng thái"
           value={activeFilter}
-          onChange={(v) => { setActiveFilter(v); setListState({ page: '1' }); }}
+          onChange={(v) => { setActiveFilter((v || undefined) as typeof activeFilter); setListState({ page: '1' }); }}
           options={[
             { value: 'active', label: 'Đang hoạt động' },
             { value: 'locked', label: 'Đã khóa' },
           ]}
         />
-        <Select
-          placeholder="Mật khẩu"
-          allowClear
-          style={{ width: 175 }}
+        <SelectFilter
+          label="Mật khẩu"
+          width={190}
           value={pwdFilter}
-          onChange={(v) => { setPwdFilter(v); setListState({ page: '1' }); }}
+          onChange={(v) => { setPwdFilter((v || undefined) as typeof pwdFilter); setListState({ page: '1' }); }}
           options={[
             { value: 'mustChange', label: 'Cần đổi mật khẩu' },
             { value: 'ok', label: 'Bình thường' },
           ]}
         />
-      </div>
+      </FilterBar>
 
-      <section className="th-panel th-table-surface">
-        <WorkspaceTable<UserAccountDto>
-          rowKey="id"
-          size="small"
-          loading={isLoading}
-          error={error}
-          retry={() => refetch()}
-          dataSource={filteredUsers}
-          pagination={
-            hasClientFilter
-              ? { pageSize: 20, showTotal: (t) => `Tổng ${t} tài khoản` }
-              : {
-                  current: page,
-                  pageSize: 20,
-                  total: data?.total ?? 0,
-                  onChange: (p) => setListState({ page: String(p) }),
-                  showTotal: (t) => `Tổng ${t} tài khoản`,
-                }
-          }
-          columns={[
-            { title: 'Mã NV', dataIndex: 'employeeCode', width: 100, render: (v: string) => <strong>{v}</strong> },
-            {
-              title: 'Họ tên',
-              dataIndex: 'fullName',
-              render: (name: string, _, idx) => (
-                <span className="th-person-cell-plain">
-                  <WorkspaceAvatar className="th-avatar-circle" name={name} tone={idx % 5} />
-                  {name}
-                </span>
-              ),
+      <DataTable<UserAccountDto>
+        rowKey="id"
+        unit="tài khoản"
+        loading={isLoading}
+        error={error}
+        retry={() => refetch()}
+        dataSource={filteredUsers}
+        emptyMessage="Không có tài khoản nào phù hợp."
+        emptyHint="Thử đổi từ khóa hoặc bỏ bớt bộ lọc."
+        pagination={hasClientFilter ? undefined : {
+          current: page,
+          pageSize,
+          total: data?.total ?? 0,
+          onChange: (p, s) => { setPageSize(s); setListState({ page: String(s !== pageSize ? 1 : p) }); },
+          pageSizeOptions: [10, 20, 50, 100],
+        }}
+        columns={[
+          {
+            title: 'Nhân sự',
+            dataIndex: 'fullName',
+            width: 280,
+            render: (name: string, r, idx) => <EmployeeCell name={name} subtitle={r.email} tone={idx % 5} />,
+          },
+          {
+            title: 'Vai trò',
+            dataIndex: 'rolesMask',
+            width: 280,
+            render: (mask: number) => (
+              <Space size={6} wrap>
+                {formatRolesMask(mask).map((r) => (
+                  <StatusBadge key={r} tone={r === 'Quản trị hệ thống' ? 'purple' : r === 'Trưởng phòng ban' ? 'blue' : r === 'Nhân sự (HRBP)' ? 'green' : 'neutral'}>{r}</StatusBadge>
+                ))}
+              </Space>
+            ),
+          },
+          {
+            title: 'Trạng thái',
+            dataIndex: 'active',
+            width: 140,
+            align: 'center',
+            render: (a: boolean) => <StatusBadge tone={a ? 'green' : 'neutral'}>{a ? 'Hoạt động' : 'Đã khóa'}</StatusBadge>,
+          },
+          {
+            title: 'Mật khẩu',
+            dataIndex: 'mustChangePassword',
+            width: 150,
+            align: 'center',
+            render: (m: boolean) => (m ? <StatusBadge tone="amber">Bắt buộc đổi</StatusBadge> : <span>—</span>),
+          },
+          {
+            title: 'Thao tác',
+            key: 'actions',
+            width: 150,
+            render: (_: unknown, record) => {
+              const canReset = isSysAdmin;
+              const roles = canManageRoles ? { key: 'roles', label: 'Phân quyền', onClick: () => openRoles(record) } : undefined;
+              const reset = canReset ? { key: 'reset', label: 'Đặt lại mật khẩu', onClick: () => openReset(record) } : undefined;
+              return <ActionCell name={record.fullName} primary={roles ?? reset} more={roles && reset ? [reset] : undefined} />;
             },
-            { title: 'Email', dataIndex: 'email' },
-            {
-              title: 'Vai trò',
-              dataIndex: 'rolesMask',
-              render: (mask: number) => (
-                <Space size={6} wrap>
-                  {formatRolesMask(mask).map((r) => (
-                    <WorkspaceStatusPill
-                      key={r}
-                      tone={
-                        r === 'Quản trị hệ thống'
-                          ? 'purple'
-                          : r === 'Trưởng phòng ban'
-                            ? 'blue'
-                            : r === 'Nhân sự (HRBP)'
-                              ? 'green'
-                              : 'neutral'
-                      }
-                    >
-                      {r}
-                    </WorkspaceStatusPill>
-                  ))}
-                </Space>
-              ),
-            },
-            {
-              title: 'Trạng thái TK',
-              dataIndex: 'active',
-              width: 130,
-              render: (a: boolean) => (
-                <WorkspaceStatusPill tone={a ? 'green' : 'neutral'}>
-                  {a ? 'Hoạt động' : 'Đã khóa'}
-                </WorkspaceStatusPill>
-              ),
-            },
-            {
-              title: 'Yêu cầu đổi MK',
-              dataIndex: 'mustChangePassword',
-              width: 145,
-              render: (m: boolean) => (m ? <WorkspaceStatusPill tone="amber">Bắt buộc đổi</WorkspaceStatusPill> : '—'),
-            },
-            {
-              title: 'Thao tác',
-              width: 90,
-              render: (_, record) => (
-                <Space size={0}>
-                  {canManageRoles && (
-                    <WorkspaceActionIcon
-                      title="Phân quyền"
-                      icon={<SafetyCertificateOutlined />}
-                      onClick={() => {
-                        setRolesTarget(record);
-                        const bits: number[] = [1];
-                        if ((record.rolesMask & 2) === 2) bits.push(2);
-                        if ((record.rolesMask & 4) === 4) bits.push(4);
-                        if ((record.rolesMask & 8) === 8) bits.push(8);
-                        rolesForm.setFieldsValue({ roles: bits });
-                      }}
-                    />
-                  )}
-                  {(isSysAdmin || ((record.rolesMask & 8) === 0 && (isHead || (record.rolesMask & 4) === 0))) && (
-                    <WorkspaceActionIcon
-                      title="Đặt lại mật khẩu"
-                      icon={<KeyOutlined />}
-                      onClick={() => {
-                        setResetTarget(record);
-                        resetForm.resetFields();
-                      }}
-                    />
-                  )}
-                </Space>
-              ),
-            },
-          ]}
-        />
-      </section>
+          },
+        ]}
+      />
 
       <Modal
         title="Cấp tài khoản đăng nhập"
@@ -380,6 +340,6 @@ export default function AccountsPage() {
           </Form.Item>
         </Form>
       </Modal>
-    </div>
+    </ListLayout>
   );
 }

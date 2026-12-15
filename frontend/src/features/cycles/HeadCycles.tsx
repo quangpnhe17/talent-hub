@@ -1,16 +1,14 @@
 import { useMemo } from 'react';
-import { EyeOutlined, MoreOutlined, PlusOutlined, SearchOutlined } from '@ant-design/icons';
-import { Button, Dropdown, Input, Progress, Select, Tooltip } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
+import { Button, Tooltip } from 'antd';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { apiRequest } from '@/shared/api/http';
 import type { CycleDto, CycleStatus, PagedResult } from '@/shared/types/api';
-import { formatDate } from '@/shared/utils/format';
 import { CYCLE_STATUS_META } from '@/shared/utils/labels';
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
+import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useListQueryState } from '@/shared/hooks/useListQueryState';
+import { ActionCell, DataTable, DateCell, FilterBar, ListLayout, PageHeader, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
 
 const stage: Record<CycleStatus, number> = {
   Draft: 0,
@@ -22,13 +20,13 @@ const stage: Record<CycleStatus, number> = {
   Cancelled: -1,
 };
 
-function range(start: string, end: string) {
-  return `${formatDate(start)} – ${formatDate(end)}`;
-}
+const percent = (value: number, total: number) => (total ? Math.round((value / total) * 100) : 0);
 
-function percent(value: number, total: number) {
-  return total ? Math.round((value / total) * 100) : 0;
-}
+const DateRange = ({ from, to }: { from: string; to: string }) => (
+  <span style={{ whiteSpace: 'nowrap' }}>
+    <DateCell value={from} /> – <DateCell value={to} />
+  </span>
+);
 
 export default function WorkspaceCycles({
   canCreate,
@@ -38,7 +36,6 @@ export default function WorkspaceCycles({
   isHead?: boolean;
   onCreate: () => void;
 }) {
-  const navigate = useNavigate();
   const defaults = useMemo(() => ({ search: '', status: '', page: '1', pageSize: '10' }), []);
   const [listState, setListState] = useListQueryState('/cycles', defaults);
   const search = listState.search;
@@ -60,15 +57,12 @@ export default function WorkspaceCycles({
     ? allItems.filter((c) => c.name.toLocaleLowerCase('vi').includes(term))
     : allItems;
   const total = term ? cycles.length : (list.data?.total ?? 0);
-  const start = (page - 1) * pageSize;
-
-  const openCycleDetail = (cycle: CycleDto) => {
-    navigate(`/cycles/${cycle.id}${stage[cycle.status] >= 1 ? '/progress' : '/setup'}`);
-  };
+  const detailPath = (cycle: CycleDto) => `/cycles/${cycle.id}${stage[cycle.status] >= 1 ? '/progress' : '/setup'}`;
 
   return (
-    <div className="head-cycles th-list-page">
-      <WorkspacePageHeader
+    <ListLayout className="head-cycles">
+      <PageHeader
+        breadcrumbs={[{ label: 'Đánh giá nhân sự' }, { label: 'Kỳ đánh giá' }]}
         title="Kỳ đánh giá nhân sự"
         subtitle="Quản lý các kỳ đánh giá, theo dõi tiến độ và kết quả đánh giá của toàn BU."
         actions={
@@ -82,163 +76,85 @@ export default function WorkspaceCycles({
         }
       />
 
-      <div className="th-filter-bar">
-        <Input
-          aria-label="Tìm theo tên kỳ đánh giá"
-          placeholder="Tìm theo tên kỳ đánh giá..."
-          prefix={<SearchOutlined />}
-          allowClear
-          style={{ width: 280 }}
-          value={search}
-          onChange={(e) => setListState({ search: e.target.value, page: '1' })}
-        />
-        <Select
-          aria-label="Trạng thái kỳ"
-          placeholder="Tất cả trạng thái"
-          allowClear
-          style={{ width: 210 }}
+      <FilterBar onReset={() => setListState({ search: '', status: '', page: '1' })} dirty={Boolean(search || status)}>
+        <SearchField value={search} onChange={(v) => setListState({ search: v, page: '1' })} placeholder="Tìm theo tên kỳ đánh giá..." />
+        <SelectFilter
+          label="Trạng thái"
           value={status}
+          onChange={(v) => setListState({ status: v, page: '1' })}
           options={Object.entries(CYCLE_STATUS_META).map(([value, meta]) => ({ value, label: meta.label }))}
-          onChange={(value) => setListState({ status: value ?? '', page: '1' })}
         />
-      </div>
+      </FilterBar>
 
-      <section className="th-panel th-table-surface" aria-label="Danh sách kỳ đánh giá">
-        <WorkspaceTable<CycleDto>
-          rowKey="id"
-          size="small"
-          loading={list.isPending}
-          error={list.error}
-          retry={() => list.refetch()}
-          dataSource={cycles}
-          scroll={{ x: 960 }}
-          pagination={{
-            current: page,
-            pageSize,
-            total,
-            showSizeChanger: true,
-            pageSizeOptions: [10, 20, 50],
-            onChange: (nextPage, nextSize) =>
-              setListState({ page: String(nextPage), pageSize: String(nextSize) }),
-            showTotal: (t) => `Tổng ${t} kỳ đánh giá`,
-          }}
-          columns={[
-            {
-              title: '#',
-              width: 56,
-              align: 'center',
-              render: (_, __, index) => start + index + 1,
+      <DataTable<CycleDto>
+        rowKey="id"
+        unit="kỳ đánh giá"
+        loading={list.isPending}
+        error={list.error}
+        retry={() => list.refetch()}
+        dataSource={cycles}
+        emptyMessage={search || status ? 'Không có kỳ đánh giá nào khớp bộ lọc.' : 'Chưa có kỳ đánh giá nào.'}
+        emptyHint={search || status ? 'Thử đổi từ khóa hoặc bấm "Đặt lại".' : canCreate ? 'Chọn "Tạo kỳ đánh giá" để bắt đầu kỳ đầu tiên.' : undefined}
+        pagination={{
+          current: page,
+          pageSize,
+          total,
+          pageSizeOptions: [10, 20, 50, 100],
+          onChange: (nextPage, nextSize) => setListState({ page: String(nextPage), pageSize: String(nextSize) }),
+        }}
+        columns={[
+          {
+            title: 'Kỳ đánh giá',
+            dataIndex: 'name',
+            width: 190,
+            render: (name: string, cycle) => <Link to={detailPath(cycle)} className="th-emp-name">{name}</Link>,
+          },
+          { title: 'Kỳ quan sát', width: 175, align: 'center', sorter: (a, b) => a.observationStart.localeCompare(b.observationStart), render: (_, c) => <DateRange from={c.observationStart} to={c.observationEnd} /> },
+          { title: 'Thời gian nộp phiếu', width: 175, align: 'center', sorter: (a, b) => a.submissionStart.localeCompare(b.submissionStart), render: (_, c) => <DateRange from={c.submissionStart} to={c.submissionEnd} /> },
+          {
+            title: 'Trạng thái',
+            dataIndex: 'status',
+            width: 135,
+            align: 'center',
+            render: (s: CycleStatus) => {
+              const meta = CYCLE_STATUS_META[s];
+              return <StatusBadge tone={mapAntColorToTone(meta?.color)}>{meta?.label ?? s}</StatusBadge>;
             },
-            {
-              title: 'Kỳ đánh giá',
-              dataIndex: 'name',
-              render: (name: string, cycle) => (
-                <button
-                  type="button"
-                  onClick={() => openCycleDetail(cycle)}
-                  style={{
-                    background: 'none',
-                    border: 0,
-                    padding: 0,
-                    color: '#0648d0',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    fontSize: 'inherit',
-                  }}
-                >
-                  {name}
-                </button>
-              ),
+          },
+          {
+            title: 'Tiến độ nộp phiếu',
+            width: 150,
+            sorter: (a, b) => percent(a.submittedRequiredTasks ?? 0, a.requiredTasks ?? 0) - percent(b.submittedRequiredTasks ?? 0, b.requiredTasks ?? 0),
+            render: (_, cycle) => (cycle.requiredTasks == null ? '—' : <ProgressCell percent={percent(cycle.submittedRequiredTasks ?? 0, cycle.requiredTasks)} />),
+          },
+          { title: 'Nhân sự', dataIndex: 'eligibleCount', width: 105, align: 'center', render: (count: number) => <span className="th-num">{count}</span> },
+          {
+            title: 'Thao tác',
+            key: 'actions',
+            width: 140,
+            render: (_, cycle) => {
+              const base = `/cycles/${cycle.id}`;
+              const scored = stage[cycle.status] >= 2;
+              return (
+                <ActionCell
+                  name={cycle.name}
+                  primary={{ key: 'view', label: 'Xem chi tiết', to: detailPath(cycle) }}
+                  more={[
+                    { key: 'setup', label: 'Thiết lập', to: `${base}/setup` },
+                    ...(stage[cycle.status] >= 1 ? [{ key: 'progress', label: 'Tiến độ', to: `${base}/progress?tab=coverage` }] : []),
+                    ...(scored
+                      ? [
+                          { key: 'results', label: 'Tổng hợp kết quả', to: `${base}/results` },
+                          { key: 'matrix', label: '9-Box', to: `${base}/nine-box` },
+                        ]
+                      : []),
+                  ]}
+                />
+              );
             },
-            {
-              title: 'Kỳ quan sát',
-              width: 210,
-              render: (_, cycle) => range(cycle.observationStart, cycle.observationEnd),
-            },
-            {
-              title: 'Thời gian nộp phiếu',
-              width: 210,
-              render: (_, cycle) => range(cycle.submissionStart, cycle.submissionEnd),
-            },
-            {
-              title: 'Trạng thái',
-              dataIndex: 'status',
-              width: 155,
-              render: (s: CycleStatus) => {
-                const meta = CYCLE_STATUS_META[s];
-                return <WorkspaceStatusPill tone={mapAntColorToTone(meta?.color)}>{meta?.label ?? s}</WorkspaceStatusPill>;
-              },
-            },
-            {
-              title: 'Tiến độ',
-              width: 165,
-              render: (_, cycle) => {
-                const value = percent(cycle.submittedRequiredTasks ?? 0, cycle.requiredTasks ?? 0);
-                return (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <strong className="th-num" style={{ minWidth: 38 }}>
-                      {cycle.requiredTasks == null ? '—' : `${value}%`}
-                    </strong>
-                    <Progress
-                      percent={value}
-                      showInfo={false}
-                      strokeColor="#12a556"
-                      size={{ height: 10 }}
-                      style={{ flex: 1, margin: 0 }}
-                    />
-                  </div>
-                );
-              },
-            },
-            {
-              title: 'Nhân sự',
-              dataIndex: 'eligibleCount',
-              width: 90,
-              align: 'center',
-              render: (count: number) => <span className="th-num">{count}</span>,
-            },
-            {
-              title: 'Hành động',
-              width: 105,
-              align: 'center',
-              render: (_, cycle) => {
-                const scored = stage[cycle.status] >= 2;
-                const base = `/cycles/${cycle.id}`;
-                return (
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    <Button
-                      type="text"
-                      aria-label={`Xem chi tiết ${cycle.name}`}
-                      icon={<EyeOutlined />}
-                      onClick={() => openCycleDetail(cycle)}
-                    />
-                    <Dropdown
-                      trigger={['click']}
-                      menu={{
-                        items: [
-                          { key: 'setup', label: <Link to={`${base}/setup`}>Thiết lập</Link> },
-                          ...(stage[cycle.status] >= 1
-                            ? [{ key: 'progress', label: <Link to={`${base}/progress?tab=coverage`}>Tiến độ</Link> }]
-                            : []),
-                          ...(scored
-                            ? [
-                                { key: 'results', label: <Link to={`${base}/results`}>Tổng hợp kết quả</Link> },
-                                { key: 'matrix', label: <Link to={`${base}/nine-box`}>9-Box</Link> },
-                              ]
-                            : []),
-                        ],
-                      }}
-                    >
-                      <Button type="text" aria-label={`Hành động cho ${cycle.name}`} icon={<MoreOutlined />} />
-                    </Dropdown>
-                  </div>
-                );
-              },
-            },
-          ]}
-        />
-      </section>
-    </div>
+          },
+        ]}
+      />
+    </ListLayout>
   );
 }

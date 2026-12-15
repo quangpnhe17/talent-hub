@@ -13,7 +13,7 @@ import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
+import { DataTable, DateCell, ProgressCell, StatusBadge } from '@/shared/list';
 import PersonalNineBoxMatrix from '@/shared/components/PersonalNineBoxMatrix';
 import { formatDate, formatDateTime, formatPercent, formatScore } from '@/shared/utils/format';
 import {
@@ -368,12 +368,13 @@ export default function EmployeeTrackingView({
                         </LineChart>
                       </ResponsiveContainer>
                     </div>
-                    <WorkspaceTable
+                    <DataTable
                       rowKey="resultId"
                       size="small"
                       pagination={false}
                       scroll={{ x: 640 }}
                       dataSource={competencyHistory}
+                      emptyMessage="Chưa có kỳ đánh giá đã công bố."
                       columns={[
                         { title: 'Kỳ đánh giá', dataIndex: 'cycleName', render: (v: string) => <strong>{v}</strong> },
                         { title: 'Hiệu suất', dataIndex: 'finalPerformance', align: 'center', render: formatScore },
@@ -381,16 +382,17 @@ export default function EmployeeTrackingView({
                         {
                           title: 'Phân loại 9-Box',
                           dataIndex: 'finalBox',
+                          align: 'center',
                           render: (b: number | null | undefined) =>
                             b ? (
-                              <WorkspaceStatusPill tone={b >= 8 ? 'green' : b <= 2 || b === 4 ? 'red' : 'blue'}>
+                              <StatusBadge tone={b >= 8 ? 'green' : b <= 2 || b === 4 ? 'red' : 'blue'}>
                                 Ô {b} · {getBoxShortName(b)}
-                              </WorkspaceStatusPill>
+                              </StatusBadge>
                             ) : (
-                              <WorkspaceStatusPill tone="amber">Thiếu dữ liệu</WorkspaceStatusPill>
+                              <StatusBadge tone="amber">Thiếu dữ liệu</StatusBadge>
                             ),
                         },
-                        { title: 'Nhận xét tổng hợp', dataIndex: 'summary', ellipsis: true },
+                        { title: 'Nhận xét tổng hợp', dataIndex: 'summary', ellipsis: true, width: 280 },
                       ]}
                     />
                   </Space>
@@ -403,7 +405,7 @@ export default function EmployeeTrackingView({
                 <Space direction="vertical" style={{ width: '100%' }} size={18}>
                   <div>
                     <h3 style={{ fontSize: 15, marginBottom: 8 }}>Kế hoạch phát triển (IDP)</h3>
-                    <WorkspaceTable
+                    <DataTable
                       rowKey="id"
                       size="small"
                       pagination={false}
@@ -421,14 +423,15 @@ export default function EmployeeTrackingView({
                         },
                         { title: 'Kỳ đánh giá', dataIndex: 'cycleName', render: (c) => c || '—' },
                         { title: 'Mentor', dataIndex: 'mentorName', render: (v) => v || '—' },
-                        { title: 'Tiến độ mục tiêu', render: (_, p) => `${p.completedItems}/${p.totalItems}` },
+                        { title: 'Tiến độ mục tiêu', width: 190, render: (_, p) => <ProgressCell percent={p.totalItems ? (p.completedItems / p.totalItems) * 100 : 0} /> },
                         {
                           title: 'Trạng thái',
                           dataIndex: 'status',
+                          align: 'center',
                           render: (s: string) => (
-                            <WorkspaceStatusPill tone={mapAntColorToTone(getPlanStatusMeta(s).color)}>
+                            <StatusBadge tone={mapAntColorToTone(getPlanStatusMeta(s).color)}>
                               {getPlanStatusMeta(s).label}
-                            </WorkspaceStatusPill>
+                            </StatusBadge>
                           ),
                         },
                       ]}
@@ -436,7 +439,7 @@ export default function EmployeeTrackingView({
                   </div>
                   <div>
                     <h3 style={{ fontSize: 15, marginBottom: 8 }}>Mục tiêu phát triển (Goals)</h3>
-                    <WorkspaceTable
+                    <DataTable
                       rowKey="id"
                       size="small"
                       pagination={false}
@@ -455,15 +458,16 @@ export default function EmployeeTrackingView({
                             </>
                           ),
                         },
-                        { title: 'Thời hạn', render: (_, g) => `${formatDate(g.startOn)} → ${formatDate(g.dueOn)}` },
-                        { title: 'Tiến độ', dataIndex: 'progress', align: 'center', render: (v: number) => `${v}%` },
+                        { title: 'Hạn hoàn thành', dataIndex: 'dueOn', align: 'center', width: 140, render: (v: string) => <DateCell value={v} /> },
+                        { title: 'Tiến độ', dataIndex: 'progress', width: 190, render: (v: number) => <ProgressCell percent={v} /> },
                         {
                           title: 'Trạng thái',
                           dataIndex: 'status',
+                          align: 'center',
                           render: (s: string) => (
-                            <WorkspaceStatusPill tone={mapAntColorToTone(getGoalStatusMeta(s).color)}>
+                            <StatusBadge tone={mapAntColorToTone(getGoalStatusMeta(s).color)}>
                               {getGoalStatusMeta(s).label}
-                            </WorkspaceStatusPill>
+                            </StatusBadge>
                           ),
                         },
                       ]}
@@ -481,7 +485,7 @@ export default function EmployeeTrackingView({
                     <h3 style={{ fontSize: 15, marginBottom: 8 }}>
                       Timeline Dự án, Vai trò &amp; Tỷ lệ phân bổ (Allocation %)
                     </h3>
-                    <WorkspaceTable
+                    <DataTable
                       rowKey="id"
                       size="small"
                       pagination={false}
@@ -494,14 +498,15 @@ export default function EmployeeTrackingView({
                           title: 'Dự án',
                           render: (_, r) => (
                             <Link to={`/projects/${r.projectId}`} style={{ color: '#0648d0', fontWeight: 600 }}>
-                              {r.projectCode} — {r.projectName}
+                              {r.projectName}
                             </Link>
                           ),
                         },
                         {
                           title: 'Vai trò',
                           dataIndex: 'role',
-                          render: (v: string) => <WorkspaceStatusPill tone="blue">{getRoleLabel(v)}</WorkspaceStatusPill>,
+                          align: 'center',
+                          render: (v: string) => <StatusBadge tone="blue">{getRoleLabel(v)}</StatusBadge>,
                         },
                         {
                           title: 'Allocation',
@@ -509,20 +514,21 @@ export default function EmployeeTrackingView({
                           align: 'center',
                           render: (v: number | null | undefined, r) =>
                             r.needsAllocationReview || v == null ? (
-                              <WorkspaceStatusPill tone="amber">Cần xác nhận</WorkspaceStatusPill>
+                              <StatusBadge tone="amber">Cần xác nhận</StatusBadge>
                             ) : (
                               <strong>{v}%</strong>
                             ),
                         },
-                        { title: 'Từ ngày', dataIndex: 'startOn', render: formatDate },
-                        { title: 'Đến ngày', dataIndex: 'endOn', render: (v) => (v ? formatDate(v) : 'Hiện tại') },
+                        { title: 'Từ ngày', dataIndex: 'startOn', align: 'center', render: (v: string) => <DateCell value={v} /> },
+                        { title: 'Đến ngày', dataIndex: 'endOn', align: 'center', render: (v: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
                         {
                           title: 'Hiệu lực',
                           dataIndex: 'isActive',
+                          align: 'center',
                           render: (a: boolean) => (
-                            <WorkspaceStatusPill tone={a ? 'green' : 'neutral'}>
+                            <StatusBadge tone={a ? 'green' : 'neutral'}>
                               {a ? 'Đang tham gia' : 'Đã kết thúc'}
-                            </WorkspaceStatusPill>
+                            </StatusBadge>
                           ),
                         },
                       ]}
@@ -534,7 +540,7 @@ export default function EmployeeTrackingView({
                     <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 0, marginBottom: 8 }}>
                       Hoạt động Mentoring độc lập với tỷ lệ Allocation dự án và được dùng làm minh chứng phát triển, không tạo trục điểm riêng trên 9-Box.
                     </p>
-                    <WorkspaceTable
+                    <DataTable
                       rowKey="id"
                       size="small"
                       pagination={false}
@@ -547,21 +553,22 @@ export default function EmployeeTrackingView({
                           title: 'Quan hệ',
                           render: (_, m) =>
                             m.mentorId === employee.id ? (
-                              <WorkspaceStatusPill tone="purple">Là Mentor của {m.menteeName}</WorkspaceStatusPill>
+                              <StatusBadge tone="purple">Là Mentor của {m.menteeName}</StatusBadge>
                             ) : (
-                              <WorkspaceStatusPill tone="blue">Được hướng dẫn bởi {m.mentorName}</WorkspaceStatusPill>
+                              <StatusBadge tone="blue">Được hướng dẫn bởi {m.mentorName}</StatusBadge>
                             ),
                         },
-                        { title: 'Từ ngày', dataIndex: 'startOn', render: formatDate },
-                        { title: 'Đến ngày', dataIndex: 'endOn', render: (v) => (v ? formatDate(v) : 'Hiện tại') },
-                        { title: 'Lý do', dataIndex: 'reason' },
+                        { title: 'Từ ngày', dataIndex: 'startOn', align: 'center', render: (v: string) => <DateCell value={v} /> },
+                        { title: 'Đến ngày', dataIndex: 'endOn', align: 'center', render: (v: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
+                        { title: 'Lý do', dataIndex: 'reason', render: (v: string | null) => v || '—' },
                         {
                           title: 'Trạng thái',
                           dataIndex: 'isActive',
+                          align: 'center',
                           render: (a: boolean) => (
-                            <WorkspaceStatusPill tone={a ? 'green' : 'neutral'}>
+                            <StatusBadge tone={a ? 'green' : 'neutral'}>
                               {a ? 'Đang hiệu lực' : 'Đã kết thúc'}
-                            </WorkspaceStatusPill>
+                            </StatusBadge>
                           ),
                         },
                       ]}
@@ -703,11 +710,11 @@ function CycleResultSection({
               <span className="th-eval-score-box__label">Phân loại 9-Box</span>
               <div style={{ marginTop: 4 }}>
                 {result.finalBox == null ? (
-                  <WorkspaceStatusPill tone="amber">Thiếu dữ liệu</WorkspaceStatusPill>
+                  <StatusBadge tone="amber">Thiếu dữ liệu</StatusBadge>
                 ) : (
-                  <WorkspaceStatusPill tone={result.finalBox >= 8 ? 'green' : result.finalBox <= 2 || result.finalBox === 4 ? 'red' : 'blue'}>
+                  <StatusBadge tone={result.finalBox >= 8 ? 'green' : result.finalBox <= 2 || result.finalBox === 4 ? 'red' : 'blue'}>
                     Ô {result.finalBox} — {getBoxShortName(result.finalBox)}
-                  </WorkspaceStatusPill>
+                  </StatusBadge>
                 )}
               </div>
               {result.rawBox != null && (
@@ -775,7 +782,7 @@ function CycleResultSection({
       {detail.segmentBreakdown && detail.segmentBreakdown.length > 0 && (
         <div className="head-review-inner" style={{ background: '#fff', borderRadius: 10, padding: 14, border: '1px solid #e2e8f0' }}>
           <h3 style={{ marginTop: 0, fontSize: 15 }}>Chi tiết theo Dự án, Vai trò &amp; Giai đoạn</h3>
-          <WorkspaceTable
+          <DataTable
             rowKey="segmentKey"
             size="small"
             pagination={false}
@@ -800,7 +807,7 @@ function CycleResultSection({
                 dataIndex: 'segmentCoverage',
                 align: 'center',
                 render: (v: number, s) => (
-                  <WorkspaceStatusPill tone={s.isScorable ? 'green' : 'amber'}>{formatPercent(v)}</WorkspaceStatusPill>
+                  <StatusBadge tone={s.isScorable ? 'green' : 'amber'}>{formatPercent(v)}</StatusBadge>
                 ),
               },
             ]}

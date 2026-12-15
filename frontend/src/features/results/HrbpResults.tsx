@@ -1,22 +1,20 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
+import { ActionCell, DataTable, EmployeeCell, FilterBar, SearchField, SelectFilter, StatusBadge, type StatusTone } from '@/shared/list';
 import { useState, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { Alert, Button, Input, Pagination, Select, Tooltip } from 'antd';
+import { Alert, Button, Tooltip } from 'antd';
 import {
   TrophyOutlined,
   SafetyCertificateOutlined,
-  SearchOutlined,
   BarChartOutlined,
   RightOutlined,
-  EyeOutlined,
   TeamOutlined,
   CheckCircleOutlined,
   PieChartOutlined,
 } from '@ant-design/icons';
 import { apiRequest } from '@/shared/api/http';
 import type { CycleDetailDto, CycleProgressDto, ResultSummaryDto } from '@/shared/types/api';
-import { formatScore, initials } from '@/shared/utils/format';
+import { formatScore } from '@/shared/utils/format';
 import HrbpCycleHeader from '../cycles/HrbpCycleHeader';
 import { exportCycle } from '../cycles/exportCycle';
 import { normalize } from '../cycles/taskProgress';
@@ -58,8 +56,7 @@ export default function HrbpResults({
   const [rank, setRank] = useState('');
   const [title, setTitle] = useState('');
   const [project, setProject] = useState('');
-  const [page, setPage] = useState(1);
-  const [size, setSize] = useState(8);
+  const bandTones: StatusTone[] = ['green', 'blue', 'amber', 'red'];
   const projects = new Map<string, Set<string>>();
   for (const t of progress.data?.tasks ?? []) {
     if (!t.projectName || t.status === 'Superseded') continue;
@@ -105,28 +102,6 @@ export default function HrbpResults({
       (!title || r.title === title) &&
       (!project || r.projects.includes(project)) &&
       normalize([r.employeeCode, r.employeeName, r.title, ...r.projects].join(' ')).includes(term),
-  );
-  const current = Math.min(page, Math.max(1, Math.ceil(filtered.length / size)));
-  const start = (current - 1) * size;
-  const select = (
-    label: string,
-    value: string,
-    set: (v: string) => void,
-    items: { value: string; label: string }[],
-  ) => (
-    <div>
-      <label htmlFor={'hr-' + label}>{label}</label>
-      <Select
-        id={'hr-' + label}
-        value={value}
-        size="large"
-        options={[{ value: '', label: 'Tất cả' }, ...items]}
-        onChange={(v) => {
-          setPage(1);
-          set(v);
-        }}
-      />
-    </div>
   );
   const options = (values: string[]) =>
     [...new Set(values.filter(Boolean))].sort().map((value) => ({ value, label: value }));
@@ -243,7 +218,6 @@ export default function HrbpResults({
                   setTitle('');
                   setProject('');
                   setRank(String(i));
-                  setPage(1);
                 }}
               >
                 <b data-band={i}>{counts[i]}</b> nhân sự {i === 1 ? 'xếp loại ' : ''}
@@ -252,95 +226,67 @@ export default function HrbpResults({
             ))}
           </section>
         </div>
-        <div className="hr-filters">
-          <Input
-            size="large"
-            allowClear
-            prefix={<SearchOutlined />}
-            placeholder="Tìm theo nhân viên, chức danh, dự án..."
-            aria-label="Tìm nhân viên"
-            value={search}
-            onChange={(e) => {
-              setPage(1);
-              setSearch(e.target.value);
-            }}
+        <FilterBar
+          onReset={() => { setSearch(''); setRank(''); setTitle(''); setProject(''); }}
+          dirty={Boolean(search || rank || title || project)}
+        >
+          <SearchField value={search} onChange={setSearch} placeholder="Tìm theo nhân viên, chức danh, dự án..." />
+          <SelectFilter
+            label="Xếp loại"
+            value={rank}
+            onChange={setRank}
+            options={[...bands.map((b, i) => ({ label: b.label, value: String(i) })), { value: '-1', label: 'Chưa có kết quả' }]}
           />
-          {select('Xếp loại', rank, setRank, [
-            ...bands.map((b, i) => ({ label: b.label, value: String(i) })),
-            { value: '-1', label: 'Chưa có kết quả' },
-          ])}
-          {select('Dự án', project, setProject, options(rows.flatMap((r) => r.projects)))}
-          {select('Chức danh', title, setTitle, options(rows.map((r) => r.title)))}
-          <Button
-            size="large"
-            icon={<BarChartOutlined />}
-            disabled={!results.length}
-            onClick={() => navigate('/cycles/' + cycle.id + '/nine-box')}
-          >
-            Xem biểu đồ 9-Box
-          </Button>
-        </div>
-        <WorkspaceTable<(typeof rows)[number]>
-          className="th-bounded-table"
-          size="small"
-          pagination={false}
-          dataSource={filtered.slice(start, start + size)}
+          <SelectFilter label="Dự án" width={200} value={project} onChange={setProject} options={options(rows.flatMap((r) => r.projects))} />
+          <SelectFilter label="Chức danh" width={200} value={title} onChange={setTitle} options={options(rows.map((r) => r.title))} />
+        </FilterBar>
+        <DataTable<(typeof rows)[number]>
           rowKey="employeeId"
-          scroll={{ x: 1010 }}
+          unit="nhân sự"
+          dataSource={filtered}
+          emptyMessage="Không có nhân sự nào khớp bộ lọc."
+          emptyHint='Thử đổi bộ lọc hoặc bấm "Đặt lại".'
           columns={[
-            { title: '#', width: 48, align: 'center', render: (_, __, i) => start + i + 1 },
             {
-              title: 'Nhân viên',
-              render: (_, r) => (
-                <>
-                  <b className="hr-initial">{initials(r.employeeName)}</b>
-                  {r.employeeName}
-                </>
-              ),
+              title: 'Nhân sự',
+              dataIndex: 'employeeName',
+              width: 240,
+              render: (_, r) => <EmployeeCell name={r.employeeName} subtitle={r.title || undefined} />,
             },
-            { title: 'Chức danh', render: (_, r) => r.title || '—' },
-            { title: 'Dự án', render: (_, r) => r.projects.join(', ') || '—' },
-            { title: 'Điểm hiệu suất', align: 'center', render: (_, r) => <b>{formatScore(r.score)}</b> },
+            { title: 'Dự án', key: 'projects', width: 220, render: (_, r) => r.projects.join(', ') || '—' },
+            { title: 'Điểm hiệu suất', dataIndex: 'score', width: 130, align: 'center', render: (_, r) => <b className="th-num">{formatScore(r.score)}</b> },
             {
               title: 'Xếp loại',
+              dataIndex: 'rank',
+              width: 150,
               align: 'center',
-              render: (_, r) => <span data-band={r.rank}>{bands[r.rank]?.label ?? 'Chưa có kết quả'}</span>,
+              render: (_, r) => <StatusBadge tone={bandTones[r.rank] ?? 'neutral'}>{bands[r.rank]?.label ?? 'Chưa có kết quả'}</StatusBadge>,
             },
-            { title: 'So với kỳ trước', align: 'center', render: (_, r) => change(r.score, r.old) },
             {
-              title: 'Hành động',
+              title: 'So với kỳ trước',
+              key: 'change',
+              width: 140,
               align: 'center',
+              sorter: (a, b) => (a.score != null && a.old != null ? a.score - a.old : -99) - (b.score != null && b.old != null ? b.score - b.old : -99),
+              render: (_, r) => change(r.score, r.old),
+            },
+            {
+              title: 'Thao tác',
+              key: 'actions',
+              width: 130,
               render: (_, r) => (
-                <Tooltip title="Xem chi tiết kết quả">
-                  <Button
-                    type="text"
-                    size="small"
-                    icon={<EyeOutlined />}
-                    aria-label={'Xem kết quả ' + r.employeeName}
-                    disabled={!r.result}
-                    onClick={() => navigate('/results/' + r.result?.id + '/review')}
-                  />
-                </Tooltip>
+                <ActionCell
+                  name={r.employeeName}
+                  primary={{ key: 'view', label: 'Xem chi tiết', to: '/results/' + r.result?.id + '/review', disabled: !r.result }}
+                />
               ),
             },
           ]}
         />
         <footer>
-          <span>
-            Hiển thị {filtered.length ? start + 1 : 0} – {Math.min(start + size, filtered.length)} của{' '}
-            {filtered.length} nhân sự
-          </span>
-          <Pagination
-            current={current}
-            total={filtered.length}
-            pageSize={size}
-            showSizeChanger
-            pageSizeOptions={[8, 16, 32, 64]}
-            onChange={(p, n) => {
-              setPage(n === size ? p : 1);
-              setSize(n);
-            }}
-          />
+          <Button icon={<BarChartOutlined />} disabled={!results.length} onClick={() => navigate('/cycles/' + cycle.id + '/nine-box')}>
+            Xem biểu đồ 9-Box
+          </Button>
           {['Open', 'Reviewing'].includes(cycle.status) && (
             <Tooltip title="Cần phê duyệt kỳ trước khi công bố">
               <span>

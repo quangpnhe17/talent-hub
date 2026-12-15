@@ -1,6 +1,6 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
+import { DataTable, EmployeeCell, FilterBar, PageTabs, ProgressCell, SearchField, SelectFilter } from '@/shared/list';
 import { useState } from 'react';
-import { Button, Input, Progress, Select, Tabs } from 'antd';
+import { Button, Progress } from 'antd';
 import {
   TeamOutlined,
   UserOutlined,
@@ -11,14 +11,13 @@ import {
   RightOutlined,
   SendOutlined,
   SyncOutlined,
-  SearchOutlined,
   FileTextOutlined,
 } from '@ant-design/icons';
 import type { CycleProgressDto, ParticipantProgressDto } from '@/shared/types/api';
 import { roles, normalize, taskProgress } from './taskProgress';
 import './hrbp-progress.css';
 
-type Row = { id: string; name: string; total: number; done: number; person?: ParticipantProgressDto };
+type Row = { id: string; name: string; code?: string; grade?: string; total: number; done: number; person?: ParticipantProgressDto };
 const ratio = (done: number, total: number) => (total ? Math.round((done * 100) / total) : 0);
 const missingMentor = (p: ParticipantProgressDto) => !p.expectedMentorDays;
 const missingProject = (p: ParticipantProgressDto) =>
@@ -47,14 +46,16 @@ export default function HrbpProgress({
   const [people, setPeople] = useState(false);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
-  const [page, setPage] = useState(1);
   const { active, done, pending, percent, state } = taskProgress(data.tasks);
   const groups = new Map<string, Row>();
+  const grades = new Map(data.tasks.map((t) => [t.participantId, t.employeeGrade]));
   if (people)
     for (const person of data.participants)
       groups.set(person.participantId, {
         id: person.participantId,
-        name: person.employeeCode + ' · ' + person.employeeName,
+        name: person.employeeName,
+        code: person.employeeCode,
+        grade: grades.get(person.participantId),
         total: 0,
         done: 0,
         person,
@@ -73,18 +74,16 @@ export default function HrbpProgress({
   }
   const term = normalize(search.trim());
   const rows = [...groups.values()].filter((r) => {
-    if (!normalize(r.name).includes(term)) return false;
+    if (!normalize(r.name + ' ' + (r.code ?? '')).includes(term)) return false;
     if (status === 'mentor') return r.person && missingMentor(r.person);
     if (status === 'project') return r.person && missingProject(r.person);
     const complete = r.total > 0 && r.done === r.total;
     return !status || (status === 'done' ? complete : !complete);
   });
-  const current = Math.min(page, Math.max(1, Math.ceil(rows.length / 5)));
   const switchView = (employees: boolean, filter = '') => {
     setPeople(employees);
     setSearch('');
     setStatus(filter);
-    setPage(1);
   };
   const issues = [
     {
@@ -168,7 +167,7 @@ export default function HrbpProgress({
               })}
             </section>
           </div>
-          <Tabs
+          <PageTabs
             activeKey={people ? 'people' : 'projects'}
             onChange={(key) => switchView(key === 'people')}
             items={[
@@ -176,57 +175,30 @@ export default function HrbpProgress({
               { key: 'people', label: 'Chi tiết theo nhân sự' },
             ]}
           />
-          <section className="hp-details">
-            <div className="hp-tools">
-              <Input
-                size="large"
-                aria-label={'Tìm ' + label}
-                prefix={<SearchOutlined />}
-                placeholder={'Tìm theo tên ' + label + '...'}
-                allowClear
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setPage(1);
-                }}
+          <div className="hp-details">
+            <FilterBar onReset={() => { setSearch(''); setStatus(''); }} dirty={Boolean(search || status)}>
+              <SearchField value={search} onChange={setSearch} placeholder={'Tìm theo tên ' + label + '...'} />
+              <SelectFilter
+                label="Trạng thái"
+                value={status}
+                onChange={setStatus}
+                options={[
+                  { value: 'done', label: 'Đã hoàn thành' },
+                  { value: 'pending', label: 'Chưa hoàn thành' },
+                  ...(people
+                    ? [
+                        { value: 'mentor', label: 'Thiếu dữ liệu Mentor' },
+                        { value: 'project', label: 'Thiếu dữ liệu PM và TL' },
+                      ]
+                    : []),
+                ]}
               />
-              <label>
-                Trạng thái{' '}
-                <Select
-                  size="large"
-                  value={status}
-                  onChange={(v) => {
-                    setStatus(v);
-                    setPage(1);
-                  }}
-                  options={[
-                    { value: '', label: 'Tất cả' },
-                    { value: 'done', label: 'Đã hoàn thành' },
-                    { value: 'pending', label: 'Chưa hoàn thành' },
-                    ...(people
-                      ? [
-                          { value: 'mentor', label: 'Thiếu dữ liệu Mentor' },
-                          { value: 'project', label: 'Thiếu dữ liệu PM và TL' },
-                        ]
-                      : []),
-                  ]}
-                />
-              </label>
-            </div>
-            <WorkspaceTable<Row>
-          className="th-bounded-table"
-              size="small"
+            </FilterBar>
+            <DataTable<Row>
               rowKey="id"
+              unit={label}
               dataSource={rows}
-              scroll={{ x: 680 }}
-              pagination={{
-                current,
-                pageSize: 5,
-                showSizeChanger: false,
-                onChange: setPage,
-                showTotal: (total, [a, b]) =>
-                  'Hiển thị ' + a + ' – ' + b + ' của ' + total + ' ' + (people ? 'nhân sự' : 'nhóm'),
-              }}
+              emptyMessage={people ? 'Không có nhân sự nào khớp bộ lọc.' : 'Không có dự án nào khớp bộ lọc.'}
               expandable={
                 people
                   ? {
@@ -249,29 +221,25 @@ export default function HrbpProgress({
                   : undefined
               }
               columns={[
-                { title: '#', align: 'center', width: 44, render: (_, __, i) => (current - 1) * 5 + i + 1 },
-                { title: people ? 'Nhân sự' : 'Dự án', dataIndex: 'name' },
-                { title: 'Tổng phiếu', dataIndex: 'total', align: 'center' },
-                { title: 'Đã hoàn thành', dataIndex: 'done', align: 'center' },
-                { title: 'Chưa hoàn thành', align: 'center', render: (_, r) => r.total - r.done },
+                {
+                  title: people ? 'Nhân sự' : 'Dự án',
+                  dataIndex: 'name',
+                  width: 260,
+                  render: (_, r) => (people ? <EmployeeCell name={r.name} subtitle={r.grade} /> : r.name),
+                },
+                { title: 'Tổng phiếu', dataIndex: 'total', align: 'center', width: 110 },
+                { title: 'Đã hoàn thành', dataIndex: 'done', align: 'center', width: 130 },
+                { title: 'Chưa hoàn thành', key: 'pending', align: 'center', width: 140, sorter: (a, b) => a.total - a.done - (b.total - b.done), render: (_, r) => r.total - r.done },
                 {
                   title: 'Tiến độ',
-                  width: '27%',
-                  render: (_, r) =>
-                    r.total ? (
-                      <Progress
-                        percent={ratio(r.done, r.total)}
-                        strokeColor="#066aff"
-                        size={{ height: 12 }}
-                        format={(v) => v + '%'}
-                      />
-                    ) : (
-                      '—'
-                    ),
+                  key: 'progress',
+                  width: 200,
+                  sorter: (a, b) => ratio(a.done, a.total) - ratio(b.done, b.total),
+                  render: (_, r) => (r.total ? <ProgressCell percent={ratio(r.done, r.total)} /> : '—'),
                 },
               ]}
             />
-          </section>
+          </div>
         </div>
         <aside>
           <section>

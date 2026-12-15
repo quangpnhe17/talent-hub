@@ -8,6 +8,7 @@ import {
   Button,
   Descriptions,
   Input,
+  Modal,
   Radio,
   Skeleton,
   Space,
@@ -22,7 +23,28 @@ import { formatDate } from '@/shared/utils/format';
 import { getRoleLabel, getSourceMeta, getTaskStatusMeta } from '@/shared/utils/labels';
 
 export default function TaskFormPage() {
-  const { id, participantId: routeParticipantId } = useParams<{ id?: string; participantId?: string }>();
+  const { id, participantId } = useParams<{ id?: string; participantId?: string }>();
+  return <TaskFormContent id={id} participantId={participantId} />;
+}
+
+/** Xem/làm phiếu đánh giá của một nhân sự trong popup (không rời trang danh sách). */
+export function TaskFormModal({ participantId, onClose }: { participantId?: string; onClose: () => void }) {
+  return (
+    <Modal open={Boolean(participantId)} onCancel={onClose} footer={null} width={960} destroyOnClose title="Phiếu đánh giá">
+      {participantId && <TaskFormContent participantId={participantId} embedded />}
+    </Modal>
+  );
+}
+
+function TaskFormContent({
+  id,
+  participantId: routeParticipantId,
+  embedded = false,
+}: {
+  id?: string;
+  participantId?: string;
+  embedded?: boolean;
+}) {
   const [activeTaskId, setActiveTaskId] = useState<string | undefined>(id);
 
   // If navigated via legacy /tasks/:id, resolve its participantId first
@@ -103,11 +125,9 @@ export default function TaskFormPage() {
       key: task.id,
       label: (
         <Space size={6}>
-          <span>
-            [{axisTag}] {getSourceMeta(task.source).label}
-            {projText}
-            {roleText}
-            {allocText}
+          <span title={`${getSourceMeta(task.source).label}${projText}${roleText}${allocText}`}>
+            <strong>{axisTag}</strong>
+            {task.projectName ? ` · ${task.projectName}` : roleText}
           </span>
           <Tag color={statusMeta.color} style={{ margin: 0, fontSize: 11 }}>
             {statusMeta.label}
@@ -126,28 +146,37 @@ export default function TaskFormPage() {
     };
   });
 
+  const subtitle = (
+    <Space size={8} wrap>
+      <span>{bundle.cycleName}</span>
+      <span>·</span>
+      <span>Hạn nộp: {formatDate(bundle.submissionEnd)}</span>
+      <span>·</span>
+      <WorkspaceStatusPill tone={submittedCount === bundle.tasks.length ? 'green' : 'blue'}>
+        Đã nộp {submittedCount}/{bundle.tasks.length} phiếu
+      </WorkspaceStatusPill>
+    </Space>
+  );
+
   return (
     <div>
-      <WorkspacePageHeader
-        backTo="/tasks"
-        backLabel="Nhiệm vụ đánh giá"
-        breadcrumbs={[
-          { label: 'Nhiệm vụ đánh giá', to: '/tasks' },
-          { label: `${bundle.employeeName} (${bundle.employeeCode})` },
-        ]}
-        title={`Đánh giá nhân sự — ${bundle.employeeName} (${bundle.employeeCode})`}
-        subtitle={
-          <Space size={8} wrap>
-            <span>{bundle.cycleName}</span>
-            <span>·</span>
-            <span>Hạn nộp: {formatDate(bundle.submissionEnd)}</span>
-            <span>·</span>
-            <WorkspaceStatusPill tone={submittedCount === bundle.tasks.length ? 'green' : 'blue'}>
-              Đã nộp {submittedCount}/{bundle.tasks.length} phiếu
-            </WorkspaceStatusPill>
-          </Space>
-        }
-      />
+      {embedded ? (
+        <div style={{ marginBottom: 12 }}>
+          <h2 style={{ margin: 0, fontSize: 18 }}>{`Đánh giá ${bundle.employeeName}`}</h2>
+          <div style={{ color: '#64748b', marginTop: 4 }}>{subtitle}</div>
+        </div>
+      ) : (
+        <WorkspacePageHeader
+          backTo="/tasks"
+          backLabel="Nhiệm vụ đánh giá"
+          breadcrumbs={[
+            { label: 'Nhiệm vụ đánh giá', to: '/tasks' },
+            { label: `${bundle.employeeName} (${bundle.employeeCode})` },
+          ]}
+          title={`Đánh giá nhân sự — ${bundle.employeeName} (${bundle.employeeCode})`}
+          subtitle={subtitle}
+        />
+      )}
 
       <section className="th-panel">
         <Tabs
@@ -257,6 +286,14 @@ function SingleTaskPanel({
         </Descriptions.Item>
       </Descriptions>
 
+      {!canEdit && canViewPrivateResponse && (
+        <Alert
+          type="success"
+          showIcon
+          message={task.status === 'Submitted' ? 'Phiếu đã hoàn thành — không thể chỉnh sửa.' : 'Phiếu đã kết thúc đánh giá — không thể chỉnh sửa.'}
+        />
+      )}
+
       {!canViewPrivateResponse ? (
         <Alert type="info" showIcon message="Nội dung chi tiết điểm và nhận xét riêng của người đánh giá được bảo mật." />
       ) : (
@@ -272,15 +309,21 @@ function SingleTaskPanel({
                     <WorkspaceStatusPill tone="blue">Trọng số {(c.weight * 100).toFixed(0)}%</WorkspaceStatusPill>
                   </div>
                   <Radio.Group
-                    disabled={!canEdit}
                     value={cur.score || undefined}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      if (!canEdit) return;
                       setScores((prev) => ({
                         ...prev,
                         [c.id]: { score: e.target.value, comment: prev[c.id]?.comment || '' },
-                      }))
-                    }
-                    style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}
+                      }));
+                    }}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 8,
+                      marginBottom: 12,
+                      pointerEvents: canEdit ? undefined : 'none',
+                    }}
                   >
                     {[1, 2, 3, 4, 5].map((lvl) => (
                       <Radio key={lvl} value={lvl}>
@@ -289,7 +332,7 @@ function SingleTaskPanel({
                     ))}
                   </Radio.Group>
                   <Input.TextArea
-                    disabled={!canEdit}
+                    readOnly={!canEdit}
                     rows={2}
                     value={cur.comment}
                     onChange={(e) =>
@@ -316,7 +359,7 @@ function SingleTaskPanel({
               </h3>
             </div>
             <Input.TextArea
-              disabled={!canEdit}
+              readOnly={!canEdit}
               rows={4}
               maxLength={4000}
               showCount
@@ -333,7 +376,7 @@ function SingleTaskPanel({
                 Liên kết minh chứng HTTPS (mỗi dòng một URL, tùy chọn)
               </label>
               <Input.TextArea
-                disabled={!canEdit}
+                readOnly={!canEdit}
                 rows={2}
                 value={evidenceLinksText}
                 onChange={(e) => setEvidenceLinksText(e.target.value)}

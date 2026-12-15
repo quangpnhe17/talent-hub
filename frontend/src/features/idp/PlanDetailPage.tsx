@@ -1,7 +1,7 @@
 import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
 import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
+import { ActionCell, DataTable, DateCell, ProgressCell, StatusBadge } from '@/shared/list';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
 import { useState } from 'react';
 import {
@@ -12,13 +12,12 @@ import {
   Form,
   Input,
   Modal,
-  Progress,
   Skeleton,
   Space,
   Typography,
 } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import dayjs from 'dayjs';
 import { apiRequest } from '@/shared/api/http';
 import type { DevelopmentPlanDto, DevelopmentPlanItemDto } from '@/shared/types/api';
@@ -26,7 +25,7 @@ import { formatDate } from '@/shared/utils/format';
 import { getBoxShortName, getGoalStatusMeta, getPlanStatusMeta } from '@/shared/utils/labels';
 import { useAuth } from '@/app/AuthContext';
 import CompetencyFields, { COMPETENCY_FIELD_DEFAULTS } from '@/shared/components/CompetencyFields';
-import CompetencyCell from '@/shared/components/CompetencyCell';
+import { COMPETENCY_TYPE_META, competencyLevelText } from '@/shared/utils/competency';
 
 export default function PlanDetailPage() {
   const { message, modal, handleApiFormError } = useWorkspaceFeedback();
@@ -116,7 +115,7 @@ export default function PlanDetailPage() {
         subtitle={
           <Space size={8} wrap>
             <WorkspaceStatusPill tone={mapAntColorToTone(statusMeta.color)}>{statusMeta.label}</WorkspaceStatusPill>
-            <span>{data.cycleName ? `${data.cycleName} · ` : ''}{data.employeeCode} — {data.employeeName}</span>
+            <span>{data.cycleName ? `${data.cycleName} · ` : ''}{data.employeeName}</span>
           </Space>
         }
         actions={
@@ -152,7 +151,7 @@ export default function PlanDetailPage() {
 
       <section className="th-panel" style={{ marginBottom: 18 }}>
         <Descriptions bordered size="small" column={{ xs: 1, sm: 2, md: 3 }}>
-          <Descriptions.Item label="Nhân sự">{data.employeeCode} — {data.employeeName}</Descriptions.Item>
+          <Descriptions.Item label="Nhân sự">{data.employeeName}</Descriptions.Item>
           <Descriptions.Item label="Mentor">{data.mentorName}</Descriptions.Item>
           <Descriptions.Item label="Kỳ đánh giá">{data.cycleName || 'Chưa gắn kỳ đánh giá'}</Descriptions.Item>
           <Descriptions.Item label="Hạn hoàn thành">{formatDate(data.dueOn)}</Descriptions.Item>
@@ -176,74 +175,73 @@ export default function PlanDetailPage() {
         <div className="th-panel-header">
           <h2>Hạng mục phát triển &amp; Mục tiêu liên kết ({data.items.length})</h2>
         </div>
-        <WorkspaceTable<DevelopmentPlanItemDto>
+        <DataTable<DevelopmentPlanItemDto>
           rowKey="id"
-          size="small"
-          pagination={false}
+          unit="hạng mục"
           dataSource={data.items}
+          emptyMessage="Kế hoạch chưa có hạng mục phát triển năng lực nào."
           columns={[
             {
-              title: "Năng lực cần phát triển",
-              width: 340,
+              title: 'Năng lực',
+              dataIndex: 'competency',
+              width: 220,
               render: (_, r) => (
-                <Space align="start">
-                  <CompetencyCell type={r.competencyType} name={r.competency} current={r.currentLevel} target={r.targetLevel} activity={r.title} />
-                  {r.isReplacement && <WorkspaceStatusPill tone="purple">Thay thế</WorkspaceStatusPill>}
-                </Space>
+                <>
+                  {r.competency || 'Chưa nêu năng lực'} {r.isReplacement && <StatusBadge tone="purple">Thay thế</StatusBadge>}
+                  <span className="th-cell-sub">{r.competencyType ? COMPETENCY_TYPE_META[r.competencyType]?.label : ''}</span>
+                </>
               ),
             },
-            { title: 'Tiêu chí hoàn thành', dataIndex: 'successCriteria' },
-            { title: 'Hạn', dataIndex: 'dueOn', width: 115, render: formatDate },
+            { title: 'Mức mục tiêu', key: 'level', width: 170, render: (_, r) => competencyLevelText(r.currentLevel, r.targetLevel) },
+            { title: 'Hoạt động thực hành', dataIndex: 'title' },
+            { title: 'Hạn', dataIndex: 'dueOn', width: 110, align: 'center', render: (v: string) => <DateCell value={v} /> },
             {
-              title: 'Mục tiêu liên kết',
-              width: 235,
-              render: (_, r) =>
-                r.linkedGoalId ? (
-                  <Space direction="vertical" size={4} style={{ width: '100%' }}>
-                    <Space size={6}>
-                      <Link to={`/goals/${r.linkedGoalId}`} style={{ color: '#0648d0', fontWeight: 600 }}>Xem mục tiêu</Link>
-                      {r.linkedGoalStatus && (
-                        <WorkspaceStatusPill tone={mapAntColorToTone(getGoalStatusMeta(r.linkedGoalStatus).color)}>
-                          {getGoalStatusMeta(r.linkedGoalStatus).label}
-                        </WorkspaceStatusPill>
-                      )}
-                    </Space>
-                    <Progress percent={r.linkedGoalProgress ?? 0} size="small" strokeColor="#0754f7" style={{ margin: 0 }} />
-                  </Space>
-                ) : (
-                  <Typography.Text type="secondary">Chưa sinh mục tiêu</Typography.Text>
-                ),
+              title: 'Tiến độ',
+              dataIndex: 'linkedGoalProgress',
+              width: 150,
+              render: (p: number | null | undefined, r) =>
+                r.linkedGoalId ? <ProgressCell percent={p} overdue={r.linkedGoalStatus === 'Cancelled'} /> : <Typography.Text type="secondary">Chưa sinh mục tiêu</Typography.Text>,
+            },
+            {
+              title: 'Trạng thái',
+              dataIndex: 'linkedGoalStatus',
+              width: 150,
+              align: 'center',
+              render: (st: string | null | undefined) =>
+                st ? <StatusBadge tone={mapAntColorToTone(getGoalStatusMeta(st).color)}>{getGoalStatusMeta(st).label}</StatusBadge> : '—',
             },
             {
               title: 'Thao tác',
-              width: 160,
+              key: 'actions',
+              width: 180,
               render: (_, r) => {
+                const view = r.linkedGoalId ? { key: 'goal', label: 'Xem mục tiêu', to: `/goals/${r.linkedGoalId}` } : undefined;
                 if (data.status === 'NeedsAttention' && data.isCurrentMentor && r.linkedGoalStatus === 'Cancelled') {
                   return (
-                    <Button
-                      size="small"
-                      onClick={() => {
-                        setReplaceItemId(r.id);
-                        replaceForm.setFieldsValue({ ...COMPETENCY_FIELD_DEFAULTS, competencyType: r.competencyType, competency: r.competency, currentLevel: r.currentLevel, targetLevel: r.targetLevel, dueOn: dayjs().add(45, 'day') });
+                    <ActionCell
+                      name={r.competency}
+                      primary={{
+                        key: 'replace',
+                        label: 'Tạo hạng mục thay thế',
+                        onClick: () => {
+                          setReplaceItemId(r.id);
+                          replaceForm.setFieldsValue({ ...COMPETENCY_FIELD_DEFAULTS, competencyType: r.competencyType, competency: r.competency, currentLevel: r.currentLevel, targetLevel: r.targetLevel, dueOn: dayjs().add(45, 'day') });
+                        },
                       }}
-                    >
-                      Tạo hạng mục thay thế
-                    </Button>
+                      more={view ? [view] : undefined}
+                    />
                   );
                 }
                 if (r.isReplacement && !r.confirmedByEmployee && data.isOwner) {
                   return (
-                    <Button
-                      type="primary"
-                      size="small"
-                      loading={confirmReplacementMutation.isPending}
-                      onClick={() => confirmReplacementMutation.mutate(r.id)}
-                    >
-                      Xác nhận thay thế
-                    </Button>
+                    <ActionCell
+                      name={r.competency}
+                      primary={{ key: 'confirm', label: 'Xác nhận thay thế', disabled: confirmReplacementMutation.isPending, onClick: () => confirmReplacementMutation.mutate(r.id) }}
+                      more={view ? [view] : undefined}
+                    />
                   );
                 }
-                return null;
+                return view ? <ActionCell name={r.competency} primary={view} /> : null;
               },
             },
           ]}
