@@ -1,56 +1,22 @@
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
-import WorkspaceAvatar from '@/shared/components/WorkspaceAvatar';
-import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
-import { useEffect, useMemo, useState } from 'react';
-import WorkspaceActionIcon from '@/shared/components/WorkspaceActionIcon';
-import { Link } from 'react-router-dom';
-import {
-  Button,
-  DatePicker,
-  Empty,
-  Form,
-  Input,
-  InputNumber,
-  Modal,
-  Pagination,
-  Progress,
-  Segmented,
-  Select,
-  Skeleton,
-  Space,
-  Tabs,
-  Tag,
-  Tooltip,
-} from 'antd';
-import {
-  AppstoreOutlined,
-  CheckCircleOutlined,
-  EditOutlined,
-  ExclamationCircleOutlined,
-  EyeOutlined,
-  HistoryOutlined,
-  InfoCircleOutlined,
-  PlusOutlined,
-  SolutionOutlined,
-  StopOutlined,
-  SwapOutlined,
-  TeamOutlined,
-  UnorderedListOutlined,
-  UserAddOutlined,
-} from '@ant-design/icons';
+import { useMemo, useState } from 'react';
+import { Button, DatePicker, Drawer, Form, Input, InputNumber, Modal, Select, Space, Tabs, Tooltip } from 'antd';
+import type { ColumnsType } from 'antd/es/table';
+import { PlusOutlined, UserAddOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
+import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
+import { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
+import { ActionCell, DataTable, DateCell, EmployeeCell, FilterBar, ListLayout, PageHeader, PageTabs, ProgressCell, SearchField, SelectFilter, StatusBadge } from '@/shared/list';
 import { apiRequest } from '@/shared/api/http';
 import type {
   EmployeeDto,
   MentorAssignmentDto,
   MentorCoverageDto,
   MentorFocusArea,
+  MentorMenteeBriefDto,
   MentorProfileDto,
   PagedResult,
 } from '@/shared/types/api';
-import { formatDate } from '@/shared/utils/format';
 import { getMentorFocusMeta, MENTOR_FOCUS_META } from '@/shared/utils/labels';
 import { useAuth } from '@/app/AuthContext';
 import './mentoring.css';
@@ -62,7 +28,7 @@ const FOCUS_OPTIONS = (Object.keys(MENTOR_FOCUS_META) as MentorFocusArea[]).map(
 
 function FocusTag({ area }: { area?: string | null }) {
   const meta = getMentorFocusMeta(area);
-  return <Tag color={meta.color} style={{ marginInlineEnd: 0 }}>{meta.label}</Tag>;
+  return <StatusBadge tone={mapAntColorToTone(meta.color)}>{meta.label}</StatusBadge>;
 }
 
 function isGovernanceOrHrRole(title: string, grade: string) {
@@ -79,11 +45,10 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
   const qc = useQueryClient();
 
   // ---- Bộ lọc danh sách Mentor ----
+  const [tab, setTab] = useState<'mentors' | 'unassigned'>('mentors');
   const [mentorSearch, setMentorSearch] = useState('');
   const [mentorFocus, setMentorFocus] = useState<MentorFocusArea | undefined>();
   const [mentorStatusFilter, setMentorStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
-  const [mentorViewMode, setMentorViewMode] = useState<'grid' | 'list'>('grid');
-  const [gridPage, setGridPage] = useState(1);
   const [selectedMentorId, setSelectedMentorId] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<'info' | 'mentees' | 'history'>('info');
 
@@ -105,7 +70,7 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
     queryKey: ['mentors', 'all'],
     queryFn: () => apiRequest<PagedResult<MentorProfileDto>>('/mentors?page=1&pageSize=100'),
   });
-  const allMentors = allMentorsQuery.data?.items ?? [];
+  const allMentors = useMemo(() => allMentorsQuery.data?.items ?? [], [allMentorsQuery.data?.items]);
   const activeMentors = useMemo(() => allMentors.filter((m) => m.isActive), [allMentors]);
 
   const filteredMentors = useMemo(() => {
@@ -132,22 +97,7 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
       );
   }, [allMentors, mentorFocus, mentorSearch, mentorStatusFilter]);
 
-  const GRID_PAGE_SIZE = 6;
-  const pagedMentors = useMemo(() => {
-    const start = (gridPage - 1) * GRID_PAGE_SIZE;
-    return filteredMentors.slice(start, start + GRID_PAGE_SIZE);
-  }, [filteredMentors, gridPage]);
-
-  const selectedMentor = useMemo(
-    () => filteredMentors.find((m) => m.id === selectedMentorId) ?? filteredMentors[0] ?? null,
-    [filteredMentors, selectedMentorId],
-  );
-
-  useEffect(() => {
-    if (selectedMentor && selectedMentor.id !== selectedMentorId) {
-      setSelectedMentorId(selectedMentor.id);
-    }
-  }, [selectedMentor, selectedMentorId]);
+  const selectedMentor = useMemo(() => allMentors.find((m) => m.id === selectedMentorId) ?? null, [allMentors, selectedMentorId]);
 
   // Lịch sử phân công thực tế của Mentor đang chọn
   const selectedMentorHistoryQuery = useQuery({
@@ -302,7 +252,7 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
         return {
           value: m.employeeId,
           disabled: full,
-          label: `${m.employeeName} (${m.employeeCode}) — ${getMentorFocusMeta(m.focusArea).label} · ${m.activeMenteeCount}/${m.maxMentees} Mentee${full ? ' · đã đủ' : ''}`,
+          label: `${m.employeeName} · ${getMentorFocusMeta(m.focusArea).label} · ${m.activeMenteeCount}/${m.maxMentees} Mentee${full ? ' · đã đủ' : ''}`,
         };
       });
 
@@ -310,10 +260,10 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
   const formSelectedMentor = activeMentors.find((m) => m.employeeId === formSelectedMentorId);
   const menteeOptions = (employees?.items ?? [])
     .filter((e) => e.id !== formSelectedMentorId)
-    .map((e) => ({ value: e.id, label: `${e.code} — ${e.fullName} (${e.grade})` }));
+    .map((e) => ({ value: e.id, label: `${e.fullName} (${e.grade})` }));
   const registerOptions = (employees?.items ?? [])
     .filter((e) => !mentorEmployeeIds.has(e.id))
-    .map((e) => ({ value: e.id, label: `${e.code} — ${e.fullName} · ${e.title}` }));
+    .map((e) => ({ value: e.id, label: `${e.fullName} · ${e.title}` }));
 
   const openAssign = (mentorEmployeeId?: string, menteeEmployeeId?: string) => {
     createForm.resetFields();
@@ -342,523 +292,311 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
     </Space>
   );
 
-  const coveragePct = coverage?.activeEmployees
-    ? Math.round((coverage.withMentor * 100) / coverage.activeEmployees)
-    : 0;
+  const mentorFilterDirty = Boolean(mentorSearch || mentorFocus || mentorStatusFilter !== 'all');
+  const resetFilters = () => {
+    setMentorSearch('');
+    setMentorFocus(undefined);
+    setMentorStatusFilter('all');
+  };
 
-  return (
-    <div className={embedded ? undefined : 'th-list-page'}>
-      {!embedded && (
-        <WorkspacePageHeader
-          title="Mentoring"
-          subtitle="Quản lý và theo dõi hoạt động mentor – mentee trong tổ chức."
-          actions={headerAction}
+  const unassignedFiltered = (() => {
+    const q = mentorSearch.trim().toLowerCase();
+    if (!q) return unassignedSorted;
+    return unassignedSorted.filter(
+      (p) => p.fullName.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || p.title.toLowerCase().includes(q),
+    );
+  })();
+
+  const openDetail = (m: MentorProfileDto) => {
+    setDetailTab('info');
+    setSelectedMentorId(m.id);
+  };
+
+  const openEdit = (m: MentorProfileDto) => {
+    setEditTarget(m);
+    editForm.setFieldsValue({ focusArea: m.focusArea, expertise: m.expertise, maxMentees: m.maxMentees });
+  };
+
+  const mentorColumns: ColumnsType<MentorProfileDto> = [
+    {
+      title: 'Mentor',
+      dataIndex: 'employeeName',
+      width: 240,
+      render: (_, r) => <EmployeeCell name={r.employeeName} subtitle={`${r.title} · ${r.grade}`} />,
+    },
+    { title: 'Lĩnh vực hướng dẫn', dataIndex: 'focusArea', width: 210, render: (a: string) => <FocusTag area={a} /> },
+    { title: 'Chuyên môn', dataIndex: 'expertise', ellipsis: true },
+    {
+      title: 'Số Mentee',
+      dataIndex: 'activeMenteeCount',
+      width: 110,
+      align: 'center',
+      render: (n: number, r) =>
+        n >= r.maxMentees ? <StatusBadge tone="red">{n}/{r.maxMentees}</StatusBadge> : <span className="th-num">{n}/{r.maxMentees}</span>,
+    },
+    {
+      title: 'Trạng thái',
+      dataIndex: 'isActive',
+      width: 150,
+      align: 'center',
+      render: (v: boolean) => <StatusBadge tone={v ? 'green' : 'amber'}>{v ? 'Đang hoạt động' : 'Tạm ngưng'}</StatusBadge>,
+    },
+    {
+      title: 'Thao tác',
+      key: 'actions',
+      width: 150,
+      render: (_, r) => (
+        <ActionCell
+          name={r.employeeName}
+          primary={{ key: 'view', label: 'Xem chi tiết', onClick: () => openDetail(r) }}
+          more={
+            isHrbp
+              ? [
+                  { key: 'assign', label: 'Phân công Mentee', disabled: !r.isActive || r.activeMenteeCount >= r.maxMentees, onClick: () => openAssign(r.employeeId) },
+                  { key: 'edit', label: 'Sửa hồ sơ Mentor', onClick: () => openEdit(r) },
+                  { key: 'toggle', label: r.isActive ? 'Tạm ngưng' : 'Kích hoạt lại', danger: r.isActive, onClick: () => toggleMentorActive(r) },
+                ]
+              : undefined
+          }
+        />
+      ),
+    },
+  ];
+
+  type UnassignedRow = (typeof unassignedSorted)[number];
+  const unassignedColumns: ColumnsType<UnassignedRow> = [
+    {
+      title: 'Nhân sự',
+      dataIndex: 'fullName',
+      width: 280,
+      render: (_, p) => <EmployeeCell name={p.fullName} />,
+    },
+    { title: 'Chức danh', dataIndex: 'title', width: 260 },
+    { title: 'Cấp bậc', dataIndex: 'grade', width: 140 },
+    ...(isHrbp
+      ? [
+          {
+            title: 'Thao tác',
+            key: 'actions',
+            width: 160,
+            render: (_: unknown, p: UnassignedRow) => (
+              <ActionCell
+                name={p.fullName}
+                primary={{ key: 'assign', label: 'Phân công Mentor', disabled: noMentorYet, onClick: () => openAssign(undefined, p.employeeId) }}
+              />
+            ),
+          } as ColumnsType<UnassignedRow>[number],
+        ]
+      : []),
+  ];
+
+  const historyColumns: ColumnsType<MentorAssignmentDto> = [
+    { title: 'Mentee', dataIndex: 'menteeName', width: 180, render: (_, h) => <EmployeeCell name={h.menteeName} /> },
+    { title: 'Từ ngày', dataIndex: 'startOn', width: 110, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    { title: 'Đến ngày', dataIndex: 'endOn', width: 110, align: 'center', render: (v?: string | null) => (v ? <DateCell value={v} /> : 'Hiện tại') },
+    {
+      title: 'Trạng thái',
+      dataIndex: 'isActive',
+      width: 110,
+      align: 'center',
+      render: (v: boolean) => <StatusBadge tone={v ? 'blue' : 'neutral'}>{v ? 'Hiệu lực' : 'Kết thúc'}</StatusBadge>,
+    },
+    {
+      title: 'Thao tác',
+      key: 'actions',
+      width: 120,
+      render: (_, h) => (
+        <ActionCell
+          name={h.menteeName}
+          primary={{ key: 'view', label: 'Xem chi tiết', to: `/mentoring/${h.id}` }}
+          more={
+            isHrbp && h.isActive
+              ? [
+                  { key: 'replace', label: 'Đổi Mentor', onClick: () => { setReplaceTarget(h); replaceForm.setFieldsValue({ effectiveOn: dayjs() }); } },
+                  { key: 'end', label: 'Kết thúc phân công', danger: true, onClick: () => { setEndTarget(h); endForm.setFieldsValue({ endOn: dayjs() }); } },
+                ]
+              : undefined
+          }
+        />
+      ),
+    },
+  ];
+
+  const menteeColumns: ColumnsType<MentorMenteeBriefDto> = [
+    { title: 'Mentee', dataIndex: 'fullName', width: 220, render: (_, mt) => <EmployeeCell name={mt.fullName} /> },
+    { title: 'Từ ngày', dataIndex: 'startOn', width: 120, align: 'center', render: (v: string) => <DateCell value={v} /> },
+    {
+      title: 'Thao tác',
+      key: 'actions',
+      width: 130,
+      render: (_, mt) => <ActionCell name={mt.fullName} primary={{ key: 'view', label: 'Xem chi tiết', to: `/mentoring/${mt.assignmentId}` }} />,
+    },
+  ];
+
+  const content = (
+    <>
+      {canSeeCoverage && (
+        <PageTabs
+          activeKey={tab}
+          onChange={(k) => setTab(k as 'mentors' | 'unassigned')}
+          items={[
+            { key: 'mentors', label: 'Mentor', count: allMentors.length },
+            { key: 'unassigned', label: 'Nhân sự chưa có Mentor', count: coverage?.withoutMentor },
+          ]}
         />
       )}
 
-      {coverage && (
-        <div className="th-mentoring-kpi-grid">
-          <div className="th-mentoring-kpi th-mentoring-kpi--blue">
-            <span className="th-mentoring-kpi__icon"><TeamOutlined /></span>
-            <div className="th-mentoring-kpi__body">
-              <span className="th-mentoring-kpi__label">Nhân sự đang làm việc</span>
-              <span className="th-mentoring-kpi__value">{coverage.activeEmployees}</span>
-            </div>
-          </div>
-
-          <div className="th-mentoring-kpi th-mentoring-kpi--green">
-            <span className="th-mentoring-kpi__icon"><CheckCircleOutlined /></span>
-            <div className="th-mentoring-kpi__body">
-              <span className="th-mentoring-kpi__label">Đã có Mentor</span>
-              <span className="th-mentoring-kpi__value">{coverage.withMentor}</span>
-              <span className="th-mentoring-kpi__sub">{coveragePct}% nhân sự</span>
-            </div>
-          </div>
-
-          <div className="th-mentoring-kpi th-mentoring-kpi--amber">
-            <span className="th-mentoring-kpi__icon"><ExclamationCircleOutlined /></span>
-            <div className="th-mentoring-kpi__body">
-              <span className="th-mentoring-kpi__label">Chưa có Mentor</span>
-              <span className="th-mentoring-kpi__value">{coverage.withoutMentor}</span>
-              <span className="th-mentoring-kpi__sub">Cần phân công sớm</span>
-            </div>
-          </div>
-
-          <div
-            className="th-mentoring-kpi th-mentoring-kpi--purple is-clickable"
-            onClick={() => {
-              setMentorStatusFilter('active');
-              setGridPage(1);
-            }}
-          >
-            <span className="th-mentoring-kpi__icon"><SolutionOutlined /></span>
-            <div className="th-mentoring-kpi__body">
-              <span className="th-mentoring-kpi__label">Mentor đang hoạt động</span>
-              <span className="th-mentoring-kpi__value">{coverage.activeMentors}</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className={`th-mentoring-workspace ${!canSeeCoverage ? 'no-unassigned' : ''}`}>
-        {/* Cột trái: Bộ lọc + Lưới thẻ Mentor (hoặc danh sách) */}
-        <div className="th-mentoring-left-col">
-          <div className="th-mentoring-toolbar">
-            <Input.Search
-              allowClear
-              placeholder="Tìm mentor hoặc mentee theo tên, mã, chuyên môn..."
-              style={{ flex: 1, minWidth: 190 }}
-              value={mentorSearch}
-              onChange={(e) => {
-                setMentorSearch(e.target.value);
-                setGridPage(1);
-              }}
-            />
-            <Select
-              allowClear
-              placeholder="Lĩnh vực: Tất cả"
-              style={{ width: 165 }}
-              options={FOCUS_OPTIONS}
+      {tab === 'mentors' ? (
+        <>
+          <FilterBar onReset={resetFilters} dirty={mentorFilterDirty}>
+            <SearchField value={mentorSearch} onChange={setMentorSearch} placeholder="Tìm Mentor, Mentee, chuyên môn..." />
+            <SelectFilter
+              label="Lĩnh vực"
+              width={230}
               value={mentorFocus}
-              onChange={(v) => {
-                setMentorFocus(v);
-                setGridPage(1);
-              }}
+              onChange={(v) => setMentorFocus((v || undefined) as MentorFocusArea | undefined)}
+              options={FOCUS_OPTIONS}
             />
-            <Select
-              style={{ width: 150 }}
-              value={mentorStatusFilter}
-              onChange={(v) => {
-                setMentorStatusFilter(v);
-                setGridPage(1);
-              }}
+            <SelectFilter
+              label="Trạng thái"
+              value={mentorStatusFilter === 'all' ? '' : mentorStatusFilter}
+              onChange={(v) => setMentorStatusFilter((v || 'all') as 'all' | 'active' | 'inactive')}
               options={[
-                { value: 'all', label: 'Trạng thái: Tất cả' },
                 { value: 'active', label: 'Đang hoạt động' },
                 { value: 'inactive', label: 'Tạm ngưng' },
               ]}
             />
-            <Segmented
-              value={mentorViewMode}
-              onChange={(v) => setMentorViewMode(v as 'grid' | 'list')}
-              options={[
-                { value: 'grid', icon: <AppstoreOutlined /> },
-                { value: 'list', icon: <UnorderedListOutlined /> },
-              ]}
-            />
-          </div>
+          </FilterBar>
+          <DataTable<MentorProfileDto>
+            rowKey="id"
+            unit="Mentor"
+            columns={mentorColumns}
+            dataSource={filteredMentors}
+            loading={allMentorsQuery.isLoading}
+            error={allMentorsQuery.error}
+            retry={() => allMentorsQuery.refetch()}
+            emptyMessage="Không có Mentor phù hợp bộ lọc."
+            emptyHint={isHrbp ? 'Chọn "Đăng ký Mentor" để thêm Mentor mới.' : undefined}
+          />
+        </>
+      ) : (
+        <>
+          <FilterBar onReset={() => setMentorSearch('')} dirty={Boolean(mentorSearch)}>
+            <SearchField value={mentorSearch} onChange={setMentorSearch} placeholder="Tìm theo tên, chức danh..." />
+          </FilterBar>
+          <DataTable<UnassignedRow>
+            rowKey="employeeId"
+            unit="nhân sự"
+            columns={unassignedColumns}
+            dataSource={unassignedFiltered}
+            loading={unassignedQuery.isLoading}
+            error={unassignedQuery.error}
+            retry={() => unassignedQuery.refetch()}
+            emptyMessage="Tất cả nhân sự đang làm việc đã có Mentor."
+          />
+        </>
+      )}
+    </>
+  );
 
-          {allMentorsQuery.isLoading ? (
-            <Skeleton active paragraph={{ rows: 8 }} />
-          ) : filteredMentors.length === 0 ? (
-            <section className="th-panel" style={{ padding: 28 }}>
-              <Empty description="Không có Mentor phù hợp bộ lọc." />
-            </section>
-          ) : mentorViewMode === 'grid' ? (
-            <>
-              <div className="th-mentor-card-grid">
-                {pagedMentors.map((m, idx) => {
-                  const isSelected = selectedMentor?.id === m.id;
-                  const isFull = m.activeMenteeCount >= m.maxMentees;
-                  return (
-                    <div
-                      key={m.id}
-                      className={`th-mentor-tile ${isSelected ? 'is-selected' : ''}`}
-                      onClick={() => setSelectedMentorId(m.id)}
-                    >
-                      <div className="th-mentor-tile__head">
-                        <WorkspaceAvatar className="th-avatar-circle" name={m.employeeName} tone={idx % 5} />
-                        <div className="th-mentor-tile__info">
-                          <div className="th-mentor-tile__name">{m.employeeName}</div>
-                          <div className="th-mentor-tile__title">
-                            {m.title} · {m.grade}
-                          </div>
-                          <div style={{ marginTop: 4 }}>
-                            <Tag color="purple" style={{ marginInlineEnd: 0, fontSize: 11 }}>
-                              Mentor
-                            </Tag>
-                          </div>
-                        </div>
-                      </div>
+  return (
+    <>
+      {embedded ? (
+        content
+      ) : (
+        <ListLayout>
+          <PageHeader
+            breadcrumbs={[{ label: 'Phối hợp' }, { label: 'Hướng dẫn (Mentoring)' }]}
+            title="Mentoring"
+            subtitle="Quản lý Mentor, phân công và theo dõi nhân sự được hướng dẫn."
+            actions={headerAction}
+          />
+          {content}
+        </ListLayout>
+      )}
 
-                      <div className="th-mentor-tile__tags">
-                        <FocusTag area={m.focusArea} />
-                        <Tag style={{ marginInlineEnd: 0, color: '#475569' }}>{m.employeeCode}</Tag>
-                      </div>
-
-                      <div className="th-mentor-tile__footer">
-                        <span className="th-mentor-tile__count" style={{ color: isFull ? '#dc2626' : '#334155' }}>
-                          <TeamOutlined />
-                          <span>
-                            {m.activeMenteeCount}/{m.maxMentees} Mentee
-                          </span>
-                        </span>
-                        <span className={`th-status-dot ${m.isActive ? 'th-status-dot--active' : 'th-status-dot--paused'}`}>
-                          {m.isActive ? 'Đang hoạt động' : 'Tạm ngưng'}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="th-mentor-grid-pagination">
-                <span>
-                  Hiển thị {(gridPage - 1) * GRID_PAGE_SIZE + 1} –{' '}
-                  {Math.min(gridPage * GRID_PAGE_SIZE, filteredMentors.length)} trên {filteredMentors.length} mentor
-                </span>
-                <Pagination
-                  size="small"
-                  current={gridPage}
-                  pageSize={GRID_PAGE_SIZE}
-                  total={filteredMentors.length}
-                  onChange={(p) => setGridPage(p)}
-                  showSizeChanger={false}
-                />
-              </div>
-            </>
-          ) : (
-            <section className="th-panel th-table-surface">
-              <WorkspaceTable<MentorProfileDto>
-                rowKey="id"
-                size="small"
-                dataSource={filteredMentors}
-                pagination={{ pageSize: 10, showSizeChanger: false }}
-                onRow={(record) => ({
-                  onClick: () => setSelectedMentorId(record.id),
-                  style: {
-                    cursor: 'pointer',
-                    background: selectedMentor?.id === record.id ? '#eff6ff' : undefined,
-                  },
-                })}
-                columns={[
-                  {
-                    title: 'Mentor',
-                    render: (_, r, idx) => (
-                      <span className="th-person-cell-plain">
-                        <WorkspaceAvatar className="th-avatar-circle" name={r.employeeName} tone={idx % 5} />
-                        <span>
-                          <strong>{r.employeeName}</strong>{' '}
-                          <span style={{ color: '#64748b', fontSize: 12 }}>({r.employeeCode})</span>
-                          <div style={{ color: '#64748b', fontSize: 12 }}>{r.title}</div>
-                        </span>
-                      </span>
-                    ),
-                  },
-                  { title: 'Lĩnh vực', width: 165, render: (_, r) => <FocusTag area={r.focusArea} /> },
-                  {
-                    title: 'Sức chứa',
-                    width: 110,
-                    render: (_, r) => (
-                      <strong style={{ color: r.activeMenteeCount >= r.maxMentees ? '#dc2626' : '#0f172a' }}>
-                        {r.activeMenteeCount}/{r.maxMentees}
-                      </strong>
-                    ),
-                  },
-                  {
-                    title: 'Trạng thái',
-                    width: 125,
-                    render: (_, r) => (
-                      <span className={`th-status-dot ${r.isActive ? 'th-status-dot--active' : 'th-status-dot--paused'}`}>
-                        {r.isActive ? 'Đang hoạt động' : 'Tạm ngưng'}
-                      </span>
-                    ),
-                  },
-                ]}
-              />
-            </section>
-          )}
-        </div>
-
-        {/* Cột giữa: Chi tiết Mentor đang chọn (Thông tin / Danh sách mentee / Lịch sử) */}
-        <aside className="th-mentor-detail-panel">
-          {!selectedMentor ? (
-            <Empty description="Chọn một Mentor bên trái để xem chi tiết" />
-          ) : (
-            <>
-              <div className="th-mentor-detail-head">
-                <WorkspaceAvatar className="th-avatar-circle" name={selectedMentor.employeeName} tone={0} />
-                <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                    <strong style={{ fontSize: 16, color: '#0f172a' }}>{selectedMentor.employeeName}</strong>
-                    <Tag color="purple" style={{ marginInlineEnd: 0 }}>Mentor</Tag>
-                  </div>
-                  <div style={{ fontSize: 12.5, color: '#64748b', marginTop: 2 }}>
-                    {selectedMentor.title} · {selectedMentor.grade}
-                  </div>
-                </div>
-                {isHrbp && (
-                  <Tooltip title="Sửa hồ sơ Mentor">
-                    <Button
-                      size="small"
-                      type="text"
-                      icon={<EditOutlined />}
-                      onClick={() => {
-                        setEditTarget(selectedMentor);
-                        editForm.setFieldsValue({
-                          focusArea: selectedMentor.focusArea,
-                          expertise: selectedMentor.expertise,
-                          maxMentees: selectedMentor.maxMentees,
-                        });
-                      }}
-                    />
-                  </Tooltip>
-                )}
-              </div>
-
-              <Tabs
-                size="small"
-                activeKey={detailTab}
-                onChange={(k) => setDetailTab(k as 'info' | 'mentees' | 'history')}
-                items={[
-                  {
-                    key: 'info',
-                    label: (
-                      <Space size={4}>
-                        <InfoCircleOutlined />
-                        <span>Thông tin</span>
-                      </Space>
-                    ),
-                    children: (
-                      <div>
-                        <div className="th-mentor-detail-card">
-                          <h4>Thông tin Mentor</h4>
-                          <div className="th-mentor-detail-rows">
-                            <div className="th-mentor-detail-row">
-                              <span className="th-mentor-detail-row__label">Mã nhân sự</span>
-                              <span className="th-mentor-detail-row__val">{selectedMentor.employeeCode}</span>
-                            </div>
-                            <div className="th-mentor-detail-row">
-                              <span className="th-mentor-detail-row__label">Lĩnh vực</span>
-                              <span className="th-mentor-detail-row__val">
-                                <FocusTag area={selectedMentor.focusArea} />
-                              </span>
-                            </div>
-                            <div className="th-mentor-detail-row">
-                              <span className="th-mentor-detail-row__label">Trạng thái</span>
-                              <span className="th-mentor-detail-row__val">
-                                <Tag color={selectedMentor.isActive ? 'green' : 'orange'} style={{ marginInlineEnd: 0 }}>
-                                  {selectedMentor.isActive ? 'Đang hoạt động' : 'Tạm ngưng'}
-                                </Tag>
-                              </span>
-                            </div>
-                            <div className="th-mentor-detail-row">
-                              <span className="th-mentor-detail-row__label">Số mentee hiện tại</span>
-                              <span className="th-mentor-detail-row__val">
-                                <strong
-                                  style={{
-                                    color:
-                                      selectedMentor.activeMenteeCount >= selectedMentor.maxMentees
-                                        ? '#dc2626'
-                                        : '#0f172a',
-                                  }}
-                                >
-                                  {selectedMentor.activeMenteeCount} / {selectedMentor.maxMentees}
-                                </strong>
-                              </span>
-                            </div>
-                          </div>
-                          <Progress
-                            percent={
-                              selectedMentor.maxMentees
-                                ? Math.round((selectedMentor.activeMenteeCount * 100) / selectedMentor.maxMentees)
-                                : 0
-                            }
-                            size="small"
-                            showInfo={false}
-                            strokeColor={
-                              selectedMentor.activeMenteeCount >= selectedMentor.maxMentees ? '#ef4444' : '#2563eb'
-                            }
-                            style={{ marginTop: 10, marginBottom: 0 }}
-                          />
-                        </div>
-
-                        <div className="th-mentor-detail-card">
-                          <h4>Chuyên môn hướng dẫn</h4>
-                          <div style={{ fontSize: 13, color: '#334155', lineHeight: 1.5 }}>
-                            {selectedMentor.expertise}
-                          </div>
-                        </div>
-
-                        {isHrbp && (
-                          <Space style={{ width: '100%', justifyContent: 'space-between' }} wrap>
-                            <Button
-                              type="primary"
-                              size="small"
-                              icon={<UserAddOutlined />}
-                              disabled={!selectedMentor.isActive || selectedMentor.activeMenteeCount >= selectedMentor.maxMentees}
-                              onClick={() => openAssign(selectedMentor.employeeId)}
-                            >
-                              {selectedMentor.activeMenteeCount >= selectedMentor.maxMentees
-                                ? 'Đã đầy slot'
-                                : 'Phân công Mentee'}
-                            </Button>
-                            <Button
-                              size="small"
-                              danger={selectedMentor.isActive}
-                              onClick={() => toggleMentorActive(selectedMentor)}
-                            >
-                              {selectedMentor.isActive ? 'Tạm ngưng' : 'Kích hoạt lại'}
-                            </Button>
-                          </Space>
-                        )}
-                      </div>
-                    ),
-                  },
-                  {
-                    key: 'mentees',
-                    label: (
-                      <Space size={4}>
-                        <TeamOutlined />
-                        <span>Danh sách mentee ({selectedMentor.activeMentees.length})</span>
-                      </Space>
-                    ),
-                    children:
-                      selectedMentor.activeMentees.length === 0 ? (
-                        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa phụ trách Mentee nào" />
-                      ) : (
-                        <div>
-                          {selectedMentor.activeMentees.map((mt, idx) => (
-                            <div key={mt.assignmentId} className="th-mentee-list-item">
-                              <div style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
-                                <WorkspaceAvatar className="th-avatar-circle" name={mt.fullName} tone={idx % 5} />
-                                <div style={{ minWidth: 0 }}>
-                                  <div style={{ fontWeight: 600, fontSize: 13, color: '#0f172a' }}>{mt.fullName}</div>
-                                  <div style={{ fontSize: 11.5, color: '#64748b' }}>
-                                    {mt.code} · Từ {formatDate(mt.startOn)}
-                                  </div>
-                                </div>
-                              </div>
-                              <Link to={`/mentoring/${mt.assignmentId}`}>
-                                <Button size="small" icon={<EyeOutlined />}>
-                                  Chi tiết
-                                </Button>
-                              </Link>
-                            </div>
-                          ))}
-                        </div>
-                      ),
-                  },
-                  {
-                    key: 'history',
-                    label: (
-                      <Space size={4}>
-                        <HistoryOutlined />
-                        <span>Lịch sử</span>
-                      </Space>
-                    ),
-                    children: selectedMentorHistoryQuery.isLoading ? (
-                      <Skeleton active paragraph={{ rows: 4 }} />
-                    ) : (selectedMentorHistoryQuery.data?.items ?? []).length === 0 ? (
-                      <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có lịch sử phân công" />
-                    ) : (
-                      <div style={{ maxHeight: 380, overflowY: 'auto', paddingRight: 2 }}>
-                        {(selectedMentorHistoryQuery.data?.items ?? []).map((h) => (
-                          <div key={h.id} className="th-mentee-list-item">
-                            <div style={{ minWidth: 0 }}>
-                              <div style={{ fontWeight: 600, fontSize: 13, color: '#0f172a' }}>
-                                {h.menteeName}{' '}
-                                <span style={{ color: '#64748b', fontSize: 11.5, fontWeight: 400 }}>({h.menteeCode})</span>
-                              </div>
-                              <div style={{ fontSize: 11.5, color: '#64748b' }}>
-                                {formatDate(h.startOn)} – {h.endOn ? formatDate(h.endOn) : 'Hiện tại'}
-                              </div>
-                            </div>
-                            <Space size={2}>
-                              <Tag color={h.isActive ? 'blue' : 'default'} style={{ marginInlineEnd: 2 }}>
-                                {h.isActive ? 'Hiệu lực' : 'Kết thúc'}
-                              </Tag>
-                              <WorkspaceActionIcon title="Xem chi tiết" icon={<EyeOutlined />} to={`/mentoring/${h.id}`} />
-                              {isHrbp && h.isActive && (
-                                <>
-                                  <WorkspaceActionIcon
-                                    title="Đổi Mentor"
-                                    icon={<SwapOutlined />}
-                                    onClick={() => {
-                                      setReplaceTarget(h);
-                                      replaceForm.setFieldsValue({ effectiveOn: dayjs() });
-                                    }}
-                                  />
-                                  <WorkspaceActionIcon
-                                    title="Kết thúc phân công"
-                                    icon={<StopOutlined />}
-                                    danger
-                                    onClick={() => {
-                                      setEndTarget(h);
-                                      endForm.setFieldsValue({ endOn: dayjs() });
-                                    }}
-                                  />
-                                </>
-                              )}
-                            </Space>
-                          </div>
-                        ))}
-                      </div>
-                    ),
-                  },
-                ]}
-              />
-            </>
-          )}
-        </aside>
-
-        {/* Cột phải: Những người chưa có mentor (dữ liệu thực tế) */}
-        {canSeeCoverage && (
-          <aside className="th-mentoring-unassigned-col">
-            <div className="th-unassigned-col-head">
-              <TeamOutlined style={{ color: '#2563eb', fontSize: 18, marginTop: 2 }} />
-              <div>
-                <h3>Những người chưa có mentor ({unassignedSorted.length})</h3>
-                <p>Nhân sự đang làm việc chưa được gán mentor.</p>
-              </div>
-            </div>
-
-            {unassignedQuery.isLoading ? (
-              <Skeleton active paragraph={{ rows: 5 }} />
-            ) : unassignedSorted.length === 0 ? (
-              <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Tất cả nhân sự đã có Mentor" />
-            ) : (
-              <div>
-                {unassignedSorted.map((p, idx) => (
-                    <div key={p.employeeId} className="th-unassigned-row">
-                      <div className="th-unassigned-row__person">
-                        <WorkspaceAvatar className="th-avatar-circle" name={p.fullName} tone={idx % 5} />
-                        <div style={{ minWidth: 0 }}>
-                          <div className="th-unassigned-row__name" title={`${p.fullName} (${p.code})`}>
-                            {p.fullName}
-                          </div>
-                          <div className="th-unassigned-row__role" title={`${p.title} · ${p.grade}`}>
-                            {p.title} · {p.grade}
-                          </div>
-                        </div>
-                      </div>
-                      {isHrbp && (
-                        <Button
-                          size="small"
-                          type="default"
-                          icon={<UserAddOutlined />}
-                          disabled={noMentorYet}
-                          onClick={() => {
-                            const prefillMentor =
-                              selectedMentor &&
-                              selectedMentor.isActive &&
-                              selectedMentor.activeMenteeCount < selectedMentor.maxMentees &&
-                              selectedMentor.employeeId !== p.employeeId
-                                ? selectedMentor.employeeId
-                                : undefined;
-                            openAssign(prefillMentor, p.employeeId);
-                          }}
-                        >
-                          Phân công
-                        </Button>
-                      )}
-                    </div>
-                  ))}
-              </div>
-            )}
-          </aside>
+      <Drawer
+        open={Boolean(selectedMentor)}
+        onClose={() => setSelectedMentorId(null)}
+        width={720}
+        destroyOnClose
+        title={selectedMentor ? <EmployeeCell name={selectedMentor.employeeName} subtitle={`${selectedMentor.title} · ${selectedMentor.grade}`} /> : null}
+        extra={
+          isHrbp && selectedMentor ? (
+            <Space>
+              <Button onClick={() => openEdit(selectedMentor)}>Sửa hồ sơ</Button>
+              <Button
+                type="primary"
+                icon={<UserAddOutlined />}
+                disabled={!selectedMentor.isActive || selectedMentor.activeMenteeCount >= selectedMentor.maxMentees}
+                onClick={() => openAssign(selectedMentor.employeeId)}
+              >
+                {selectedMentor.activeMenteeCount >= selectedMentor.maxMentees ? 'Đã đầy slot' : 'Phân công Mentee'}
+              </Button>
+            </Space>
+          ) : null
+        }
+      >
+        {selectedMentor && (
+          <Tabs
+            activeKey={detailTab}
+            onChange={(k) => setDetailTab(k as 'info' | 'mentees' | 'history')}
+            items={[
+              {
+                key: 'info',
+                label: 'Thông tin',
+                children: (
+                  <dl className="th-kv">
+                    <dt>Lĩnh vực hướng dẫn</dt>
+                    <dd><FocusTag area={selectedMentor.focusArea} /></dd>
+                    <dt>Trạng thái</dt>
+                    <dd><StatusBadge tone={selectedMentor.isActive ? 'green' : 'amber'}>{selectedMentor.isActive ? 'Đang hoạt động' : 'Tạm ngưng'}</StatusBadge></dd>
+                    <dt>Số Mentee hiện tại</dt>
+                    <dd>
+                      <ProgressCell
+                        percent={selectedMentor.maxMentees ? (selectedMentor.activeMenteeCount * 100) / selectedMentor.maxMentees : 0}
+                        overdue={selectedMentor.activeMenteeCount >= selectedMentor.maxMentees}
+                      />
+                      <span className="th-muted">{selectedMentor.activeMenteeCount}/{selectedMentor.maxMentees} Mentee</span>
+                    </dd>
+                    <dt>Chuyên môn hướng dẫn</dt>
+                    <dd>{selectedMentor.expertise || '—'}</dd>
+                  </dl>
+                ),
+              },
+              {
+                key: 'mentees',
+                label: `Mentee đang hướng dẫn (${selectedMentor.activeMentees.length})`,
+                children: (
+                  <DataTable<MentorMenteeBriefDto>
+                    rowKey="assignmentId"
+                    unit="Mentee"
+                    columns={menteeColumns}
+                    dataSource={selectedMentor.activeMentees}
+                    emptyMessage="Mentor này chưa phụ trách Mentee nào."
+                  />
+                ),
+              },
+              {
+                key: 'history',
+                label: 'Lịch sử phân công',
+                children: (
+                  <DataTable<MentorAssignmentDto>
+                    rowKey="id"
+                    unit="phân công"
+                    columns={historyColumns}
+                    dataSource={selectedMentorHistoryQuery.data?.items ?? []}
+                    loading={selectedMentorHistoryQuery.isLoading}
+                    error={selectedMentorHistoryQuery.error}
+                    retry={() => selectedMentorHistoryQuery.refetch()}
+                    emptyMessage="Mentor này chưa có lịch sử phân công."
+                  />
+                ),
+              },
+            ]}
+          />
         )}
-      </div>
+      </Drawer>
 
       {/* Đăng ký Mentor */}
       <Modal
@@ -1002,6 +740,6 @@ export default function MentoringPage({ embedded = false }: { embedded?: boolean
           </Form.Item>
         </Form>
       </Modal>
-    </div>
+    </>
   );
 }

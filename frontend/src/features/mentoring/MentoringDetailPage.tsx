@@ -2,15 +2,16 @@ import WorkspaceQueryError from '@/shared/components/WorkspaceQueryError';
 import WorkspacePageHeader from '@/shared/components/WorkspacePageHeader';
 import WorkspaceStatusPill, { mapAntColorToTone } from '@/shared/components/WorkspaceStatusPill';
 import { useWorkspaceFeedback } from '@/shared/components/useWorkspaceFeedback';
-import WorkspaceTable from '@/shared/components/WorkspaceTable';
-import { Button, Descriptions, Form, Input, List, Progress, Select, Skeleton, Space, Typography, Tabs } from 'antd';
+import { ActionCell, DataTable, DateCell, ProgressCell, StatusBadge } from '@/shared/list';
+import { Button, Form, Input, List, Select, Skeleton, Space, Typography, Tabs } from 'antd';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { apiRequest } from '@/shared/api/http';
 import type { MentorAssignmentDetailDto } from '@/shared/types/api';
-import { formatDate, formatDateTime } from '@/shared/utils/format';
-import { getGoalStatusMeta } from '@/shared/utils/labels';
+import { formatDate, formatDateTime, formatScore } from '@/shared/utils/format';
+import { getGoalStatusMeta, getPlanStatusMeta } from '@/shared/utils/labels';
 import { useAuth } from '@/app/AuthContext';
+import './mentoring.css';
 
 export default function MentoringDetailPage() {
   const { message, handleApiFormError } = useWorkspaceFeedback();
@@ -50,37 +51,26 @@ export default function MentoringDetailPage() {
       <div className="th-panel-header">
         <h2>Mục tiêu phát triển của {assignment.menteeName} ({goals.length})</h2>
       </div>
-      <WorkspaceTable
+      <DataTable
         rowKey="id"
-        size="small"
-        pagination={false}
+        unit="mục tiêu"
         dataSource={goals}
+        emptyMessage={`${assignment.menteeName} chưa có mục tiêu phát triển.`}
         columns={[
-          {
-            title: "Năng lực cần phát triển",
-            render: (_, r) => (
-              <>
-                <Link to={`/goals/${r.id}`} style={{ color: "#0648d0", fontWeight: 600 }}>{r.competency || r.title}</Link>
-                {r.competency && <div style={{ color: "#64748b", fontSize: 12 }}>Hoạt động: {r.title}</div>}
-              </>
-            ),
-          },
-          { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 125, render: formatDate },
-          { title: 'Tiến độ', dataIndex: 'progress', width: 150, render: (p: number) => <Progress percent={p} size="small" strokeColor="#0754f7" /> },
+          { title: 'Năng lực cần phát triển', dataIndex: 'competency', width: 300, render: (_, r) => r.competency || r.title },
+          { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
+          { title: 'Tiến độ', dataIndex: 'progress', width: 170, render: (p: number, r) => <ProgressCell percent={p} overdue={r.isOverdue && r.status !== 'Completed'} /> },
           {
             title: 'Trạng thái',
             dataIndex: 'status',
-            width: 185,
-            render: (s: string, r) => {
-              const meta = getGoalStatusMeta(s);
-              return (
-                <Space size={6}>
-                  <WorkspaceStatusPill tone={mapAntColorToTone(meta.color)}>{meta.label}</WorkspaceStatusPill>
-                  {r.isOverdue && <WorkspaceStatusPill tone="red">Quá hạn</WorkspaceStatusPill>}
-                </Space>
-              );
+            width: 160,
+            align: 'center',
+            render: (st: string, r) => {
+              const meta = getGoalStatusMeta(st);
+              return <StatusBadge tone={r.isOverdue && st !== 'Completed' ? 'red' : mapAntColorToTone(meta.color)}>{r.isOverdue && st !== 'Completed' ? 'Quá hạn' : meta.label}</StatusBadge>;
             },
           },
+          { title: 'Thao tác', key: 'actions', width: 130, render: (_, r) => <ActionCell name={r.competency || r.title} primary={{ key: 'view', label: 'Xem chi tiết', to: `/goals/${r.id}` }} /> },
         ]}
       />
     </section>
@@ -131,53 +121,108 @@ export default function MentoringDetailPage() {
     </section>
   );
 
+  const overview = data.overview;
+  const tagList = (label: string, items?: string[]) =>
+    items && items.length > 0 ? (
+      <>
+        <dt>{label}</dt>
+        <dd>{items.join(', ')}</dd>
+      </>
+    ) : null;
+
+  const overviewContent = (
+    <section className="th-panel">
+      <dl className="th-kv">
+        <dt>Vị trí</dt>
+        <dd>{overview?.title} · {overview?.grade}</dd>
+        {tagList('Năng lực đang phát triển', [...new Set(goals.map((g) => g.competency).filter((c): c is string => Boolean(c)))])}
+        {tagList('Kỹ năng chuyên môn', overview?.skills)}
+        {tagList('Ngoại ngữ', overview?.languages)}
+        {tagList('Kỹ năng khác', overview?.otherSkills)}
+        {tagList('Chứng chỉ', overview?.certificates)}
+      </dl>
+      {overview && !goals.length && !overview.skills.length && !overview.languages.length && !overview.otherSkills.length && !overview.certificates.length && (
+        <p className="th-muted" style={{ marginTop: 12 }}>Chưa có năng lực đang phát triển, kỹ năng, ngoại ngữ hoặc chứng chỉ nào được ghi nhận.</p>
+      )}
+    </section>
+  );
+
+  const resultsContent = (
+    <section className="th-panel">
+      <DataTable
+        rowKey="resultId"
+        unit="kết quả"
+        dataSource={data.results ?? []}
+        emptyMessage={`${assignment.menteeName} chưa có kết quả đánh giá nào được công bố.`}
+        columns={[
+          { title: 'Kỳ đánh giá', dataIndex: 'cycleName', width: 180 },
+          { title: 'Hiệu suất', dataIndex: 'finalPerformance', width: 110, align: 'center', render: (v?: number | null) => <span className="th-num">{formatScore(v)}</span> },
+          { title: 'Tiềm năng', dataIndex: 'finalPotential', width: 110, align: 'center', render: (v?: number | null) => <span className="th-num">{formatScore(v)}</span> },
+          { title: 'Phân loại', dataIndex: 'boxName', width: 220, render: (v?: string | null) => v || '—' },
+          { title: 'Nhận xét tổng hợp', dataIndex: 'summary', width: 320, ellipsis: true, render: (v?: string | null) => v || '—' },
+        ]}
+      />
+    </section>
+  );
+
+  const plansContent = (
+    <>
+      <section className="th-panel" style={{ marginBottom: 18 }}>
+        <div className="th-panel-header"><h2>Kế hoạch phát triển ({data.plans?.length ?? 0})</h2></div>
+        <DataTable
+          rowKey="id"
+          unit="kế hoạch"
+          dataSource={data.plans ?? []}
+          emptyMessage={`${assignment.menteeName} chưa có kế hoạch phát triển.`}
+          columns={[
+            { title: 'Kế hoạch phát triển', dataIndex: 'title', width: 300 },
+            { title: 'Định hướng phát triển', dataIndex: 'careerDirection', width: 260, render: (v?: string | null) => v || '—' },
+            { title: 'Hạn hoàn thành', dataIndex: 'dueOn', width: 140, align: 'center', render: (v: string) => <DateCell value={v} /> },
+            {
+              title: 'Trạng thái',
+              dataIndex: 'status',
+              width: 180,
+              align: 'center',
+              render: (st: string) => {
+                const meta = getPlanStatusMeta(st);
+                return <StatusBadge tone={mapAntColorToTone(meta.color)}>{meta.label}</StatusBadge>;
+              },
+            },
+            { title: 'Thao tác', key: 'actions', width: 130, render: (_, r) => <ActionCell name={r.title} primary={{ key: 'view', label: 'Xem chi tiết', to: `/plans/${r.id}` }} /> },
+          ]}
+        />
+      </section>
+      {goalsContent}
+    </>
+  );
+
   return (
     <div>
       <WorkspacePageHeader
-        backTo={isHead ? '/reports?tab=mentoring' : '/mentoring'}
-        backLabel="Danh sách Mentoring"
+        backTo="/mentoring"
+        backLabel="Quay lại"
         breadcrumbs={
           isHead
-            ? [
-                { label: 'Phát triển & báo cáo', to: '/reports?tab=mentoring' },
-                { label: `${assignment.mentorName} → ${assignment.menteeName}` },
-              ]
-            : [
-                { label: 'Mentoring', to: '/mentoring' },
-                { label: `${assignment.mentorName} → ${assignment.menteeName}` },
-              ]
+            ? [{ label: 'Phát triển & báo cáo', to: '/reports?tab=mentoring' }, { label: assignment.menteeName }]
+            : [{ label: 'Phối hợp' }, { label: 'Hướng dẫn (Mentoring)', to: '/mentoring' }, { label: assignment.menteeName }]
         }
-        title={`Mentoring: ${assignment.mentorName} → ${assignment.menteeName}`}
+        title={assignment.menteeName}
         subtitle={
-          <Space size={8} wrap>
-            <WorkspaceStatusPill tone={assignment.isActive ? 'blue' : 'neutral'}>
-              {assignment.isActive ? 'Đang hiệu lực' : 'Đã kết thúc'}
-            </WorkspaceStatusPill>
-            <span>{formatDate(assignment.startOn)} → {assignment.endOn ? formatDate(assignment.endOn) : 'Hiện tại'}</span>
-          </Space>
+          <>
+            Người hướng dẫn: {assignment.mentorName} · {formatDate(assignment.startOn)} – {assignment.endOn ? formatDate(assignment.endOn) : 'hiện tại'}
+            {!assignment.isActive && ' · Đã kết thúc'}
+          </>
         }
       />
 
-      <section className="th-panel" style={{ marginBottom: 18 }}>
-        <Descriptions bordered size="small" column={{ xs: 1, sm: 2, md: 3 }}>
-          <Descriptions.Item label="Mentor">{assignment.mentorCode} — {assignment.mentorName}</Descriptions.Item>
-          <Descriptions.Item label="Mentee">{assignment.menteeCode} — {assignment.menteeName} ({assignment.menteeGrade})</Descriptions.Item>
-          <Descriptions.Item label="Trạng thái">
-            <WorkspaceStatusPill tone={assignment.isActive ? 'blue' : 'neutral'}>
-              {assignment.isActive ? 'Đang hiệu lực' : 'Đã kết thúc'}
-            </WorkspaceStatusPill>
-          </Descriptions.Item>
-          <Descriptions.Item label="Thời gian">
-            {formatDate(assignment.startOn)} → {assignment.endOn ? formatDate(assignment.endOn) : 'Hiện tại'}
-          </Descriptions.Item>
-          <Descriptions.Item label="Lý do" span={2}>{assignment.reason}</Descriptions.Item>
-        </Descriptions>
-      </section>
-
-      <Tabs items={[
-        { key: 'goals', label: 'Mục tiêu phát triển', children: goalsContent },
-        ...(canViewFeedbacks ? [{ key: 'feedback', label: 'Phản hồi', children: feedbackContent }] : []),
-      ]} />
+      <Tabs
+        items={[
+          { key: 'overview', label: 'Tổng quan năng lực', children: overviewContent },
+          { key: 'results', label: 'Kết quả đánh giá', children: resultsContent },
+          { key: 'plans', label: 'Kế hoạch & mục tiêu', children: plansContent },
+          ...(canViewFeedbacks ? [{ key: 'feedback', label: 'Lịch sử hướng dẫn', children: feedbackContent }] : []),
+        ]}
+      />
     </div>
   );
 }
