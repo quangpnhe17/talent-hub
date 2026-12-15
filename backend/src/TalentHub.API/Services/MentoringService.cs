@@ -62,6 +62,50 @@ public class MentoringService
         return new PagedResult<MentorAssignmentDto>(items.Select(m => Map(m, today)).ToList(), p, ps, total);
     }
 
+    public async Task<IReadOnlyList<MyMenteeRowDto>> MyMenteesAsync(CancellationToken ct)
+    {
+        var today = _clock.TodayVn;
+        var me = _currentUser.EmployeeId;
+
+        var assignments = await _uow.MentorAssignments.AsNoTracking()
+            .Include(a => a.Mentee)
+            .Where(a => a.MentorId == me && a.StartOn <= today && (a.EndExclusive == null || a.EndExclusive > today))
+            .OrderBy(a => a.Mentee.FullName)
+            .ToListAsync(ct);
+        var menteeIds = assignments.Select(a => a.MenteeId).ToList();
+
+        var goals = await _uow.DevelopmentGoals.AsNoTracking()
+            .Where(g => menteeIds.Contains(g.EmployeeId) && g.Status != GoalStatus.Cancelled)
+            .OrderBy(g => g.DueOn)
+            .ToListAsync(ct);
+        var goalsByEmployee = goals.ToLookup(g => g.EmployeeId);
+
+        var plans = await _uow.DevelopmentPlans.AsNoTracking()
+            .Where(p => menteeIds.Contains(p.EmployeeId) && p.Status != DevelopmentPlanStatus.Cancelled
+                        && p.CareerDirection != null && p.CareerDirection != "")
+            .OrderByDescending(p => p.CreatedAt)
+            .Select(p => new { p.EmployeeId, p.CareerDirection })
+            .ToListAsync(ct);
+        var directionByEmployee = plans.GroupBy(p => p.EmployeeId).ToDictionary(g => g.Key, g => g.First().CareerDirection);
+
+        return assignments.Select(a =>
+        {
+            var list = goalsByEmployee[a.MenteeId].Select(g => new MentoringGoalBriefDto(
+                g.Id, g.Title, g.StartOn, g.DueOn, g.Progress, g.Status, IsOverdue(g, today), g.Competency)).ToList();
+            var completed = list.Count(g => g.Status == GoalStatus.Completed);
+            var overdue = list.Count(g => g.IsOverdue);
+            var status = list.Count == 0 ? "NoGoal" : overdue > 0 ? "Overdue" : completed == list.Count ? "Completed" : "InProgress";
+            return new MyMenteeRowDto(a.Id, a.MenteeId, a.Mentee.FullName, a.Mentee.Title, a.Mentee.Grade,
+                directionByEmployee.GetValueOrDefault(a.MenteeId), list.Count, completed, overdue, status, list);
+        }).ToList();
+    }
+
+    private static bool IsOverdue(DevelopmentGoal g, DateOnly today)
+        => today > g.DueOn && g.Status != GoalStatus.Completed && g.Status != GoalStatus.Cancelled;
+
+    private static IReadOnlyList<string> SplitList(string? v) =>
+        string.IsNullOrWhiteSpace(v) ? [] : v.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
     public async Task<MentorAssignmentDetailDto> GetByIdAsync(Guid id, CancellationToken ct)
     {
         var today = _clock.TodayVn;
@@ -103,12 +147,39 @@ public class MentoringService
                 .ToListAsync(ct);
         }
 
+        var mentee = assignment.Mentee;
+        var overview = new MenteeOverviewDto(mentee.Title, mentee.Grade,
+            SplitList(mentee.Skills), SplitList(mentee.Languages), SplitList(mentee.OtherSkills), SplitList(mentee.Certificates));
+
+        var plans = await _uow.DevelopmentPlans.AsNoTracking()
+            .Where(p => p.EmployeeId == assignment.MenteeId && p.Status != DevelopmentPlanStatus.Cancelled)
+            .OrderByDescending(p => p.CreatedAt)
+            .Select(p => new MentoringPlanBriefDto(p.Id, p.Title, p.Status, p.CareerDirection, p.StartOn, p.DueOn))
+            .ToListAsync(ct);
+
+        // Chỉ kết quả đã công bố, không kèm điểm theo từng nguồn đánh giá.
+        var resultRows = await _uow.AssessmentResults.AsNoTracking()
+            .Where(r => r.Participant.EmployeeId == assignment.MenteeId
+                        && (r.Participant.Cycle.Status == CycleStatus.Published || r.Participant.Cycle.Status == CycleStatus.Closed))
+            .OrderByDescending(r => r.Participant.Cycle.ObservationStart)
+            .Select(r => new
+            {
+                r.Id, r.Participant.Cycle.Name, r.Participant.Cycle.ObservationStart,
+                r.FinalPerformance, r.FinalPotential, r.FinalBox, r.Summary
+            })
+            .ToListAsync(ct);
+        var results = resultRows.Select(r => new MentoringResultBriefDto(
+            r.Id, r.Name, r.ObservationStart, r.FinalPerformance, r.FinalPotential, r.FinalBox,
+            r.FinalBox.HasValue && DefaultTemplates.BoxDefinitions.TryGetValue(r.FinalBox.Value, out var def) ? def.Name : null,
+            r.Summary)).ToList();
+
         return new MentorAssignmentDetailDto(
             Map(assignment, today),
             goals,
             feedbacks,
             canViewFeedbacks,
-            canWriteFeedback);
+            canWriteFeedback,
+            overview, plans, results);
     }
 
     public async Task<MentorAssignmentDto> CreateAsync(CreateMentorAssignmentRequest req, CancellationToken ct)

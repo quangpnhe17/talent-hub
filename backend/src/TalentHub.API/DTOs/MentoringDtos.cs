@@ -40,12 +40,56 @@ public record MentoringFeedbackBriefDto(
     string Content,
     DateTime CreatedAt);
 
+public record MenteeOverviewDto(
+    string Title,
+    string Grade,
+    IReadOnlyList<string> Skills,
+    IReadOnlyList<string> Languages,
+    IReadOnlyList<string> OtherSkills,
+    IReadOnlyList<string> Certificates);
+
+public record MentoringPlanBriefDto(
+    Guid Id,
+    string Title,
+    DevelopmentPlanStatus Status,
+    string? CareerDirection,
+    DateOnly? StartOn,
+    DateOnly DueOn);
+
+public record MentoringResultBriefDto(
+    Guid ResultId,
+    string CycleName,
+    DateOnly ObservationStart,
+    decimal? FinalPerformance,
+    decimal? FinalPotential,
+    int? FinalBox,
+    string? BoxName,
+    string? Summary);
+
 public record MentorAssignmentDetailDto(
     MentorAssignmentDto Assignment,
     IReadOnlyList<MentoringGoalBriefDto> Goals,
     IReadOnlyList<MentoringFeedbackBriefDto> Feedbacks,
     bool CanViewFeedbacks,
-    bool CanWriteFeedback);
+    bool CanWriteFeedback,
+    MenteeOverviewDto? Overview = null,
+    IReadOnlyList<MentoringPlanBriefDto>? Plans = null,
+    IReadOnlyList<MentoringResultBriefDto>? Results = null);
+
+/// <summary>Một dòng "Nhân sự tôi hướng dẫn": mỗi nhân sự đúng một dòng.</summary>
+public record MyMenteeRowDto(
+    Guid AssignmentId,
+    Guid EmployeeId,
+    string FullName,
+    string Title,
+    string Grade,
+    string? CareerDirection,
+    int GoalCount,
+    int CompletedGoalCount,
+    int OverdueGoalCount,
+    /// <summary>NoGoal | InProgress | Completed | Overdue</summary>
+    string Status,
+    IReadOnlyList<MentoringGoalBriefDto> Goals);
 
 public record CreateMentorAssignmentRequest(
     Guid MentorId,

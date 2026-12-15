@@ -31,6 +31,11 @@ public class MentoringController : ControllerBase
         return Ok(await _service.ListAsync(activeOnly, mentorId, menteeId, page, pageSize, ct));
     }
 
+    /// <summary>Nhân sự đang được người đăng nhập trực tiếp hướng dẫn (phạm vi theo quan hệ Mentor–Mentee).</summary>
+    [HttpGet("my-mentees")]
+    public async Task<ActionResult<IReadOnlyList<MyMenteeRowDto>>> MyMentees(CancellationToken ct)
+        => Ok(await _service.MyMenteesAsync(ct));
+
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<MentorAssignmentDetailDto>> GetById(Guid id, CancellationToken ct)
     {

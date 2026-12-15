@@ -29,6 +29,10 @@ public class MentorProfileService
     public async Task<PagedResult<MentorProfileDto>> ListAsync(
         bool? activeOnly, MentorFocusArea? focusArea, string? search, int? page, int? pageSize, CancellationToken ct)
     {
+        // Danh sách Mentor toàn tổ chức chỉ dành cho HRBP / BU Head; nhân sự thường xem Mentor của mình qua mentor-assignments.
+        if (!_currentUser.IsHrbp && !_currentUser.IsHead)
+            throw AppException.Forbidden();
+
         var (p, ps) = PaginationHelper.Normalize(page, pageSize);
         var today = _clock.TodayVn;
 

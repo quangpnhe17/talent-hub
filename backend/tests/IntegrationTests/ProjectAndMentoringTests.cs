@@ -143,6 +143,14 @@ public class ProjectAndMentoringTests
         Assert.DoesNotContain(without.Employees.Items, i => i.EmployeeId == e1.Id);
         Assert.Contains(without.Employees.Items, i => i.EmployeeId == e2.Id);
         Assert.Equal(HttpStatusCode.Forbidden, (await empClient.GetAsync("/api/v1/mentors/coverage")).StatusCode);
+
+        // Nhân sự thường không xem được danh sách Mentor toàn tổ chức; chỉ thấy Mentee của chính mình.
+        Assert.Equal(HttpStatusCode.Forbidden, (await empClient.GetAsync("/api/v1/mentors")).StatusCode);
+        Assert.Empty((await empClient.GetFromJsonAsync<List<MyMenteeRowDto>>("/api/v1/mentor-assignments/my-mentees", TalentHubWebFactory.JsonOptions))!);
+        var (mentorClient, _) = await _factory.CreateAuthenticatedClientAsync("ma@talenthub.test", Pwd);
+        var mine = (await mentorClient.GetFromJsonAsync<List<MyMenteeRowDto>>("/api/v1/mentor-assignments/my-mentees", TalentHubWebFactory.JsonOptions))!;
+        Assert.Equal(e1.Id, Assert.Single(mine).EmployeeId);
+        Assert.Equal("NoGoal", mine[0].Status);
     }
 
     [Fact]

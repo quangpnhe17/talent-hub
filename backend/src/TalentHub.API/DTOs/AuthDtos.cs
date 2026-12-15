@@ -13,7 +13,8 @@ public record UserCapabilitiesDto(
     bool IsCurrentMentor,
     bool IsCurrentPmOrTl,
     int PendingTasksCount,
-    int TotalTasksCount = 0);
+    int TotalTasksCount = 0,
+    bool IsCurrentMentee = false);
 
 public record AuthUserDto(
     Guid UserId,

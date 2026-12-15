@@ -281,6 +281,9 @@ public class AuthService
         var isMentor = await _uow.MentorAssignments.Query().AnyAsync(
             m => m.MentorId == empId && m.StartOn <= today && (m.EndExclusive == null || m.EndExclusive > today), ct);
 
+        var isMentee = await _uow.MentorAssignments.Query().AnyAsync(
+            m => m.MenteeId == empId && m.StartOn <= today && (m.EndExclusive == null || m.EndExclusive > today), ct);
+
         var isPmOrTl = await _uow.ProjectAssignments.Query().AnyAsync(
             p => p.EmployeeId == empId
                  && (p.Role == ProjectRole.PM || p.Role == ProjectRole.TL)
@@ -302,7 +305,8 @@ public class AuthService
             IsCurrentMentor: isMentor,
             IsCurrentPmOrTl: isPmOrTl,
             PendingTasksCount: pendingTasks,
-            TotalTasksCount: totalTasks);
+            TotalTasksCount: totalTasks,
+            IsCurrentMentee: isMentee);
 
         return new AuthUserDto(
             user.Id,
