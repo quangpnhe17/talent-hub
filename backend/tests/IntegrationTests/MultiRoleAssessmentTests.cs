@@ -315,14 +315,13 @@ public class MultiRoleAssessmentTests
         var selfTrack = (await empClient.GetFromJsonAsync<EmployeeTrackingDto>($"/api/v1/employees/{emp1.Id}/tracking", TalentHubWebFactory.JsonOptions))!;
         Assert.Empty(selfTrack.AvailableCycles);
         Assert.Null(selfTrack.SelectedResult);
-        // 3. HRBP sees Reviewing summary & sanitized segments (NO private evaluator scores/breakdown)
+        // 3. HRBP sees full private breakdown (read-only: cannot calibrate)
         var hrbpTrack = (await hrbp.GetFromJsonAsync<EmployeeTrackingDto>($"/api/v1/employees/{emp1.Id}/tracking", TalentHubWebFactory.JsonOptions))!;
         Assert.Single(hrbpTrack.AvailableCycles);
         Assert.NotNull(hrbpTrack.SelectedResult);
-        Assert.False(hrbpTrack.SelectedResult!.CanViewPrivateDetails);
+        Assert.True(hrbpTrack.SelectedResult!.CanViewPrivateDetails);
         Assert.False(hrbpTrack.SelectedResult.CanCalibrate);
-        Assert.Empty(hrbpTrack.SelectedResult.EvaluatorBreakdown);
-        Assert.All(hrbpTrack.SelectedResult.SegmentBreakdown!, s => Assert.Null(s.PmScore));
+        Assert.NotEmpty(hrbpTrack.SelectedResult.EvaluatorBreakdown);
         // 4. Head sees full private breakdown, multi-source evaluator flag (tl1 = TL + Mentor!), CanCalibrate = true
         var headTrack = (await headClient.GetFromJsonAsync<EmployeeTrackingDto>($"/api/v1/employees/{emp1.Id}/tracking", TalentHubWebFactory.JsonOptions))!;
         Assert.True(headTrack.SelectedResult!.CanViewPrivateDetails);

@@ -86,7 +86,7 @@ public class ResultService
             .Select(r => new { Result = r, HasCalibration = r.CalibrationLogs.Any() })
             .ToListAsync(ct);
 
-        var viewerIsHead = _currentUser.IsHead;
+        var viewerIsHead = _currentUser.IsHead || _currentUser.IsHrbp; // HRBP xem đủ chi tiết người khác
         return list.Select(r => ResultVisibility.Redact(
             MapSummary(r.Result) with { HasCalibration = r.HasCalibration },
             viewerIsHead,
@@ -149,8 +149,8 @@ public class ResultService
     internal static ResultDetailDto BuildResultDetailDto(AssessmentResult res, Guid viewerEmployeeId, bool viewerIsHead, bool viewerIsHrbp)
     {
         var isOwn = res.Participant.EmployeeId == viewerEmployeeId;
-        // A2: chỉ Head (xem người khác) được xem chi tiết nội bộ; HRBP chỉ xem tổng hợp.
-        var canViewPrivate = ResultVisibility.CanViewPrivate(viewerIsHead, isOwn);
+        // HRBP và Head xem đủ chi tiết nội bộ của người khác (không phải của chính mình).
+        var canViewPrivate = ResultVisibility.CanViewPrivate(viewerIsHead || viewerIsHrbp, isOwn);
 
         var storedBreakdown = string.IsNullOrWhiteSpace(res.BreakdownJson)
             ? null
@@ -256,7 +256,7 @@ public class ResultService
         // HRBP, chính chủ, Mentor chỉ thấy dữ liệu tổng hợp.
         var summaryDto = ResultVisibility.Redact(
             MapSummary(res) with { HasCalibration = res.CalibrationLogs.Count > 0 },
-            viewerIsHead,
+            viewerIsHead || viewerIsHrbp,
             isOwn);
 
         return new ResultDetailDto(
