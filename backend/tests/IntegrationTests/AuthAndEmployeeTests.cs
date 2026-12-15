@@ -104,7 +104,7 @@ public class AuthAndEmployeeTests
             Content = JsonContent.Create(new { rolesMask = 1 })
         };
         removeLastHeadReq.Headers.TryAddWithoutValidation("If-Match", $"\"{headDto.RowVersion}\"");
-        var lastHeadResp = await headClient.SendAsync(removeLastHeadReq);
+        var lastHeadResp = await adminClient.SendAsync(removeLastHeadReq);
         Assert.Equal(HttpStatusCode.Conflict, lastHeadResp.StatusCode);
 
         // AUTH-07: role change increments tokenVersion and invalidates old token immediately
@@ -113,7 +113,7 @@ public class AuthAndEmployeeTests
             Content = JsonContent.Create(new { rolesMask = 1 })
         };
         changeRoleReq.Headers.TryAddWithoutValidation("If-Match", $"\"{hrbpDto.RowVersion}\"");
-        var changeRoleResp = await headClient.SendAsync(changeRoleReq);
+        var changeRoleResp = await adminClient.SendAsync(changeRoleReq);
         Assert.Equal(HttpStatusCode.OK, changeRoleResp.StatusCode);
 
         // Old HRBP token must now fail with 401
@@ -126,7 +126,11 @@ public class AuthAndEmployeeTests
     {
         await _factory.ResetDatabaseAsync();
         await _factory.SeedUserAsync("HRBP1", "HRBP 1", "hrbp@talenthub.test", Pwd, RolesMask.HRBP);
-        var (hrbpClient, _) = await _factory.CreateAuthenticatedClientAsync("hrbp@talenthub.test", Pwd);
+        await _factory.SeedUserAsync("SYS1", "System Admin", "sys1@talenthub.test", Pwd, RolesMask.SysAdmin);
+        var (hrbpOnly, _) = await _factory.CreateAuthenticatedClientAsync("hrbp@talenthub.test", Pwd);
+        var (hrbpClient, _) = await _factory.CreateAuthenticatedClientAsync("sys1@talenthub.test", Pwd);
+        var hrbpCreate = await hrbpOnly.PostAsJsonAsync("/api/v1/employees", new { code = "EMP099", fullName = "X", email = "x@talenthub.test", title = "Dev", grade = "Junior", joinedOn = "2025-01-10" });
+        Assert.Equal(HttpStatusCode.Forbidden, hrbpCreate.StatusCode);
 
         // EMP-01: Create valid
         var createResp = await hrbpClient.PostAsJsonAsync("/api/v1/employees", new

@@ -789,6 +789,16 @@ public class CycleService
             items.Select(t => MapTask(t, t.Participant.Cycle)).ToList(), p, ps, total);
     }
 
+    // Mốc thời gian kỳ (không chứa dữ liệu đánh giá) cho thanh chọn Q1–Q4 của mọi nhân viên.
+    public async Task<IReadOnlyList<CycleDto>> ListCyclePeriodsAsync(CancellationToken ct)
+    {
+        var cycles = await _uow.AssessmentCycles.AsNoTracking()
+            .Where(c => c.Status != CycleStatus.Cancelled)
+            .OrderByDescending(c => c.ObservationStart)
+            .ToListAsync(ct);
+        return cycles.Select(MapCycle).ToList();
+    }
+
     public async Task<IReadOnlyList<GroupedMyTaskParticipantDto>> ListMyGroupedTasksAsync(
         Guid? cycleId,
         AssessmentSource? source,

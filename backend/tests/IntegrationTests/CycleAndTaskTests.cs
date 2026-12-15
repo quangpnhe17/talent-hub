@@ -31,6 +31,7 @@ public class CycleAndTaskTests
 
         await _factory.SeedUserAsync("HEAD1", "Head 1", "head1@talenthub.test", Pwd, RolesMask.BUHead);
         await _factory.SeedUserAsync("HRBP1", "HRBP", "hrbp@talenthub.test", Pwd, RolesMask.HRBP);
+        await _factory.SeedUserAsync("SYS1", "System Admin", "sys1@talenthub.test", Pwd, RolesMask.SysAdmin);
         var (pmA, _) = await _factory.SeedUserAsync("PMA", "PM A", "pma@talenthub.test", Pwd, RolesMask.Employee);
         var (tlA, _) = await _factory.SeedUserAsync("TLA", "TL A", "tla@talenthub.test", Pwd, RolesMask.Employee);
         var (pmB, _) = await _factory.SeedUserAsync("PMB", "PM B", "pmb@talenthub.test", Pwd, RolesMask.Employee);
@@ -41,6 +42,7 @@ public class CycleAndTaskTests
         var (noMentor, _) = await _factory.SeedUserAsync("NOMEN", "No Mentor Emp", "nomen@talenthub.test", Pwd, RolesMask.Employee, joinedOn: new DateOnly(2025, 1, 1));
 
         var (hrbp, _) = await _factory.CreateAuthenticatedClientAsync("hrbp@talenthub.test", Pwd);
+        var (sysAdmin, _) = await _factory.CreateAuthenticatedClientAsync("sys1@talenthub.test", Pwd);
         var (pmAClient, _) = await _factory.CreateAuthenticatedClientAsync("pma@talenthub.test", Pwd);
         var (tlAClient, _) = await _factory.CreateAuthenticatedClientAsync("tla@talenthub.test", Pwd);
         var (pmBClient, _) = await _factory.CreateAuthenticatedClientAsync("pmb@talenthub.test", Pwd);
@@ -123,7 +125,7 @@ public class CycleAndTaskTests
             Content = JsonContent.Create(new { reason = "Try deactivate with open task" })
         };
         deactPmReq.Headers.TryAddWithoutValidation("If-Match", $"\"{pmADetail!.Employee.RowVersion}\"");
-        var deactPmResp = await hrbp.SendAsync(deactPmReq);
+        var deactPmResp = await sysAdmin.SendAsync(deactPmReq);
         Assert.Equal(HttpStatusCode.Conflict, deactPmResp.StatusCode);
 
         // Fetch tasks for An and verify TASK-01..06

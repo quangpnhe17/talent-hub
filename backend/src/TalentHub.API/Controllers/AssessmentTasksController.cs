@@ -42,6 +42,12 @@ public class AssessmentTasksController : ControllerBase
         return Ok(await _service.ListMyGroupedTasksAsync(cycleId, source, status, ct));
     }
 
+    [HttpGet("my-cycles")]
+    public async Task<ActionResult<IReadOnlyList<CycleDto>>> ListMyCycles(CancellationToken ct)
+    {
+        return Ok(await _service.ListCyclePeriodsAsync(ct));
+    }
+
     [HttpGet("by-participant/{participantId:guid}")]
     public async Task<ActionResult<ParticipantTasksBundleDto>> GetByParticipant(Guid participantId, CancellationToken ct)
     {

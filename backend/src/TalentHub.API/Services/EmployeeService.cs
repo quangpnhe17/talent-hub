@@ -94,7 +94,7 @@ public class EmployeeService
         string? search, EmployeeStatus? status, string? grade, Guid? projectId,
         int? page, int? pageSize, CancellationToken ct)
     {
-        if (!_currentUser.IsHead && !_currentUser.IsHrbp)
+        if (!_currentUser.IsHead && !_currentUser.IsHrbp && !_currentUser.IsSysAdmin)
             throw AppException.Forbidden();
 
         var employees = await ListAsync(search, status, grade, "code", page, pageSize, ct, projectId);
@@ -144,7 +144,7 @@ public class EmployeeService
     public async Task<EmployeeDetailDto> GetByIdAsync(Guid id, CancellationToken ct)
     {
         var today = _clock.TodayVn;
-        var canAccess = _currentUser.IsHrbp || _currentUser.IsHead || _currentUser.EmployeeId == id;
+        var canAccess = _currentUser.IsHrbp || _currentUser.IsHead || _currentUser.IsSysAdmin || _currentUser.EmployeeId == id;
         if (!canAccess)
         {
             // Current mentor can view mentee profile
@@ -364,8 +364,8 @@ public class EmployeeService
 
     public async Task<EmployeeDto> CreateAsync(CreateEmployeeRequest req, CancellationToken ct)
     {
-        if (!_currentUser.IsHrbp)
-            throw AppException.Forbidden("HRBP_REQUIRED", "Chỉ HRBP được phép tạo hồ sơ nhân sự.");
+        if (!_currentUser.IsSysAdmin)
+            throw AppException.Forbidden("SYSADMIN_REQUIRED", "Chỉ Quản trị hệ thống được phép tạo hồ sơ nhân sự.");
 
         var code = (req.Code ?? string.Empty).Trim();
         var fullName = (req.FullName ?? string.Empty).Trim();
@@ -411,8 +411,8 @@ public class EmployeeService
 
     public async Task<EmployeeDto> UpdateAsync(Guid id, UpdateEmployeeRequest req, string? ifMatch, CancellationToken ct)
     {
-        if (!_currentUser.IsHrbp)
-            throw AppException.Forbidden("HRBP_REQUIRED", "Chỉ HRBP được phép cập nhật hồ sơ nhân sự.");
+        if (!_currentUser.IsSysAdmin)
+            throw AppException.Forbidden("SYSADMIN_REQUIRED", "Chỉ Quản trị hệ thống được phép cập nhật hồ sơ nhân sự.");
 
         var emp = await _uow.Employees.Query().Include(e => e.User).FirstOrDefaultAsync(e => e.Id == id, ct)
             ?? throw AppException.NotFound("EMPLOYEE_NOT_FOUND", "Không tìm thấy nhân sự.");
@@ -457,8 +457,8 @@ public class EmployeeService
 
     public async Task<EmployeeDto> DeactivateAsync(Guid id, EmployeeStatusActionRequest req, string? ifMatch, CancellationToken ct)
     {
-        if (!_currentUser.IsHrbp)
-            throw AppException.Forbidden("HRBP_REQUIRED", "Chỉ HRBP được phép vô hiệu hóa nhân sự.");
+        if (!_currentUser.IsSysAdmin)
+            throw AppException.Forbidden("SYSADMIN_REQUIRED", "Chỉ Quản trị hệ thống được phép vô hiệu hóa nhân sự.");
 
         var emp = await _uow.Employees.Query().Include(e => e.User).FirstOrDefaultAsync(e => e.Id == id, ct)
             ?? throw AppException.NotFound("EMPLOYEE_NOT_FOUND", "Không tìm thấy nhân sự.");
@@ -549,8 +549,8 @@ public class EmployeeService
 
     public async Task<EmployeeDto> ActivateAsync(Guid id, EmployeeStatusActionRequest req, string? ifMatch, CancellationToken ct)
     {
-        if (!_currentUser.IsHrbp)
-            throw AppException.Forbidden("HRBP_REQUIRED", "Chỉ HRBP được phép kích hoạt lại nhân sự.");
+        if (!_currentUser.IsSysAdmin)
+            throw AppException.Forbidden("SYSADMIN_REQUIRED", "Chỉ Quản trị hệ thống được phép kích hoạt lại nhân sự.");
 
         var emp = await _uow.Employees.Query().Include(e => e.User).FirstOrDefaultAsync(e => e.Id == id, ct)
             ?? throw AppException.NotFound("EMPLOYEE_NOT_FOUND", "Không tìm thấy nhân sự.");
@@ -599,7 +599,7 @@ public class EmployeeService
 
     public async Task<UserAccountDto> CreateAccountAsync(Guid employeeId, CreateAccountRequest req, CancellationToken ct)
     {
-        if (!_currentUser.IsSysAdmin && !_currentUser.IsHrbp && !_currentUser.IsHead)
+        if (!_currentUser.IsSysAdmin)
             throw AppException.Forbidden();
 
         AuthService.ValidatePasswordPolicy(req.TemporaryPassword, "temporaryPassword");
@@ -643,8 +643,8 @@ public class EmployeeService
 
     public async Task<UserAccountDto> UpdateUserRolesAsync(Guid userId, UpdateUserRolesRequest req, string? ifMatch, CancellationToken ct)
     {
-        if (!_currentUser.IsSysAdmin && !_currentUser.IsHead)
-            throw AppException.Forbidden("ADMIN_OR_HEAD_REQUIRED", "Chỉ Quản trị hệ thống hoặc Trưởng phòng ban mới được phân quyền.");
+        if (!_currentUser.IsSysAdmin)
+            throw AppException.Forbidden("SYSADMIN_REQUIRED", "Chỉ Quản trị hệ thống mới được phân quyền.");
 
         ValidateRolesMask(req.RolesMask);
 
@@ -690,7 +690,7 @@ public class EmployeeService
 
     public async Task<UserAccountDto> ResetPasswordAsync(Guid userId, ResetPasswordRequest req, string? ifMatch, CancellationToken ct)
     {
-        if (!_currentUser.IsSysAdmin && !_currentUser.IsHrbp && !_currentUser.IsHead)
+        if (!_currentUser.IsSysAdmin)
             throw AppException.Forbidden();
 
         AuthService.ValidatePasswordPolicy(req.TemporaryPassword, "temporaryPassword");
